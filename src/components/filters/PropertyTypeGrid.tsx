@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
-import { Crown, Waves, Building2, DollarSign, Sparkles } from 'lucide-react-native';
+import { Crown, Waves, Building2, Banknote, Sparkles } from 'lucide-react-native';
 import { PROPERTY_TYPES } from '@/config/constants/filters';
 import { haptics } from '@/utils/haptics';
 
@@ -27,7 +27,7 @@ const getPropertyIcon = (typeId: string, isSelected: boolean) => {
     case 'business':
       return <Building2 size={iconSize} color={iconColor} strokeWidth={strokeWidth} />;
     case 'budget':
-      return <DollarSign size={iconSize} color={iconColor} strokeWidth={strokeWidth} />;
+      return <Banknote size={iconSize} color={iconColor} strokeWidth={strokeWidth} />;
     case 'boutique':
       return <Sparkles size={iconSize} color={iconColor} strokeWidth={strokeWidth} />;
     default:

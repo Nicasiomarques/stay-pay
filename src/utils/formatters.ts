@@ -1,10 +1,5 @@
 export const formatCurrency = (amount: number): string => {
-  return new Intl.NumberFormat('pt-AO', {
-    style: 'currency',
-    currency: 'AOA',
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(amount);
+  return `${amount.toLocaleString('pt-AO')} Kz`;
 };
 
 export const formatPriceCompact = (amount: number): string => {

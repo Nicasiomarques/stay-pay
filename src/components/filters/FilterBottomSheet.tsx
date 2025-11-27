@@ -513,9 +513,6 @@ export function FilterBottomSheet({
                     Mín
                   </Text>
                   <View className="flex-row items-center bg-gray-100 rounded-xl px-4 py-3 border border-gray-200">
-                    <Text className="text-base font-semibold text-gray-900 mr-1">
-                      $
-                    </Text>
                     <TextInput
                       className="flex-1 text-base font-semibold text-gray-900 p-0"
                       value={String(filters.priceRange[0])}
@@ -528,6 +525,9 @@ export function FilterBottomSheet({
                       }}
                       keyboardType="numeric"
                     />
+                    <Text className="text-base font-semibold text-gray-900 ml-1">
+                      Kz
+                    </Text>
                   </View>
                 </View>
 
@@ -538,9 +538,6 @@ export function FilterBottomSheet({
                     Máx
                   </Text>
                   <View className="flex-row items-center bg-gray-100 rounded-xl px-4 py-3 border border-gray-200">
-                    <Text className="text-base font-semibold text-gray-900 mr-1">
-                      $
-                    </Text>
                     <TextInput
                       className="flex-1 text-base font-semibold text-gray-900 p-0"
                       value={String(filters.priceRange[1])}
@@ -553,6 +550,9 @@ export function FilterBottomSheet({
                       }}
                       keyboardType="numeric"
                     />
+                    <Text className="text-base font-semibold text-gray-900 ml-1">
+                      Kz
+                    </Text>
                   </View>
                 </View>
               </View>

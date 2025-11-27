@@ -6,7 +6,7 @@
 import React from 'react';
 import { View, Text } from 'react-native';
 import Slider from '@react-native-community/slider';
-import { DollarSign } from 'lucide-react-native';
+import { Banknote } from 'lucide-react-native';
 import { formatCurrency } from '@/utils';
 import { PRICE_RANGE_CONFIG } from '@/config/constants/filters';
 
@@ -35,7 +35,7 @@ export function PriceRangeSlider({ value, onChange }: PriceRangeSliderProps) {
       <View className="flex-row justify-between items-center mb-5">
         <View className="flex-row items-center gap-2.5">
           <View className="w-8 h-8 rounded-full bg-primary/15 items-center justify-center">
-            <DollarSign size={16} color="#0E64D2" strokeWidth={2} />
+            <Banknote size={16} color="#0E64D2" strokeWidth={2} />
           </View>
           <Text className="text-base font-semibold text-gray-900">Faixa de Preço</Text>
         </View>

@@ -33,6 +33,7 @@ import { useHotel, useFavorites, useToggleFavorite, useHotelReviews } from '@/ho
 import { useRecentlyViewed } from '@/hooks/useRecentlyViewed';
 import { haptics } from '@/utils/haptics';
 import { shadows } from '@/utils/shadows';
+import { formatCurrency } from '@/utils/formatters';
 import { colors } from '@theme';
 
 export default function HotelDetailScreen() {
@@ -399,9 +400,9 @@ export default function HotelDetailScreen() {
       >
         <View className="flex-1">
           <Text className="text-sm text-gray-400">
-            {nights} noites · €{pricePerNight.toLocaleString()}/noite
+            {nights} noites · {formatCurrency(pricePerNight)}/noite
           </Text>
-          <Text className="text-xl font-bold text-white">€{totalPrice.toLocaleString()}</Text>
+          <Text className="text-xl font-bold text-white">{formatCurrency(totalPrice)}</Text>
         </View>
         <TouchableOpacity
           className="bg-white px-6 py-3 rounded-full"
