@@ -5,25 +5,29 @@ import {
   TouchableOpacity,
   ImageBackground,
   Dimensions,
+  Pressable,
 } from 'react-native';
 import * as Animatable from 'react-native-animatable';
 import { BlurView } from 'expo-blur';
-import { Search, MapPin } from 'lucide-react-native';
+import { Search, MapPin, Building2, Clock } from 'lucide-react-native';
 import { haptics } from '@/utils/haptics';
 
 const { height: SCREEN_HEIGHT } = Dimensions.get('window');
 
 interface SearchHeaderProps {
   onSearchPress: () => void;
-  onFilterPress?: () => void;
   userName?: string;
   location?: string;
+  mode?: 'hotels' | 'pensoes';
+  onModeChange?: (mode: 'hotels' | 'pensoes') => void;
 }
 
 export function SearchHeader({
   onSearchPress,
   userName = 'Nicasio Silva',
   location = 'Norway',
+  mode = 'hotels',
+  onModeChange,
 }: SearchHeaderProps) {
   const searchBarRef = useRef<any>(null);
 
@@ -78,11 +82,79 @@ export function SearchHeader({
             <Text className="text-white text-2xl font-bold">queres ir</Text>
           </Animatable.View>
 
+          {/* Mode Toggle - Hotels / Por Hora */}
+          {onModeChange && (
+            <Animatable.View
+              animation="fadeIn"
+              delay={200}
+              duration={400}
+              className="mb-3"
+            >
+              <BlurView
+                intensity={30}
+                tint="light"
+                experimentalBlurMethod="dimezisBlurView"
+                style={{
+                  borderRadius: 9999,
+                  borderWidth: 1,
+                  borderColor: 'rgba(255, 255, 255, 0.3)',
+                  flexDirection: 'row',
+                  padding: 4,
+                }}
+              >
+                <Pressable
+                  onPress={() => {
+                    haptics.light();
+                    onModeChange('hotels');
+                  }}
+                  className={`flex-1 flex-row items-center justify-center py-2.5 px-4 rounded-full ${
+                    mode === 'hotels' ? 'bg-white' : ''
+                  }`}
+                >
+                  <Building2
+                    size={16}
+                    color={mode === 'hotels' ? '#0E64D2' : '#fff'}
+                    strokeWidth={2}
+                  />
+                  <Text
+                    className={`ml-2 text-sm font-semibold ${
+                      mode === 'hotels' ? 'text-primary' : 'text-white'
+                    }`}
+                  >
+                    Hotéis
+                  </Text>
+                </Pressable>
+                <Pressable
+                  onPress={() => {
+                    haptics.light();
+                    onModeChange('pensoes');
+                  }}
+                  className={`flex-1 flex-row items-center justify-center py-2.5 px-4 rounded-full ${
+                    mode === 'pensoes' ? 'bg-white' : ''
+                  }`}
+                >
+                  <Clock
+                    size={16}
+                    color={mode === 'pensoes' ? '#8B5CF6' : '#fff'}
+                    strokeWidth={2}
+                  />
+                  <Text
+                    className={`ml-2 text-sm font-semibold ${
+                      mode === 'pensoes' ? 'text-purple-600' : 'text-white'
+                    }`}
+                  >
+                    Por Hora
+                  </Text>
+                </Pressable>
+              </BlurView>
+            </Animatable.View>
+          )}
+
           {/* Glass Search Bar with Blur - Animated */}
           <Animatable.View
             ref={searchBarRef}
             animation="fadeIn"
-            delay={200}
+            delay={300}
             duration={400}
             style={{ borderRadius: 9999, overflow: 'hidden' }}
           >
@@ -105,9 +177,11 @@ export function SearchHeader({
               >
                 <Search size={20} color="#fff" strokeWidth={2} />
                 <View className="flex-1 ml-3">
-                  <Text className="text-white text-base font-medium">Pesquisar locais</Text>
+                  <Text className="text-white text-base font-medium">
+                    {mode === 'pensoes' ? 'Pesquisar pensões' : 'Pesquisar locais'}
+                  </Text>
                   <Text className="text-white/70 text-xs">
-                    Datas • Número de hóspedes
+                    {mode === 'pensoes' ? 'Duração • Localização' : 'Datas • Número de hóspedes'}
                   </Text>
                 </View>
               </TouchableOpacity>

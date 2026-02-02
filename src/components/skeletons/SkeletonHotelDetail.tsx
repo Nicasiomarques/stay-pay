@@ -35,7 +35,7 @@ export function SkeletonHotelDetail() {
   const SkeletonBox = ({ width, height, style }: { width: number | string; height: number; style?: ViewStyle }) => (
     <Animated.View
       className="bg-gray-200 rounded-lg"
-      style={[{ width, height, opacity: shimmerOpacity }, style]}
+      style={[{ width, height, opacity: shimmerOpacity }, style] as unknown as ViewStyle}
     />
   );
 

@@ -14,6 +14,8 @@ interface ButtonProps {
   loading?: boolean;
   style?: ViewStyle;
   textStyle?: TextStyle;
+  /** NativeWind / className for container */
+  className?: string;
 }
 
 const variantClasses = {
@@ -52,6 +54,7 @@ export function Button({
   loading = false,
   style,
   textStyle,
+  className,
 }: ButtonProps) {
   const isDisabled = disabled || loading;
   const buttonRef = useRef<any>(null);
@@ -79,8 +82,9 @@ export function Button({
     }
   };
 
+  const containerClassName = [fullWidth && 'w-full', className].filter(Boolean).join(' ') || undefined;
   return (
-    <Animatable.View ref={buttonRef} className={fullWidth ? 'w-full' : undefined}>
+    <Animatable.View ref={buttonRef} className={containerClassName}>
       <TouchableOpacity
         className={`
           rounded-xl items-center justify-center flex-row

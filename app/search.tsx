@@ -12,7 +12,9 @@ import { ArrowLeft, SlidersHorizontal, MapPin } from 'lucide-react-native';
 
 import { useHotels, useSearchHotels } from '@/hooks/queries';
 import { useBooking } from '@/contexts';
-import { FilterBottomSheet, FilterState } from '@/components/filters/FilterBottomSheet';
+import { FilterBottomSheet } from '@/components/filters/FilterBottomSheet';
+import { FilterState, DEFAULT_FILTERS } from '@/types/filters';
+import { useFilteredHotels } from '@/hooks/useFilteredHotels';
 import { HotelCardLarge } from '@/components/home';
 import { haptics } from '@/utils/haptics';
 
@@ -26,7 +28,10 @@ export default function SearchScreen() {
     ? useSearchHotels(booking.searchLocation)
     : useHotels();
 
-  const hotels = Array.isArray(data) ? data : (data?.hotels || []);
+  const allHotels = Array.isArray(data) ? data : (data?.hotels || []);
+
+  // Apply filters to hotels list
+  const hotels = useFilteredHotels(allHotels, activeFilters || DEFAULT_FILTERS);
 
   const handleBack = () => {
     haptics.light();
@@ -90,12 +95,12 @@ export default function SearchScreen() {
 
         <View className="flex-1">
           <Text className="text-lg font-semibold text-gray-900 mb-1">
-            {booking.searchLocation || 'Todos os Hotéis'}
+            {booking.searchLocation || 'Todos os Alojamentos'}
           </Text>
           <View className="flex-row items-center gap-1">
             <MapPin size={14} color="#737373" strokeWidth={2} />
             <Text className="text-sm text-gray-500">
-              {hotels.length} {hotels.length === 1 ? 'hotel encontrado' : 'hotéis encontrados'}
+              {hotels.length} {hotels.length === 1 ? 'resultado encontrado' : 'resultados encontrados'}
             </Text>
           </View>
         </View>
@@ -130,6 +135,8 @@ export default function SearchScreen() {
             reviews={item.reviews}
             price={item.price}
             useInternalFavorite
+            category={item.category}
+            pensaoDetails={item.pensaoDetails}
           />
         )}
         contentContainerStyle={{ padding: 20, paddingBottom: 40 }}

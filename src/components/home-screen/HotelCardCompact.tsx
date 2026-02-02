@@ -1,11 +1,13 @@
 import React, { useRef } from 'react';
 import { View, Text, Image, TouchableOpacity, StyleProp, ViewStyle } from 'react-native';
 import * as Animatable from 'react-native-animatable';
+import { Clock } from 'lucide-react-native';
 import { haptics } from '@/utils/haptics';
 import { useRouter } from 'expo-router';
 import { StarRating, FavoriteButton } from '@/components/ui';
 import { formatCurrency } from '@/utils/formatters';
 import { useFavorites, useToggleFavorite } from '@/hooks/queries';
+import { PensaoDetails } from '@/types/hotel';
 
 interface HotelCardCompactProps {
   id: number;
@@ -19,6 +21,10 @@ interface HotelCardCompactProps {
   style?: StyleProp<ViewStyle>;
   /** Use internal favorite state from API instead of props */
   useInternalFavorite?: boolean;
+  /** Hotel category - 'hotel' or 'pensao' */
+  category?: 'hotel' | 'pensao';
+  /** Pensão details for hourly pricing */
+  pensaoDetails?: PensaoDetails;
 }
 
 export function HotelCardCompact({
@@ -32,6 +38,8 @@ export function HotelCardCompact({
   onFavoritePress,
   style,
   useInternalFavorite = true,
+  category,
+  pensaoDetails,
 }: HotelCardCompactProps) {
   const router = useRouter();
   const cardRef = useRef<any>(null);
@@ -43,6 +51,22 @@ export function HotelCardCompact({
   // Check if hotel is in favorites list
   const isInFavorites = favorites?.some((fav) => fav.hotelId === id) ?? false;
   const isFavorite = useInternalFavorite ? isInFavorites : isFavoriteProp;
+
+  // Check if this is a pensão
+  const isPensao = category === 'pensao';
+
+  // Get minimum hourly price for pensões
+  const getMinHourlyPrice = () => {
+    if (!pensaoDetails?.hourlyPrices || pensaoDetails.hourlyPrices.length === 0) {
+      return { price: price, duration: 1 };
+    }
+    const minPrice = pensaoDetails.hourlyPrices.reduce((min, current) =>
+      current.price < min.price ? current : min
+    );
+    return minPrice;
+  };
+
+  const minHourlyPrice = isPensao ? getMinHourlyPrice() : null;
 
   const handlePress = () => {
     haptics.light();
@@ -71,6 +95,14 @@ export function HotelCardCompact({
             className="w-full h-full"
             resizeMode="cover"
           />
+
+          {/* Pensão Badge */}
+          {isPensao && (
+            <View className="absolute top-2 left-2 flex-row items-center bg-purple-600 px-2 py-1 rounded-full">
+              <Clock size={12} color="#fff" strokeWidth={2} />
+              <Text className="text-white text-[10px] font-semibold ml-1">Por Hora</Text>
+            </View>
+          )}
 
           {/* Favorite Button - Airbnb style */}
           <FavoriteButton
@@ -103,10 +135,21 @@ export function HotelCardCompact({
 
           {/* Price */}
           <View className="flex-row items-baseline mt-1">
-            <Text className="text-[15px] font-semibold text-gray-900">
-              {formatCurrency(price)}
-            </Text>
-            <Text className="text-[13px] text-gray-500"> / noite</Text>
+            {isPensao && minHourlyPrice ? (
+              <>
+                <Text className="text-[15px] font-semibold text-purple-600">
+                  {formatCurrency(minHourlyPrice.price)}
+                </Text>
+                <Text className="text-[13px] text-gray-500"> / {minHourlyPrice.duration}h</Text>
+              </>
+            ) : (
+              <>
+                <Text className="text-[15px] font-semibold text-gray-900">
+                  {formatCurrency(price)}
+                </Text>
+                <Text className="text-[13px] text-gray-500"> / noite</Text>
+              </>
+            )}
           </View>
         </View>
       </TouchableOpacity>

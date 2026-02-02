@@ -9,6 +9,7 @@ import {
   useTrendingDestinations,
   useLastMinuteDeals,
   useUserProfile,
+  useHotels,
 } from '@/hooks/queries';
 import {
   SearchHeader,
@@ -20,9 +21,7 @@ import {
   SectionHeader,
 } from '@/components/home-screen';
 import { useRecentlyViewed } from '@/hooks/useRecentlyViewed';
-import { FilterBottomSheet } from '@/components/filters/FilterBottomSheet';
 import { SearchModal } from '@/components/search';
-import { FilterState } from '@/components/filters/FilterBottomSheet';
 import { haptics } from '@/utils/haptics';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
@@ -32,9 +31,8 @@ const CARD_WIDTH = SCREEN_WIDTH * 0.45;
 export default function HomeScreen() {
   const router = useRouter();
   const { setSearchLocation } = useBooking();
-  const [filterVisible, setFilterVisible] = useState(false);
   const [searchModalVisible, setSearchModalVisible] = useState(false);
-  const [activeFilters, setActiveFilters] = useState<FilterState | null>(null);
+  const [searchMode, setSearchMode] = useState<'hotels' | 'pensoes'>('hotels');
 
   // Fetch data from API
   const { data: popularHotels, isLoading: isLoadingHotels } = usePopularHotels();
@@ -44,6 +42,11 @@ export default function HomeScreen() {
   const { data: userProfile } = useUserProfile();
   const { recentlyViewed } = useRecentlyViewed();
 
+  // Fetch all hotels to filter pensões
+  const { data: allHotelsData } = useHotels();
+  const allHotels = Array.isArray(allHotelsData) ? allHotelsData : (allHotelsData?.hotels || []);
+  const pensoes = allHotels.filter((hotel) => hotel.category === 'pensao');
+
   // Get first name from profile
   const firstName = userProfile?.name?.split(' ')[0];
 
@@ -52,20 +55,15 @@ export default function HomeScreen() {
     setSearchModalVisible(true);
   };
 
-  const handleFilterPress = () => {
+  const handleModeChange = (mode: 'hotels' | 'pensoes') => {
     haptics.light();
-    setFilterVisible(true);
+    setSearchMode(mode);
   };
 
   const handleSearchFromModal = (selectedLocation: string) => {
     haptics.medium();
     setSearchLocation(selectedLocation);
     router.push('/search');
-  };
-
-  const handleApplyFilters = (filters: FilterState) => {
-    setActiveFilters(filters);
-    haptics.medium();
   };
 
   const handleDestinationPress = (destination: string) => {
@@ -89,8 +87,9 @@ export default function HomeScreen() {
         {/* Search Header */}
         <SearchHeader
           onSearchPress={handleSearchPress}
-          onFilterPress={handleFilterPress}
           userName={firstName}
+          mode={searchMode}
+          onModeChange={handleModeChange}
         />
 
         {/* Ofertas Especiais */}
@@ -120,6 +119,33 @@ export default function HomeScreen() {
             </ScrollView>
           )}
         </View>
+
+        {/* Estadia por Hora (Pensões) */}
+        {pensoes.length > 0 && (
+          <View className="mt-6">
+            <SectionHeader title="Estadia por Hora" onSeeAll={handleSeeAll} />
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={{ paddingHorizontal: 20, gap: CARD_GAP }}
+            >
+              {pensoes.map((pensao) => (
+                <HotelCardCompact
+                  key={pensao.id}
+                  id={pensao.id}
+                  name={pensao.name}
+                  location={pensao.location}
+                  image={pensao.image}
+                  rating={pensao.rating}
+                  price={pensao.price}
+                  category={pensao.category}
+                  pensaoDetails={pensao.pensaoDetails}
+                  style={{ width: CARD_WIDTH }}
+                />
+              ))}
+            </ScrollView>
+          </View>
+        )}
 
         {/* Destinos em Alta */}
         <View className="mt-6">
@@ -260,15 +286,6 @@ export default function HomeScreen() {
           )}
         </View>
       </ScrollView>
-
-      {/* Filter Bottom Sheet */}
-      <FilterBottomSheet
-        visible={filterVisible}
-        onClose={() => setFilterVisible(false)}
-        initialFilters={activeFilters || undefined}
-        onApplyFilters={handleApplyFilters}
-        resultsCount={popularHotels?.length || 0}
-      />
 
       {/* Search Modal */}
       <SearchModal

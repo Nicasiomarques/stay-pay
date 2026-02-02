@@ -1,13 +1,14 @@
 import React, { useRef } from 'react';
 import { View, Text, Image, TouchableOpacity } from 'react-native';
 import * as Animatable from 'react-native-animatable';
-import { MapPin, Bed, Bath, Users } from 'lucide-react-native';
+import { MapPin, Bed, Bath, Users, Clock } from 'lucide-react-native';
 import { haptics } from '@/utils/haptics';
 import { shadows } from '@/utils/shadows';
 import { useRouter } from 'expo-router';
 import { StarRating, FavoriteButton } from '@/components/ui';
 import { formatCurrency, formatReviewCount } from '@/utils/formatters';
 import { useFavorites, useToggleFavorite } from '@/hooks/queries';
+import { PensaoDetails } from '@/types/hotel';
 
 interface HotelCardLargeProps {
   id: number;
@@ -24,6 +25,10 @@ interface HotelCardLargeProps {
   onFavoritePress?: () => void;
   /** Use internal favorite state from API instead of props */
   useInternalFavorite?: boolean;
+  /** Hotel category (e.g. hotel, pensao, luxury, resort) */
+  category?: string;
+  /** Pensão details for hourly pricing */
+  pensaoDetails?: PensaoDetails;
 }
 
 export function HotelCardLarge({
@@ -40,6 +45,8 @@ export function HotelCardLarge({
   isFavorite: isFavoriteProp = false,
   onFavoritePress,
   useInternalFavorite = true,
+  category,
+  pensaoDetails,
 }: HotelCardLargeProps) {
   const router = useRouter();
   const cardRef = useRef<any>(null);
@@ -51,6 +58,22 @@ export function HotelCardLarge({
   // Check if hotel is in favorites list
   const isInFavorites = favorites?.some((fav) => fav.hotelId === id) ?? false;
   const isFavorite = useInternalFavorite ? isInFavorites : isFavoriteProp;
+
+  // Check if this is a pensão
+  const isPensao = category === 'pensao';
+
+  // Get minimum hourly price for pensões
+  const getMinHourlyPrice = () => {
+    if (!pensaoDetails?.hourlyPrices || pensaoDetails.hourlyPrices.length === 0) {
+      return { price: price, duration: 1 };
+    }
+    const minPrice = pensaoDetails.hourlyPrices.reduce((min, current) =>
+      current.price < min.price ? current : min
+    );
+    return minPrice;
+  };
+
+  const minHourlyPrice = isPensao ? getMinHourlyPrice() : null;
 
   const handlePress = () => {
     haptics.light();
@@ -93,6 +116,14 @@ export function HotelCardLarge({
             resizeMode="cover"
           />
 
+          {/* Pensão Badge */}
+          {isPensao && (
+            <View className="absolute top-3 left-3 flex-row items-center bg-purple-600 px-3 py-1.5 rounded-full">
+              <Clock size={14} color="#fff" strokeWidth={2} />
+              <Text className="text-white text-xs font-semibold ml-1.5">Por Hora</Text>
+            </View>
+          )}
+
           {/* Favorite Button */}
           <FavoriteButton
             isFavorite={isFavorite}
@@ -110,7 +141,14 @@ export function HotelCardLarge({
             <Text className="flex-1 text-lg font-semibold text-gray-900 mr-3" numberOfLines={1}>
               {name}
             </Text>
-            <Text className="text-lg font-bold text-secondary">{formatCurrency(price)}</Text>
+            {isPensao && minHourlyPrice ? (
+              <View className="items-end">
+                <Text className="text-lg font-bold text-purple-600">{formatCurrency(minHourlyPrice.price)}</Text>
+                <Text className="text-xs text-gray-500">/ {minHourlyPrice.duration}h</Text>
+              </View>
+            ) : (
+              <Text className="text-lg font-bold text-secondary">{formatCurrency(price)}</Text>
+            )}
           </View>
 
           {/* Location Row */}
