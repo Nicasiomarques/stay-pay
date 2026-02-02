@@ -11,37 +11,101 @@ export function useFilteredHotels(hotels: Hotel[], filters: FilterState) {
   return useMemo(() => {
     let result = [...hotels];
 
-    // Apply price range filter
-    result = result.filter(hotel => {
-      return hotel.price >= filters.priceRange[0] &&
-             hotel.price <= filters.priceRange[1];
-    });
+    // Check if pensão filter is selected
+    const isPensaoSelected = filters.propertyTypes.includes('pensao');
 
-    // Apply property type filter
-    // Since the Hotel type doesn't have category, we'll infer it from price ranges and amenities
+    // Apply property type filter first (including pensão)
     if (filters.propertyTypes.length > 0) {
       result = result.filter(hotel => {
         return filters.propertyTypes.some(type => {
+          // Pensão filter - check category directly
+          if (type === 'pensao') return hotel.category === 'pensao';
+
+          // For other types, exclude pensões
+          if (hotel.category === 'pensao') return false;
+
           // Map property types based on hotel characteristics
-          if (type === 'luxury') return hotel.price >= 300000;
-          if (type === 'resort') return hotel.amenities?.some(a =>
+          if (type === 'luxury') return hotel.price >= 300000 || hotel.category === 'luxury';
+          if (type === 'resort') return hotel.category === 'resort' || hotel.amenities?.some(a =>
             a.toLowerCase().includes('pool') ||
             a.toLowerCase().includes('beach') ||
             a.toLowerCase().includes('spa')
           );
-          if (type === 'business') return hotel.amenities?.some(a =>
+          if (type === 'business') return hotel.category === 'business' || hotel.amenities?.some(a =>
             a.toLowerCase().includes('wifi') ||
             a.toLowerCase().includes('meeting')
           );
-          if (type === 'budget') return hotel.price < 150000;
-          if (type === 'boutique') return hotel.price >= 150000 && hotel.price < 300000;
+          if (type === 'budget') return hotel.category === 'budget' || hotel.price < 150000;
+          if (type === 'boutique') return hotel.category === 'boutique' || (hotel.price >= 150000 && hotel.price < 300000);
           return true;
         });
       });
     }
 
+    // Apply pensão-specific filters if pensão is selected
+    if (isPensaoSelected && filters.pensaoFilters) {
+      const pensaoFilters = filters.pensaoFilters;
+
+      // Filter by duration availability
+      if (pensaoFilters.duration) {
+        result = result.filter(hotel => {
+          if (hotel.category !== 'pensao' || !hotel.pensaoDetails) return false;
+          return hotel.pensaoDetails.hourlyPrices.some(
+            hp => hp.duration === pensaoFilters.duration
+          );
+        });
+      }
+
+      // Filter by privacy features (must have ALL selected)
+      if (pensaoFilters.privacyOptions.length > 0) {
+        result = result.filter(hotel => {
+          if (hotel.category !== 'pensao' || !hotel.pensaoDetails) return false;
+          return pensaoFilters.privacyOptions.every(option =>
+            hotel.pensaoDetails!.privacyFeatures.includes(option)
+          );
+        });
+      }
+
+      // Filter by pensão amenities (must have ALL selected)
+      if (pensaoFilters.amenities.length > 0) {
+        result = result.filter(hotel => {
+          if (hotel.category !== 'pensao' || !hotel.pensaoDetails) return false;
+          return pensaoFilters.amenities.every(amenity =>
+            hotel.pensaoDetails!.pensaoAmenities.includes(amenity)
+          );
+        });
+      }
+
+      // Filter by room theme
+      if (pensaoFilters.roomTheme) {
+        result = result.filter(hotel => {
+          if (hotel.category !== 'pensao' || !hotel.pensaoDetails) return false;
+          return hotel.pensaoDetails.roomTheme === pensaoFilters.roomTheme;
+        });
+      }
+
+      // Filter by availability
+      if (pensaoFilters.availability) {
+        result = result.filter(hotel => {
+          if (hotel.category !== 'pensao' || !hotel.pensaoDetails) return false;
+          return hotel.pensaoDetails.availability === pensaoFilters.availability;
+        });
+      }
+    }
+
+    // Apply price range filter (skip for pensões as they use hourly pricing)
+    // Price range values are in thousands (e.g., 20 = 20,000 Kz)
+    if (!isPensaoSelected) {
+      const minPrice = filters.priceRange[0] * 1000;
+      const maxPrice = filters.priceRange[1] * 1000;
+      result = result.filter(hotel => {
+        return hotel.price >= minPrice && hotel.price <= maxPrice;
+      });
+    }
+
     // Apply amenities filter (hotel must have ALL selected amenities)
-    if (filters.amenities.length > 0) {
+    // Skip for pensões as they have their own amenities filter
+    if (filters.amenities.length > 0 && !isPensaoSelected) {
       result = result.filter(hotel => {
         return filters.amenities.every(amenity => {
           return hotel.amenities?.some(hotelAmenity =>
@@ -57,39 +121,22 @@ export function useFilteredHotels(hotels: Hotel[], filters: FilterState) {
       result = result.filter(hotel => hotel.rating >= filters.minRating);
     }
 
-    // Apply guest capacity filter
-    if (filters.guestCapacity) {
+    // Apply guest capacity filter (skip for pensões)
+    if (filters.guestCapacity && !isPensaoSelected) {
       result = result.filter(hotel => {
         if (!hotel.rooms || hotel.rooms.length === 0) return true;
         return hotel.rooms.some(room => room.capacity >= filters.guestCapacity!);
       });
     }
 
-    // Special features filter (implement based on hotel data)
-    // For now, treating special features as amenities
-    if (filters.specialFeatures.length > 0) {
+    // Work-friendly filter (skip for pensões)
+    if (filters.workFriendly && !isPensaoSelected) {
       result = result.filter(hotel => {
-        return filters.specialFeatures.some(feature => {
-          // Map special features to amenities or categories
-          if (feature === 'pet-friendly') {
-            return hotel.amenities?.some(a => a.toLowerCase().includes('pet'));
-          }
-          if (feature === 'family-friendly') {
-            return hotel.amenities?.some(a =>
-              a.toLowerCase().includes('family') ||
-              a.toLowerCase().includes('kids') ||
-              a.toLowerCase().includes('playground')
-            );
-          }
-          if (feature === 'romantic') {
-            return hotel.price >= 300000 ||
-                   hotel.amenities?.some(a => a.toLowerCase().includes('spa'));
-          }
-          if (feature === 'eco-friendly') {
-            return hotel.amenities?.some(a => a.toLowerCase().includes('eco'));
-          }
-          return false;
-        });
+        return hotel.amenities?.some(a =>
+          a.toLowerCase().includes('wifi') ||
+          a.toLowerCase().includes('business') ||
+          a.toLowerCase().includes('meeting')
+        );
       });
     }
 

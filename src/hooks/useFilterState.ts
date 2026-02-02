@@ -20,11 +20,11 @@ export function useFilterState(initialFilters?: Partial<FilterState>) {
   }, []);
 
   const toggleArrayFilter = useCallback((
-    key: 'propertyTypes' | 'amenities' | 'specialFeatures',
-    value: string
+    key: 'propertyTypes' | 'amenities' | 'starRating',
+    value: string | number
   ) => {
     setFilters(prev => {
-      const array = prev[key];
+      const array = prev[key] as (string | number)[];
       const exists = array.includes(value);
 
       return {
@@ -61,8 +61,13 @@ export function useFilterState(initialFilters?: Partial<FilterState>) {
     // Guest capacity
     if (filters.guestCapacity) count++;
 
-    // Special features
-    count += filters.specialFeatures.length;
+    // Filtros essenciais
+    if (filters.freeCancellation) count++;
+    if (filters.breakfastIncluded) count++;
+    if (filters.instantBooking) count++;
+    if (filters.workFriendly) count++;
+    if (filters.distanceFromCenter) count++;
+    count += (filters.starRating?.length || 0);
 
     return count;
   }, [filters]);
