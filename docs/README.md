@@ -6,10 +6,13 @@ Welcome to the StayGo Hotel Booking App documentation. This folder contains comp
 
 | Document | Description |
 |----------|-------------|
+| [PRD.md](./PRD.md) | Product Requirements Document: vision, goals, features, scope, tech stack summary |
+| [DEVELOPMENT-GUIDE.md](./DEVELOPMENT-GUIDE.md) | Development guide: all technologies, config files, setup, and usage |
 | [ARCHITECTURE.md](./ARCHITECTURE.md) | Project structure, layers, state management, and navigation |
 | [COMPONENTS.md](./COMPONENTS.md) | Complete component inventory with usage examples |
 | [SCREENS.md](./SCREENS.md) | All screens with routes, features, and navigation flow |
 | [DATA-LAYER.md](./DATA-LAYER.md) | Types, gateways, mappers, React Query hooks, and MirageJS |
+| [DEVELOPMENT-GUIDELINES.md](./DEVELOPMENT-GUIDELINES.md) | Best practices, patterns, and code review checklist |
 | [QUICK-REFERENCE.md](./QUICK-REFERENCE.md) | Essential commands, imports, colors, and templates |
 
 ---
