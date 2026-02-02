@@ -15,7 +15,7 @@ import { promotionsRoutes } from './routes/promotions';
 export type AppRegistry = Registry<AppModels, {}>;
 
 export function makeServer({ environment = 'development' } = {}) {
-  const server = createServer<AppModels>({
+  const server = createServer<AppModels, {}>({
     environment,
 
     models,

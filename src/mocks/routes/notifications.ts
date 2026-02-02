@@ -17,7 +17,14 @@ export function notificationsRoutes(server: Server<AppRegistry>) {
       return new Response(401, {}, { error: { code: 'UNAUTHORIZED', message: 'Autenticação necessária' } });
     }
 
-    const { unreadOnly, page = '1', limit = '20' } = request.queryParams;
+    const getParam = (k: string): string => {
+      const v = request.queryParams[k];
+      if (v == null) return k === 'page' ? '1' : k === 'limit' ? '20' : '';
+      return Array.isArray(v) ? v[0] : String(v);
+    };
+    const unreadOnly = getParam('unreadOnly');
+    const page = getParam('page') || '1';
+    const limit = getParam('limit') || '20';
 
     let notifications = schema.where('notification', { userId: user.id }).models;
 
@@ -51,7 +58,7 @@ export function notificationsRoutes(server: Server<AppRegistry>) {
       return new Response(401, {}, { error: { code: 'UNAUTHORIZED', message: 'Autenticação necessária' } });
     }
 
-    const notificationId = parseInt(request.params.notificationId);
+    const notificationId = request.params.notificationId;
     const notification = schema.find('notification', notificationId);
 
     if (!notification) {

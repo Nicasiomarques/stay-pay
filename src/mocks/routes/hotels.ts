@@ -92,7 +92,7 @@ export function hotelsRoutes(server: Server<AppRegistry>) {
       );
     }
 
-    return hotel;
+    return { hotel };
   });
 
   // GET /api/hotels - Search and filter hotels
@@ -113,7 +113,8 @@ export function hotelsRoutes(server: Server<AppRegistry>) {
     const guests = getParam('guests');
     const sortBy = getParam('sortBy');
     const page = getParam('page') || '1';
-    const limit = getParam('limit') || '10';
+    const limitParam = getParam('limit') ?? getParam('perPage');
+    const limit = limitParam || '10';
 
     // Amenities and categories can be arrays
     const amenitiesParam = request.queryParams.amenities;
@@ -163,35 +164,51 @@ export function hotelsRoutes(server: Server<AppRegistry>) {
       );
     }
 
-    // Sort hotels
-    if (sortBy === 'preço: baixo a alto') {
+    // Sort hotels (accept both DTO values and Portuguese UI labels)
+    if (
+      sortBy === 'preço: baixo a alto' ||
+      sortBy === 'price-asc'
+    ) {
       hotels.sort((a, b) => a.price - b.price);
-    } else if (sortBy === 'avaliação') {
+    } else if (
+      sortBy === 'price-desc'
+    ) {
+      hotels.sort((a, b) => b.price - a.price);
+    } else if (
+      sortBy === 'avaliação' ||
+      sortBy === 'rating'
+    ) {
       hotels.sort((a, b) => b.rating - a.rating);
-    } else if (sortBy === 'distância') {
+    } else if (
+      sortBy === 'distância' ||
+      sortBy === 'distance'
+    ) {
       hotels.sort((a, b) => {
         const distA = parseFloat(a.distance);
         const distB = parseFloat(b.distance);
         return distA - distB;
       });
-    }
-    // Default: recomendado (by rating)
-    else {
+    } else {
       hotels.sort((a, b) => b.rating - a.rating);
     }
 
     // Pagination
     const pageNum = parseInt(page);
     const limitNum = parseInt(limit);
+    const total = hotels.length;
+    const totalPages = limitNum > 0 ? Math.ceil(total / limitNum) : 0;
     const startIndex = (pageNum - 1) * limitNum;
     const endIndex = startIndex + limitNum;
     const paginatedHotels = hotels.slice(startIndex, endIndex);
 
     return {
       hotels: paginatedHotels,
-      total: hotels.length,
-      page: pageNum,
-      limit: limitNum,
+      meta: {
+        total,
+        page: pageNum,
+        perPage: limitNum,
+        totalPages,
+      },
     };
   });
 

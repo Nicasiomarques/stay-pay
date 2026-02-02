@@ -15,6 +15,14 @@ export interface User {
   };
 }
 
+export interface PensaoDetails {
+  hourlyPrices: { duration: number; price: number }[];
+  privacyFeatures: string[];
+  roomTheme?: string;
+  pensaoAmenities: string[];
+  availability: string;
+}
+
 export interface Hotel {
   id: number;
   name: string;
@@ -29,6 +37,7 @@ export interface Hotel {
   images: string[];
   rooms: Room[];
   category: string;
+  pensaoDetails?: PensaoDetails;
 }
 
 export interface Room {

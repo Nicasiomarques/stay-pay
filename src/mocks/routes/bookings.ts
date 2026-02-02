@@ -50,7 +50,9 @@ export function bookingsRoutes(server: Server<AppRegistry>) {
       );
     }
 
-    // Create booking
+    const confirmationCode = `CNF-${Math.random().toString(36).substring(2, 10).toUpperCase()}`;
+    const qrCode = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(confirmationCode)}`;
+
     const booking = schema.create('booking', {
       userId: user.id,
       hotelId,
@@ -60,8 +62,11 @@ export function bookingsRoutes(server: Server<AppRegistry>) {
       guests,
       guestDetails,
       paymentMethod,
+      paymentDetails: attrs.paymentDetails || {},
       pricing,
       status: 'Confirmed',
+      confirmationCode,
+      qrCode,
       createdAt: new Date().toISOString(),
     });
 
@@ -77,11 +82,24 @@ export function bookingsRoutes(server: Server<AppRegistry>) {
     });
 
     return {
-      bookingId: booking.id,
-      status: booking.status,
-      confirmationCode: booking.confirmationCode,
-      qrCode: booking.qrCode,
-      createdAt: booking.createdAt,
+      booking: {
+        id: booking.id,
+        userId: booking.userId,
+        hotelId: booking.hotelId,
+        roomId: booking.roomId,
+        checkIn: booking.checkIn,
+        checkOut: booking.checkOut,
+        guests: booking.guests,
+        guestDetails: booking.guestDetails,
+        paymentMethod: booking.paymentMethod,
+        paymentDetails: booking.paymentDetails,
+        pricing: booking.pricing,
+        status: booking.status,
+        confirmationCode: booking.confirmationCode,
+        qrCode: booking.qrCode,
+        createdAt: booking.createdAt,
+      },
+      message: 'Reserva confirmada com sucesso',
     };
   });
 
@@ -234,19 +252,40 @@ export function bookingsRoutes(server: Server<AppRegistry>) {
       };
     }
 
-    const { status, page = '1', limit = '10' } = request.queryParams;
+    const getParam = (key: string): string | undefined => {
+      const v = request.queryParams[key];
+      if (v == null) return undefined;
+      return Array.isArray(v) ? v[0] : v;
+    };
+    const status = getParam('status');
+    const page = getParam('page') ?? '1';
+    const limit = getParam('limit') ?? getParam('perPage') ?? '10';
 
-    let bookings = schema.where('booking', { userId: user.id }).models;
+    const allBookings = schema.where('booking', { userId: user.id }).models;
+    const now = new Date();
+
+    // Count by status for meta
+    const upcoming = allBookings.filter(
+      b => new Date(b.checkIn) > now && b.status === 'Confirmed'
+    ).length;
+    const completed = allBookings.filter(
+      b => new Date(b.checkOut) < now || b.status === 'Completed'
+    ).length;
+    const cancelled = allBookings.filter(b => b.status === 'Cancelled').length;
+
+    let bookings = [...allBookings];
 
     // Filter by status
     if (status === 'upcoming') {
-      const now = new Date();
-      bookings = bookings.filter(booking => new Date(booking.checkIn) > now && booking.status === 'Confirmed');
+      bookings = bookings.filter(
+        b => new Date(b.checkIn) > now && b.status === 'Confirmed'
+      );
     } else if (status === 'completed') {
-      const now = new Date();
-      bookings = bookings.filter(booking => new Date(booking.checkOut) < now || booking.status === 'Completed');
+      bookings = bookings.filter(
+        b => new Date(b.checkOut) < now || b.status === 'Completed'
+      );
     } else if (status === 'cancelled') {
-      bookings = bookings.filter(booking => booking.status === 'Cancelled');
+      bookings = bookings.filter(b => b.status === 'Cancelled');
     }
 
     // Sort by creation date (newest first)
@@ -271,27 +310,20 @@ export function bookingsRoutes(server: Server<AppRegistry>) {
         checkOut: booking.checkOut,
         guests: booking.guests,
         status: booking.status,
-        total: booking.pricing.total,
+        total: booking.pricing?.total ?? 0,
         createdAt: booking.createdAt,
       };
     });
 
     return {
       bookings: bookingsWithHotels,
-      total: bookings.length,
+      meta: {
+        total: allBookings.length,
+        upcoming,
+        completed,
+        cancelled,
+      },
       page: pageNum,
     };
-  });
-
-  // GET /api/users/bookings/upcoming - Get upcoming bookings
-  server.get('/users/bookings/upcoming', (schema, request) => {
-    request.queryParams.status = 'upcoming';
-    return server.schema.first('booking'); // This will be handled by the main /api/users/bookings handler
-  });
-
-  // GET /api/users/bookings/past - Get past bookings
-  server.get('/users/bookings/past', (schema, request) => {
-    request.queryParams.status = 'completed';
-    return server.schema.first('booking'); // This will be handled by the main /api/users/bookings handler
   });
 }

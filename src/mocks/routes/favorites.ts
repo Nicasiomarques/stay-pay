@@ -61,8 +61,8 @@ export function favoritesRoutes(server: Server<AppRegistry>) {
       return new Response(401, {}, { error: { code: 'UNAUTHORIZED', message: 'Autenticação necessária' } });
     }
 
-    const hotelId = parseInt(request.params.hotelId);
-    const hotel = schema.find('hotel', hotelId);
+    const hotelId = parseInt(request.params.hotelId, 10);
+    const hotel = schema.find('hotel', String(hotelId));
 
     if (!hotel) {
       return new Response(404, {}, { error: { code: 'NOT_FOUND', message: 'Hotel não encontrado' } });
@@ -83,6 +83,7 @@ export function favoritesRoutes(server: Server<AppRegistry>) {
     return {
       success: true,
       favoriteId: favorite.id,
+      message: 'Adicionado aos favoritos',
     };
   });
 
@@ -102,6 +103,6 @@ export function favoritesRoutes(server: Server<AppRegistry>) {
 
     favorite.destroy();
 
-    return { success: true };
+    return { success: true, message: 'Removido dos favoritos' };
   });
 }

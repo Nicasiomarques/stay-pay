@@ -248,9 +248,138 @@ export function seedData(server: Server<AppRegistry>) {
         { id: '12-2', type: 'Quarto Superior', price: 110000, capacity: 3 },
       ]
     },
+    // Pensões (Estadia por Hora)
+    {
+      id: 101,
+      name: 'Pensão Lua Cheia',
+      location: 'Maianga, Luanda',
+      rating: 4.5,
+      reviews: 89,
+      price: 15000, // preço base (2h)
+      distance: '2.3 km',
+      category: 'pensao',
+      image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxob3RlbCUyMHJvb20lMjByb21hbnRpY3xlbnwxfHx8fDE3NjM4MzEyNjR8MA&ixlib=rb-4.1.0&q=80&w=1080',
+      description: 'Pensão discreta com quartos temáticos e total privacidade. Ideal para casais que procuram conforto e discrição.',
+      amenities: ['wifi', 'air-conditioning', 'parking'],
+      images: [
+        'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxob3RlbCUyMHJvb20lMjByb21hbnRpY3xlbnwxfHx8fDE3NjM4MzEyNjR8MA&ixlib=rb-4.1.0&q=80&w=1080',
+      ],
+      rooms: [
+        { id: '101-1', type: 'Quarto Romântico', price: 15000, capacity: 2 },
+      ],
+      pensaoDetails: {
+        hourlyPrices: [
+          { duration: 2, price: 15000 },
+          { duration: 4, price: 25000 },
+          { duration: 6, price: 35000 },
+          { duration: 8, price: 45000 },
+          { duration: 12, price: 60000 },
+        ],
+        privacyFeatures: ['discrete-entrance', 'auto-checkin', 'private-garage'],
+        roomTheme: 'romantic',
+        pensaoAmenities: ['jacuzzi', 'mood-lighting', 'tv-cable', 'air-conditioning'],
+        availability: '24h',
+      },
+    },
+    {
+      id: 102,
+      name: 'Motel Estrela do Sul',
+      location: 'Viana, Luanda',
+      rating: 4.2,
+      reviews: 156,
+      price: 12000,
+      distance: '8.5 km',
+      category: 'pensao',
+      image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBiZWRyb29tfGVufDF8fHx8MTc2MzgzMTI2NHww&ixlib=rb-4.1.0&q=80&w=1080',
+      description: 'Motel moderno com garagem privativa em cada quarto. Check-in automático e total anonimato garantido.',
+      amenities: ['wifi', 'air-conditioning', 'parking'],
+      images: [
+        'https://images.unsplash.com/photo-1590490360182-c33d57733427?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBiZWRyb29tfGVufDF8fHx8MTc2MzgzMTI2NHww&ixlib=rb-4.1.0&q=80&w=1080',
+      ],
+      rooms: [
+        { id: '102-1', type: 'Quarto Standard', price: 12000, capacity: 2 },
+      ],
+      pensaoDetails: {
+        hourlyPrices: [
+          { duration: 2, price: 12000 },
+          { duration: 4, price: 20000 },
+          { duration: 6, price: 28000 },
+          { duration: 8, price: 36000 },
+          { duration: 12, price: 50000 },
+        ],
+        privacyFeatures: ['discrete-entrance', 'auto-checkin', 'private-garage', 'no-id-required'],
+        roomTheme: 'modern',
+        pensaoAmenities: ['tv-cable', 'air-conditioning', 'minibar'],
+        availability: '24h',
+      },
+    },
+    {
+      id: 103,
+      name: 'Pensão Refúgio Secreto',
+      location: 'Talatona, Luanda',
+      rating: 4.7,
+      reviews: 67,
+      price: 20000,
+      distance: '10 km',
+      category: 'pensao',
+      image: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBzdWl0ZXxlbnwxfHx8fDE3NjM4MzEyNjR8MA&ixlib=rb-4.1.0&q=80&w=1080',
+      description: 'O mais luxuoso da categoria em Luanda. Suítes temáticas com jacuzzi, espelhos decorativos e som ambiente.',
+      amenities: ['wifi', 'air-conditioning', 'parking', 'room-service'],
+      images: [
+        'https://images.unsplash.com/photo-1618773928121-c32242e63f39?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBzdWl0ZXxlbnwxfHx8fDE3NjM4MzEyNjR8MA&ixlib=rb-4.1.0&q=80&w=1080',
+      ],
+      rooms: [
+        { id: '103-1', type: 'Suíte Luxo', price: 20000, capacity: 2 },
+      ],
+      pensaoDetails: {
+        hourlyPrices: [
+          { duration: 2, price: 20000 },
+          { duration: 4, price: 35000 },
+          { duration: 6, price: 48000 },
+          { duration: 8, price: 60000 },
+          { duration: 12, price: 80000 },
+        ],
+        privacyFeatures: ['discrete-entrance', 'auto-checkin', 'private-garage', 'soundproof'],
+        roomTheme: 'luxury',
+        pensaoAmenities: ['jacuzzi', 'decorative-mirrors', 'mood-lighting', 'bluetooth-speaker', 'champagne', 'room-service'],
+        availability: '24h',
+      },
+    },
+    {
+      id: 104,
+      name: 'Motel Brisa do Mar',
+      location: 'Ilha de Luanda',
+      rating: 4.3,
+      reviews: 42,
+      price: 18000,
+      distance: '5 km',
+      category: 'pensao',
+      image: 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxiZWFjaCUyMGhvdGVsJTIwcm9vbXxlbnwxfHx8fDE3NjM4MzEyNjR8MA&ixlib=rb-4.1.0&q=80&w=1080',
+      description: 'Localizado na Ilha de Luanda com vista para o mar. Ambiente romântico e descontraído.',
+      amenities: ['wifi', 'air-conditioning', 'parking'],
+      images: [
+        'https://images.unsplash.com/photo-1566665797739-1674de7a421a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxiZWFjaCUyMGhvdGVsJTIwcm9vbXxlbnwxfHx8fDE3NjM4MzEyNjR8MA&ixlib=rb-4.1.0&q=80&w=1080',
+      ],
+      rooms: [
+        { id: '104-1', type: 'Quarto Vista Mar', price: 18000, capacity: 2 },
+      ],
+      pensaoDetails: {
+        hourlyPrices: [
+          { duration: 2, price: 18000 },
+          { duration: 4, price: 30000 },
+          { duration: 6, price: 42000 },
+          { duration: 8, price: 52000 },
+          { duration: 12, price: 70000 },
+        ],
+        privacyFeatures: ['discrete-entrance', 'private-garage'],
+        roomTheme: 'romantic',
+        pensaoAmenities: ['jacuzzi', 'mood-lighting', 'tv-cable', 'minibar'],
+        availability: 'late-night',
+      },
+    },
   ];
 
-  hotels.forEach(hotel => server.create('hotel', hotel));
+  hotels.forEach(hotel => server.create('hotel', hotel as Record<string, unknown>));
 
   // Create demo user
   const demoUser = server.create('user', {
@@ -272,6 +401,7 @@ export function seedData(server: Server<AppRegistry>) {
   server.create('authToken', {
     userId: demoUser.id,
     token: 'demo_token_123',
+    refreshToken: 'demo_refresh_token_123',
     expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(), // 30 days
     createdAt: new Date().toISOString(),
   });
@@ -344,7 +474,7 @@ export function seedData(server: Server<AppRegistry>) {
         tax,
         total,
       },
-      status: bookingData.status,
+      status: bookingData.status as 'Confirmed' | 'Cancelled' | 'Completed',
       confirmationCode: `CNF-${Math.random().toString(36).substring(2, 10).toUpperCase()}`,
       qrCode: `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=BK-2025-${String(index + 1).padStart(6, '0')}`,
       createdAt: new Date(Date.now() - (30 - index * 10) * 24 * 60 * 60 * 1000).toISOString(),
@@ -455,39 +585,39 @@ export function seedData(server: Server<AppRegistry>) {
 
   trendingDestinations.forEach(dest => server.create('trendingDestination', dest));
 
-  // Create last minute deals (Ofertas de Última Hora)
+  // Create last minute deals (Ofertas de Última Hora) – names/locations match seeded hotels
   const lastMinuteDeals = [
     {
       id: 1,
       hotelId: 1,
-      name: 'Hotel Presidente Luanda',
-      location: 'Luanda, Ingombota',
-      image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400',
+      name: 'Epic Sana Luanda Hotel',
+      location: 'Marginal de Luanda',
+      image: 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBob3RlbCUyMHJvb218ZW58MXx8fHwxNzYzODMxMjY0fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
       rating: 4.8,
-      originalPrice: 85000,
-      discountedPrice: 59500,
+      originalPrice: 180000,
+      discountedPrice: 126000,
       expiresAt: new Date(Date.now() + 2.5 * 60 * 60 * 1000).toISOString(),
     },
     {
       id: 2,
       hotelId: 2,
-      name: 'Tropico Hotel',
-      location: 'Luanda, Maianga',
-      image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=400',
-      rating: 4.5,
-      originalPrice: 65000,
-      discountedPrice: 48750,
+      name: 'Hotel Trópico',
+      location: 'Baixa de Luanda',
+      image: 'https://images.unsplash.com/photo-1694595437436-2ccf5a95591f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBob3RlbCUyMGV4dGVyaW9yfGVufDF8fHx8MTc2MzgxMTE1N3ww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
+      rating: 4.3,
+      originalPrice: 95000,
+      discountedPrice: 66500,
       expiresAt: new Date(Date.now() + 5.25 * 60 * 60 * 1000).toISOString(),
     },
     {
       id: 3,
       hotelId: 11,
-      name: 'Epic Sana Luanda',
-      location: 'Luanda, Talatona',
-      image: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=400',
-      rating: 4.9,
-      originalPrice: 120000,
-      discountedPrice: 84000,
+      name: 'Intercontinental Luanda',
+      location: 'Miramar, Luanda',
+      image: 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBob3RlbCUyMHJvb218ZW58MXx8fHwxNzYzODMxMjY0fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
+      rating: 4.7,
+      originalPrice: 195000,
+      discountedPrice: 136500,
       expiresAt: new Date(Date.now() + 1.75 * 60 * 60 * 1000).toISOString(),
     },
   ];

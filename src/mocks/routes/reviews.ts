@@ -12,15 +12,23 @@ function getUserFromToken(schema: any, request: any) {
 export function reviewsRoutes(server: Server<AppRegistry>) {
   // GET /api/hotels/:hotelId/reviews - Get reviews for a hotel
   server.get('/hotels/:hotelId/reviews', (schema, request) => {
-    const hotelId = parseInt(request.params.hotelId);
-    const { page = '1', limit = '10', sortBy = 'recent' } = request.queryParams;
+    const hotelId = request.params.hotelId;
+    const getParam = (k: string) => {
+      const v = request.queryParams[k];
+      if (v == null) return undefined;
+      return Array.isArray(v) ? v[0] : v;
+    };
+    const page = getParam('page') ?? '1';
+    const limit = getParam('limit') ?? '10';
+    const sortBy = getParam('sortBy') ?? 'recent';
 
     const hotel = schema.find('hotel', hotelId);
     if (!hotel) {
       return new Response(404, {}, { error: { code: 'NOT_FOUND', message: 'Hotel não encontrado' } });
     }
 
-    let reviews = schema.where('review', { hotelId }).models;
+    const hotelIdNum = parseInt(hotelId, 10);
+    let reviews = schema.where('review', { hotelId: hotelIdNum }).models;
 
     // Sort reviews
     if (sortBy === 'recent') {
@@ -32,8 +40,8 @@ export function reviewsRoutes(server: Server<AppRegistry>) {
     }
 
     // Pagination
-    const pageNum = parseInt(page);
-    const limitNum = parseInt(limit);
+    const pageNum = parseInt(page as string, 10);
+    const limitNum = parseInt(limit as string, 10);
     const startIndex = (pageNum - 1) * limitNum;
     const endIndex = startIndex + limitNum;
     const paginatedReviews = reviews.slice(startIndex, endIndex);
@@ -59,7 +67,7 @@ export function reviewsRoutes(server: Server<AppRegistry>) {
       return new Response(401, {}, { error: { code: 'UNAUTHORIZED', message: 'Autenticação necessária' } });
     }
 
-    const hotelId = parseInt(request.params.hotelId);
+    const hotelId = request.params.hotelId;
     const hotel = schema.find('hotel', hotelId);
     if (!hotel) {
       return new Response(404, {}, { error: { code: 'NOT_FOUND', message: 'Hotel não encontrado' } });
@@ -78,9 +86,10 @@ export function reviewsRoutes(server: Server<AppRegistry>) {
       return new Response(403, {}, { error: { code: 'FORBIDDEN', message: 'Reserva inválida' } });
     }
 
+    const hotelIdNum = parseInt(hotelId, 10);
     // Create review
     const review = schema.create('review', {
-      hotelId,
+      hotelId: hotelIdNum,
       userId: user.id,
       bookingId,
       author: {
@@ -95,7 +104,7 @@ export function reviewsRoutes(server: Server<AppRegistry>) {
     });
 
     // Update hotel review count and rating
-    const allReviews = schema.where('review', { hotelId }).models;
+    const allReviews = schema.where('review', { hotelId: hotelIdNum }).models;
     const avgRating = allReviews.reduce((sum, r) => sum + r.rating, 0) / allReviews.length;
     hotel.update({
       reviews: allReviews.length,
@@ -115,7 +124,7 @@ export function reviewsRoutes(server: Server<AppRegistry>) {
       return new Response(401, {}, { error: { code: 'UNAUTHORIZED', message: 'Autenticação necessária' } });
     }
 
-    const reviewId = parseInt(request.params.reviewId);
+    const reviewId = request.params.reviewId;
     const review = schema.find('review', reviewId);
 
     if (!review) {
