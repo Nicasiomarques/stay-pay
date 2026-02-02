@@ -91,6 +91,12 @@ export interface CreateBookingRequestDTO {
     cardNumber?: string;
     cardHolder?: string;
   };
+  pricing: {
+    subtotal: number;
+    serviceFee: number;
+    tax: number;
+    total: number;
+  };
 }
 
 export interface UserBookingsParamsDTO {

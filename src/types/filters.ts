@@ -3,6 +3,8 @@
  * Type definitions for hotel search filters
  */
 
+import { PensaoFilterState, DEFAULT_PENSAO_FILTERS } from '@/components/filters/PensaoFilters';
+
 export interface FilterState {
   destinationType: string | null;
   priceRange: [number, number];
@@ -12,7 +14,19 @@ export interface FilterState {
   rooms: number;
   beds: number;
   guestCapacity?: number;
+  // Filtros essenciais (baseado em Booking.com e Airbnb)
+  freeCancellation: boolean;
+  breakfastIncluded: boolean;
+  distanceFromCenter?: number; // em km
+  starRating: number[]; // classificação por estrelas (1-5)
+  workFriendly: boolean; // para trabalho remoto
+  workAmenities: string[]; // amenidades de trabalho selecionadas
+  instantBooking: boolean; // reserva instantânea
+  // Filtros de Pensão (estadia por hora)
+  pensaoFilters: PensaoFilterState;
 }
+
+export { PensaoFilterState };
 
 export interface QuickFilter {
   id: string;
@@ -49,4 +63,14 @@ export const DEFAULT_FILTERS: FilterState = {
   rooms: 2,
   beds: 2,
   guestCapacity: undefined,
+  // Filtros essenciais
+  freeCancellation: false,
+  breakfastIncluded: false,
+  distanceFromCenter: undefined,
+  starRating: [],
+  workFriendly: false,
+  workAmenities: [],
+  instantBooking: false,
+  // Filtros de Pensão
+  pensaoFilters: DEFAULT_PENSAO_FILTERS,
 };

@@ -12,6 +12,14 @@ export interface RoomDTO {
   remainingRooms?: number;
 }
 
+export interface PensaoDetailsDTO {
+  hourlyPrices: { duration: number; price: number }[];
+  privacyFeatures: string[];
+  roomTheme?: string;
+  pensaoAmenities: string[];
+  availability: string;
+}
+
 export interface HotelDTO {
   id: number;
   name: string;
@@ -26,6 +34,7 @@ export interface HotelDTO {
   images: string[];
   rooms: RoomDTO[];
   category: string;
+  pensaoDetails?: PensaoDetailsDTO;
 }
 
 export interface DestinationDTO {
