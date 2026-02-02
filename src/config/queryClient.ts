@@ -10,11 +10,11 @@ import { showToast } from '@/utils';
  * Default options for all queries and mutations
  * Adapted for React Native environment
  */
-const queryConfig: DefaultOptions = {
+const queryConfig = {
   queries: {
     // Refetch when app comes to foreground (React Native specific)
     refetchOnWindowFocus: false, // Window focus doesn't apply in React Native
-    refetchOnMount: 'always',
+    refetchOnMount: 'always' as const,
     refetchOnReconnect: true, // Refetch when internet connection is restored
     // Retry failed requests
     retry: 1,
@@ -22,22 +22,20 @@ const queryConfig: DefaultOptions = {
     staleTime: 5 * 60 * 1000,
     // Cache time - how long unused data stays in cache (10 minutes)
     gcTime: 10 * 60 * 1000,
-    // Global error handler for queries
-    onError: (error: any) => {
-      // Handle HTTP errors
-      if (error?.response?.status === 401) {
+    // Global error handler for queries (legacy option, may not be in DefaultOptions type)
+    onError: (error: unknown) => {
+      const err = error as { response?: { status?: number }; message?: string };
+      if (err?.response?.status === 401) {
         showToast.error('Sessão expirada. Faça login novamente');
-      } else if (error?.response?.status === 403) {
+      } else if (err?.response?.status === 403) {
         showToast.error('Acesso negado');
-      } else if (error?.response?.status === 404) {
+      } else if (err?.response?.status === 404) {
         showToast.error('Recurso não encontrado');
-      } else if (error?.response?.status >= 500) {
+      } else if (err?.response?.status && err.response.status >= 500) {
         showToast.error('Erro no servidor. Tente mais tarde');
-      } else if (error?.message === 'Network Error' || !navigator.onLine) {
+      } else if (err?.message === 'Network Error' || (typeof navigator !== 'undefined' && !navigator.onLine)) {
         showToast.error('Sem conexão. Verifique sua internet');
       }
-      // Note: Don't show generic error toast here to avoid duplicate messages
-      // Individual hooks can override this with their own onError
     },
   },
   mutations: {
@@ -58,7 +56,7 @@ const queryConfig: DefaultOptions = {
  * Create Query Client instance
  */
 export const queryClient = new QueryClient({
-  defaultOptions: queryConfig,
+  defaultOptions: queryConfig as DefaultOptions,
 });
 
 /**
