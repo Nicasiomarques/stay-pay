@@ -9,6 +9,7 @@ import {
   Dimensions,
   NativeScrollEvent,
   NativeSyntheticEvent,
+  Pressable,
 } from 'react-native';
 import * as Animatable from 'react-native-animatable';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -27,6 +28,9 @@ import {
   Accessibility,
   Car,
   ChevronRight,
+  Clock,
+  Calendar,
+  Check,
 } from 'lucide-react-native';
 import { useBooking } from '@/contexts';
 import { useHotel, useFavorites, useToggleFavorite, useHotelReviews } from '@/hooks/queries';
@@ -36,10 +40,22 @@ import { shadows } from '@/utils/shadows';
 import { formatCurrency } from '@/utils/formatters';
 import { colors } from '@theme';
 
+// Time slots for hourly booking
+const TIME_SLOTS = Array.from({ length: 24 }, (_, i) => {
+  const hour = i.toString().padStart(2, '0');
+  return { value: i, label: `${hour}:00` };
+});
+
 export default function HotelDetailScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams();
-  const { setHotel, setSelectedRoom } = useBooking();
+  const {
+    setHotel,
+    setSelectedRoom,
+    setBookingType,
+    setHourlyDuration,
+    setStartTime,
+  } = useBooking();
 
   const hotelId = Number(id);
   const { data: hotel, isLoading, error } = useHotel(hotelId);
@@ -60,6 +76,15 @@ export default function HotelDetailScreen() {
 
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const screenWidth = Dimensions.get('window').width;
+
+  // Pensão booking state
+  const [selectedDuration, setSelectedDuration] = useState<number | null>(null);
+  const [selectedDate] = useState<Date>(new Date());
+  const [selectedTime, setSelectedTime] = useState<number | null>(null);
+
+  // Check if this is a pensão
+  const isPensao = hotel?.category === 'pensao';
+  const hourlyPrices = hotel?.pensaoDetails?.hourlyPrices || [];
 
   const handleImageScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     const contentOffsetX = event.nativeEvent.contentOffset.x;
@@ -102,8 +127,42 @@ export default function HotelDetailScreen() {
     if (hotel) {
       setHotel(hotel);
       setSelectedRoom(0);
-      router.push('/calendar');
+
+      if (isPensao && selectedDuration && selectedTime !== null) {
+        // Set up hourly booking
+        setBookingType('hourly');
+        setHourlyDuration(selectedDuration);
+
+        // Create start time from selected date and time
+        const startDateTime = new Date(selectedDate);
+        startDateTime.setHours(selectedTime, 0, 0, 0);
+        setStartTime(startDateTime);
+
+        router.push('/booking-review');
+      } else if (!isPensao) {
+        // Regular hotel - go to calendar
+        setBookingType('nightly');
+        router.push('/calendar');
+      }
     }
+  };
+
+  // Get selected price for pensão
+  const getSelectedPrice = () => {
+    if (!selectedDuration) return null;
+    return hourlyPrices.find((hp) => hp.duration === selectedDuration);
+  };
+
+  const selectedPrice = getSelectedPrice();
+
+  // Check if pensão booking is complete
+  const isPensaoBookingComplete = isPensao && selectedDuration && selectedTime !== null;
+
+  // Calculate end time for display
+  const getEndTime = () => {
+    if (selectedTime === null || !selectedDuration) return null;
+    const endHour = (selectedTime + selectedDuration) % 24;
+    return `${endHour.toString().padStart(2, '0')}:00`;
   };
 
   if (isLoading) {
@@ -317,6 +376,147 @@ export default function HotelDetailScreen() {
             </TouchableOpacity>
           </Animatable.View>
 
+          {/* Pensão Booking Section */}
+          {isPensao && hourlyPrices.length > 0 && (
+            <Animatable.View animation="fadeInUp" delay={650} duration={500} className="mb-6">
+              {/* Duration Selection */}
+              <View className="mb-6">
+                <View className="flex-row items-center gap-2 mb-4">
+                  <View className="w-8 h-8 rounded-full bg-purple-100 items-center justify-center">
+                    <Clock size={16} color="#8B5CF6" strokeWidth={2} />
+                  </View>
+                  <View>
+                    <Text className="text-lg font-semibold text-gray-900">Duração</Text>
+                    <Text className="text-xs text-gray-500">Escolha o período desejado</Text>
+                  </View>
+                </View>
+                <ScrollView
+                  horizontal
+                  showsHorizontalScrollIndicator={false}
+                  contentContainerStyle={{ gap: 10 }}
+                >
+                  {hourlyPrices.map((option) => {
+                    const isSelected = selectedDuration === option.duration;
+                    return (
+                      <Pressable
+                        key={option.duration}
+                        className={`px-5 py-4 rounded-xl border-2 min-w-[100px] items-center ${
+                          isSelected
+                            ? 'bg-purple-100 border-purple-500'
+                            : 'bg-gray-50 border-gray-200'
+                        }`}
+                        onPress={() => {
+                          haptics.light();
+                          setSelectedDuration(isSelected ? null : option.duration);
+                        }}
+                      >
+                        <Text
+                          className={`text-xl font-bold ${
+                            isSelected ? 'text-purple-600' : 'text-gray-700'
+                          }`}
+                        >
+                          {option.duration}h
+                        </Text>
+                        <Text
+                          className={`text-sm mt-1 font-semibold ${
+                            isSelected ? 'text-purple-500' : 'text-gray-500'
+                          }`}
+                        >
+                          {formatCurrency(option.price)}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </ScrollView>
+              </View>
+
+              {/* Time Selection */}
+              <View className="mb-4">
+                <View className="flex-row items-center gap-2 mb-4">
+                  <View className="w-8 h-8 rounded-full bg-purple-100 items-center justify-center">
+                    <Calendar size={16} color="#8B5CF6" strokeWidth={2} />
+                  </View>
+                  <View>
+                    <Text className="text-lg font-semibold text-gray-900">Horário de Entrada</Text>
+                    <Text className="text-xs text-gray-500">Selecione quando pretende chegar</Text>
+                  </View>
+                </View>
+                <ScrollView
+                  horizontal
+                  showsHorizontalScrollIndicator={false}
+                  contentContainerStyle={{ gap: 8 }}
+                >
+                  {TIME_SLOTS.map((slot) => {
+                    const isSelected = selectedTime === slot.value;
+                    const isPast = slot.value < new Date().getHours() &&
+                      selectedDate.toDateString() === new Date().toDateString();
+                    return (
+                      <Pressable
+                        key={slot.value}
+                        className={`px-4 py-3 rounded-xl border ${
+                          isSelected
+                            ? 'bg-purple-600 border-purple-600'
+                            : isPast
+                            ? 'bg-gray-100 border-gray-200 opacity-50'
+                            : 'bg-gray-50 border-gray-200'
+                        }`}
+                        onPress={() => {
+                          if (!isPast) {
+                            haptics.light();
+                            setSelectedTime(isSelected ? null : slot.value);
+                          }
+                        }}
+                        disabled={isPast}
+                      >
+                        <Text
+                          className={`text-sm font-semibold ${
+                            isSelected ? 'text-white' : 'text-gray-700'
+                          }`}
+                        >
+                          {slot.label}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </ScrollView>
+              </View>
+
+              {/* Booking Summary */}
+              {isPensaoBookingComplete && (
+                <Animatable.View
+                  animation="fadeIn"
+                  className="bg-purple-50 p-4 rounded-xl border border-purple-200"
+                >
+                  <View className="flex-row items-center gap-2 mb-2">
+                    <Check size={18} color="#8B5CF6" strokeWidth={2} />
+                    <Text className="text-sm font-semibold text-purple-700">Resumo da Reserva</Text>
+                  </View>
+                  <View className="flex-row justify-between">
+                    <Text className="text-sm text-gray-600">Entrada:</Text>
+                    <Text className="text-sm font-semibold text-gray-900">
+                      {selectedTime?.toString().padStart(2, '0')}:00
+                    </Text>
+                  </View>
+                  <View className="flex-row justify-between mt-1">
+                    <Text className="text-sm text-gray-600">Saída:</Text>
+                    <Text className="text-sm font-semibold text-gray-900">{getEndTime()}</Text>
+                  </View>
+                  <View className="flex-row justify-between mt-1">
+                    <Text className="text-sm text-gray-600">Duração:</Text>
+                    <Text className="text-sm font-semibold text-gray-900">{selectedDuration}h</Text>
+                  </View>
+                  <View className="h-px bg-purple-200 my-2" />
+                  <View className="flex-row justify-between">
+                    <Text className="text-sm font-semibold text-gray-900">Total:</Text>
+                    <Text className="text-base font-bold text-purple-600">
+                      {selectedPrice && formatCurrency(selectedPrice.price)}
+                    </Text>
+                  </View>
+                </Animatable.View>
+              )}
+            </Animatable.View>
+          )}
+
           {/* Reviews Section */}
           {reviewsData && reviewsData.reviews.length > 0 && (
             <Animatable.View animation="fadeInUp" delay={700} duration={500} className="mb-6">
@@ -395,21 +595,51 @@ export default function HotelDetailScreen() {
         animation="slideInUp"
         delay={300}
         duration={500}
-        className="absolute bottom-6 left-4 right-4 flex-row items-center justify-between px-5 py-4 bg-neutral-900 rounded-full"
+        className={`absolute bottom-6 left-4 right-4 flex-row items-center justify-between px-5 py-4 rounded-full ${
+          isPensao ? 'bg-purple-900' : 'bg-neutral-900'
+        }`}
         style={shadows.hero}
       >
         <View className="flex-1">
-          <Text className="text-sm text-gray-400">
-            {nights} noites · {formatCurrency(pricePerNight)}/noite
-          </Text>
-          <Text className="text-xl font-bold text-white">{formatCurrency(totalPrice)}</Text>
+          {isPensao ? (
+            <>
+              <Text className="text-sm text-purple-300">
+                {selectedPrice
+                  ? `${selectedDuration}h · ${formatCurrency(selectedPrice.price)}`
+                  : 'Selecione duração e horário'}
+              </Text>
+              <Text className="text-xl font-bold text-white">
+                {selectedPrice ? formatCurrency(selectedPrice.price) : 'A partir de ' + formatCurrency(hourlyPrices[0]?.price || 0)}
+              </Text>
+            </>
+          ) : (
+            <>
+              <Text className="text-sm text-gray-400">
+                {nights} noites · {formatCurrency(pricePerNight)}/noite
+              </Text>
+              <Text className="text-xl font-bold text-white">{formatCurrency(totalPrice)}</Text>
+            </>
+          )}
         </View>
         <TouchableOpacity
-          className="bg-white px-6 py-3 rounded-full"
+          className={`px-6 py-3 rounded-full ${
+            isPensao
+              ? isPensaoBookingComplete
+                ? 'bg-white'
+                : 'bg-white/50'
+              : 'bg-white'
+          }`}
           onPress={handleBookNow}
           activeOpacity={0.9}
+          disabled={isPensao && !isPensaoBookingComplete}
         >
-          <Text className="text-sm font-bold text-neutral-900">Reservar</Text>
+          <Text
+            className={`text-sm font-bold ${
+              isPensao && !isPensaoBookingComplete ? 'text-neutral-500' : 'text-neutral-900'
+            }`}
+          >
+            Reservar
+          </Text>
         </TouchableOpacity>
       </Animatable.View>
     </View>

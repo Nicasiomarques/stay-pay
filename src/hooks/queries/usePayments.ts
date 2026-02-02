@@ -82,8 +82,8 @@ export const usePaymentStatus = (
     queryKey: ['payment-status', transactionId],
     queryFn: () => getPaymentGateway().checkPaymentStatus(transactionId),
     enabled: !!transactionId,
-    refetchInterval: (data) => {
-      // Stop polling when payment is no longer pending
+    refetchInterval: (query) => {
+      const data = query.state.data;
       if (data?.status !== 'pending') {
         return false;
       }

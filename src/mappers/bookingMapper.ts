@@ -6,13 +6,17 @@
 import { BookingDTO, BookingListDTO, CreateBookingRequestDTO } from '@/types/dto';
 
 /**
- * Extended Booking model with all API fields
+ * Extended Booking model with all API fields (detail view may include hotel name and location from API)
  */
 export interface BookingDetail {
   id: string;
   userId: string;
   hotelId: number;
   roomId: string;
+  /** Hotel name (enriched in GET /bookings/:id) */
+  hotel?: string;
+  /** Hotel location (enriched in GET /bookings/:id) */
+  location?: string;
   checkIn: string;
   checkOut: string;
   guests: number;
@@ -54,26 +58,31 @@ export interface BookingListItem {
   createdAt: string;
 }
 
+/** DTO shape for booking detail response (may include enriched hotel/location) */
+type BookingDetailDTO = BookingDTO & { hotel?: string; location?: string };
+
 /**
  * Maps BookingDTO from API to BookingDetail model
  */
-export const mapBookingDTOToBookingDetail = (bookingDTO: BookingDTO): BookingDetail => {
+export const mapBookingDTOToBookingDetail = (dto: BookingDetailDTO): BookingDetail => {
   return {
-    id: bookingDTO.id,
-    userId: bookingDTO.userId,
-    hotelId: bookingDTO.hotelId,
-    roomId: bookingDTO.roomId,
-    checkIn: bookingDTO.checkIn,
-    checkOut: bookingDTO.checkOut,
-    guests: bookingDTO.guests,
-    guestDetails: bookingDTO.guestDetails,
-    paymentMethod: bookingDTO.paymentMethod,
-    paymentDetails: bookingDTO.paymentDetails,
-    pricing: bookingDTO.pricing,
-    status: bookingDTO.status,
-    confirmationCode: bookingDTO.confirmationCode,
-    qrCode: bookingDTO.qrCode,
-    createdAt: bookingDTO.createdAt,
+    id: dto.id,
+    userId: dto.userId,
+    hotelId: dto.hotelId,
+    roomId: dto.roomId,
+    hotel: dto.hotel,
+    location: dto.location,
+    checkIn: dto.checkIn,
+    checkOut: dto.checkOut,
+    guests: dto.guests,
+    guestDetails: dto.guestDetails,
+    paymentMethod: dto.paymentMethod,
+    paymentDetails: dto.paymentDetails,
+    pricing: dto.pricing,
+    status: dto.status,
+    confirmationCode: dto.confirmationCode,
+    qrCode: dto.qrCode,
+    createdAt: dto.createdAt,
   };
 };
 
@@ -124,6 +133,12 @@ export interface CreateBookingParams {
   paymentMethod: 'card' | 'mobile-money';
   cardNumber?: string;
   cardHolder?: string;
+  pricing: {
+    subtotal: number;
+    serviceFee: number;
+    tax: number;
+    total: number;
+  };
 }
 
 export const mapCreateBookingParamsToDTO = (
@@ -148,5 +163,6 @@ export const mapCreateBookingParamsToDTO = (
             cardHolder: params.cardHolder,
           }
         : undefined,
+    pricing: params.pricing,
   };
 };

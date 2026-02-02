@@ -4,6 +4,7 @@ import { PRICING } from '@/utils/pricing';
 
 export type PaymentMethod = 'card' | 'mobile' | 'property';
 export type BookingStatus = 'Confirmed' | 'Completed' | 'Cancelled';
+export type BookingType = 'nightly' | 'hourly';
 
 export interface GuestsCount {
   adults: number;
@@ -19,6 +20,10 @@ interface BookingState {
   searchLocation: string;
   paymentMethod: PaymentMethod;
   quickFilter: string;
+  // Hourly booking fields (for pensão)
+  bookingType: BookingType;
+  hourlyDuration: number | null; // duration in hours (2, 4, 6, 8, 12)
+  startTime: Date | null; // entry time for hourly booking
 }
 
 interface BookingContextType {
@@ -34,6 +39,13 @@ interface BookingContextType {
   calculateTotal: () => number;
   getNights: () => number;
   getTotalGuests: () => number;
+  // Hourly booking methods
+  setBookingType: (type: BookingType) => void;
+  setHourlyDuration: (hours: number | null) => void;
+  setStartTime: (time: Date | null) => void;
+  calculateHourlyTotal: () => number;
+  getEndTime: () => Date | null;
+  isPensaoBooking: () => boolean;
 }
 
 const BookingContext = createContext<BookingContextType | undefined>(undefined);
@@ -47,6 +59,10 @@ const initialState: BookingState = {
   searchLocation: '',
   paymentMethod: 'card',
   quickFilter: '',
+  // Hourly booking defaults
+  bookingType: 'nightly',
+  hourlyDuration: null,
+  startTime: null,
 };
 
 export function BookingProvider({ children }: { children: ReactNode }) {
@@ -84,6 +100,18 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     setBooking(prev => ({ ...prev, quickFilter: filter }));
   }, []);
 
+  const setBookingType = useCallback((type: BookingType) => {
+    setBooking(prev => ({ ...prev, bookingType: type }));
+  }, []);
+
+  const setHourlyDuration = useCallback((hours: number | null) => {
+    setBooking(prev => ({ ...prev, hourlyDuration: hours }));
+  }, []);
+
+  const setStartTime = useCallback((time: Date | null) => {
+    setBooking(prev => ({ ...prev, startTime: time }));
+  }, []);
+
   const resetBooking = useCallback(() => {
     setBooking(initialState);
   }, []);
@@ -104,6 +132,36 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     return subtotal + PRICING.SERVICE_FEE + tax;
   }, [booking.hotel, booking.selectedRoom, getNights]);
 
+  const calculateHourlyTotal = useCallback(() => {
+    if (!booking.hotel || !booking.hourlyDuration) return 0;
+
+    // Get price from pensaoDetails based on duration
+    const pensaoDetails = booking.hotel.pensaoDetails;
+    if (!pensaoDetails) return 0;
+
+    const priceOption = pensaoDetails.hourlyPrices.find(
+      (hp) => hp.duration === booking.hourlyDuration
+    );
+
+    if (!priceOption) return 0;
+
+    const subtotal = priceOption.price;
+    const tax = Math.round(subtotal * PRICING.TAX_RATE);
+    return subtotal + PRICING.SERVICE_FEE + tax;
+  }, [booking.hotel, booking.hourlyDuration]);
+
+  const getEndTime = useCallback(() => {
+    if (!booking.startTime || !booking.hourlyDuration) return null;
+
+    const endTime = new Date(booking.startTime);
+    endTime.setHours(endTime.getHours() + booking.hourlyDuration);
+    return endTime;
+  }, [booking.startTime, booking.hourlyDuration]);
+
+  const isPensaoBooking = useCallback(() => {
+    return booking.hotel?.category === 'pensao';
+  }, [booking.hotel]);
+
   const value = useMemo(
     () => ({
       booking,
@@ -118,6 +176,13 @@ export function BookingProvider({ children }: { children: ReactNode }) {
       calculateTotal,
       getNights,
       getTotalGuests,
+      // Hourly booking methods
+      setBookingType,
+      setHourlyDuration,
+      setStartTime,
+      calculateHourlyTotal,
+      getEndTime,
+      isPensaoBooking,
     }),
     [
       booking,
@@ -132,6 +197,12 @@ export function BookingProvider({ children }: { children: ReactNode }) {
       calculateTotal,
       getNights,
       getTotalGuests,
+      setBookingType,
+      setHourlyDuration,
+      setStartTime,
+      calculateHourlyTotal,
+      getEndTime,
+      isPensaoBooking,
     ]
   );
 

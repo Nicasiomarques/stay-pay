@@ -9,11 +9,12 @@ import { useBooking } from '@/contexts';
 import { PaymentMethod } from '@/contexts';
 import { useCreateBooking, useUserProfile } from '@/hooks/queries';
 import { formatCurrency, showToast } from '@/utils';
+import { PRICING } from '@/utils/pricing';
 import { colors } from '@theme';
 
 export default function PaymentScreen() {
   const router = useRouter();
-  const { booking, setPaymentMethod, calculateTotal, getTotalGuests } = useBooking();
+  const { booking, setPaymentMethod, calculateTotal, getTotalGuests, getNights } = useBooking();
   const [selectedMethod, setSelectedMethod] = useState<PaymentMethod>(booking.paymentMethod);
   const [cardNumber, setCardNumber] = useState('');
   const [cardName, setCardName] = useState('');
@@ -79,6 +80,11 @@ export default function PaymentScreen() {
     }
 
     const selectedRoom = booking.hotel.rooms[booking.selectedRoom];
+    const nights = getNights();
+    const subtotal = nights * selectedRoom.price;
+    const serviceFee = PRICING.SERVICE_FEE;
+    const tax = Math.round(subtotal * PRICING.TAX_RATE);
+    const total = calculateTotal();
 
     // Create booking via API
     createBookingMutation.mutate({
@@ -93,6 +99,7 @@ export default function PaymentScreen() {
       paymentMethod: selectedMethod === 'mobile' ? 'mobile-money' : 'card',
       cardNumber: selectedMethod === 'card' ? cardNumber : undefined,
       cardHolder: selectedMethod === 'card' ? cardName : undefined,
+      pricing: { subtotal, serviceFee, tax, total },
     });
   };
 

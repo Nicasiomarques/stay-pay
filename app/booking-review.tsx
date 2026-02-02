@@ -2,7 +2,7 @@ import { View, Text, ScrollView, Image } from 'react-native';
 import * as Animatable from 'react-native-animatable';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { Calendar, Users, CreditCard } from 'lucide-react-native';
+import { Calendar, Users, CreditCard, Clock } from 'lucide-react-native';
 import { Button, Card } from '@/components/ui';
 import { useBooking } from '@/contexts';
 import { formatCurrency, formatGuestCount, formatNightCount } from '@/utils';
@@ -10,7 +10,14 @@ import { colors } from '@theme';
 
 export default function BookingReviewScreen() {
   const router = useRouter();
-  const { booking, calculateTotal, getNights } = useBooking();
+  const {
+    booking,
+    calculateTotal,
+    getNights,
+    calculateHourlyTotal,
+    getEndTime,
+    isPensaoBooking,
+  } = useBooking();
 
   if (!booking.hotel) {
     return (
@@ -22,12 +29,27 @@ export default function BookingReviewScreen() {
     );
   }
 
-  const nights = getNights();
+  const isPensao = isPensaoBooking();
+  const nights = isPensao ? 0 : getNights();
   const selectedRoom = booking.hotel.rooms[booking.selectedRoom];
-  const subtotal = nights * selectedRoom.price;
+
+  // Calculate prices based on booking type
+  let subtotal: number;
+  let total: number;
+
+  if (isPensao && booking.hourlyDuration) {
+    const priceOption = booking.hotel.pensaoDetails?.hourlyPrices.find(
+      (hp) => hp.duration === booking.hourlyDuration
+    );
+    subtotal = priceOption?.price || 0;
+    total = calculateHourlyTotal();
+  } else {
+    subtotal = nights * selectedRoom.price;
+    total = calculateTotal();
+  }
+
   const serviceFee = 15;
   const tax = Math.round(subtotal * 0.08);
-  const total = calculateTotal();
 
   const formatDate = (date: Date | null) => {
     if (!date) return '-';
@@ -37,6 +59,21 @@ export default function BookingReviewScreen() {
       year: 'numeric',
     });
   };
+
+  const formatTime = (date: Date | null) => {
+    if (!date) return '-';
+    return date.toLocaleTimeString('pt-PT', {
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  };
+
+  const formatDateTime = (date: Date | null) => {
+    if (!date) return '-';
+    return `${formatDate(date)} às ${formatTime(date)}`;
+  };
+
+  const endTime = isPensao ? getEndTime() : null;
 
   const handleContinue = () => {
     router.push('/payment');
@@ -94,23 +131,45 @@ export default function BookingReviewScreen() {
                 Detalhes da Reserva
               </Text>
 
-              <Animatable.View animation="fadeIn" delay={300} className="flex-row mb-4">
-                <View
-                  className="w-10 h-10 rounded-full items-center justify-center mr-3"
-                  style={{ backgroundColor: colors.primary + '20' }}
-                >
-                  <Calendar size={20} color={colors.primary} />
-                </View>
-                <View className="flex-1">
-                  <Text className="text-xs text-gray-500 mb-1">Datas</Text>
-                  <Text className="text-base font-semibold text-gray-900">
-                    {formatDate(booking.checkIn)} - {formatDate(booking.checkOut)}
-                  </Text>
-                  <Text className="text-sm text-gray-500 mt-0.5">
-                    {formatNightCount(nights)}
-                  </Text>
-                </View>
-              </Animatable.View>
+              {isPensao ? (
+                /* Hourly booking - show entry/exit times */
+                <Animatable.View animation="fadeIn" delay={300} className="flex-row mb-4">
+                  <View
+                    className="w-10 h-10 rounded-full items-center justify-center mr-3"
+                    style={{ backgroundColor: colors.primary + '20' }}
+                  >
+                    <Clock size={20} color={colors.primary} />
+                  </View>
+                  <View className="flex-1">
+                    <Text className="text-xs text-gray-500 mb-1">Horário</Text>
+                    <Text className="text-base font-semibold text-gray-900">
+                      {formatDateTime(booking.startTime)}
+                    </Text>
+                    <Text className="text-sm text-gray-500 mt-0.5">
+                      até {formatTime(endTime)} ({booking.hourlyDuration}h)
+                    </Text>
+                  </View>
+                </Animatable.View>
+              ) : (
+                /* Nightly booking - show check-in/check-out dates */
+                <Animatable.View animation="fadeIn" delay={300} className="flex-row mb-4">
+                  <View
+                    className="w-10 h-10 rounded-full items-center justify-center mr-3"
+                    style={{ backgroundColor: colors.primary + '20' }}
+                  >
+                    <Calendar size={20} color={colors.primary} />
+                  </View>
+                  <View className="flex-1">
+                    <Text className="text-xs text-gray-500 mb-1">Datas</Text>
+                    <Text className="text-base font-semibold text-gray-900">
+                      {formatDate(booking.checkIn)} - {formatDate(booking.checkOut)}
+                    </Text>
+                    <Text className="text-sm text-gray-500 mt-0.5">
+                      {formatNightCount(nights)}
+                    </Text>
+                  </View>
+                </Animatable.View>
+              )}
 
               <Animatable.View animation="fadeIn" delay={400} className="flex-row mb-4">
                 <View
@@ -155,7 +214,9 @@ export default function BookingReviewScreen() {
 
               <Animatable.View animation="fadeIn" delay={400} className="flex-row justify-between items-center mb-3">
                 <Text className="text-sm text-gray-500">
-                  {formatCurrency(selectedRoom.price)} × {nights} {nights === 1 ? 'noite' : 'noites'}
+                  {isPensao
+                    ? `Estadia ${booking.hourlyDuration}h`
+                    : `${formatCurrency(selectedRoom.price)} × ${nights} ${nights === 1 ? 'noite' : 'noites'}`}
                 </Text>
                 <Text className="text-sm font-semibold text-gray-900">
                   {formatCurrency(subtotal)}

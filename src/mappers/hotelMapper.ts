@@ -3,8 +3,8 @@
  * Transforms API DTOs to domain models used in components
  */
 
-import { Hotel, Room } from '@/types';
-import { HotelDTO, RoomDTO, DestinationDTO } from '@/types/dto';
+import { Hotel, Room, PensaoDetails } from '@/types';
+import { HotelDTO, RoomDTO, DestinationDTO, PensaoDetailsDTO } from '@/types/dto';
 
 /**
  * Maps a RoomDTO from API to domain Room model
@@ -15,6 +15,22 @@ export const mapRoomDTOToRoom = (roomDTO: RoomDTO): Room => {
     type: roomDTO.type,
     price: roomDTO.price,
     capacity: roomDTO.capacity,
+  };
+};
+
+/**
+ * Maps PensaoDetailsDTO to domain PensaoDetails
+ */
+const mapPensaoDetailsDTOToPensaoDetails = (
+  dto: PensaoDetailsDTO | undefined
+): PensaoDetails | undefined => {
+  if (!dto) return undefined;
+  return {
+    hourlyPrices: dto.hourlyPrices,
+    privacyFeatures: dto.privacyFeatures,
+    roomTheme: dto.roomTheme,
+    pensaoAmenities: dto.pensaoAmenities,
+    availability: dto.availability,
   };
 };
 
@@ -35,6 +51,8 @@ export const mapHotelDTOToHotel = (hotelDTO: HotelDTO): Hotel => {
     amenities: hotelDTO.amenities,
     images: hotelDTO.images,
     rooms: hotelDTO.rooms.map(mapRoomDTOToRoom),
+    category: hotelDTO.category,
+    pensaoDetails: mapPensaoDetailsDTOToPensaoDetails(hotelDTO.pensaoDetails),
   };
 };
 
