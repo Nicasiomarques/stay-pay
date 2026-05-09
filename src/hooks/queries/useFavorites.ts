@@ -23,6 +23,21 @@ export const useFavorites = (
 };
 
 /**
+ * Hook to check if a specific hotel is favorited
+ */
+export const useCheckFavorite = (
+  hotelId: number,
+  options?: Omit<UseQueryOptions<{ hotelId: number; isFavorited: boolean }, Error>, 'queryKey' | 'queryFn'>
+) => {
+  return useQuery({
+    queryKey: queryKeys.favorites.check(hotelId),
+    queryFn: () => getFavoriteGateway().checkFavorite(hotelId),
+    enabled: !!hotelId,
+    ...options,
+  });
+};
+
+/**
  * Hook to add a hotel to favorites (mutation)
  */
 export const useAddFavorite = (

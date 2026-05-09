@@ -7,7 +7,7 @@ import {
 
 export const createFavoriteGateway = (httpClient: IHttpClient) => {
   const getUserFavorites = async (): Promise<FavoriteWithHotel[]> => {
-    const response = await httpClient.get<DTOs.UserFavoritesResponseDTO>('/users/favorites');
+    const response = await httpClient.get<DTOs.UserFavoritesResponseDTO>('/favorites');
     // Handle empty or undefined favorites
     if (!response.data.favorites || response.data.favorites.length === 0) {
       return [];
@@ -17,14 +17,15 @@ export const createFavoriteGateway = (httpClient: IHttpClient) => {
 
   const addFavorite = async (hotelId: number): Promise<{ message: string }> => {
     const response = await httpClient.post<DTOs.AddFavoriteResponseDTO>(
-      `/users/favorites/${hotelId}`
+      '/favorites',
+      { hotelId }
     );
     return { message: response.data.message };
   };
 
   const removeFavorite = async (hotelId: number): Promise<{ message: string }> => {
     const response = await httpClient.delete<DTOs.RemoveFavoriteResponseDTO>(
-      `/users/favorites/${hotelId}`
+      `/favorites/${hotelId}`
     );
     return { message: response.data.message };
   };
@@ -37,11 +38,19 @@ export const createFavoriteGateway = (httpClient: IHttpClient) => {
     }
   };
 
+  const checkFavorite = async (hotelId: number): Promise<{ hotelId: number; isFavorited: boolean }> => {
+    const response = await httpClient.get<{ hotelId: number; isFavorited: boolean }>(
+      `/favorites/check/${hotelId}`
+    );
+    return response.data;
+  };
+
   return {
     getUserFavorites,
     addFavorite,
     removeFavorite,
     toggleFavorite,
+    checkFavorite,
   };
 };
 
