@@ -18,7 +18,7 @@ import {
 } from 'react-native';
 import * as Animatable from 'react-native-animatable';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { X, Minus, Plus, Star, ChevronDown, ChevronUp } from 'lucide-react-native';
+import { X, Star, ChevronDown, ChevronUp } from 'lucide-react-native';
 import { haptics } from '@/utils/haptics';
 
 // Importar novos componentes de filtro
@@ -26,7 +26,10 @@ import { BookingOptionsToggles } from './BookingOptionsToggles';
 import { StarRatingFilter } from './StarRatingFilter';
 import { DistanceFilter } from './DistanceFilter';
 import { WorkFriendlyFilter } from './WorkFriendlyFilter';
-import { PensaoFilters, PensaoFilterState, DEFAULT_PENSAO_FILTERS } from './PensaoFilters';
+import { PensaoFilters, PensaoFilterState } from './PensaoFilters';
+import { FilterState, DEFAULT_FILTERS } from '@/types/filters';
+import { AnimatedChip } from './AnimatedChip';
+import { AnimatedCounterButton } from './AnimatedCounterButton';
 
 const { height: SCREEN_HEIGHT } = Dimensions.get('window');
 
@@ -63,154 +66,12 @@ const PRICE_BARS = [
   0.3, 0.5, 0.7, 0.6, 0.4, 0.3, 0.2, 0.15, 0.1, 0.05,
 ];
 
-export interface FilterState {
-  destinationType: string | null;
-  priceRange: [number, number];
-  minRating: number;
-  rooms: number;
-  beds: number;
-  propertyTypes: string[];
-  amenities: string[];
-  guestCapacity?: number;
-  // Filtros essenciais (Booking.com & Airbnb 2024-2025)
-  freeCancellation: boolean;
-  breakfastIncluded: boolean;
-  instantBooking: boolean;
-  starRating: number[];
-  distanceFromCenter?: number;
-  workFriendly: boolean;
-  workAmenities: string[];
-  // Filtros de Pensão (estadia por hora)
-  pensaoFilters: PensaoFilterState;
-}
-
 interface FilterBottomSheetProps {
   visible: boolean;
   onClose: () => void;
   initialFilters?: Partial<FilterState>;
   onApplyFilters: (filters: FilterState) => void;
   resultsCount?: number;
-}
-
-const DEFAULT_FILTERS: FilterState = {
-  destinationType: null,
-  priceRange: [20, 680],
-  minRating: 0,
-  rooms: 2,
-  beds: 2,
-  propertyTypes: [],
-  amenities: [],
-  // Filtros essenciais
-  freeCancellation: false,
-  breakfastIncluded: false,
-  instantBooking: false,
-  starRating: [],
-  distanceFromCenter: undefined,
-  workFriendly: false,
-  workAmenities: [],
-  // Filtros de Pensão
-  pensaoFilters: DEFAULT_PENSAO_FILTERS,
-};
-
-// Animated Chip Component
-interface AnimatedChipProps {
-  label: string;
-  isActive: boolean;
-  onPress: () => void;
-}
-
-function AnimatedChip({ label, isActive, onPress }: AnimatedChipProps) {
-  const chipRef = useRef<any>(null);
-
-  const handlePressIn = () => {
-    chipRef.current?.animate?.({ 0: { scale: 1 }, 1: { scale: 0.95 } }, 100);
-  };
-
-  const handlePressOut = () => {
-    chipRef.current?.animate?.({ 0: { scale: 0.95 }, 1: { scale: 1 } }, 100);
-  };
-
-  const handlePress = () => {
-    haptics.light();
-    onPress();
-  };
-
-  return (
-    <Animatable.View ref={chipRef}>
-      <TouchableOpacity
-        className={`px-4 py-2.5 rounded-full border ${
-          isActive
-            ? 'bg-secondary border-secondary'
-            : 'bg-gray-100 border-gray-200'
-        }`}
-        onPressIn={handlePressIn}
-        onPressOut={handlePressOut}
-        onPress={handlePress}
-        activeOpacity={1}
-      >
-        <Text
-          className={`text-sm font-medium ${
-            isActive ? 'text-white' : 'text-gray-600'
-          }`}
-        >
-          {label}
-        </Text>
-      </TouchableOpacity>
-    </Animatable.View>
-  );
-}
-
-// Animated Counter Button Component
-interface AnimatedCounterButtonProps {
-  type: 'increment' | 'decrement';
-  onPress: () => void;
-  disabled?: boolean;
-}
-
-function AnimatedCounterButton({ type, onPress, disabled }: AnimatedCounterButtonProps) {
-  const btnRef = useRef<any>(null);
-
-  const handlePressIn = () => {
-    if (!disabled) {
-      btnRef.current?.animate?.({ 0: { scale: 1 }, 1: { scale: 0.9 } }, 100);
-    }
-  };
-
-  const handlePressOut = () => {
-    if (!disabled) {
-      btnRef.current?.animate?.({ 0: { scale: 0.9 }, 1: { scale: 1 } }, 100);
-    }
-  };
-
-  const handlePress = () => {
-    if (!disabled) {
-      haptics.light();
-      onPress();
-    }
-  };
-
-  const Icon = type === 'increment' ? Plus : Minus;
-
-  return (
-    <Animatable.View ref={btnRef}>
-      <TouchableOpacity
-        className={`w-9 h-9 rounded-full bg-gray-100 items-center justify-center border border-gray-200 ${
-          disabled ? 'opacity-50' : ''
-        }`}
-        onPressIn={handlePressIn}
-        onPressOut={handlePressOut}
-        onPress={handlePress}
-        disabled={disabled}
-        activeOpacity={1}
-      >
-        <Icon
-          size={18}
-          color={disabled ? '#D4D4D4' : '#171717'}
-          strokeWidth={2}
-        />
-      </TouchableOpacity>
-    </Animatable.View>
-  );
 }
 
 // Animated Counter Value Component

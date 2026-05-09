@@ -18,7 +18,7 @@ interface LastMinuteCardProps {
   expiresIn: string;
 }
 
-export function LastMinuteCard({
+export const LastMinuteCard = React.memo(function LastMinuteCard({
   id,
   name,
   location,
@@ -106,4 +106,4 @@ export function LastMinuteCard({
       </View>
     </TouchableOpacity>
   );
-}
+});

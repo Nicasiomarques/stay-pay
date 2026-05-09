@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, ReactNode, useMemo, useCallback } from 'react';
 import { Hotel } from '@types';
-import { PRICING } from '@/utils/pricing';
+import { calculateBookingTotal } from '@/utils/pricing';
 
 export type PaymentMethod = 'card' | 'mobile' | 'property';
 export type BookingStatus = 'Confirmed' | 'Completed' | 'Cancelled';
@@ -68,53 +68,53 @@ const initialState: BookingState = {
 export function BookingProvider({ children }: { children: ReactNode }) {
   const [booking, setBooking] = useState<BookingState>(initialState);
 
-  const setHotel = useCallback((hotel: Hotel) => {
+  const setHotel = (hotel: Hotel) => {
     setBooking(prev => ({ ...prev, hotel }));
-  }, []);
+  };
 
-  const setSelectedRoom = useCallback((roomIndex: number) => {
+  const setSelectedRoom = (roomIndex: number) => {
     setBooking(prev => ({ ...prev, selectedRoom: roomIndex }));
-  }, []);
+  };
 
-  const setDates = useCallback((checkIn: Date | null, checkOut: Date | null) => {
+  const setDates = (checkIn: Date | null, checkOut: Date | null) => {
     setBooking(prev => ({ ...prev, checkIn, checkOut }));
-  }, []);
+  };
 
-  const setGuests = useCallback((guests: GuestsCount) => {
+  const setGuests = (guests: GuestsCount) => {
     setBooking(prev => ({ ...prev, guests }));
-  }, []);
+  };
 
   const getTotalGuests = useCallback(() => {
     return booking.guests.adults + booking.guests.children;
   }, [booking.guests]);
 
-  const setSearchLocation = useCallback((location: string) => {
+  const setSearchLocation = (location: string) => {
     setBooking(prev => ({ ...prev, searchLocation: location }));
-  }, []);
+  };
 
-  const setPaymentMethod = useCallback((method: PaymentMethod) => {
+  const setPaymentMethod = (method: PaymentMethod) => {
     setBooking(prev => ({ ...prev, paymentMethod: method }));
-  }, []);
+  };
 
-  const setQuickFilter = useCallback((filter: string) => {
+  const setQuickFilter = (filter: string) => {
     setBooking(prev => ({ ...prev, quickFilter: filter }));
-  }, []);
+  };
 
-  const setBookingType = useCallback((type: BookingType) => {
+  const setBookingType = (type: BookingType) => {
     setBooking(prev => ({ ...prev, bookingType: type }));
-  }, []);
+  };
 
-  const setHourlyDuration = useCallback((hours: number | null) => {
+  const setHourlyDuration = (hours: number | null) => {
     setBooking(prev => ({ ...prev, hourlyDuration: hours }));
-  }, []);
+  };
 
-  const setStartTime = useCallback((time: Date | null) => {
+  const setStartTime = (time: Date | null) => {
     setBooking(prev => ({ ...prev, startTime: time }));
-  }, []);
+  };
 
-  const resetBooking = useCallback(() => {
+  const resetBooking = () => {
     setBooking(initialState);
-  }, []);
+  };
 
   const getNights = useCallback(() => {
     if (!booking.checkIn || !booking.checkOut) return 0;
@@ -128,8 +128,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     const nights = getNights();
     const roomPrice = booking.hotel.rooms[booking.selectedRoom]?.price || 0;
     const subtotal = nights * roomPrice;
-    const tax = Math.round(subtotal * PRICING.TAX_RATE);
-    return subtotal + PRICING.SERVICE_FEE + tax;
+    return calculateBookingTotal(subtotal);
   }, [booking.hotel, booking.selectedRoom, getNights]);
 
   const calculateHourlyTotal = useCallback(() => {
@@ -145,9 +144,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
 
     if (!priceOption) return 0;
 
-    const subtotal = priceOption.price;
-    const tax = Math.round(subtotal * PRICING.TAX_RATE);
-    return subtotal + PRICING.SERVICE_FEE + tax;
+    return calculateBookingTotal(priceOption.price);
   }, [booking.hotel, booking.hourlyDuration]);
 
   const getEndTime = useCallback(() => {
@@ -186,20 +183,9 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     }),
     [
       booking,
-      setHotel,
-      setSelectedRoom,
-      setDates,
-      setGuests,
-      setSearchLocation,
-      setPaymentMethod,
-      setQuickFilter,
-      resetBooking,
       calculateTotal,
       getNights,
       getTotalGuests,
-      setBookingType,
-      setHourlyDuration,
-      setStartTime,
       calculateHourlyTotal,
       getEndTime,
       isPensaoBooking,

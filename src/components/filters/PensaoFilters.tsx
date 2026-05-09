@@ -9,26 +9,6 @@ import React, { useState } from 'react';
 import { View, Text, Pressable, Switch, ScrollView } from 'react-native';
 import {
   Clock,
-  Lock,
-  DoorClosed,
-  Smartphone,
-  Car,
-  UserX,
-  VolumeX,
-  Bath,
-  FlipHorizontal,
-  Tv,
-  Wind,
-  Wine,
-  Lightbulb,
-  Speaker,
-  Heart,
-  Crown,
-  Sparkles,
-  Home,
-  Zap,
-  Moon,
-  Sun,
   Check,
   ChevronDown,
   ChevronUp,
@@ -41,6 +21,7 @@ import {
   AVAILABILITY_OPTIONS,
 } from '@/config/constants/filters';
 import { haptics } from '@/utils/haptics';
+import { getIcon, IconName } from '@/utils/iconMapper';
 
 export interface PensaoFilterState {
   duration: number | null;
@@ -60,87 +41,21 @@ interface PensaoFiltersProps {
 
 const getPrivacyIcon = (iconName: string, isSelected: boolean) => {
   const color = isSelected ? '#0E64D2' : '#737373';
-  const size = 20;
-  const strokeWidth = 2;
-
-  switch (iconName) {
-    case 'door-closed':
-      return <DoorClosed size={size} color={color} strokeWidth={strokeWidth} />;
-    case 'smartphone':
-      return <Smartphone size={size} color={color} strokeWidth={strokeWidth} />;
-    case 'car':
-      return <Car size={size} color={color} strokeWidth={strokeWidth} />;
-    case 'user-x':
-      return <UserX size={size} color={color} strokeWidth={strokeWidth} />;
-    case 'volume-x':
-      return <VolumeX size={size} color={color} strokeWidth={strokeWidth} />;
-    default:
-      return <Lock size={size} color={color} strokeWidth={strokeWidth} />;
-  }
+  return getIcon(iconName as IconName, { size: 20, color, strokeWidth: 2 });
 };
 
 const getAmenityIcon = (iconName: string, isSelected: boolean) => {
   const color = isSelected ? '#FFFFFF' : '#737373';
-  const size = 18;
-  const strokeWidth = 2;
-
-  switch (iconName) {
-    case 'bath':
-      return <Bath size={size} color={color} strokeWidth={strokeWidth} />;
-    case 'flip-horizontal':
-      return <FlipHorizontal size={size} color={color} strokeWidth={strokeWidth} />;
-    case 'tv':
-      return <Tv size={size} color={color} strokeWidth={strokeWidth} />;
-    case 'wind':
-      return <Wind size={size} color={color} strokeWidth={strokeWidth} />;
-    case 'wine':
-      return <Wine size={size} color={color} strokeWidth={strokeWidth} />;
-    case 'lightbulb':
-      return <Lightbulb size={size} color={color} strokeWidth={strokeWidth} />;
-    case 'speaker':
-      return <Speaker size={size} color={color} strokeWidth={strokeWidth} />;
-    default:
-      return <Sparkles size={size} color={color} strokeWidth={strokeWidth} />;
-  }
+  return getIcon(iconName as IconName, { size: 18, color, strokeWidth: 2 });
 };
 
 const getThemeIcon = (iconName: string, color: string) => {
-  const size = 20;
-  const strokeWidth = 2;
-
-  switch (iconName) {
-    case 'heart':
-      return <Heart size={size} color={color} strokeWidth={strokeWidth} />;
-    case 'crown':
-      return <Crown size={size} color={color} strokeWidth={strokeWidth} />;
-    case 'sparkles':
-      return <Sparkles size={size} color={color} strokeWidth={strokeWidth} />;
-    case 'home':
-      return <Home size={size} color={color} strokeWidth={strokeWidth} />;
-    case 'zap':
-      return <Zap size={size} color={color} strokeWidth={strokeWidth} />;
-    default:
-      return <Sparkles size={size} color={color} strokeWidth={strokeWidth} />;
-  }
+  return getIcon(iconName as IconName, { size: 20, color, strokeWidth: 2 });
 };
 
 const getAvailabilityIcon = (iconName: string, isSelected: boolean) => {
   const color = isSelected ? '#8B5CF6' : '#737373';
-  const size = 18;
-  const strokeWidth = 2;
-
-  switch (iconName) {
-    case 'clock':
-      return <Clock size={size} color={color} strokeWidth={strokeWidth} />;
-    case 'moon':
-      return <Moon size={size} color={color} strokeWidth={strokeWidth} />;
-    case 'sun':
-      return <Sun size={size} color={color} strokeWidth={strokeWidth} />;
-    case 'zap':
-      return <Zap size={size} color={color} strokeWidth={strokeWidth} />;
-    default:
-      return <Clock size={size} color={color} strokeWidth={strokeWidth} />;
-  }
+  return getIcon(iconName as IconName, { size: 18, color, strokeWidth: 2 });
 };
 
 // Duration Selector Component
@@ -218,7 +133,7 @@ function PrivacyOptionsSelector({
     <View className="mb-6">
       <View className="flex-row items-center gap-2.5 mb-4">
         <View className="w-8 h-8 rounded-full bg-blue-100 items-center justify-center">
-          <Lock size={16} color="#3B82F6" strokeWidth={2} />
+          {getIcon('lock', { size: 16, color: '#3B82F6', strokeWidth: 2 })}
         </View>
         <View className="flex-1">
           <Text className="text-base font-semibold text-gray-900">
@@ -498,7 +413,7 @@ export function PensaoFilters({ filters, onUpdateFilter }: PensaoFiltersProps) {
       {/* Header */}
       <View className="flex-row items-center gap-3 mb-6 p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl border border-purple-100">
         <View className="w-12 h-12 rounded-full bg-purple-100 items-center justify-center">
-          <Lock size={24} color="#8B5CF6" strokeWidth={2} />
+          {getIcon('lock', { size: 24, color: '#8B5CF6', strokeWidth: 2 })}
         </View>
         <View className="flex-1">
           <Text className="text-lg font-bold text-gray-900">Filtros de Pensão</Text>

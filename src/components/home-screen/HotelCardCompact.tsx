@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, memo } from 'react';
 import { View, Text, Image, TouchableOpacity, StyleProp, ViewStyle } from 'react-native';
 import * as Animatable from 'react-native-animatable';
 import { Clock } from 'lucide-react-native';
@@ -27,7 +27,7 @@ interface HotelCardCompactProps {
   pensaoDetails?: PensaoDetails;
 }
 
-export function HotelCardCompact({
+export const HotelCardCompact = memo(function HotelCardCompact({
   id,
   name,
   location,
@@ -155,4 +155,16 @@ export function HotelCardCompact({
       </TouchableOpacity>
     </Animatable.View>
   );
-}
+}, (prevProps, nextProps) => {
+  // Custom comparison to avoid unnecessary re-renders
+  // Only re-render if props that affect rendering change
+  return (
+    prevProps.id === nextProps.id &&
+    prevProps.name === nextProps.name &&
+    prevProps.location === nextProps.location &&
+    prevProps.image === nextProps.image &&
+    prevProps.rating === nextProps.rating &&
+    prevProps.price === nextProps.price &&
+    prevProps.category === nextProps.category
+  );
+});

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, memo } from 'react';
 import { View, Text, ImageBackground, TouchableOpacity, StyleSheet, Animated } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { TrendingUp, MapPin } from 'lucide-react-native';
@@ -25,7 +25,7 @@ interface DestinationCardProps {
   averagePrice?: number;
 }
 
-export function DestinationCard({
+export const DestinationCard = memo(function DestinationCard({
   name,
   image,
   hotelsCount,
@@ -189,7 +189,7 @@ export function DestinationCard({
       </TouchableOpacity>
     </Animated.View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   imageBackground: {

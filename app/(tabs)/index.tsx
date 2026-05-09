@@ -23,6 +23,7 @@ import {
 import { useRecentlyViewed } from '@/hooks/useRecentlyViewed';
 import { SearchModal } from '@/components/search';
 import { haptics } from '@/utils/haptics';
+import { LoadingText } from '@/components/ui';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const CARD_GAP = 16;
@@ -96,9 +97,7 @@ export default function HomeScreen() {
         <View className="mt-6">
           <SectionHeader title="Ofertas Especiais" onSeeAll={handleSeeAll} />
           {isLoadingDeals ? (
-            <View className="p-10 items-center">
-              <Text className="text-sm text-gray-500">A carregar...</Text>
-            </View>
+            <LoadingText />
           ) : (
             <ScrollView
               horizontal
@@ -151,9 +150,7 @@ export default function HomeScreen() {
         <View className="mt-6">
           <SectionHeader title="Destinos em Alta" onSeeAll={handleSeeAll} />
           {isLoadingDestinations ? (
-            <View className="p-10 items-center">
-              <Text className="text-sm text-gray-500">A carregar...</Text>
-            </View>
+            <LoadingText />
           ) : (
             <ScrollView
               horizontal
@@ -179,9 +176,7 @@ export default function HomeScreen() {
         <View className="mt-6">
           <SectionHeader title="Perto de Você" onSeeAll={handleSeeAll} />
           {isLoadingHotels ? (
-            <View className="p-10 items-center">
-              <Text className="text-sm text-gray-500">A carregar...</Text>
-            </View>
+            <LoadingText />
           ) : (
             <ScrollView
               horizontal
@@ -208,9 +203,7 @@ export default function HomeScreen() {
         <View className="mt-6">
           <SectionHeader title="Última Hora" onSeeAll={handleSeeAll} />
           {isLoadingLastMinute ? (
-            <View className="p-10 items-center">
-              <Text className="text-sm text-gray-500">A carregar...</Text>
-            </View>
+            <LoadingText />
           ) : (
             <ScrollView
               horizontal
@@ -261,9 +254,7 @@ export default function HomeScreen() {
         <View className="mt-6">
           <SectionHeader title="Mais Populares" onSeeAll={handleSeeAll} />
           {isLoadingHotels ? (
-            <View className="p-10 items-center">
-              <Text className="text-sm text-gray-500">A carregar...</Text>
-            </View>
+            <LoadingText />
           ) : (
             <ScrollView
               horizontal

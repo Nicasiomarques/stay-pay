@@ -13,7 +13,7 @@ interface RecentlyViewedCardProps {
   price: number;
 }
 
-export function RecentlyViewedCard({
+export const RecentlyViewedCard = React.memo(function RecentlyViewedCard({
   id,
   name,
   image,
@@ -55,4 +55,4 @@ export function RecentlyViewedCard({
       </View>
     </TouchableOpacity>
   );
-}
+});

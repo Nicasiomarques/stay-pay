@@ -4,7 +4,6 @@ import {
   Text,
   FlatList,
   TouchableOpacity,
-  ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -17,6 +16,7 @@ import { FilterState, DEFAULT_FILTERS } from '@/types/filters';
 import { useFilteredHotels } from '@/hooks/useFilteredHotels';
 import { HotelCardLarge } from '@/components/home';
 import { haptics } from '@/utils/haptics';
+import { Loading } from '@/components/ui';
 
 export default function SearchScreen() {
   const router = useRouter();
@@ -60,10 +60,11 @@ export default function SearchScreen() {
   if (isLoading) {
     return (
       <SafeAreaView className="flex-1 bg-gray-100" edges={['top']}>
-        <View className="flex-1 justify-center items-center bg-white">
-          <ActivityIndicator size="large" color="#10B981" />
-          <Text className="mt-4 text-base text-gray-500">A procurar hotéis...</Text>
-        </View>
+        <Loading
+          message="A procurar hotéis..."
+          fullScreen
+          color="#10B981"
+        />
       </SafeAreaView>
     );
   }

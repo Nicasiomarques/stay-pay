@@ -13,7 +13,7 @@ interface DealCardProps {
   onPress?: () => void;
 }
 
-export function DealCard({
+export const DealCard = React.memo(function DealCard({
   title,
   subtitle,
   discount,
@@ -63,7 +63,7 @@ export function DealCard({
       </ImageBackground>
     </TouchableOpacity>
   );
-}
+});
 
 const styles = StyleSheet.create({
   imageBackground: {

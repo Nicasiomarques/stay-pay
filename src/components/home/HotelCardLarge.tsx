@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, memo } from 'react';
 import { View, Text, Image, TouchableOpacity } from 'react-native';
 import * as Animatable from 'react-native-animatable';
 import { MapPin, Bed, Bath, Users, Clock } from 'lucide-react-native';
@@ -31,7 +31,7 @@ interface HotelCardLargeProps {
   pensaoDetails?: PensaoDetails;
 }
 
-export function HotelCardLarge({
+export const HotelCardLarge = memo(function HotelCardLarge({
   id,
   name,
   location,
@@ -179,4 +179,17 @@ export function HotelCardLarge({
       </TouchableOpacity>
     </Animatable.View>
   );
-}
+}, (prevProps, nextProps) => {
+  // Custom comparison to avoid unnecessary re-renders
+  // Only re-render if props that affect rendering change
+  return (
+    prevProps.id === nextProps.id &&
+    prevProps.name === nextProps.name &&
+    prevProps.location === nextProps.location &&
+    prevProps.image === nextProps.image &&
+    prevProps.rating === nextProps.rating &&
+    prevProps.reviews === nextProps.reviews &&
+    prevProps.price === nextProps.price &&
+    prevProps.category === nextProps.category
+  );
+});
