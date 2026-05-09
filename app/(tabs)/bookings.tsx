@@ -1,15 +1,40 @@
+import { useState, useMemo } from 'react';
 import { View, Text, FlatList, ActivityIndicator, TouchableOpacity } from 'react-native';
 import * as Animatable from 'react-native-animatable';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { Card } from '@/components/ui';
-import { Calendar, MapPin, ChevronRight } from 'lucide-react-native';
+import { Card, Button } from '@/components/ui';
+import { Calendar, MapPin, ChevronRight, Star } from 'lucide-react-native';
 import { useBookings } from '@/hooks/queries';
 import { colors } from '@theme';
+import { BookingListItem } from '@/mappers';
+
+interface BookingWithReviewStatus extends BookingListItem {
+  canReview: boolean;
+  hasReview: boolean;
+}
 
 export default function BookingsScreen() {
   const router = useRouter();
-  const { data, isLoading, error } = useBookings();
+  const { data, isLoading, error, refetch } = useBookings();
+
+  // Process bookings to determine which can be reviewed
+  const processedBookings = useMemo((): BookingWithReviewStatus[] => {
+    const now = new Date();
+    
+    return (data?.bookings || []).map((booking) => {
+      const checkOutDate = new Date(booking.checkOut);
+      const isPast = checkOutDate < now;
+      // For now, we'll assume no review exists - in production, you'd check from API
+      const hasReview = (booking as any).hasReview || false;
+      
+      return {
+        ...booking,
+        canReview: isPast && !hasReview && booking.status === 'Completed',
+        hasReview,
+      };
+    });
+  }, [data?.bookings]);
 
   if (isLoading) {
     return (
@@ -39,7 +64,7 @@ export default function BookingsScreen() {
     );
   }
 
-  const bookings = data?.bookings || [];
+  const bookings = processedBookings;
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -105,8 +130,8 @@ export default function BookingsScreen() {
               delay={index * 100}
               duration={500}
             >
-              <TouchableOpacity onPress={() => router.push(`/booking/${item.id}`)}>
-                <Card className="p-4 mb-4">
+              <Card className="p-4 mb-4">
+                <TouchableOpacity onPress={() => router.push(`/booking/${item.id}`)}>
                   <View className="flex-row justify-between items-center mb-3">
                     <Text className="text-lg font-semibold text-gray-900 flex-1">
                       {item.hotel}
@@ -138,15 +163,55 @@ export default function BookingsScreen() {
                       </Text>
                     </View>
                   </View>
+                </TouchableOpacity>
 
+                {/* Review Button for Completed Bookings */}
+                {(item as BookingWithReviewStatus).canReview && (
+                  <Animatable.View
+                    animation="fadeIn"
+                    delay={index * 100 + 300}
+                    className="mt-4 pt-4 border-t border-gray-200"
+                  >
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      fullWidth
+                      onPress={() => router.push(`/review?hotelId=${item.hotelId}&bookingId=${item.id}&hotelName=${encodeURIComponent(item.hotel)}`)}
+                    >
+                      <View className="flex-row items-center gap-2">
+                        <Star size={16} color={colors.primary} fill={colors.primary} />
+                        <Text className="text-primary font-semibold">Avaliar Hotel</Text>
+                      </View>
+                    </Button>
+                  </Animatable.View>
+                )}
+
+                {/* Already Reviewed Indicator */}
+                {(item as BookingWithReviewStatus).hasReview && (
+                  <Animatable.View
+                    animation="fadeIn"
+                    delay={index * 100 + 300}
+                    className="mt-4 pt-4 border-t border-gray-200"
+                  >
+                    <View className="flex-row items-center justify-center gap-2 bg-green-50 py-2 rounded-lg">
+                      <Star size={16} color={colors.success} fill={colors.success} />
+                      <Text className="text-sm font-medium text-success">
+                        Você já avaliou este hotel
+                      </Text>
+                    </View>
+                  </Animatable.View>
+                )}
+
+                {/* Show chevron only when there's no review action */}
+                {!(item as BookingWithReviewStatus).canReview && !(item as BookingWithReviewStatus).hasReview && (
                   <View className="flex-row justify-between items-center pt-3 border-t border-gray-200">
                     <Text className="text-xs font-semibold text-gray-400">
                       #{item.id}
                     </Text>
                     <ChevronRight size={20} color={colors.gray400} />
                   </View>
-                </Card>
-              </TouchableOpacity>
+                )}
+              </Card>
             </Animatable.View>
           )}
           contentContainerClassName="p-6 pb-28"

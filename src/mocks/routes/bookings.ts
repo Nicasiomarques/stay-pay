@@ -303,6 +303,7 @@ export function bookingsRoutes(server: Server<AppRegistry>) {
       const hotel = schema.find('hotel', String(booking.hotelId));
       return {
         id: booking.id,
+        hotelId: booking.hotelId,
         hotel: hotel?.name,
         location: hotel?.location,
         image: hotel?.image,

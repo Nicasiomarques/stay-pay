@@ -15,6 +15,7 @@ import {
   createNotificationGateway,
   createReviewGateway,
   createPaymentGateway,
+  createOffersGateway,
   HotelGateway,
   BookingGateway,
   FavoriteGateway,
@@ -24,6 +25,7 @@ import {
   NotificationGateway,
   ReviewGateway,
   PaymentGateway,
+  OffersGateway,
 } from '@/repositories';
 
 /**
@@ -42,6 +44,7 @@ class DependencyContainer {
   private _notificationGateway: NotificationGateway | null = null;
   private _reviewGateway: ReviewGateway | null = null;
   private _paymentGateway: PaymentGateway | null = null;
+  private _offersGateway: OffersGateway | null = null;
 
   private constructor() {}
 
@@ -181,6 +184,16 @@ class DependencyContainer {
   }
 
   /**
+   * Get or create Offers Gateway
+   */
+  get offersGateway(): OffersGateway {
+    if (!this._offersGateway) {
+      this._offersGateway = createOffersGateway(this.httpClient);
+    }
+    return this._offersGateway;
+  }
+
+  /**
    * Reset all gateways (useful for testing or logout)
    */
   reset(): void {
@@ -194,6 +207,7 @@ class DependencyContainer {
     this._notificationGateway = null;
     this._reviewGateway = null;
     this._paymentGateway = null;
+    this._offersGateway = null;
   }
 }
 
@@ -210,4 +224,5 @@ export const getProfileGateway = () => dependencies.profileGateway;
 export const getNotificationGateway = () => dependencies.notificationGateway;
 export const getReviewGateway = () => dependencies.reviewGateway;
 export const getPaymentGateway = () => dependencies.paymentGateway;
+export const getOffersGateway = () => dependencies.offersGateway;
 export const getHttpClient = () => dependencies.httpClient;

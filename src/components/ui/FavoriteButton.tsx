@@ -1,4 +1,4 @@
-import React, { memo, useState, useRef } from 'react';
+import React, { memo, useState, useRef, useEffect } from 'react';
 import { TouchableOpacity, ViewStyle, StyleProp, GestureResponderEvent } from 'react-native';
 import * as Animatable from 'react-native-animatable';
 import { Heart } from 'lucide-react-native';
@@ -43,6 +43,11 @@ function FavoriteButton({
 }: FavoriteButtonProps) {
   const [isFavorite, setIsFavorite] = useState(initialFavorite);
   const heartRef = useRef<Animatable.View & { pulse: (duration?: number) => void }>(null);
+
+  // Sync internal state with prop changes
+  useEffect(() => {
+    setIsFavorite(initialFavorite);
+  }, [initialFavorite]);
 
   const handlePress = (e: GestureResponderEvent) => {
     e.stopPropagation();

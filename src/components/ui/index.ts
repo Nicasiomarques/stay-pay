@@ -6,3 +6,5 @@ export { default as StarRating } from './StarRating';
 export { default as FavoriteButton } from './FavoriteButton';
 export { default as PriceDisplay } from './PriceDisplay';
 export { Loading, LoadingText } from './Loading';
+export { AuthRequired, useIsAuthenticated, AuthGuard } from './AuthRequired';
+export { AuthGuardScreen, useAuthCheck, AuthLoadingScreen } from './AuthGuardScreen';

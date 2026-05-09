@@ -6,3 +6,4 @@ export * from './RecentlyViewedCard';
 export * from './LastMinuteCard';
 export * from './CategoryCard';
 export * from './SectionHeader';
+export * from './OfferCard';

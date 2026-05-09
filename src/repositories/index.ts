@@ -11,3 +11,4 @@ export * from './ProfileGateway';
 export * from './NotificationGateway';
 export * from './ReviewGateway';
 export * from './PaymentGateway';
+export * from './OffersGateway';

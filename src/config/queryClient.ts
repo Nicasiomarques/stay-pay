@@ -100,6 +100,7 @@ export const queryKeys = {
   favorites: {
     all: ['favorites'] as const,
     user: () => [...queryKeys.favorites.all, 'user'] as const,
+    check: (hotelId: number) => [...queryKeys.favorites.all, 'check', hotelId] as const,
   },
 
   // Auth
@@ -135,5 +136,11 @@ export const queryKeys = {
   reviews: {
     all: ['reviews'] as const,
     hotel: (hotelId: number, params?: unknown) => [...queryKeys.reviews.all, 'hotel', hotelId, params] as const,
+  },
+
+  // Offers
+  offers: {
+    all: ['offers'] as const,
+    list: (params?: unknown) => [...queryKeys.offers.all, 'list', params] as const,
   },
 } as const;

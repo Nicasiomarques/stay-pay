@@ -38,6 +38,7 @@ export interface BookingDTO {
  */
 export interface BookingListDTO {
   id: string;
+  hotelId: number;
   hotel: string;
   location: string;
   image: string;

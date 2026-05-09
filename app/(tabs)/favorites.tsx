@@ -1,13 +1,20 @@
-import { View, Text, FlatList, ActivityIndicator } from 'react-native';
+import { useState, useCallback } from 'react';
+import { View, Text, FlatList, ActivityIndicator, RefreshControl } from 'react-native';
 import * as Animatable from 'react-native-animatable';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useQueryClient } from '@tanstack/react-query';
 import { HotelCardLarge } from '@/components/home';
 import { useFavorites, useToggleFavorite } from '@/hooks/queries';
+import { AuthGuardScreen, useAuthCheck } from '@/components/ui';
 import { colors } from '@theme';
 import { haptics } from '@/utils/haptics';
 
 export default function FavoritesScreen() {
-  const { data: favorites, isLoading, error } = useFavorites();
+  const isAuthenticated = useAuthCheck();
+  const [refreshing, setRefreshing] = useState(false);
+  const queryClient = useQueryClient();
+  
+  const { data: favorites, isLoading, error, refetch } = useFavorites();
   const toggleFavoriteMutation = useToggleFavorite();
 
   const handleRemoveFavorite = (hotelId: number) => {
@@ -15,7 +22,41 @@ export default function FavoritesScreen() {
     toggleFavoriteMutation.mutate({ hotelId, isFavorite: true });
   };
 
-  if (isLoading) {
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    await refetch();
+    setRefreshing(false);
+  }, [refetch]);
+
+  // Show loading while checking auth
+  if (isAuthenticated === null) {
+    return (
+      <SafeAreaView className="flex-1 bg-gray-50">
+        <View className="flex-1 justify-center items-center bg-white">
+          <ActivityIndicator size="large" color={colors.primary} />
+          <Text className="mt-4 text-base text-gray-500">
+            Carregando...
+          </Text>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  // Show auth guard if not authenticated
+  if (!isAuthenticated) {
+    return (
+      <SafeAreaView className="flex-1 bg-gray-50">
+        <AuthGuardScreen
+          title="Autenticação necessária"
+          message="Você precisa fazer login para acessar seus favoritos"
+          buttonText="Fazer Login"
+        />
+      </SafeAreaView>
+    );
+  }
+
+  // Show loading state for favorites
+  if (isLoading && !refreshing) {
     return (
       <SafeAreaView className="flex-1 bg-gray-50">
         <View className="flex-1 justify-center items-center bg-white">
@@ -28,7 +69,8 @@ export default function FavoritesScreen() {
     );
   }
 
-  if (error) {
+  // Show error state
+  if (error && !refreshing) {
     return (
       <SafeAreaView className="flex-1 bg-gray-50">
         <View className="flex-1 justify-center items-center bg-white">
@@ -99,6 +141,14 @@ export default function FavoritesScreen() {
           )}
           contentContainerClassName="p-6 pb-28"
           showsVerticalScrollIndicator={false}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={onRefresh}
+              tintColor={colors.primary}
+              colors={[colors.primary]}
+            />
+          }
         />
       )}
     </SafeAreaView>

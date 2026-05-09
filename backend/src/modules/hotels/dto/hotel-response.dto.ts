@@ -15,6 +15,14 @@ export interface PensaoDetailsDTO {
   availability: string;
 }
 
+export interface BundleOfferDTO {
+  title: string;
+  services: string[];
+  originalPrice: number;    // Calculated: room price + services
+  discountedPrice: number; // Calculated: original - discount
+  discountPercent: number; // User defined (10-50%)
+}
+
 export interface HotelDTO {
   id: number;
   name: string;
@@ -30,6 +38,7 @@ export interface HotelDTO {
   rooms: RoomDTO[];
   category: string;
   pensaoDetails?: PensaoDetailsDTO;
+  bundle?: BundleOfferDTO;
 }
 
 export interface MetaResponse {

@@ -10,8 +10,8 @@ function getUserFromToken(schema: any, request: any) {
 }
 
 export function favoritesRoutes(server: Server<AppRegistry>) {
-  // GET /api/users/favorites - Get user's favorite hotels
-  server.get('/users/favorites', (schema, request) => {
+  // GET /api/favorites - Get user's favorite hotels
+  server.get('/favorites', (schema, request) => {
     const user = getUserFromToken(schema, request);
 
     // For development: return empty favorites if not authenticated
@@ -54,14 +54,15 @@ export function favoritesRoutes(server: Server<AppRegistry>) {
     return { favorites: favoritesWithHotels };
   });
 
-  // POST /api/users/favorites/:hotelId - Add hotel to favorites
-  server.post('/users/favorites/:hotelId', (schema, request) => {
+  // POST /api/favorites - Add hotel to favorites
+  server.post('/favorites', (schema, request) => {
     const user = getUserFromToken(schema, request);
     if (!user) {
       return new Response(401, {}, { error: { code: 'UNAUTHORIZED', message: 'Autenticação necessária' } });
     }
 
-    const hotelId = parseInt(request.params.hotelId, 10);
+    const body = JSON.parse(request.requestBody);
+    const hotelId = body.hotelId;
     const hotel = schema.find('hotel', String(hotelId));
 
     if (!hotel) {
@@ -71,7 +72,7 @@ export function favoritesRoutes(server: Server<AppRegistry>) {
     // Check if already favorited
     const existingFavorite = schema.findBy('favorite', { userId: user.id, hotelId });
     if (existingFavorite) {
-      return new Response(409, {}, { error: { code: 'ALREADY_EXISTS', message: 'Hotel já está nos favoritos' } });
+      return new Response(409, {}, { error: { code: 'CONFLICT', message: 'Hotel já está nos favoritos' } });
     }
 
     const favorite = schema.create('favorite', {
@@ -81,14 +82,18 @@ export function favoritesRoutes(server: Server<AppRegistry>) {
     });
 
     return {
-      success: true,
-      favoriteId: favorite.id,
-      message: 'Adicionado aos favoritos',
+      favorite: {
+        id: favorite.id,
+        userId: favorite.userId,
+        hotelId: favorite.hotelId,
+        createdAt: favorite.addedAt,
+      },
+      message: 'Hotel adicionado aos favoritos',
     };
   });
 
-  // DELETE /api/users/favorites/:hotelId - Remove hotel from favorites
-  server.del('/users/favorites/:hotelId', (schema, request) => {
+  // DELETE /api/favorites/:hotelId - Remove hotel from favorites
+  server.del('/favorites/:hotelId', (schema, request) => {
     const user = getUserFromToken(schema, request);
     if (!user) {
       return new Response(401, {}, { error: { code: 'UNAUTHORIZED', message: 'Autenticação necessária' } });
@@ -98,11 +103,33 @@ export function favoritesRoutes(server: Server<AppRegistry>) {
     const favorite = schema.findBy('favorite', { userId: user.id, hotelId });
 
     if (!favorite) {
-      return new Response(404, {}, { error: { code: 'NOT_FOUND', message: 'Favorito não encontrado' } });
+      return new Response(404, {}, { error: { code: 'NOT_FOUND', message: 'Hotel não encontrado nos favoritos' } });
     }
 
     favorite.destroy();
 
-    return { success: true, message: 'Removido dos favoritos' };
+    return { message: 'Hotel removido dos favoritos' };
+  });
+
+  // GET /api/favorites/check/:hotelId - Check if hotel is favorited
+  server.get('/favorites/check/:hotelId', (schema, request) => {
+    const user = getUserFromToken(schema, request);
+    if (!user) {
+      return new Response(401, {}, { error: { code: 'UNAUTHORIZED', message: 'Autenticação necessária' } });
+    }
+
+    const hotelId = parseInt(request.params.hotelId);
+    const hotel = schema.find('hotel', String(hotelId));
+
+    if (!hotel) {
+      return new Response(404, {}, { error: { code: 'NOT_FOUND', message: 'Hotel não encontrado' } });
+    }
+
+    const existingFavorite = schema.findBy('favorite', { userId: user.id, hotelId });
+
+    return {
+      hotelId,
+      isFavorited: !!existingFavorite,
+    };
   });
 }

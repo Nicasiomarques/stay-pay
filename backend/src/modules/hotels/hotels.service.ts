@@ -13,6 +13,7 @@ import {
   MetaResponse,
   PensaoDetailsDTO,
   RoomDTO,
+  BundleOfferDTO,
 } from './dto/hotel-response.dto';
 
 @Injectable()
@@ -236,7 +237,7 @@ export class HotelsService {
       name: hotel.name,
       location: hotel.location,
       rating,
-      reviews: hotel.reviews,
+      reviews: hotel.reviewCount,
       price: minPrice,
       distance,
       image: hotel.imageUrl,
@@ -261,6 +262,31 @@ export class HotelsService {
         availability: hotel.availability || '24h',
       };
       hotelDTO.pensaoDetails = pensaoDetails;
+    }
+
+    // Add bundle (special offer) if available
+    if (hotel.isBundle && hotel.bundleTitle) {
+      // Calculate prices based on room + services
+      const servicePrices = (hotel.bundleServicePrices as number[]) || [];
+      const servicesTotal = servicePrices.reduce((sum: number, price: number) => sum + price, 0);
+      const roomPrice = minPrice; // Base room price (per night)
+      
+      // Original = room + all services
+      const originalPrice = roomPrice + servicesTotal;
+      
+      // Calculate discounted price
+      const discountPercent = hotel.bundleDiscountPercent || 0;
+      const discountAmount = originalPrice * (discountPercent / 100);
+      const discountedPrice = originalPrice - discountAmount;
+
+      const bundleDTO: BundleOfferDTO = {
+        title: hotel.bundleTitle,
+        services: (hotel.bundleServices as string[]) || [],
+        originalPrice,
+        discountedPrice: Math.round(discountedPrice),
+        discountPercent,
+      };
+      hotelDTO.bundle = bundleDTO;
     }
 
     return hotelDTO;

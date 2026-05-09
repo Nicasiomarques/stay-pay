@@ -17,7 +17,10 @@ import { ListHotelsDto } from './dto/list-hotels.dto';
 import { HotelResponseDto } from './dto/hotel-response.dto';
 
 @ApiTags('Hotels')
-@Controller('hotels')
+@Controller({
+  version: '1',
+  path: 'hotels',
+})
 export class HotelsController {
   constructor(private readonly hotelsService: HotelsService) {}
 

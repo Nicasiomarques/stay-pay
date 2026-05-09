@@ -47,6 +47,7 @@ export interface BookingDetail {
  */
 export interface BookingListItem {
   id: string;
+  hotelId: number;
   hotel: string;
   location: string;
   image: string;
@@ -99,6 +100,7 @@ export const mapBookingDTOsToBookingDetails = (bookingDTOs: BookingDTO[]): Booki
 export const mapBookingListDTOToBookingListItem = (dto: BookingListDTO): BookingListItem => {
   return {
     id: dto.id,
+    hotelId: dto.hotelId,
     hotel: dto.hotel,
     location: dto.location,
     image: dto.image,

@@ -73,6 +73,18 @@ async function bootstrap() {
       .setVersion('1.0')
       .addTag('health', 'Verificação de saúde da API')
       .addTag('hotels', 'Operações relacionadas a hotéis')
+      .addTag('reviews', 'Operações relacionadas a avaliações')
+      .addBearerAuth(
+        {
+          type: 'http',
+          scheme: 'bearer',
+          bearerFormat: 'JWT',
+          name: 'Authorization',
+          description: 'Enter JWT token',
+          in: 'header',
+        },
+        'JWT-auth',
+      )
       .build();
 
     const document = SwaggerModule.createDocument(app, config);

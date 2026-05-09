@@ -1,29 +1,30 @@
 import { useState } from 'react';
-import { View, Text, ScrollView, Dimensions } from 'react-native';
+import { View, Text, ScrollView, Dimensions, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useBooking } from '@/contexts';
 import {
   usePopularHotels,
-  useDeals,
   useTrendingDestinations,
   useLastMinuteDeals,
   useUserProfile,
   useHotels,
+  useOffers,
 } from '@/hooks/queries';
 import {
   SearchHeader,
   HotelCardCompact,
-  DealCard,
   DestinationCard,
   RecentlyViewedCard,
   LastMinuteCard,
   SectionHeader,
+  OfferCard,
 } from '@/components/home-screen';
 import { useRecentlyViewed } from '@/hooks/useRecentlyViewed';
 import { SearchModal } from '@/components/search';
 import { haptics } from '@/utils/haptics';
 import { LoadingText } from '@/components/ui';
+import { ArrowRight } from 'lucide-react-native';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const CARD_GAP = 16;
@@ -37,11 +38,11 @@ export default function HomeScreen() {
 
   // Fetch data from API
   const { data: popularHotels, isLoading: isLoadingHotels } = usePopularHotels();
-  const { data: deals, isLoading: isLoadingDeals } = useDeals();
   const { data: trendingDestinations, isLoading: isLoadingDestinations } = useTrendingDestinations();
   const { data: lastMinuteDeals, isLoading: isLoadingLastMinute } = useLastMinuteDeals();
   const { data: userProfile } = useUserProfile();
   const { recentlyViewed } = useRecentlyViewed();
+  const { data: offersData, isLoading: isLoadingOffers } = useOffers({ limit: 10 });
 
   // Fetch all hotels to filter pensões
   const { data: allHotelsData } = useHotels();
@@ -93,31 +94,45 @@ export default function HomeScreen() {
           onModeChange={handleModeChange}
         />
 
-        {/* Ofertas Especiais */}
-        <View className="mt-6">
-          <SectionHeader title="Ofertas Especiais" onSeeAll={handleSeeAll} />
-          {isLoadingDeals ? (
-            <LoadingText />
-          ) : (
+        {/* Promoções Imperdíveis - Bundle Offers da API */}
+        {offersData?.offers && offersData.offers.length > 0 && (
+          <View className="mt-6">
+            <View className="flex-row items-center justify-between px-5">
+              <Text className="text-lg font-bold text-gray-900">
+                Promoções Imperdíveis
+              </Text>
+              <TouchableOpacity
+                onPress={() => router.push('/special-offers')}
+                className="flex-row items-center gap-1"
+              >
+                <Text className="text-sm text-[#0E64D2] font-medium">Ver todas</Text>
+                <ArrowRight size={16} color="#0E64D2" />
+              </TouchableOpacity>
+            </View>
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
-              contentContainerStyle={{ paddingHorizontal: 20 }}
+              contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 12 }}
             >
-              {deals?.map((deal) => (
-                <DealCard
-                  key={deal.id}
-                  title={deal.title}
-                  subtitle={deal.subtitle}
-                  discount={deal.discount}
-                  image={deal.image}
-                  backgroundColor={deal.backgroundColor}
-                  onPress={handleSeeAll}
+              {offersData.offers.slice(0, 5).map((offer) => (
+                <OfferCard
+                  key={offer.id}
+                  id={offer.id}
+                  hotelId={offer.hotelId}
+                  title={offer.title}
+                  description={offer.description}
+                  discountPercent={offer.discountPercent}
+                  originalPrice={offer.originalPrice}
+                  discountedPrice={offer.discountedPrice}
+                  image={offer.image}
+                  hotelName={offer.hotelName}
+                  hotelLocation={offer.hotelLocation}
+                  services={offer.services}
                 />
               ))}
             </ScrollView>
-          )}
-        </View>
+          </View>
+        )}
 
         {/* Estadia por Hora (Pensões) */}
         {pensoes.length > 0 && (
