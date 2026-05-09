@@ -37,6 +37,14 @@ export function makeServer({ environment = 'development' } = {}) {
         if (request.url.includes('unsplash.com')) {
           return true;
         }
+        // Passthrough to real backend (localhost or local IP for iOS/Android simulator)
+        // This allows hotels endpoints to use the real NestJS API
+        if (
+          request.url.includes('localhost:3000') ||
+          request.url.includes('192.168.100.40:3000')
+        ) {
+          return true;
+        }
         return false;
       });
 
