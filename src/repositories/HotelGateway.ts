@@ -18,8 +18,15 @@ export const createHotelGateway = (httpClient: IHttpClient) => {
       totalPages: number;
     };
   }> => {
+    // Map params to backend format (backend uses 'limit' not 'perPage')
+    const queryParams = params ? { ...params } : undefined;
+    if (queryParams?.perPage) {
+      queryParams.limit = queryParams.perPage;
+      delete (queryParams as any).perPage;
+    }
+
     const response = await httpClient.get<DTOs.HotelsListResponseDTO>('/hotels', {
-      params: params ? { ...params } : undefined,
+      params: queryParams,
     });
 
     return {
@@ -34,18 +41,36 @@ export const createHotelGateway = (httpClient: IHttpClient) => {
   };
 
   const getFeaturedHotels = async (): Promise<Hotel[]> => {
-    const response = await httpClient.get<DTOs.FeaturedHotelsResponseDTO>('/hotels/featured');
+    // Backend doesn't have /hotels/featured endpoint yet
+    // Use the main hotels endpoint with limit for now
+    // TODO: Implement featured endpoint in backend or use a filter
+    const response = await httpClient.get<DTOs.HotelsListResponseDTO>('/hotels', {
+      params: { limit: 10, sortBy: 'rating' },
+    });
     return mapHotelDTOsToHotels(response.data.hotels);
   };
 
   const getPopularHotels = async (): Promise<Hotel[]> => {
-    const response = await httpClient.get<DTOs.PopularHotelsResponseDTO>('/hotels/popular');
+    // Backend doesn't have /hotels/popular endpoint yet
+    // Use the main hotels endpoint with limit for now
+    // TODO: Implement popular endpoint in backend or use a filter
+    const response = await httpClient.get<DTOs.HotelsListResponseDTO>('/hotels', {
+      params: { limit: 10, sortBy: 'rating' },
+    });
     return mapHotelDTOsToHotels(response.data.hotels);
   };
 
   const getDestinations = async (): Promise<Destination[]> => {
-    const response = await httpClient.get<DTOs.DestinationsResponseDTO>('/destinations');
-    return mapDestinationDTOsToDestinations(response.data.destinations);
+    // Backend doesn't have /destinations endpoint yet
+    // Return hardcoded destinations for now
+    // TODO: Implement destinations endpoint in backend
+    const hardcodedDestinations: DTOs.DestinationDTO[] = [
+      { name: 'Luanda', hotelCount: 8, image: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800' },
+      { name: 'Benguela', hotelCount: 3, image: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800' },
+      { name: 'Huambo', hotelCount: 2, image: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800' },
+      { name: 'Namibe', hotelCount: 2, image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800' },
+    ];
+    return mapDestinationDTOsToDestinations(hardcodedDestinations);
   };
 
   const checkRoomAvailability = async (params: DTOs.RoomAvailabilityParamsDTO): Promise<{
@@ -78,11 +103,15 @@ export const createHotelGateway = (httpClient: IHttpClient) => {
     location: string,
     otherParams?: Omit<DTOs.HotelsSearchParamsDTO, 'location'>
   ): Promise<Hotel[]> => {
+    // Map params to backend format (backend uses 'limit' not 'perPage')
+    const queryParams: any = { location, ...otherParams };
+    if (queryParams?.perPage) {
+      queryParams.limit = queryParams.perPage;
+      delete queryParams.perPage;
+    }
+
     const response = await httpClient.get<DTOs.HotelsListResponseDTO>('/hotels', {
-      params: {
-        location,
-        ...otherParams,
-      },
+      params: queryParams,
     });
 
     return mapHotelDTOsToHotels(response.data.hotels);
