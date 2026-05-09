@@ -37,7 +37,7 @@ model Hotel {
   name        String
   location    String
   rating      Decimal            @db.Decimal(2, 1)
-  reviews     Int                @default(0)
+  reviewCount Int                @default(0) @map("reviews")
   basePrice   Decimal            @map("base_price") @db.Decimal(10, 2)
   distance    String?
   imageUrl    String             @map("image_url")
@@ -50,6 +50,13 @@ model Hotel {
   availability   String?        @map("availability")
   pensaoAmenities Json?         @map("pensao_amenities") // Array<string>
 
+  // Special Offer Bundle - Hotel + Services with discount
+  isBundle          Boolean      @default(false) @map("is_bundle")
+  bundleTitle       String?      @map("bundle_title") // e.g., "Pacote Wellness", "Pacote Romântico"
+  bundleServices    Json?        @map("bundle_services") // Array<string> of included services
+  bundleServicePrices Json?     @map("bundle_service_prices") // Array<number> prices for each service
+  bundleDiscountPercent Int?     @map("bundle_discount_percent")
+
   createdAt DateTime             @default(now()) @map("created_at")
   updatedAt DateTime             @updatedAt @map("updated_at")
 
@@ -57,11 +64,15 @@ model Hotel {
   amenities              HotelAmenity[]
   pensaoHourlyPrices     PensaoHourlyPrice[]
   pensaoPrivacyFeatures   PensaoPrivacyFeature[]
+  reviews                Review[]
+  bookings               Booking[]
+  favorites              Favorite[]
 
   @@index([location])
   @@index([basePrice])
   @@index([rating])
   @@index([categoryId])
+  @@index([isBundle])
   @@map("hotels")
 }
 
@@ -125,4 +136,96 @@ model PensaoPrivacyFeature {
   @@unique([hotelId, feature])
   @@index([hotelId])
   @@map("pensao_privacy_features")
+}
+
+// User model for authentication
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String
+  password  String
+  avatar    String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  reviews   Review[]
+  bookings  Booking[]
+  favorites Favorite[]
+
+  @@map("users")
+}
+
+// Review model - stores hotel reviews
+model Review {
+  id        Int      @id @default(autoincrement())
+  hotelId   Int      @map("hotel_id")
+  userId    Int      @map("user_id")
+  bookingId Int?     @map("booking_id") // Optional - for review per booking
+  rating    Int      // 1-5 rating
+  comment   String   @db.Text
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  hotel   Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  booking Booking? @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+
+  // Unique constraint: one review per booking (or per hotel if no booking)
+  @@unique([bookingId])
+  @@unique([hotelId, userId]) // Fallback: one review per hotel if no booking
+  @@index([hotelId])
+  @@index([userId])
+  @@index([bookingId])
+  @@index([createdAt])
+  @@index([rating])
+  @@map("reviews")
+}
+
+// Booking model - represents a hotel reservation
+model Booking {
+  id          Int       @id @default(autoincrement())
+  userId      Int       @map("user_id")
+  hotelId     Int       @map("hotel_id")
+  roomId      Int?      @map("room_id")
+  status      BookingStatus @default(PENDING)
+  checkIn     DateTime  @map("check_in")
+  checkOut    DateTime @map("check_out")
+  totalPrice  Decimal   @map("total_price") @db.Decimal(10, 2)
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  user     User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  hotel    Hotel   @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  reviews  Review[]
+
+  @@index([userId])
+  @@index([hotelId])
+  @@index([status])
+  @@map("bookings")
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+// Favorite model - stores user hotel favorites
+model Favorite {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  hotelId   Int      @map("hotel_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  hotel Hotel @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  // Unique constraint: one favorite per user per hotel
+  @@unique([userId, hotelId])
+  @@index([userId])
+  @@index([hotelId])
+  @@index([createdAt])
+  @@map("favorites")
 }

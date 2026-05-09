@@ -5,8 +5,9 @@ const prisma = new PrismaClient();
 async function main() {
   console.log('Starting database seed...');
 
-  // Clear existing data
+  // Clear existing data (in correct order to respect FK constraints)
   await prisma.pensaoPrivacyFeature.deleteMany();
+  await prisma.pensaoHourlyPrice.deleteMany();
   await prisma.pensaoHourlyPrice.deleteMany();
   await prisma.hotelAmenity.deleteMany();
   await prisma.room.deleteMany();
@@ -70,13 +71,20 @@ async function main() {
       hourlyPrices?: Array<{ duration: number; price: number }>;
       privacyFeatures?: string[];
     };
+    bundle?: {
+      isBundle: boolean;
+      title: string;
+      services: string[];
+      servicePrices: number[];
+      discountPercent: number;
+    };
   }) => {
     const hotel = await prisma.hotel.create({
       data: {
         name: data.name,
         location: data.location,
         rating: data.rating,
-        reviews: data.reviews,
+        reviewCount: data.reviews,
         basePrice: data.basePrice,
         distance: data.distance,
         imageUrl: data.imageUrl,
@@ -100,6 +108,13 @@ async function main() {
           pensaoPrivacyFeatures: {
             create: data.pensaoDetails?.privacyFeatures?.map((feature) => ({ feature })) || [],
           },
+        }),
+        ...(data.bundle && {
+          isBundle: data.bundle.isBundle,
+          bundleTitle: data.bundle.title,
+          bundleServices: data.bundle.services as any,
+          bundleServicePrices: data.bundle.servicePrices as any,
+          bundleDiscountPercent: data.bundle.discountPercent,
         }),
       },
     });
@@ -437,7 +452,58 @@ async function main() {
     }),
   ]);
 
-  console.log(`Created ${hotels.length} hotels`);
+console.log(`Created ${hotels.length} hotels`);
+
+// Create bundle offers for some hotels (Hotel + Services with discount)
+  // These will appear as special offers in the app
+  const bundleHotels = await Promise.all([
+    // Hotel Presidente - Pacote Wellness
+    prisma.hotel.update({
+      where: { id: hotels[0].id }, // Hotel Presidente
+      data: {
+        isBundle: true,
+        bundleTitle: 'Pacote Wellness Weekend',
+        bundleServices: ['Café da manhã', 'Massagem relaxante', 'Acesso ao Spa'] as any,
+        bundleServicePrices: [15000, 20000, 15000] as any,
+        bundleDiscountPercent: 25,
+      },
+    }),
+    // Talatona - Pacote Executivo
+    prisma.hotel.update({
+      where: { id: hotels[1].id }, // Talatona Convention Hotel
+      data: {
+        isBundle: true,
+        bundleTitle: 'Pacote Executivo Premium',
+        bundleServices: ['Café da manhã', 'Almoço executivo', 'Sala de reuniões'] as any,
+        bundleServicePrices: [15000, 25000, 30000] as any,
+        bundleDiscountPercent: 30,
+      },
+    }),
+    // Tridente - Pacote Spa
+    prisma.hotel.update({
+      where: { id: hotels[2].id }, // Tridente Hotel
+      data: {
+        isBundle: true,
+        bundleTitle: 'Pacote Spa & Relax',
+        bundleServices: ['Café da manhã', 'Spa completo', 'Jantar romântico'] as any,
+        bundleServicePrices: [15000, 35000, 20000] as any,
+        bundleDiscountPercent: 35,
+      },
+    }),
+    // Royal - Pacote Lua de Mel
+    prisma.hotel.update({
+      where: { id: hotels[4].id }, // Royal Accommodations
+      data: {
+        isBundle: true,
+        bundleTitle: 'Pacote Lua de Mel',
+        bundleServices: ['Café da manhã no quarto', 'Champagne', 'Spa a dois', 'Jantar especial'] as any,
+        bundleServicePrices: [10000, 15000, 30000, 25000] as any,
+        bundleDiscountPercent: 40,
+      },
+    }),
+  ]);
+
+  console.log(`Created ${bundleHotels.length} bundle offers`);
 
   console.log('Database seed completed successfully!');
 }
