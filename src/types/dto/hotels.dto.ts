@@ -49,7 +49,7 @@ export interface HotelsListResponseDTO {
   meta?: {
     total: number;
     page: number;
-    perPage: number;
+    perPage: number; // Backend uses 'limit', but we normalize to 'perPage' here
     totalPages: number;
   };
 }
@@ -88,7 +88,7 @@ export interface HotelsSearchParamsDTO {
   categories?: string[];
   sortBy?: 'price-asc' | 'price-desc' | 'rating' | 'distance';
   page?: number;
-  perPage?: number;
+  limit?: number; // Changed from perPage to match backend API
 }
 
 export interface RoomAvailabilityParamsDTO {
