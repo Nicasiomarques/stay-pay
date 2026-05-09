@@ -1,0 +1,452 @@
+import { PrismaClient, CategoryType } from '@prisma/client';
+
+const prisma = new PrismaClient();
+
+async function main() {
+  console.log('Starting database seed...');
+
+  // Clear existing data
+  await prisma.pensaoPrivacyFeature.deleteMany();
+  await prisma.pensaoHourlyPrice.deleteMany();
+  await prisma.hotelAmenity.deleteMany();
+  await prisma.room.deleteMany();
+  await prisma.hotel.deleteMany();
+  await prisma.amenity.deleteMany();
+  await prisma.category.deleteMany();
+
+  // Create categories
+  const categories = await Promise.all([
+    prisma.category.create({ data: { name: CategoryType.HOTEL } }),
+    prisma.category.create({ data: { name: CategoryType.PENSAO } }),
+    prisma.category.create({ data: { name: CategoryType.LUXURY } }),
+    prisma.category.create({ data: { name: CategoryType.RESORT } }),
+    prisma.category.create({ data: { name: CategoryType.INN } }),
+    prisma.category.create({ data: { name: CategoryType.BUDGET } }),
+    prisma.category.create({ data: { name: CategoryType.BOUTIQUE } }),
+    prisma.category.create({ data: { name: CategoryType.BUSINESS } }),
+  ]);
+
+  console.log(`Created ${categories.length} categories`);
+
+  // Create amenities
+  const amenities = await Promise.all([
+    prisma.amenity.create({ data: { name: 'wifi', icon: 'wifi', description: 'Wi-Fi gratuito' } }),
+    prisma.amenity.create({ data: { name: 'pool', icon: 'pool', description: 'Piscina' } }),
+    prisma.amenity.create({ data: { name: 'parking', icon: 'car', description: 'Estacionamento' } }),
+    prisma.amenity.create({ data: { name: 'breakfast', icon: 'coffee', description: 'Café da manhã' } }),
+    prisma.amenity.create({ data: { name: 'gym', icon: 'dumbbell', description: 'Academia' } }),
+    prisma.amenity.create({ data: { name: 'spa', icon: 'sparkles', description: 'Spa' } }),
+    prisma.amenity.create({ data: { name: 'restaurant', icon: 'utensils', description: 'Restaurante' } }),
+    prisma.amenity.create({ data: { name: 'bar', icon: 'wine', description: 'Bar' } }),
+    prisma.amenity.create({ data: { name: 'ac', icon: 'snowflake', description: 'Ar condicionado' } }),
+    prisma.amenity.create({ data: { name: 'tv', icon: 'tv', description: 'TV' } }),
+    prisma.amenity.create({ data: { name: 'safe', icon: 'shield', description: 'Cofre' } }),
+    prisma.amenity.create({ data: { name: 'laundry', icon: 'shirt', description: 'Lavanderia' } }),
+  ]);
+
+  console.log(`Created ${amenities.length} amenities`);
+
+  const amenityMap = new Map(amenities.map((a) => [a.name, a.id]));
+  const categoryMap = new Map(categories.map((c) => [c.name, c.id]));
+
+  // Helper to create hotel with rooms and amenities
+  const createHotel = async (data: {
+    name: string;
+    location: string;
+    rating: number;
+    reviews: number;
+    basePrice: number;
+    distance?: string;
+    imageUrl: string;
+    description?: string;
+    category: CategoryType;
+    rooms: Array<{ type: string; price: number; capacity: number }>;
+    amenityNames: string[];
+    isPensao?: boolean;
+    pensaoDetails?: {
+      roomTheme?: string;
+      availability?: string;
+      pensaoAmenities?: string[];
+      hourlyPrices?: Array<{ duration: number; price: number }>;
+      privacyFeatures?: string[];
+    };
+  }) => {
+    const hotel = await prisma.hotel.create({
+      data: {
+        name: data.name,
+        location: data.location,
+        rating: data.rating,
+        reviews: data.reviews,
+        basePrice: data.basePrice,
+        distance: data.distance,
+        imageUrl: data.imageUrl,
+        description: data.description,
+        categoryId: categoryMap.get(data.category)!,
+        rooms: {
+          create: data.rooms,
+        },
+        amenities: {
+          create: data.amenityNames.map((name) => ({
+            amenityId: amenityMap.get(name)!,
+          })),
+        },
+        ...(data.isPensao && {
+          roomTheme: data.pensaoDetails?.roomTheme,
+          availability: data.pensaoDetails?.availability,
+          pensaoAmenities: data.pensaoDetails?.pensaoAmenities as any,
+          pensaoHourlyPrices: {
+            create: data.pensaoDetails?.hourlyPrices || [],
+          },
+          pensaoPrivacyFeatures: {
+            create: data.pensaoDetails?.privacyFeatures?.map((feature) => ({ feature })) || [],
+          },
+        }),
+      },
+    });
+
+    return hotel;
+  };
+
+  // Create hotels
+  const hotels = await Promise.all([
+    // Regular Hotels
+    createHotel({
+      name: 'Hotel Presidente',
+      location: 'Luanda, Angola',
+      rating: 4.5,
+      reviews: 342,
+      basePrice: 45000,
+      distance: '2.3 km',
+      imageUrl: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800',
+      description: 'Hotel elegante no centro de Luanda com excelente infraestrutura.',
+      category: CategoryType.HOTEL,
+      rooms: [
+        { type: 'Standard', price: 45000, capacity: 2 },
+        { type: 'Deluxe', price: 65000, capacity: 2 },
+        { type: 'Suite', price: 120000, capacity: 4 },
+      ],
+      amenityNames: ['wifi', 'pool', 'parking', 'breakfast', 'restaurant', 'bar', 'ac', 'tv'],
+    }),
+
+    createHotel({
+      name: 'Talatona Convention Hotel',
+      location: 'Luanda, Angola',
+      rating: 4.8,
+      reviews: 523,
+      basePrice: 85000,
+      distance: '12.5 km',
+      imageUrl: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800',
+      description: 'Hotel de luxo com centro de convenções e todas as comodidades.',
+      category: CategoryType.LUXURY,
+      rooms: [
+        { type: 'Deluxe', price: 85000, capacity: 2 },
+        { type: 'Executive Suite', price: 150000, capacity: 3 },
+        { type: 'Presidential Suite', price: 350000, capacity: 6 },
+      ],
+      amenityNames: ['wifi', 'pool', 'parking', 'breakfast', 'gym', 'spa', 'restaurant', 'bar', 'ac', 'tv', 'safe', 'laundry'],
+    }),
+
+    createHotel({
+      name: 'Pensão Rosa',
+      location: 'Luanda, Angola',
+      rating: 4.2,
+      reviews: 156,
+      basePrice: 15000,
+      distance: '3.1 km',
+      imageUrl: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800',
+      description: 'Pensão confortável para estadias curtas com privacidade.',
+      category: CategoryType.PENSAO,
+      isPensao: true,
+      pensaoDetails: {
+        roomTheme: 'Confortável',
+        availability: '24h',
+        pensaoAmenities: ['TV', 'Wi-Fi', 'Ar condicionado', 'Banheiro privado'],
+        hourlyPrices: [
+          { duration: 2, price: 15000 },
+          { duration: 4, price: 25000 },
+          { duration: 6, price: 35000 },
+          { duration: 8, price: 45000 },
+          { duration: 12, price: 60000 },
+        ],
+        privacyFeatures: ['discrete-entrance', 'auto-checkin'],
+      },
+      rooms: [
+        { type: 'Standard', price: 15000, capacity: 2 },
+        { type: 'Deluxe', price: 20000, capacity: 3 },
+      ],
+      amenityNames: ['wifi', 'ac', 'tv', 'safe'],
+    }),
+
+    createHotel({
+      name: 'Pousada do Mar',
+      location: 'Benguela, Angola',
+      rating: 4.6,
+      reviews: 234,
+      basePrice: 35000,
+      distance: '1.5 km',
+      imageUrl: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800',
+      description: 'Pousada à beira-mar com vista deslumbrante.',
+      category: CategoryType.INN,
+      rooms: [
+        { type: 'Standard', price: 35000, capacity: 2 },
+        { type: 'Mar Suite', price: 55000, capacity: 2 },
+      ],
+      amenityNames: ['wifi', 'parking', 'breakfast', 'restaurant', 'ac', 'tv'],
+    }),
+
+    createHotel({
+      name: 'Parque de Fátima Resort',
+      location: 'Luanda, Angola',
+      rating: 4.7,
+      reviews: 412,
+      basePrice: 120000,
+      distance: '8.2 km',
+      imageUrl: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800',
+      description: 'Resort completo com múltiplas piscinas e área verde.',
+      category: CategoryType.RESORT,
+      rooms: [
+        { type: 'Garden View', price: 120000, capacity: 2 },
+        { type: 'Pool Villa', price: 200000, capacity: 4 },
+        { type: 'Royal Villa', price: 450000, capacity: 6 },
+      ],
+      amenityNames: ['wifi', 'pool', 'parking', 'breakfast', 'gym', 'spa', 'restaurant', 'bar', 'ac', 'tv', 'safe', 'laundry'],
+    }),
+
+    createHotel({
+      name: 'Hotel Econômico Centro',
+      location: 'Luanda, Angola',
+      rating: 3.8,
+      reviews: 189,
+      basePrice: 25000,
+      distance: '0.8 km',
+      imageUrl: 'https://images.unsplash.com/photo-1590490360182-f33fb0d36556?w=800',
+      description: 'Opção econômica no centro com excelente custo-benefício.',
+      category: CategoryType.BUDGET,
+      rooms: [
+        { type: 'Standard', price: 25000, capacity: 2 },
+        { type: 'Twin', price: 30000, capacity: 3 },
+      ],
+      amenityNames: ['wifi', 'parking', 'ac', 'tv'],
+    }),
+
+    createHotel({
+      name: 'Pensão Discreta',
+      location: 'Luanda, Angola',
+      rating: 4.4,
+      reviews: 98,
+      basePrice: 18000,
+      distance: '4.5 km',
+      imageUrl: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800',
+      description: 'Pensão com total privacidade e estacionamento privado.',
+      category: CategoryType.PENSAO,
+      isPensao: true,
+      pensaoDetails: {
+        roomTheme: 'Moderno',
+        availability: '24h',
+        pensaoAmenities: ['TV', 'Wi-Fi', 'Ar condicionado', 'Mini-cozinha'],
+        hourlyPrices: [
+          { duration: 2, price: 18000 },
+          { duration: 4, price: 30000 },
+          { duration: 6, price: 42000 },
+          { duration: 8, price: 54000 },
+          { duration: 12, price: 72000 },
+        ],
+        privacyFeatures: ['discrete-entrance', 'auto-checkin', 'private-garage'],
+      },
+      rooms: [
+        { type: 'Standard', price: 18000, capacity: 2 },
+        { type: 'Suite', price: 28000, capacity: 3 },
+      ],
+      amenityNames: ['wifi', 'ac', 'tv', 'parking'],
+    }),
+
+    createHotel({
+      name: 'Hotel Boutique do Miradouro',
+      location: 'Huambo, Angola',
+      rating: 4.9,
+      reviews: 87,
+      basePrice: 75000,
+      distance: '2.0 km',
+      imageUrl: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800',
+      description: 'Hotel boutique com design exclusivo e vista panorâmica.',
+      category: CategoryType.BOUTIQUE,
+      rooms: [
+        { type: 'Designer Room', price: 75000, capacity: 2 },
+        { type: 'Penthouse', price: 180000, capacity: 4 },
+      ],
+      amenityNames: ['wifi', 'breakfast', 'gym', 'spa', 'restaurant', 'bar', 'ac', 'tv', 'safe'],
+    }),
+
+    createHotel({
+      name: 'Hotel Empresarial Executive',
+      location: 'Luanda, Angola',
+      rating: 4.3,
+      reviews: 267,
+      basePrice: 65000,
+      distance: '5.5 km',
+      imageUrl: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800',
+      description: 'Hotel focado em negócios com sala de reuniões.',
+      category: CategoryType.BUSINESS,
+      rooms: [
+        { type: 'Business', price: 65000, capacity: 2 },
+        { type: 'Executive', price: 95000, capacity: 2 },
+      ],
+      amenityNames: ['wifi', 'parking', 'breakfast', 'gym', 'restaurant', 'bar', 'ac', 'tv', 'safe', 'laundry'],
+    }),
+
+    createHotel({
+      name: 'Pensão Tropical',
+      location: 'Benguela, Angola',
+      rating: 4.1,
+      reviews: 134,
+      basePrice: 12000,
+      distance: '1.2 km',
+      imageUrl: 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800',
+      description: 'Pensão agradável perto da praia.',
+      category: CategoryType.PENSAO,
+      isPensao: true,
+      pensaoDetails: {
+        roomTheme: 'Tropical',
+        availability: '24h',
+        pensaoAmenities: ['TV', 'Wi-Fi', 'Ventilador'],
+        hourlyPrices: [
+          { duration: 2, price: 12000 },
+          { duration: 4, price: 20000 },
+          { duration: 6, price: 28000 },
+          { duration: 8, price: 36000 },
+          { duration: 12, price: 48000 },
+        ],
+        privacyFeatures: ['discrete-entrance'],
+      },
+      rooms: [
+        { type: 'Standard', price: 12000, capacity: 2 },
+      ],
+      amenityNames: ['wifi', 'tv'],
+    }),
+
+    createHotel({
+      name: 'Hotel da Baixa',
+      location: 'Luanda, Angola',
+      rating: 4.0,
+      reviews: 321,
+      basePrice: 32000,
+      distance: '0.5 km',
+      imageUrl: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800',
+      description: 'Hotel tradicional no coração da baixa.',
+      category: CategoryType.HOTEL,
+      rooms: [
+        { type: 'Standard', price: 32000, capacity: 2 },
+        { type: 'Superior', price: 45000, capacity: 2 },
+      ],
+      amenityNames: ['wifi', 'breakfast', 'restaurant', 'ac', 'tv'],
+    }),
+
+    createHotel({
+      name: 'Resort Costa Verde',
+      location: 'Namibe, Angola',
+      rating: 4.8,
+      reviews: 156,
+      basePrice: 150000,
+      distance: '0.2 km',
+      imageUrl: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800',
+      description: 'Resort de praia com infraestrutura completa.',
+      category: CategoryType.RESORT,
+      rooms: [
+        { type: 'Beach Bungalow', price: 150000, capacity: 2 },
+        { type: 'Ocean Villa', price: 300000, capacity: 4 },
+      ],
+      amenityNames: ['wifi', 'pool', 'parking', 'breakfast', 'gym', 'spa', 'restaurant', 'bar', 'ac', 'tv', 'safe', 'laundry'],
+    }),
+
+    createHotel({
+      name: 'Pensão Central',
+      location: 'Huambo, Angola',
+      rating: 3.9,
+      reviews: 89,
+      basePrice: 14000,
+      distance: '0.3 km',
+      imageUrl: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800',
+      description: 'Pensão simples e funcional no centro.',
+      category: CategoryType.PENSAO,
+      isPensao: true,
+      pensaoDetails: {
+        roomTheme: 'Simples',
+        availability: '24h',
+        pensaoAmenities: ['TV', 'Wi-Fi'],
+        hourlyPrices: [
+          { duration: 2, price: 14000 },
+          { duration: 4, price: 23000 },
+          { duration: 6, price: 32000 },
+          { duration: 8, price: 41000 },
+          { duration: 12, price: 55000 },
+        ],
+        privacyFeatures: ['discrete-entrance'],
+      },
+      rooms: [
+        { type: 'Standard', price: 14000, capacity: 2 },
+      ],
+      amenityNames: ['wifi', 'tv'],
+    }),
+
+    createHotel({
+      name: 'Hotel Internacional',
+      location: 'Luanda, Angola',
+      rating: 4.4,
+      reviews: 289,
+      basePrice: 55000,
+      distance: '3.8 km',
+      imageUrl: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800',
+      description: 'Hotel internacional com padrão de qualidade.',
+      category: CategoryType.HOTEL,
+      rooms: [
+        { type: 'Standard', price: 55000, capacity: 2 },
+        { type: 'Deluxe', price: 80000, capacity: 2 },
+        { type: 'Suite', price: 140000, capacity: 3 },
+      ],
+      amenityNames: ['wifi', 'pool', 'parking', 'breakfast', 'gym', 'restaurant', 'bar', 'ac', 'tv', 'safe', 'laundry'],
+    }),
+
+    createHotel({
+      name: 'Pensão Privada',
+      location: 'Luanda, Angola',
+      rating: 4.6,
+      reviews: 112,
+      basePrice: 20000,
+      distance: '6.2 km',
+      imageUrl: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800',
+      description: 'Pensão com máxima privacidade para casais.',
+      category: CategoryType.PENSAO,
+      isPensao: true,
+      pensaoDetails: {
+        roomTheme: 'Romântico',
+        availability: '24h',
+        pensaoAmenities: ['TV', 'Wi-Fi', 'Ar condicionado', 'Jacuzzi'],
+        hourlyPrices: [
+          { duration: 2, price: 20000 },
+          { duration: 4, price: 35000 },
+          { duration: 6, price: 50000 },
+          { duration: 8, price: 65000 },
+          { duration: 12, price: 90000 },
+        ],
+        privacyFeatures: ['discrete-entrance', 'auto-checkin', 'private-garage'],
+      },
+      rooms: [
+        { type: 'Romantic Suite', price: 20000, capacity: 2 },
+      ],
+      amenityNames: ['wifi', 'ac', 'tv', 'parking'],
+    }),
+  ]);
+
+  console.log(`Created ${hotels.length} hotels`);
+
+  console.log('Database seed completed successfully!');
+}
+
+main()
+  .catch((e) => {
+    console.error(e);
+    process.exit(1);
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
+  });

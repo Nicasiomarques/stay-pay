@@ -1,0 +1,128 @@
+// This is your Prisma schema file
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CategoryType {
+  HOTEL
+  PENSAO
+  LUXURY
+  RESORT
+  INN
+  BUDGET
+  BOUTIQUE
+  BUSINESS
+}
+
+model Category {
+  id        Int          @id @default(autoincrement())
+  name      CategoryType
+  createdAt DateTime     @default(now()) @map("created_at")
+  updatedAt DateTime     @updatedAt @map("updated_at")
+  hotels    Hotel[]
+
+  @@unique([name])
+  @@map("categories")
+}
+
+model Hotel {
+  id          Int                @id @default(autoincrement())
+  name        String
+  location    String
+  rating      Decimal            @db.Decimal(2, 1)
+  reviews     Int                @default(0)
+  basePrice   Decimal            @map("base_price") @db.Decimal(10, 2)
+  distance    String?
+  imageUrl    String             @map("image_url")
+  description String?            @db.Text
+  categoryId  Int                @map("category_id")
+  category    Category           @relation(fields: [categoryId], references: [id])
+
+  // Pensão-specific fields (nullable)
+  roomTheme      String?        @map("room_theme")
+  availability   String?        @map("availability")
+  pensaoAmenities Json?         @map("pensao_amenities") // Array<string>
+
+  createdAt DateTime             @default(now()) @map("created_at")
+  updatedAt DateTime             @updatedAt @map("updated_at")
+
+  rooms                  Room[]
+  amenities              HotelAmenity[]
+  pensaoHourlyPrices     PensaoHourlyPrice[]
+  pensaoPrivacyFeatures   PensaoPrivacyFeature[]
+
+  @@index([location])
+  @@index([basePrice])
+  @@index([rating])
+  @@index([categoryId])
+  @@map("hotels")
+}
+
+model Room {
+  id        Int     @id @default(autoincrement())
+  hotelId   Int     @map("hotel_id")
+  type      String
+  price     Decimal @db.Decimal(10, 2)
+  capacity  Int
+
+  hotel Hotel @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  @@index([hotelId])
+  @@map("rooms")
+}
+
+model Amenity {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  icon        String
+  description String?
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  hotels HotelAmenity[]
+
+  @@map("amenities")
+}
+
+model HotelAmenity {
+  hotelId   Int @map("hotel_id")
+  amenityId Int @map("amenity_id")
+
+  hotel   Hotel   @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  amenity Amenity @relation(fields: [amenityId], references: [id], onDelete: Cascade)
+
+  @@id([hotelId, amenityId])
+  @@map("hotel_amenities")
+}
+
+model PensaoHourlyPrice {
+  id       Int     @id @default(autoincrement())
+  hotelId  Int     @map("hotel_id")
+  duration Int     // Hours: 2, 4, 6, 8, 12
+  price    Decimal @db.Decimal(10, 2)
+
+  hotel Hotel @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  @@unique([hotelId, duration])
+  @@index([hotelId])
+  @@map("pensao_hourly_prices")
+}
+
+model PensaoPrivacyFeature {
+  id      Int    @id @default(autoincrement())
+  hotelId Int    @map("hotel_id")
+  feature String // discrete-entrance, auto-checkin, private-garage
+
+  hotel Hotel @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  @@unique([hotelId, feature])
+  @@index([hotelId])
+  @@map("pensao_privacy_features")
+}
