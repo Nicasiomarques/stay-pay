@@ -4,6 +4,7 @@
  */
 
 import { createHttpClient, IHttpClient } from '@/lib/httpClient';
+import { apiConfig } from './api';
 import {
   createHotelGateway,
   createBookingGateway,
@@ -59,11 +60,11 @@ class DependencyContainer {
    */
   get httpClient(): IHttpClient {
     if (!this._httpClient) {
-      // Base URL is /api to work with MirageJS namespace
-      // In React Native, MirageJS runs on the same domain
-      this._httpClient = createHttpClient('/api');
+      // Base URL is configured via apiConfig (from environment or default)
+      // Uses the NestJS backend API at localhost:3000/api/v1 for local development
+      this._httpClient = createHttpClient(apiConfig.baseUrl);
 
-      // Set demo token for development (MirageJS)
+      // Set demo token for development
       // In production, this would be handled by the auth flow
       if (__DEV__) {
         this._httpClient.setAuthToken('demo_token_123');
