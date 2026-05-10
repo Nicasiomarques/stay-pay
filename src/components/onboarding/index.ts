@@ -2,6 +2,7 @@ export * from './WelcomeHeader';
 export * from './OnboardingForm';
 export * from './PreferenceCard';
 export * from './StepIndicator';
+export * from './StepRegister';
 export * from './StepWelcome';
 export * from './StepTravelStyle';
 export * from './StepBudget';

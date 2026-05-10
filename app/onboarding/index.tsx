@@ -3,7 +3,7 @@
  * Orquestrador do fluxo de onboarding multi-step
  */
 
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -11,6 +11,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
+  ActivityIndicator,
 } from 'react-native';
 import * as Animatable from 'react-native-animatable';
 import { useRouter } from 'expo-router';
@@ -18,17 +19,22 @@ import { ArrowRight, ArrowLeft } from 'lucide-react-native';
 import { useOnboarding } from '@/contexts';
 import {
   StepIndicator,
+  StepRegister,
   StepWelcome,
   StepTravelStyle,
   StepBudget,
   StepAmenities,
 } from '@/components/onboarding';
+import { useRegister } from '@/hooks/queries';
 import { haptics } from '@/utils/haptics';
 
 export default function OnboardingScreen() {
   const router = useRouter();
+  const [isLoading, setIsLoading] = useState(false);
+  
   const {
     state,
+    registrationData,
     nextStep,
     previousStep,
     canGoBack,
@@ -38,11 +44,28 @@ export default function OnboardingScreen() {
     skipOnboarding,
   } = useOnboarding();
 
+  const registerMutation = useRegister({
+    onSuccess: async () => {
+      // Após registro, completar o onboarding com as preferências
+      await completeOnboarding();
+      router.replace('/(tabs)');
+    },
+    onError: () => {
+      setIsLoading(false);
+    },
+  });
+
   const buttonRef = useRef<Animatable.View & View>(null);
 
   // Verifica se pode avançar com base no step atual
   const canContinue = () => {
     switch (state.currentStep) {
+      case 'register':
+        return (
+          registrationData.name.trim().length >= 2 &&
+          /\S+@\S+\.\S+/.test(registrationData.email) &&
+          registrationData.password.length >= 6
+        );
       case 'welcome':
         return state.preferences.phoneNumber.length > 0;
       case 'travelStyle':
@@ -61,10 +84,24 @@ export default function OnboardingScreen() {
 
     haptics.medium();
 
-    // Se é o último step, completa o onboarding
+    // Se é o último step (amenities), enviar dados de registro + preferências
     if (currentStepIndex === totalSteps - 1) {
-      await completeOnboarding();
-      router.replace('/(tabs)');
+      setIsLoading(true);
+      try {
+        // Chamar o registro com os dados do usuário (incluindo telefone das preferências)
+        await registerMutation.mutateAsync({
+          name: registrationData.name,
+          email: registrationData.email,
+          password: registrationData.password,
+          phone: state.preferences.phoneNumber,
+        });
+      } catch (error) {
+        // Se falhar, ainda assim completar o onboarding (mock mode)
+        if (__DEV__) {
+          await completeOnboarding();
+          router.replace('/(tabs)');
+        }
+      }
     } else {
       nextStep();
     }
@@ -86,6 +123,8 @@ export default function OnboardingScreen() {
   // Renderiza o step atual
   const renderCurrentStep = () => {
     switch (state.currentStep) {
+      case 'register':
+        return <StepRegister />;
       case 'welcome':
         return <StepWelcome />;
       case 'travelStyle':
@@ -95,20 +134,20 @@ export default function OnboardingScreen() {
       case 'amenities':
         return <StepAmenities />;
       default:
-        return <StepWelcome />;
+        return <StepRegister />;
     }
   };
 
   // Texto do botão baseado no step
   const getButtonText = () => {
     if (currentStepIndex === totalSteps - 1) {
-      return 'Começar';
+      return 'Finalizar';
     }
     return 'Continuar';
   };
 
   const isLastStep = currentStepIndex === totalSteps - 1;
-  const showContinueEnabled = canContinue();
+  const showContinueEnabled = canContinue() && !isLoading;
 
   return (
     <KeyboardAvoidingView
@@ -199,7 +238,11 @@ export default function OnboardingScreen() {
                       }
                 }
               >
-                <ArrowRight size={24} color="#FFFFFF" strokeWidth={2.5} />
+                {isLoading ? (
+                  <ActivityIndicator size="small" color="#FFFFFF" />
+                ) : (
+                  <ArrowRight size={24} color="#FFFFFF" strokeWidth={2.5} />
+                )}
               </TouchableOpacity>
             </Animatable.View>
           </Animatable.View>
