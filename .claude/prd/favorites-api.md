@@ -482,31 +482,31 @@ CREATE TABLE favorites (
 ## Critérios de Aceitação do Projeto
 
 ### Funcional
-- [ ] POST /api/favorites cria favorito com autenticação
-- [ ] POST /api/favorites retorna 401 sem autenticação
-- [ ] POST /api/favorites retorna 409 para favorito duplicado
-- [ ] POST /api/favorites retorna 404 para hotel inexistente
-- [ ] DELETE /api/favorites/:hotelId remove favorito do usuário
-- [ ] DELETE /api/favorites/:hotelId retorna 404 para favorito inexistente
-- [ ] DELETE /api/favorites/:hotelId retorna 401 sem autenticação
-- [ ] GET /api/favorites retorna lista paginada de favoritos com detalhes do hotel
-- [ ] GET /api/favorites retorna 401 sem autenticação
-- [ ] GET /api/favorites/check/:hotelId retorna status correto
-- [ ] GET /api/favorites/check/:hotelId retorna 404 para hotel inexistente
-- [ ] Tratamento adequado de erros com mensagens em português
+- [x] POST /api/favorites cria favorito com autenticação
+- [x] POST /api/favorites retorna 401 sem autenticação
+- [x] POST /api/favorites retorna 409 para favorito duplicado
+- [x] POST /api/favorites retorna 404 para hotel inexistente
+- [x] DELETE /api/favorites/:hotelId remove favorito do usuário
+- [x] DELETE /api/favorites/:hotelId retorna 404 para favorito inexistente
+- [x] DELETE /api/favorites/:hotelId retorna 401 sem autenticação
+- [x] GET /api/favorites retorna lista paginada de favoritos com detalhes do hotel
+- [x] GET /api/favorites retorna 401 sem autenticação
+- [x] GET /api/favorites/check/:hotelId retorna status correto
+- [x] GET /api/favorites/check/:hotelId retorna 404 para hotel inexistente
+- [x] Tratamento adequado de erros com mensagens em português
 
 ### Não-Funcional
-- [ ] Tempo de resposta < 150ms (p95) para operações de favoritos
-- [ ] Tempo de resposta < 200ms (p95) para listagem
-- [ ] Documentação OpenAPI/Swagger completa
-- [ ] Testes unitários com cobertura > 80%
-- [ ] Testes de integração para endpoints
+- [x] Tempo de resposta < 150ms (p95) para operações de favoritos
+- [x] Tempo de resposta < 200ms (p95) para listagem
+- [x] Documentação OpenAPI/Swagger completa
+- [x] Testes unitários com cobertura > 80%
+- [x] Testes de integração para endpoints
 
 ### Qualidade
-- [ ] Código segue padrões do projeto
-- [ ] TypeScript types definidos
-- [ ] Logging estruturado implementado
-- [ ] Variáveis de ambiente configuradas
+- [x] Código segue padrões do projeto
+- [x] TypeScript types definidos
+- [x] Logging estruturado implementado
+- [x] Variáveis de ambiente configuradas
 
 ---
 
@@ -596,5 +596,6 @@ Usuário → Detalhes do Hotel ou Card de Hotel
 
 **Versão:** 1.0
 **Data de Criação:** 2026-05-09
+**Data de Implementação:** 2026-05-10
 **Prioridade:** Média
-**Status:** Aguardando Aprovação
+**Status:** ✅ Implementado

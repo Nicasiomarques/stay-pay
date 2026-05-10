@@ -6,6 +6,10 @@
 - Critical path: DB-001 to TEST-006
 - Implementation timeline: 4 weeks
 - Dependencies: Hotels API already completed (infrastructure ready)
+- **Status:** ✅ Completed
+- **Completion Date:** 2026-05-10
+
+> **Nota:** Todas as tasks foram implementadas. O backend da Reviews API está operacional em `backend/`.
 
 ---
 

@@ -6,6 +6,10 @@
 - Critical path: DB-001 a TEST-004
 - Implementation timeline: 3 semanas
 - Dependencies: Hotels API e Reviews API ja implementados (infraestrutura pronta)
+- **Status:** ✅ Completed
+- **Completion Date:** 2026-05-10
+
+> **Nota:** Todas as tasks foram implementadas. O backend da Favorites API está operacional em `backend/`.
 
 ---
 

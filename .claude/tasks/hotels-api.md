@@ -5,6 +5,10 @@
 - Estimated effort: ~80 hours
 - Critical path: SETUP-001 to DEPLOY-001
 - Implementation timeline: 5 weeks
+- **Status:** ✅ Completed
+- **Completion Date:** 2026-05-10
+
+> **Nota:** Todas as tasks foram implementadas. O backend da Hotels API está operacional em `backend/`.
 
 ---
 

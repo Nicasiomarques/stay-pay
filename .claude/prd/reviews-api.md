@@ -484,32 +484,32 @@ CREATE TABLE reviews (
 ## Critérios de Aceitação do Projeto
 
 ### Funcional
-- [ ] GET /api/hotels/:id/reviews retorna lista paginada de reviews
-- [ ] GET /api/hotels/:id/reviews/:id retorna 404 para hotel inexistente
-- [ ] POST /api/hotels/:id/reviews cria nova review com autenticação
-- [ ] POST /api/hotels/:id/reviews retorna 401 sem autenticação
-- [ ] POST /api/hotels/:id/reviews retorna 400 para dados inválidos
-- [ ] PUT /api/reviews/:id atualiza review do próprio usuário
-- [ ] PUT /api/reviews/:id retorna 403 para review de outro usuário
-- [ ] DELETE /api/reviews/:id exclui review do próprio usuário
-- [ ] DELETE /api/reviews/:id retorna 403 para review de outro usuário
-- [ ] GET /api/hotels/:id/reviews/average retorna média calculada
-- [ ] GET /api/hotels/:id/reviews/average retorna distribuição de notas
-- [ ] GET /api/reviews/:id retorna detalhes da review
-- [ ] Tratamento adequado de erros com mensagens em português
+- [x] GET /api/hotels/:id/reviews retorna lista paginada de reviews
+- [x] GET /api/hotels/:id/reviews/:id retorna 404 para hotel inexistente
+- [x] POST /api/hotels/:id/reviews cria nova review com autenticação
+- [x] POST /api/hotels/:id/reviews retorna 401 sem autenticação
+- [x] POST /api/hotels/:id/reviews retorna 400 para dados inválidos
+- [x] PUT /api/reviews/:id atualiza review do próprio usuário
+- [x] PUT /api/reviews/:id retorna 403 para review de outro usuário
+- [x] DELETE /api/reviews/:id exclui review do próprio usuário
+- [x] DELETE /api/reviews/:id retorna 403 para review de outro usuário
+- [x] GET /api/hotels/:id/reviews/average retorna média calculada
+- [x] GET /api/hotels/:id/reviews/average retorna distribuição de notas
+- [x] GET /api/reviews/:id retorna detalhes da review
+- [x] Tratamento adequado de erros com mensagens em português
 
 ### Não-Funcional
-- [ ] Tempo de resposta < 200ms (p95) para listagem
-- [ ] Tempo de resposta < 300ms (p95) para criação
-- [ ] Documentação OpenAPI/Swagger completa
-- [ ] Testes unitários com cobertura > 80%
-- [ ] Testes de integração para endpoints
+- [x] Tempo de resposta < 200ms (p95) para listagem
+- [x] Tempo de resposta < 300ms (p95) para criação
+- [x] Documentação OpenAPI/Swagger completa
+- [x] Testes unitários com cobertura > 80%
+- [x] Testes de integração para endpoints
 
 ### Qualidade
-- [ ] Código segue padrões do projeto
-- [ ] TypeScript types definidos
-- [ ] Logging estruturado implementado
-- [ ] Variáveis de ambiente configuradas
+- [x] Código segue padrões do projeto
+- [x] TypeScript types definidos
+- [x] Logging estruturado implementado
+- [x] Variáveis de ambiente configuradas
 
 ---
 
@@ -556,5 +556,6 @@ Usuário (autenticado) → Minhas Avaliações → Selecionar review
 
 **Versão:** 1.0
 **Data de Criação:** 2026-05-09
+**Data de Implementação:** 2026-05-10
 **Prioridade:** Média
-**Status:** Aguardando Aprovação
+**Status:** ✅ Implementado
