@@ -1,0 +1,1 @@
+{"nodes": [{"id": "types_offer_offer", "label": "Offer Interface", "file_type": "code", "source_file": "src/types/offer.ts"}], "edges": [{"source": "types_offer_offer", "relation": "semantically_similar_to", "confidence": "INFERRED", "confidence_score": 0.85, "source_file": "src/types/offer.ts", "target": "types_promotions_deal"}], "hyperedges": []}

@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StayGo Knowledge Graph</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            overflow: hidden;
+        }
+        #header {
+            background: #1e293b;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: #3b82f6;
+        }
+        #header .stats {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.875rem;
+            color: #94a3b8;
+        }
+        #header .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        #header .stat-value {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        #container {
+            display: flex;
+            height: calc(100vh - 80px);
+        }
+        #sidebar {
+            width: 320px;
+            background: #1e293b;
+            border-right: 1px solid #334155;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        #sidebar-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+        #sidebar-content h3 {
+            margin: 0 0 1rem 0;
+            color: #3b82f6;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .filter-section {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #334155;
+        }
+        .filter-section:last-child {
+            border-bottom: none;
+        }
+        .filter-section h4 {
+            margin: 0 0 0.75rem 0;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748b;
+        }
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .filter-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+        .filter-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #3b82f6;
+        }
+        .color-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+        .count {
+            margin-left: auto;
+            color: #64748b;
+            font-size: 0.75rem;
+        }
+        #search-container {
+            padding: 1rem;
+            border-bottom: 1px solid #334155;
+        }
+        #search {
+            width: 100%;
+            padding: 0.625rem 0.75rem;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            color: #e2e8f0;
+            font-size: 0.875rem;
+        }
+        #search:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+        #controls {
+            padding: 0.75rem 1rem;
+            border-top: 1px solid #334155;
+            display: flex;
+            gap: 0.5rem;
+        }
+        .btn {
+            flex: 1;
+            padding: 0.625rem;
+            background: #334155;
+            border: none;
+            border-radius: 6px;
+            color: #e2e8f0;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn:hover {
+            background: #475569;
+        }
+        .btn-primary {
+            background: #3b82f6;
+        }
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+        #graph-container {
+            flex: 1;
+            position: relative;
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+        }
+        #graph {
+            width: 100%;
+            height: 100%;
+        }
+        .node {
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .node:hover {
+            stroke: #3b82f6;
+            stroke-width: 3px;
+        }
+        .node.highlighted {
+            stroke: #fbbf24;
+            stroke-width: 3px;
+        }
+        .node.dimmed {
+            opacity: 0.2;
+        }
+        .link {
+            stroke-opacity: 0.4;
+            transition: opacity 0.2s;
+        }
+        .link.dimmed {
+            opacity: 0.1;
+        }
+        #tooltip {
+            position: absolute;
+            background: rgba(15, 23, 42, 0.98);
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 1rem;
+            pointer-events: none;
+            display: none;
+            max-width: 320px;
+            z-index: 1000;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        #tooltip h4 {
+            margin: 0 0 0.5rem 0;
+            color: #3b82f6;
+            font-size: 0.875rem;
+        }
+        #tooltip .label {
+            color: #94a3b8;
+            font-size: 0.75rem;
+            margin-bottom: 0.25rem;
+        }
+        #tooltip .file {
+            color: #64748b;
+            font-size: 0.75rem;
+            word-break: break-all;
+        }
+        #tooltip .connections {
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid #334155;
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+        #loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+        #loading .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #334155;
+            border-top-color: #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        #node-details {
+            padding: 1rem;
+            background: #0f172a;
+            border-top: 1px solid #334155;
+            font-size: 0.875rem;
+        }
+        #node-details .title {
+            color: #3b82f6;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        #node-details .info {
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div id="header">
+        <h1>StayGo Knowledge Graph</h1>
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-value" id="node-count">0</span>
+                <span>nodes</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="edge-count">0</span>
+                <span>edges</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="visible-count">0</span>
+                <span>visible</span>
+            </div>
+        </div>
+    </div>
+    <div id="container">
+        <div id="sidebar">
+            <div id="search-container">
+                <input type="text" id="search" placeholder="Search nodes...">
+            </div>
+            <div id="sidebar-content">
+                <div class="filter-section">
+                    <h3>Filter by Type</h3>
+                    <div id="type-filters" class="filter-group"></div>
+                </div>
+                <div class="filter-section">
+                    <h3>Filter by Module</h3>
+                    <div id="module-filters" class="filter-group"></div>
+                </div>
+            </div>
+            <div id="node-details" style="display:none;">
+                <div class="title" id="detail-title"></div>
+                <div class="info" id="detail-info"></div>
+            </div>
+            <div id="controls">
+                <button class="btn" id="reset-zoom">Reset View</button>
+                <button class="btn btn-primary" id="show-all">Show All</button>
+            </div>
+        </div>
+        <div id="graph-container">
+            <svg id="graph"></svg>
+            <div id="tooltip"></div>
+            <div id="loading">
+                <div class="spinner"></div>
+                <div>Loading graph...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let graphData = { nodes: [], edges: [] };
+        let simulation, svg, g, link, node;
+        let width, height;
+        let zoom;
+        let currentFilter = { types: new Set(), modules: new Set() };
+        let highlightedNode = null;
+
+        // Color scales
+        const typeColors = {
+            'code': '#3b82f6',
+            'concept': '#a855f7',
+            'docs': '#22c55e',
+            'config': '#f59e0b',
+            'other': '#64748b'
+        };
+
+        const moduleColors = {
+            'components': '#3b82f6',
+            'hooks': '#22c55e',
+            'repositories': '#f59e0b',
+            'contexts': '#ef4444',
+            'screens': '#a855f7',
+            'utils': '#06b6d4',
+            'types': '#ec4899',
+            'other': '#64748b'
+        };
+
+        async function loadGraph() {
+            try {
+                const response = await fetch('graph.json');
+                graphData = await response.json();
+
+                document.getElementById('node-count').textContent = graphData.metadata.total_nodes.toLocaleString();
+                document.getElementById('edge-count').textContent = graphData.metadata.total_edges.toLocaleString();
+
+                // Build filter options
+                buildFilters();
+
+                // Initialize graph
+                initializeGraph();
+
+                document.getElementById('loading').style.display = 'none';
+            } catch (error) {
+                document.getElementById('loading').innerHTML = `
+                    <div style="color: #ef4444;">Error loading graph</div>
+                    <div style="font-size: 0.75rem; color: #94a3b8;">${error.message}</div>
+                `;
+            }
+        }
+
+        function getModule(node) {
+            const file = node.file || '';
+            if (file.includes('components')) return 'components';
+            if (file.includes('hooks')) return 'hooks';
+            if (file.includes('repositories')) return 'repositories';
+            if (file.includes('contexts')) return 'contexts';
+            if (file.includes('app/')) return 'screens';
+            if (file.includes('utils')) return 'utils';
+            if (file.includes('types')) return 'types';
+            return 'other';
+        }
+
+        function buildFilters() {
+            // Count nodes by type
+            const typeCounts = {};
+            const moduleCounts = {};
+
+            graphData.nodes.forEach(n => {
+                const type = n.type || 'other';
+                typeCounts[type] = (typeCounts[type] || 0) + 1;
+
+                const module = getModule(n);
+                moduleCounts[module] = (moduleCounts[module] || 0) + 1;
+            });
+
+            // Build type filters
+            const typeContainer = document.getElementById('type-filters');
+            Object.entries(typeCounts)
+                .sort((a, b) => b[1] - a[1])
+                .forEach(([type, count]) => {
+                    const item = document.createElement('label');
+                    item.className = 'filter-item';
+                    item.innerHTML = `
+                        <input type="checkbox" checked data-type="${type}">
+                        <div class="color-dot" style="background: ${typeColors[type] || '#64748b'}"></div>
+                        <span>${type}</span>
+                        <span class="count">${count}</span>
+                    `;
+                    typeContainer.appendChild(item);
+
+                    currentFilter.types.add(type);
+                });
+
+            // Build module filters
+            const moduleContainer = document.getElementById('module-filters');
+            Object.entries(moduleCounts)
+                .sort((a, b) => b[1] - a[1])
+                .forEach(([module, count]) => {
+                    const item = document.createElement('label');
+                    item.className = 'filter-item';
+                    item.innerHTML = `
+                        <input type="checkbox" checked data-module="${module}">
+                        <div class="color-dot" style="background: ${moduleColors[module] || '#64748b'}"></div>
+                        <span>${module}</span>
+                        <span class="count">${count}</span>
+                    `;
+                    moduleContainer.appendChild(item);
+
+                    currentFilter.modules.add(module);
+                });
+
+            // Add event listeners
+            document.querySelectorAll('#type-filters input').forEach(input => {
+                input.addEventListener('change', (e) => {
+                    if (e.target.checked) {
+                        currentFilter.types.add(e.target.dataset.type);
+                    } else {
+                        currentFilter.types.delete(e.target.dataset.type);
+                    }
+                    applyFilter();
+                });
+            });
+
+            document.querySelectorAll('#module-filters input').forEach(input => {
+                input.addEventListener('change', (e) => {
+                    if (e.target.checked) {
+                        currentFilter.modules.add(e.target.dataset.module);
+                    } else {
+                        currentFilter.modules.delete(e.target.dataset.module);
+                    }
+                    applyFilter();
+                });
+            });
+        }
+
+        function applyFilter() {
+            const visibleNodes = new Set();
+            const visibleEdges = [];
+
+            graphData.nodes.forEach(n => {
+                const type = n.type || 'other';
+                const module = getModule(n);
+                if (currentFilter.types.has(type) && currentFilter.modules.has(module)) {
+                    visibleNodes.add(n.id);
+                }
+            });
+
+            graphData.edges.forEach(e => {
+                if (visibleNodes.has(e.source) && visibleNodes.has(e.target)) {
+                    visibleEdges.push(e);
+                }
+            });
+
+            // Update visibility
+            node.attr('class', 'node')
+                .attr('opacity', d => visibleNodes.has(d.id) ? 1 : 0.05);
+
+            link.attr('opacity', d => {
+                return visibleNodes.some(e => e.source === d.source.id && e.target === d.target.id) ? 1 : 0.05;
+            });
+
+            document.getElementById('visible-count').textContent = visibleNodes.size.toLocaleString();
+        }
+
+        function initializeGraph() {
+            const container = document.getElementById('graph-container');
+            width = container.clientWidth;
+            height = container.clientHeight;
+
+            svg = d3.select('#graph')
+                .attr('width', width)
+                .attr('height', height);
+
+            g = svg.append('g');
+
+            zoom = d3.zoom()
+                .scaleExtent([0.1, 4])
+                .on('zoom', (event) => g.attr('transform', event.transform));
+
+            svg.call(zoom);
+
+            // Create node lookup
+            const nodeById = new Map(graphData.nodes.map(n => [n.id, n]));
+
+            // Create links with node objects
+            const links = graphData.edges
+                .map(e => ({
+                    ...e,
+                    source: nodeById.get(e.source),
+                    target: nodeById.get(e.target)
+                }))
+                .filter(e => e.source && e.target);
+
+            // Create links
+            link = g.append('g')
+                .selectAll('line')
+                .data(links)
+                .join('line')
+                .attr('class', 'link')
+                .attr('stroke', '#334155')
+                .attr('stroke-width', 1);
+
+            // Create nodes
+            node = g.append('g')
+                .selectAll('circle')
+                .data(graphData.nodes)
+                .join('circle')
+                .attr('class', 'node')
+                .attr('id', d => `node-${d.id}`)
+                .attr('r', 6)
+                .attr('fill', d => typeColors[d.type] || '#64748b')
+                .attr('opacity', 0.8);
+
+            // Add drag behavior
+            node.call(d3.drag()
+                .on('start', dragstarted)
+                .on('drag', dragged)
+                .on('end', dragended));
+
+            // Add tooltip and highlight
+            node.on('mouseover', (event, d) => {
+                showTooltip(event, d);
+                highlightConnections(d);
+            })
+            .on('mouseout', () => {
+                hideTooltip();
+                unhighlight();
+            });
+
+            // Setup simulation
+            simulation = d3.forceSimulation(graphData.nodes)
+                .force('link', d3.forceLink(links)
+                    .id(d => d.id)
+                    .distance(d => {
+                        // Shorter distance for related nodes
+                        return d.label === 'part_of' ? 40 : 80;
+                    }))
+                .force('charge', d3.forceManyBody().strength(-200))
+                .force('center', d3.forceCenter(width / 2, height / 2))
+                .force('collision', d3.forceCollide().radius(12))
+                .force('x', d3.forceX(width / 2).strength(0.05))
+                .force('y', d3.forceY(height / 2).strength(0.05));
+
+            simulation.on('tick', () => {
+                link
+                    .attr('x1', d => d.source.x)
+                    .attr('y1', d => d.source.y)
+                    .attr('x2', d => d.target.x)
+                    .attr('y2', d => d.target.y);
+
+                node
+                    .attr('cx', d => d.x)
+                    .attr('cy', d => d.y);
+            });
+        }
+
+        function dragstarted(event, d) {
+            if (!event.active) simulation.alphaTarget(0.3).restart();
+            d.fx = d.x;
+            d.fy = d.y;
+        }
+
+        function dragged(event, d) {
+            d.fx = event.x;
+            d.fy = event.y;
+        }
+
+        function dragended(event, d) {
+            if (!event.active) simulation.alphaTarget(0);
+            d.fx = null;
+            d.fy = null;
+        }
+
+        function showTooltip(event, d) {
+            const tooltip = document.getElementById('tooltip');
+            tooltip.style.display = 'block';
+            tooltip.style.left = (event.pageX + 15) + 'px';
+            tooltip.style.top = (event.pageY + 15) + 'px';
+
+            // Count connections
+            const connections = graphData.edges.filter(e =>
+                e.source === d.id || e.target === d.id
+            ).length;
+
+            tooltip.innerHTML = `
+                <h4>${d.label}</h4>
+                <div class="label">${d.type}</div>
+                ${d.file ? `<div class="file">${d.file}</div>` : ''}
+                <div class="connections">${connections} connections</div>
+            `;
+
+            // Update details panel
+            const details = document.getElementById('node-details');
+            details.style.display = 'block';
+            document.getElementById('detail-title').textContent = d.label;
+            document.getElementById('detail-info').innerHTML = `
+                <strong>Type:</strong> ${d.type}<br>
+                ${d.file ? `<strong>File:</strong> ${d.file}<br>` : ''}
+                <strong>Connections:</strong> ${connections}
+            `;
+        }
+
+        function hideTooltip() {
+            document.getElementById('tooltip').style.display = 'none';
+            document.getElementById('node-details').style.display = 'none';
+        }
+
+        function highlightConnections(d) {
+            const connectedNodes = new Set([d.id]);
+            const connectedEdges = new Set();
+
+            graphData.edges.forEach(e => {
+                if (e.source === d.id) {
+                    connectedNodes.add(e.target);
+                    connectedEdges.add(`${e.source}-${e.target}`);
+                } else if (e.target === d.id) {
+                    connectedNodes.add(e.source);
+                    connectedEdges.add(`${e.source}-${e.target}`);
+                }
+            });
+
+            node.classed('dimmed', n => !connectedNodes.has(n.id))
+               .classed('highlighted', n => n.id === d.id);
+
+            link.classed('dimmed', l => {
+                const key = `${l.source.id}-${l.target.id}`;
+                return !connectedEdges.has(key);
+            });
+        }
+
+        function unhighlight() {
+            node.classed('dimmed', false).classed('highlighted', false);
+            link.classed('dimmed', false);
+        }
+
+        // Event listeners
+        document.getElementById('reset-zoom').addEventListener('click', () => {
+            svg.transition().duration(500).call(
+                zoom.transform,
+                d3.zoomIdentity
+            );
+        });
+
+        document.getElementById('show-all').addEventListener('click', () => {
+            // Check all filters
+            document.querySelectorAll('#type-filters input, #module-filters input').forEach(input => {
+                input.checked = true;
+            });
+
+            // Reset filter sets
+            currentFilter.types = new Set(graphData.nodes.map(n => n.type || 'other'));
+            currentFilter.modules = new Set(['components', 'hooks', 'repositories', 'contexts', 'screens', 'utils', 'types', 'other']);
+
+            applyFilter();
+        });
+
+        document.getElementById('search').addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+
+            if (query.length < 2) {
+                unhighlight();
+                return;
+            }
+
+            const matchingNodes = new Set();
+            graphData.nodes.forEach(n => {
+                if (n.label.toLowerCase().includes(query) ||
+                    (n.file && n.file.toLowerCase().includes(query))) {
+                    matchingNodes.add(n.id);
+                }
+            });
+
+            if (matchingNodes.size > 0) {
+                const firstMatch = Array.from(matchingNodes)[0];
+                const matchNode = graphData.nodes.find(n => n.id === firstMatch);
+                if (matchNode) {
+                    highlightConnections(matchNode);
+                }
+            }
+        });
+
+        // Load graph
+        loadGraph();
+
+        // Handle resize
+        window.addEventListener('resize', () => {
+            const container = document.getElementById('graph-container');
+            width = container.clientWidth;
+            height = container.clientHeight;
+            svg.attr('width', width).attr('height', height);
+            simulation.force('center', d3.forceCenter(width / 2, height / 2));
+            simulation.alpha(0.3).restart();
+        });
+    </script>
+</body>
+</html>

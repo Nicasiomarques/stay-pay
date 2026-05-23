@@ -1,0 +1,1 @@
+{"nodes": [{"id": "health_healthservice", "label": "HealthService", "file_type": "code", "source_file": "backend-stay-go/src/modules/health/health.service.ts", "source_location": "line 14", "rationale": "Service for health check endpoint monitoring database connectivity"}], "edges": [], "hyperedges": []}

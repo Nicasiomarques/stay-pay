@@ -1,0 +1,527 @@
+{
+  "nodes": [
+    {
+      "id": "prisma_seed_main",
+      "label": "main seed function",
+      "file_type": "code",
+      "source_file": "backend-stay-go/prisma/seed.ts",
+      "source_location": null
+    },
+    {
+      "id": "prisma_seed_createhotel",
+      "label": "createHotel helper function",
+      "file_type": "code",
+      "source_file": "backend-stay-go/prisma/seed.ts",
+      "source_location": null
+    },
+    {
+      "id": "prisma_migration_init",
+      "label": "Initial database schema migration",
+      "file_type": "code",
+      "source_file": "backend-stay-go/prisma/migrations/20260509163231_init/migration.sql",
+      "source_location": null
+    },
+    {
+      "id": "prisma_migration_favorites",
+      "label": "Favorites table migration",
+      "file_type": "code",
+      "source_file": "backend-stay-go/prisma/migrations/20260509190901_add_favorites/migration.sql",
+      "source_location": null
+    },
+    {
+      "id": "prisma_migration_specialoffers",
+      "label": "Special offers table migration",
+      "file_type": "code",
+      "source_file": "backend-stay-go/prisma/migrations/20260509193331_add_special_offers/migration.sql",
+      "source_location": null
+    },
+    {
+      "id": "prisma_migration_rolesstaff",
+      "label": "Roles and staff tables migration",
+      "file_type": "code",
+      "source_file": "backend-stay-go/prisma/migrations/20260519111933_add_roles_and_staff/migration.sql",
+      "source_location": null
+    },
+    {
+      "id": "prisma_migration_fixconnection",
+      "label": "Connection fix migration",
+      "file_type": "code",
+      "source_file": "backend-stay-go/prisma/migrations/20260519101659_fix_connection/migration.sql",
+      "source_location": null
+    },
+    {
+      "id": "src_main_bootstrap",
+      "label": "bootstrap application entry point",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/main.ts",
+      "source_location": null
+    },
+    {
+      "id": "src_appmodule",
+      "label": "AppModule root module",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/app.module.ts",
+      "source_location": null
+    },
+    {
+      "id": "src_jwt_strategy",
+      "label": "JwtStrategy authentication strategy",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/config/jwt/jwt.strategy.ts",
+      "source_location": null
+    },
+    {
+      "id": "src_jwt_authguard",
+      "label": "JwtAuthGuard authentication guard",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/config/jwt/jwt-auth.guard.ts",
+      "source_location": null
+    },
+    {
+      "id": "src_jwt_module",
+      "label": "JwtModule configuration",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/config/jwt/jwt.module.ts",
+      "source_location": null
+    },
+    {
+      "id": "src_cache_service",
+      "label": "CacheService caching service",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/config/cache/cache.service.ts",
+      "source_location": null
+    },
+    {
+      "id": "src_cache_module",
+      "label": "CacheModule configuration",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/config/cache/cache.module.ts",
+      "source_location": null
+    },
+    {
+      "id": "src_cache_service_spec",
+      "label": "CacheService unit tests",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/config/cache/cache.service.spec.ts",
+      "source_location": null
+    },
+    {
+      "id": "src_prisma_service",
+      "label": "PrismaService database service",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/config/prisma/prisma.service.ts",
+      "source_location": null
+    },
+    {
+      "id": "src_prisma_module",
+      "label": "PrismaModule configuration",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/config/prisma/prisma.module.ts",
+      "source_location": null
+    },
+    {
+      "id": "src_logger",
+      "label": "Winston logger configuration",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/utils/logger.ts",
+      "source_location": null
+    },
+    {
+      "id": "src_httpexceptionfilter",
+      "label": "HttpExceptionFilter global exception filter",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/common/filters/http-exception.filter.ts",
+      "source_location": null
+    },
+    {
+      "id": "src_logginginterceptor",
+      "label": "LoggingInterceptor request logging",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/common/interceptors/logging.interceptor.ts",
+      "source_location": null
+    },
+    {
+      "id": "test_e2e_hotels",
+      "label": "Hotels API E2E tests",
+      "file_type": "code",
+      "source_file": "backend-stay-go/test/e2e/hotels.e2e-spec.ts",
+      "source_location": null
+    },
+    {
+      "id": "railway_deployconfig",
+      "label": "Railway deployment configuration",
+      "file_type": "code",
+      "source_file": "backend-stay-go/railway.json",
+      "source_location": null
+    },
+    {
+      "id": "test_jeste2econfig",
+      "label": "Jest E2E test configuration",
+      "file_type": "code",
+      "source_file": "backend-stay-go/test/jest-e2e.json",
+      "source_location": null
+    },
+    {
+      "id": "concept_prisma_migrations",
+      "label": "Prisma database migrations",
+      "file_type": "rationale",
+      "source_file": "backend-stay-go/prisma/migrations",
+      "source_location": null
+    },
+    {
+      "id": "concept_jwt_authentication",
+      "label": "JWT-based authentication system",
+      "file_type": "rationale",
+      "source_file": "backend-stay-go/src/config/jwt",
+      "source_location": null
+    },
+    {
+      "id": "concept_nestjs_modules",
+      "label": "NestJS module architecture",
+      "file_type": "rationale",
+      "source_file": "backend-stay-go/src",
+      "source_location": null
+    },
+    {
+      "id": "concept_global_providers",
+      "label": "Global NestJS providers pattern",
+      "file_type": "rationale",
+      "source_file": "backend-stay-go/src/config",
+      "source_location": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "src_main_bootstrap",
+      "target": "src_appmodule",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/main.ts",
+      "source_location": "line 11"
+    },
+    {
+      "source": "src_appmodule",
+      "target": "src_prisma_module",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/app.module.ts",
+      "source_location": "line 33"
+    },
+    {
+      "source": "src_appmodule",
+      "target": "src_cache_module",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/app.module.ts",
+      "source_location": "line 34"
+    },
+    {
+      "source": "src_appmodule",
+      "target": "src_jwt_module",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/app.module.ts",
+      "source_location": "line 35"
+    },
+    {
+      "source": "src_main_bootstrap",
+      "target": "src_httpexceptionfilter",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/main.ts",
+      "source_location": "line 57"
+    },
+    {
+      "source": "src_main_bootstrap",
+      "target": "src_logginginterceptor",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/main.ts",
+      "source_location": "line 63"
+    },
+    {
+      "source": "src_jwt_authguard",
+      "target": "src_jwt_strategy",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/config/jwt/jwt-auth.guard.ts",
+      "source_location": "line 5"
+    },
+    {
+      "source": "src_jwt_module",
+      "target": "src_jwt_strategy",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/config/jwt/jwt.module.ts",
+      "source_location": "line 6"
+    },
+    {
+      "source": "test_e2e_hotels",
+      "target": "src_appmodule",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/test/e2e/hotels.e2e-spec.ts",
+      "source_location": "line 4"
+    },
+    {
+      "source": "prisma_seed_main",
+      "target": "prisma_seed_createhotel",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/prisma/seed.ts",
+      "source_location": "line 132"
+    },
+    {
+      "source": "src_prisma_service",
+      "target": "src_logger",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/config/prisma/prisma.service.ts",
+      "source_location": "line 6"
+    },
+    {
+      "src_prisma_module": "src_prisma_service",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/config/prisma/prisma.module.ts",
+      "source_location": "line 6"
+    },
+    {
+      "source": "src_cache_module",
+      "target": "src_cache_service",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/config/cache/cache.module.ts",
+      "source_location": "line 6"
+    },
+    {
+      "source": "test_e2e_hotels",
+      "target": "src_cache_service",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "backend-stay-go/test/e2e/hotels.e2e-spec.ts",
+      "source_location": null
+    },
+    {
+      "source": "prisma_migration_init",
+      "target": "concept_prisma_migrations",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/prisma/migrations/20260509163231_init/migration.sql",
+      "source_location": null
+    },
+    {
+      "source": "prisma_migration_favorites",
+      "target": "concept_prisma_migrations",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/prisma/migrations/20260509190901_add_favorites/migration.sql",
+      "source_location": null
+    },
+    {
+      "source": "prisma_migration_specialoffers",
+      "target": "concept_prisma_migrations",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/prisma/migrations/20260509193331_add_special_offers/migration.sql",
+      "source_location": null
+    },
+    {
+      "source": "prisma_migration_rolesstaff",
+      "target": "concept_prisma_migrations",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/prisma/migrations/20260519111933_add_roles_and_staff/migration.sql",
+      "source_location": null
+    },
+    {
+      "source": "src_jwt_strategy",
+      "target": "concept_jwt_authentication",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/config/jwt/jwt.strategy.ts",
+      "source_location": null
+    },
+    {
+      "source": "src_jwt_authguard",
+      "target": "concept_jwt_authentication",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/config/jwt/jwt-auth.guard.ts",
+      "source_location": null
+    },
+    {
+      "source": "src_cache_module",
+      "target": "concept_global_providers",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/config/cache/cache.module.ts",
+      "source_location": "line 4"
+    },
+    {
+      "source": "src_prisma_module",
+      "target": "concept_global_providers",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/config/prisma/prisma.module.ts",
+      "source_location": "line 4"
+    },
+    {
+      "source": "prisma_migration_favorites",
+      "target": "prisma_migration_init",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/prisma/migrations/20260509190901_add_favorites/migration.sql",
+      "source_location": "line 52"
+    },
+    {
+      "source": "prisma_migration_specialoffers",
+      "target": "prisma_migration_init",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/prisma/migrations/20260509193331_add_special_offers/migration.sql",
+      "source_location": "line 36"
+    },
+    {
+      "source": "prisma_migration_rolesstaff",
+      "target": "prisma_migration_init",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/prisma/migrations/20260519111933_add_roles_and_staff/migration.sql",
+      "source_location": "line 59"
+    },
+    {
+      "source": "src_httpexceptionfilter",
+      "target": "src_logger",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/common/filters/http-exception.filter.ts",
+      "source_location": "line 23"
+    },
+    {
+      "source": "src_logginginterceptor",
+      "target": "src_logger",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/common/interceptors/logging.interceptor.ts",
+      "source_location": "line 13"
+    },
+    {
+      "source": "src_cache_service",
+      "target": "src_logger",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/config/cache/cache.service.ts",
+      "source_location": "line 7"
+    },
+    {
+      "source": "src_prisma_service",
+      "target": "src_logger",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/config/prisma/prisma.service.ts",
+      "source_location": "line 6"
+    },
+    {
+      "source": "src_appmodule",
+      "target": "concept_nestjs_modules",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/app.module.ts",
+      "source_location": null
+    },
+    {
+      "source": "src_cache_service_spec",
+      "target": "src_cache_service",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/config/cache/cache.service.spec.ts",
+      "source_location": "line 2"
+    },
+    {
+      "source": "railway_deployconfig",
+      "target": "src_main_bootstrap",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/railway.json",
+      "source_location": "line 6"
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "nestjs_config_modules",
+      "label": "NestJS configuration modules",
+      "nodes": [
+        "src_prisma_module",
+        "src_cache_module",
+        "src_jwt_module"
+      ],
+      "relation": "implement",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/app.module.ts"
+    },
+    {
+      "id": "database_migration_sequence",
+      "label": "Database migration evolution",
+      "nodes": [
+        "prisma_migration_init",
+        "prisma_migration_favorites",
+        "prisma_migration_specialoffers",
+        "prisma_migration_rolesstaff",
+        "prisma_migration_fixconnection"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/prisma/migrations"
+    },
+    {
+      "id": "authentication_flow",
+      "label": "JWT authentication components",
+      "nodes": [
+        "src_jwt_strategy",
+        "src_jwt_authguard",
+        "src_jwt_module"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/config/jwt"
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0
+}

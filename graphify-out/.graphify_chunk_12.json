@@ -1,0 +1,763 @@
+{
+  "nodes": [
+    {
+      "id": "filters_filterbottomsheet",
+      "label": "FilterBottomSheet Component",
+      "file_type": "code",
+      "source_file": "src/components/filters/FilterBottomSheet.tsx",
+      "source_location": null
+    },
+    {
+      "id": "filters_animatedchip",
+      "label": "AnimatedChip Component",
+      "file_type": "code",
+      "source_file": "src/components/filters/AnimatedChip.tsx",
+      "source_location": null
+    },
+    {
+      "id": "filters_animatedfilterchip",
+      "label": "AnimatedFilterChip Component",
+      "file_type": "code",
+      "source_file": "src/components/filters/AnimatedFilterChip.tsx",
+      "source_location": null
+    },
+    {
+      "id": "filters_starratingfilter",
+      "label": "StarRatingFilter Component",
+      "file_type": "code",
+      "source_file": "src/components/filters/StarRatingFilter.tsx",
+      "source_location": null
+    },
+    {
+      "id": "filters_quickfilterchips",
+      "label": "QuickFilterChips Component",
+      "file_type": "code",
+      "source_file": "src/components/filters/QuickFilterChips.tsx",
+      "source_location": null
+    },
+    {
+      "id": "filters_workfriendlyfilter",
+      "label": "WorkFriendlyFilter Component",
+      "file_type": "code",
+      "source_file": "src/components/filters/WorkFriendlyFilter.tsx",
+      "source_location": null
+    },
+    {
+      "id": "filters_propertytypegrid",
+      "label": "PropertyTypeGrid Component",
+      "file_type": "code",
+      "source_file": "src/components/filters/PropertyTypeGrid.tsx",
+      "source_location": null
+    },
+    {
+      "id": "filters_sustainabilityfilter",
+      "label": "SustainabilityFilter Component",
+      "file_type": "code",
+      "source_file": "src/components/filters/SustainabilityFilter.tsx",
+      "source_location": null
+    },
+    {
+      "id": "filters_bookingoptionstoggles",
+      "label": "BookingOptionsToggles Component",
+      "file_type": "code",
+      "source_file": "src/components/filters/BookingOptionsToggles.tsx",
+      "source_location": null
+    },
+    {
+      "id": "filters_amenitiescheckboxes",
+      "label": "AmenitiesCheckboxes Component",
+      "file_type": "code",
+      "source_file": "src/components/filters/AmenitiesCheckboxes.tsx",
+      "source_location": null
+    },
+    {
+      "id": "filters_index",
+      "label": "Filter Components Index",
+      "file_type": "code",
+      "source_file": "src/components/filters/index.ts",
+      "source_location": null
+    },
+    {
+      "id": "ui_card",
+      "label": "Card Component",
+      "file_type": "code",
+      "source_file": "src/components/ui/card.tsx",
+      "source_location": null
+    },
+    {
+      "id": "ui_imagepicker",
+      "label": "ImagePicker Component",
+      "file_type": "code",
+      "source_file": "src/components/ui/ImagePicker.tsx",
+      "source_location": null
+    },
+    {
+      "id": "ui_phoneinput",
+      "label": "PhoneInput Component",
+      "file_type": "code",
+      "source_file": "src/components/ui/PhoneInput.tsx",
+      "source_location": null
+    },
+    {
+      "id": "ui_authguardscreen",
+      "label": "AuthGuardScreen Component",
+      "file_type": "code",
+      "source_file": "src/components/ui/AuthGuardScreen.tsx",
+      "source_location": null
+    },
+    {
+      "id": "ui_authprompt",
+      "label": "AuthPrompt Component",
+      "file_type": "code",
+      "source_file": "src/components/ui/AuthPrompt.tsx",
+      "source_location": null
+    },
+    {
+      "id": "ui_loading",
+      "label": "Loading Component",
+      "file_type": "code",
+      "source_file": "src/components/ui/Loading.tsx",
+      "source_location": null
+    },
+    {
+      "id": "ui_starrating",
+      "label": "StarRating Component",
+      "file_type": "code",
+      "source_file": "src/components/ui/StarRating.tsx",
+      "source_location": null
+    },
+    {
+      "id": "ui_index",
+      "label": "UI Components Index",
+      "file_type": "code",
+      "source_file": "src/components/ui/index.ts",
+      "source_location": null
+    },
+    {
+      "id": "ui_authrequired",
+      "label": "AuthRequired Component",
+      "file_type": "code",
+      "source_file": "src/components/ui/AuthRequired.tsx",
+      "source_location": null
+    },
+    {
+      "id": "types_filters_filterstate",
+      "label": "FilterState Type",
+      "file_type": "rationale",
+      "source_file": "src/types/filters",
+      "source_location": null
+    },
+    {
+      "id": "utils_haptics",
+      "label": "Haptics Utility",
+      "file_type": "code",
+      "source_file": "src/utils/haptics",
+      "source_location": null
+    },
+    {
+      "id": "utils_shadows",
+      "label": "Shadows Utility",
+      "file_type": "code",
+      "source_file": "src/utils/shadows",
+      "source_location": null
+    },
+    {
+      "id": "theme_colors",
+      "label": "Colors Theme",
+      "file_type": "code",
+      "source_file": "src/theme/colors",
+      "source_location": null
+    },
+    {
+      "id": "config_constants_filters",
+      "label": "Filter Constants",
+      "file_type": "code",
+      "source_file": "src/config/constants/filters",
+      "source_location": null
+    },
+    {
+      "id": "utils_file",
+      "label": "File Utilities",
+      "file_type": "code",
+      "source_file": "src/utils/file",
+      "source_location": null
+    },
+    {
+      "id": "pensao_filtering_concept",
+      "label": "Pensão (Hourly Booking) Filter System",
+      "file_type": "concept",
+      "source_file": "src/components/filters/FilterBottomSheet.tsx",
+      "source_location": "lines 386-444, 632-644",
+      "rationale": "Pensão is a Brazilian/Angolan hotel booking model for hourly stays. The filter system automatically excludes daily filters (price, destination, rooms/beds, booking options, star rating, distance, work-friendly) when pensão is selected, and shows specialized PensaoFilters instead. This is mutually exclusive with other property types."
+    },
+    {
+      "id": "workation_filtering_concept",
+      "label": "Workation/Remote Work Filter Pattern",
+      "file_type": "concept",
+      "source_file": "src/components/filters/WorkFriendlyFilter.tsx",
+      "source_location": "lines 3-5, 81-85",
+      "rationale": "Post-pandemic travel trend combining remote work with leisure. Filter targets specific amenities needed by remote workers: fast WiFi, workspace, quiet environment. Multi-level selection with master toggle and granular amenity options."
+    },
+    {
+      "id": "sustainability_filtering_concept",
+      "label": "Eco-Friendly Certification Filtering",
+      "file_type": "concept",
+      "source_file": "src/components/filters/SustainabilityFilter.tsx",
+      "source_location": "lines 4-5",
+      "rationale": "76% of travelers prefer eco-conscious hotels. Filter enables selection of sustainability certifications and eco-friendly practices as a key decision factor."
+    }
+  ],
+  "edges": [
+    {
+      "source": "filters_filterbottomsheet",
+      "target": "filters_animatedchip",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/FilterBottomSheet.tsx",
+      "source_location": "lines 374-397"
+    },
+    {
+      "source": "filters_filterbottomsheet",
+      "target": "filters_bookingoptionstoggles",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/FilterBottomSheet.tsx",
+      "source_location": "lines 578-586"
+    },
+    {
+      "source": "filters_filterbottomsheet",
+      "target": "filters_starratingfilter",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/FilterBottomSheet.tsx",
+      "source_location": "lines 590-601"
+    },
+    {
+      "source": "filters_filterbottomsheet",
+      "target": "filters_workfriendlyfilter",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/FilterBottomSheet.tsx",
+      "source_location": "lines 615-628"
+    },
+    {
+      "source": "filters_filterbottomsheet",
+      "target": "types_filters_filterstate",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/FilterBottomSheet.tsx",
+      "source_location": "lines 30, 79-84, 222-225"
+    },
+    {
+      "source": "filters_filterbottomsheet",
+      "target": "pensao_filtering_concept",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/FilterBottomSheet.tsx",
+      "source_location": "lines 386-444, 632-644"
+    },
+    {
+      "source": "filters_animatedchip",
+      "target": "utils_haptics",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/AnimatedChip.tsx",
+      "source_location": "line 26"
+    },
+    {
+      "source": "filters_animatedchip",
+      "target": "theme_colors",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/AnimatedChip.tsx",
+      "source_location": "line 5, 30"
+    },
+    {
+      "source": "filters_animatedfilterchip",
+      "target": "utils_haptics",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/AnimatedFilterChip.tsx",
+      "source_location": "line 45"
+    },
+    {
+      "source": "filters_animatedfilterchip",
+      "target": "utils_shadows",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/AnimatedFilterChip.tsx",
+      "source_location": "line 9, 57"
+    },
+    {
+      "source": "filters_starratingfilter",
+      "target": "config_constants_filters",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/StarRatingFilter.tsx",
+      "source_location": "line 10, 28"
+    },
+    {
+      "source": "filters_starratingfilter",
+      "target": "utils_haptics",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/StarRatingFilter.tsx",
+      "source_location": "line 40"
+    },
+    {
+      "source": "filters_quickfilterchips",
+      "target": "config_constants_filters",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/QuickFilterChips.tsx",
+      "source_location": "line 8, 18"
+    },
+    {
+      "source": "filters_quickfilterchips",
+      "target": "types_filters_filterstate",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/QuickFilterChips.tsx",
+      "source_location": "line 9, 12, 21-40"
+    },
+    {
+      "source": "filters_workfriendlyfilter",
+      "target": "workation_filtering_concept",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/WorkFriendlyFilter.tsx",
+      "source_location": "lines 3-5, 81-85"
+    },
+    {
+      "source": "filters_workfriendlyfilter",
+      "target": "config_constants_filters",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/WorkFriendlyFilter.tsx",
+      "source_location": "line 17, 104"
+    },
+    {
+      "source": "filters_workfriendlyfilter",
+      "target": "utils_haptics",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/WorkFriendlyFilter.tsx",
+      "source_location": "lines 63, 91, 116"
+    },
+    {
+      "source": "filters_propertytypegrid",
+      "target": "config_constants_filters",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/PropertyTypeGrid.tsx",
+      "source_location": "line 9, 45"
+    },
+    {
+      "source": "filters_propertytypegrid",
+      "target": "utils_haptics",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/PropertyTypeGrid.tsx",
+      "source_location": "line 56"
+    },
+    {
+      "source": "filters_sustainabilityfilter",
+      "target": "sustainability_filtering_concept",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/SustainabilityFilter.tsx",
+      "source_location": "lines 4-5"
+    },
+    {
+      "source": "filters_sustainabilityfilter",
+      "target": "config_constants_filters",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/SustainabilityFilter.tsx",
+      "source_location": "line 18, 108"
+    },
+    {
+      "source": "filters_sustainabilityfilter",
+      "target": "utils_haptics",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/SustainabilityFilter.tsx",
+      "source_location": "lines 66, 95, 120"
+    },
+    {
+      "source": "filters_bookingoptionstoggles",
+      "target": "utils_haptics",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/BookingOptionsToggles.tsx",
+      "source_location": "line 14, 78, 105"
+    },
+    {
+      "source": "filters_amenitiescheckboxes",
+      "target": "config_constants_filters",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/AmenitiesCheckboxes.tsx",
+      "source_location": "line 25, 77"
+    },
+    {
+      "source": "filters_amenitiescheckboxes",
+      "target": "utils_haptics",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/AmenitiesCheckboxes.tsx",
+      "source_location": "lines 88, 120"
+    },
+    {
+      "source": "filters_index",
+      "target": "filters_filterbottomsheet",
+      "relation": "exports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/index.ts",
+      "source_location": "line 6"
+    },
+    {
+      "source": "filters_index",
+      "target": "filters_propertytypegrid",
+      "relation": "exports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/index.ts",
+      "source_location": "line 8"
+    },
+    {
+      "source": "filters_index",
+      "target": "filters_amenitiescheckboxes",
+      "relation": "exports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/index.ts",
+      "source_location": "line 9"
+    },
+    {
+      "source": "filters_index",
+      "target": "filters_quickfilterchips",
+      "relation": "exports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/index.ts",
+      "source_location": "line 10"
+    },
+    {
+      "source": "filters_index",
+      "target": "filters_animatedfilterchip",
+      "relation": "exports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/index.ts",
+      "source_location": "line 11"
+    },
+    {
+      "source": "filters_index",
+      "target": "filters_bookingoptionstoggles",
+      "relation": "exports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/index.ts",
+      "source_location": "line 14"
+    },
+    {
+      "source": "filters_index",
+      "target": "filters_starratingfilter",
+      "relation": "exports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/index.ts",
+      "source_location": "line 15"
+    },
+    {
+      "source": "filters_index",
+      "target": "filters_workfriendlyfilter",
+      "relation": "exports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/index.ts",
+      "source_location": "line 17"
+    },
+    {
+      "source": "ui_card",
+      "target": "theme_colors",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/ui/card.tsx",
+      "source_location": "lines 2, 14-33"
+    },
+    {
+      "source": "ui_imagepicker",
+      "target": "utils_haptics",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/ui/ImagePicker.tsx",
+      "source_location": "line 20, 82, 186"
+    },
+    {
+      "source": "ui_imagepicker",
+      "target": "utils_file",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/ui/ImagePicker.tsx",
+      "source_location": "line 21, 88, 100"
+    },
+    {
+      "source": "ui_phoneinput",
+      "target": "theme_colors",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/ui/PhoneInput.tsx",
+      "source_location": "line 4, 100"
+    },
+    {
+      "source": "ui_authguardscreen",
+      "target": "ui_authrequired",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/components/ui/AuthGuardScreen.tsx",
+      "source_location": "lines 1-108"
+    },
+    {
+      "source": "ui_authguardscreen",
+      "target": "theme_colors",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/ui/AuthGuardScreen.tsx",
+      "source_location": "line 14, 63"
+    },
+    {
+      "source": "ui_authprompt",
+      "target": "ui_authrequired",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/components/ui/AuthPrompt.tsx",
+      "source_location": "lines 1-234"
+    },
+    {
+      "source": "ui_authprompt",
+      "target": "theme_colors",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/ui/AuthPrompt.tsx",
+      "source_location": "line 13, 133"
+    },
+    {
+      "source": "ui_loading",
+      "target": "theme_colors",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/ui/Loading.tsx",
+      "source_location": "lines 2, 17"
+    },
+    {
+      "source": "ui_starrating",
+      "target": "filters_starratingfilter",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.65,
+      "source_file": "src/components/ui/StarRating.tsx",
+      "source_location": "lines 1-55"
+    },
+    {
+      "source": "ui_starrating",
+      "target": "filters_starratingfilter",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "src/components/ui/StarRating.tsx",
+      "source_location": null
+    },
+    {
+      "source": "ui_index",
+      "target": "ui_card",
+      "relation": "exports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/ui/index.ts",
+      "source_location": "line 3"
+    },
+    {
+      "source": "ui_index",
+      "target": "ui_phoneinput",
+      "relation": "exports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/ui/index.ts",
+      "source_location": "line 4"
+    },
+    {
+      "source": "ui_index",
+      "target": "ui_starrating",
+      "relation": "exports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/ui/index.ts",
+      "source_location": "line 5"
+    },
+    {
+      "source": "ui_index",
+      "target": "ui_loading",
+      "relation": "exports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/ui/index.ts",
+      "source_location": "line 8"
+    },
+    {
+      "source": "ui_index",
+      "target": "ui_authrequired",
+      "relation": "exports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/ui/index.ts",
+      "source_location": "line 9"
+    },
+    {
+      "source": "ui_index",
+      "target": "ui_authguardscreen",
+      "relation": "exports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/ui/index.ts",
+      "source_location": "line 10"
+    },
+    {
+      "source": "ui_index",
+      "target": "ui_authprompt",
+      "relation": "exports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/ui/index.ts",
+      "source_location": "line 11"
+    },
+    {
+      "source": "ui_index",
+      "target": "ui_imagepicker",
+      "relation": "exports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/ui/index.ts",
+      "source_location": "line 12"
+    },
+    {
+      "source": "ui_authrequired",
+      "target": "ui_authguardscreen",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/components/ui/AuthRequired.tsx",
+      "source_location": "lines 1-138"
+    },
+    {
+      "source": "ui_authrequired",
+      "target": "theme_colors",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/ui/AuthRequired.tsx",
+      "source_location": "line 14, 55, 126"
+    },
+    {
+      "source": "filters_animatedchip",
+      "target": "filters_animatedfilterchip",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "src/components/filters/AnimatedChip.tsx",
+      "source_location": null
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "filter_components_family",
+      "label": "Filter Component System",
+      "nodes": [
+        "filters_filterbottomsheet",
+        "filters_animatedchip",
+        "filters_animatedfilterchip",
+        "filters_starratingfilter",
+        "filters_quickfilterchips",
+        "filters_workfriendlyfilter",
+        "filters_propertytypegrid",
+        "filters_sustainabilityfilter",
+        "filters_bookingoptionstoggles",
+        "filters_amenitiescheckboxes"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters/index.ts"
+    },
+    {
+      "id": "auth_components_family",
+      "label": "Authentication Guard Components",
+      "nodes": [
+        "ui_authguardscreen",
+        "ui_authprompt",
+        "ui_authrequired"
+      ],
+      "relation": "implement",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "src/components/ui/index.ts"
+    },
+    {
+      "id": "haptic_feedback_pattern",
+      "label": "Haptic Feedback Pattern",
+      "nodes": [
+        "filters_animatedchip",
+        "filters_animatedfilterchip",
+        "filters_starratingfilter",
+        "filters_quickfilterchips",
+        "filters_workfriendlyfilter",
+        "filters_propertytypegrid",
+        "filters_sustainabilityfilter",
+        "filters_bookingoptionstoggles",
+        "filters_amenitiescheckboxes"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/filters"
+    }
+  ],
+  "input_tokens": 6854,
+  "output_tokens": 4201
+}

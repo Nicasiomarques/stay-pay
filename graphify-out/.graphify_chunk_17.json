@@ -1,0 +1,663 @@
+{
+  "nodes": [
+    {
+      "id": "hooks-queries-module-exports",
+      "label": "React Query Hooks Module Exports",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/index.ts",
+        "line": 1,
+        "code_snippet": "export * from './useHotels';\nexport * from './useDestinations';\nexport * from './useBookings';\nexport * from './useFavorites';\nexport * from './useAuth';\nexport * from './useProfile';\nexport * from './useReviews';\nexport * from './usePayments';\nexport * from './useOffers';\nexport * from './useUpload';",
+        "docstring": "Barrel export for all React Query hooks"
+      }
+    },
+    {
+      "id": "useReviews-hook",
+      "label": "useReviews Hook",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useReviews.ts",
+        "line": 1,
+        "docstring": "React Query hooks for review queries and mutations"
+      }
+    },
+    {
+      "id": "useHotelReviews",
+      "label": "useHotelReviews",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useReviews.ts",
+        "line": 27,
+        "signature": "(hotelId: number, params?: GetReviewsParams, options?: Omit<UseQueryOptions<HotelReviews>, 'queryKey' | 'queryFn'>) => UseQueryResult<HotelReviews>",
+        "docstring": "Hook to fetch hotel reviews"
+      }
+    },
+    {
+      "id": "useCreateReview",
+      "label": "useCreateReview",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useReviews.ts",
+        "line": 43,
+        "signature": "(hotelId: number, options?: UseMutationOptions<CreateReviewResult, Error, CreateReviewData>) => UseMutationResult<CreateReviewResult, Error, CreateReviewData>",
+        "docstring": "Hook to create a review"
+      }
+    },
+    {
+      "id": "useMarkReviewHelpful",
+      "label": "useMarkReviewHelpful",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useReviews.ts",
+        "line": 68,
+        "signature": "(hotelId: number, options?: UseMutationOptions<MarkHelpfulResult, Error, number>) => UseMutationResult<MarkHelpfulResult, Error, number>",
+        "docstring": "Hook to mark a review as helpful"
+      }
+    },
+    {
+      "id": "httpClient",
+      "label": "HTTP Client Abstraction Layer",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/lib/httpClient.ts",
+        "line": 1,
+        "docstring": "HTTP Client abstraction layer for React Native with type safety, interceptors, error handling, and authentication token injection"
+      }
+    },
+    {
+      "id": "isTokenExpired",
+      "label": "isTokenExpired",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/lib/httpClient.ts",
+        "line": 19,
+        "signature": "(expiresAt: string | null | undefined) => boolean",
+        "docstring": "Check if a token is expired based on its expiration date"
+      }
+    },
+    {
+      "id": "getTimeUntilExpiration",
+      "label": "getTimeUntilExpiration",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/lib/httpClient.ts",
+        "line": 39,
+        "signature": "(expiresAt: string | null | undefined) => number",
+        "docstring": "Get milliseconds until token expiration"
+      }
+    },
+    {
+      "id": "IHttpClient",
+      "label": "IHttpClient Interface",
+      "type": "interface",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/lib/httpClient.ts",
+        "line": 91,
+        "docstring": "HTTP Client interface for different implementations (fetch, axios, etc.)"
+      }
+    },
+    {
+      "id": "FetchHttpClient",
+      "label": "FetchHttpClient",
+      "type": "class",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/lib/httpClient.ts",
+        "line": 109,
+        "docstring": "Fetch-based HTTP Client implementation using React Native's global fetch API with automatic token refresh on 401"
+      }
+    },
+    {
+      "id": "bookingMapper-module",
+      "label": "Booking Mapper",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/bookingMapper.ts",
+        "line": 1,
+        "docstring": "Transforms API DTOs to domain models used in components"
+      }
+    },
+    {
+      "id": "BookingDetail",
+      "label": "BookingDetail",
+      "type": "interface",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/bookingMapper.ts",
+        "line": 11,
+        "docstring": "Extended Booking model with all API fields (detail view may include hotel name and location from API)"
+      }
+    },
+    {
+      "id": "BookingListItem",
+      "label": "BookingListItem",
+      "type": "interface",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/bookingMapper.ts",
+        "line": 48,
+        "docstring": "Simplified booking model for list views"
+      }
+    },
+    {
+      "id": "mapBookingDTOToBookingDetail",
+      "label": "mapBookingDTOToBookingDetail",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/bookingMapper.ts",
+        "line": 68,
+        "signature": "(dto: BookingDetailDTO) => BookingDetail",
+        "docstring": "Maps BookingDTO from API to BookingDetail model"
+      }
+    },
+    {
+      "id": "mapBookingListDTOToBookingListItem",
+      "label": "mapBookingListDTOToBookingListItem",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/bookingMapper.ts",
+        "line": 100,
+        "signature": "(dto: BookingListDTO) => BookingListItem",
+        "docstring": "Maps BookingListDTO from API to BookingListItem model"
+      }
+    },
+    {
+      "id": "hotelMapper-module",
+      "label": "Hotel Mapper",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/hotelMapper.ts",
+        "line": 1,
+        "docstring": "Transforms API DTOs to domain models used in components"
+      }
+    },
+    {
+      "id": "mapRoomDTOToRoom",
+      "label": "mapRoomDTOToRoom",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/hotelMapper.ts",
+        "line": 12,
+        "signature": "(roomDTO: RoomDTO) => Room",
+        "docstring": "Maps a RoomDTO from API to domain Room model"
+      }
+    },
+    {
+      "id": "mapHotelDTOToHotel",
+      "label": "mapHotelDTOToHotel",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/hotelMapper.ts",
+        "line": 40,
+        "signature": "(hotelDTO: HotelDTO) => Hotel",
+        "docstring": "Maps a HotelDTO from API to domain Hotel model"
+      }
+    },
+    {
+      "id": "mapDestinationDTOToDestination",
+      "label": "mapDestinationDTOToDestination",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/hotelMapper.ts",
+        "line": 75,
+        "signature": "(destinationDTO: DestinationDTO) => Destination",
+        "docstring": "Maps a DestinationDTO to a simpler structure for components"
+      }
+    },
+    {
+      "id": "notificationMapper-module",
+      "label": "Notification Mapper",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/notificationMapper.ts",
+        "line": 1,
+        "docstring": "Transforms notification DTOs to domain models"
+      }
+    },
+    {
+      "id": "userMapper-module",
+      "label": "User Mapper",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/userMapper.ts",
+        "line": 1,
+        "docstring": "Transforms API DTOs to domain models used in components"
+      }
+    },
+    {
+      "id": "User",
+      "label": "User",
+      "type": "interface",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/userMapper.ts",
+        "line": 12,
+        "docstring": "User model for components"
+      }
+    },
+    {
+      "id": "UserProfile",
+      "label": "UserProfile",
+      "type": "interface",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/userMapper.ts",
+        "line": 39,
+        "docstring": "User profile with statistics"
+      }
+    },
+    {
+      "id": "AuthState",
+      "label": "AuthState",
+      "type": "interface",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/userMapper.ts",
+        "line": 46,
+        "docstring": "Auth state with user and token"
+      }
+    },
+    {
+      "id": "mapUserDTOToUser",
+      "label": "mapUserDTOToUser",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/userMapper.ts",
+        "line": 55,
+        "signature": "(userDTO: UserDTO) => User"
+      }
+    },
+    {
+      "id": "favoriteMapper-module",
+      "label": "Favorite Mapper",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/favoriteMapper.ts",
+        "line": 1,
+        "docstring": "Transforms API DTOs to domain models used in components"
+      }
+    },
+    {
+      "id": "paymentMapper-module",
+      "label": "Payment Mapper",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/paymentMapper.ts",
+        "line": 1,
+        "docstring": "Transforms payment DTOs to domain models"
+      }
+    },
+    {
+      "id": "mappers-barrel-export",
+      "label": "Mappers Barrel Export",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/index.ts",
+        "line": 1,
+        "docstring": "Barrel export for all mapper functions"
+      }
+    },
+    {
+      "id": "reviewMapper-module",
+      "label": "Review Mapper",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/reviewMapper.ts",
+        "line": 1,
+        "docstring": "Transforms review DTOs to domain models"
+      }
+    },
+    {
+      "id": "promotionMapper-module",
+      "label": "Promotion Mapper",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/promotionMapper.ts",
+        "line": 1,
+        "docstring": "Transforms API DTOs to domain models used in components"
+      }
+    },
+    {
+      "id": "recentSearches-service",
+      "label": "Recent Searches Service",
+      "type": "service",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/services/recentSearches.ts",
+        "line": 1,
+        "docstring": "Manages user search history using AsyncStorage"
+      }
+    },
+    {
+      "id": "CLAUDE-md",
+      "label": "CLAUDE.md - Project Documentation",
+      "type": "config",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/CLAUDE.md",
+        "line": 1,
+        "docstring": "Provides guidance to Claude Code when working with code in this repository"
+      }
+    },
+    {
+      "id": "AGENTS-md",
+      "label": "AGENTS.md - Agent Team Documentation",
+      "type": "config",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/AGENTS.md",
+        "line": 1,
+        "docstring": "StayGo Hotel Booking App - Project Overview and Agent Team Structure"
+      }
+    },
+    {
+      "id": "orchestrator-agent",
+      "label": "Orchestrator Agent",
+      "type": "config",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/orchestrator.md",
+        "line": 1,
+        "docstring": "Master orchestration guide for the StayGo development agent team"
+      }
+    },
+    {
+      "id": "architect-agent",
+      "label": "Architect Agent",
+      "type": "config",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/architect.md",
+        "line": 1,
+        "docstring": "Software Architect Agent - Responsible for technical design, system architecture, and implementation strategy"
+      }
+    },
+    {
+      "id": "qa-agent",
+      "label": "QA Agent",
+      "type": "config",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/qa.md",
+        "line": 1,
+        "docstring": "QA Agent - Responsible for quality assurance, testing, and validation"
+      }
+    },
+    {
+      "id": "backend-agent",
+      "label": "Backend Agent",
+      "type": "config",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/backend.md",
+        "line": 1,
+        "docstring": "Backend Agent - Responsible for API implementation, database models, and server-side logic"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "hooks-queries-module-exports",
+      "target": "useReviews-hook",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/index.ts",
+        "line": 15,
+        "context": "Barrel export includes useReviews"
+      }
+    },
+    {
+      "source": "useReviews-hook",
+      "target": "useHotelReviews",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useReviews.ts",
+        "line": 27
+      }
+    },
+    {
+      "source": "useReviews-hook",
+      "target": "useCreateReview",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useReviews.ts",
+        "line": 43
+      }
+    },
+    {
+      "source": "useReviews-hook",
+      "target": "useMarkReviewHelpful",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useReviews.ts",
+        "line": 68
+      }
+    },
+    {
+      "source": "FetchHttpClient",
+      "target": "IHttpClient",
+      "label": "implements",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/lib/httpClient.ts",
+        "line": 109
+      }
+    },
+    {
+      "source": "FetchHttpClient",
+      "target": "isTokenExpired",
+      "label": "uses",
+      "confidence": 0.95,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/lib/httpClient.ts",
+        "line": 126,
+        "context": "Uses in error interceptor for token refresh logic"
+      }
+    },
+    {
+      "source": "mappers-barrel-export",
+      "target": "bookingMapper-module",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/index.ts",
+        "line": 6
+      }
+    },
+    {
+      "source": "mappers-barrel-export",
+      "target": "hotelMapper-module",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/index.ts",
+        "line": 5
+      }
+    },
+    {
+      "source": "mappers-barrel-export",
+      "target": "notificationMapper-module",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/index.ts",
+        "line": 10
+      }
+    },
+    {
+      "source": "mappers-barrel-export",
+      "target": "userMapper-module",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/index.ts",
+        "line": 7
+      }
+    },
+    {
+      "source": "mappers-barrel-export",
+      "target": "favoriteMapper-module",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/index.ts",
+        "line": 8
+      }
+    },
+    {
+      "source": "mappers-barrel-export",
+      "target": "paymentMapper-module",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/index.ts",
+        "line": 12
+      }
+    },
+    {
+      "source": "mappers-barrel-export",
+      "target": "reviewMapper-module",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/index.ts",
+        "line": 11
+      }
+    },
+    {
+      "source": "mappers-barrel-export",
+      "target": "promotionMapper-module",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mappers/index.ts",
+        "line": 9
+      }
+    },
+    {
+      "source": "orchestrator-agent",
+      "target": "architect-agent",
+      "label": "orchestrates",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/orchestrator.md",
+        "line": 59,
+        "context": "Pipeline flow: PRD → Architect Agent → TDD"
+      }
+    },
+    {
+      "source": "orchestrator-agent",
+      "target": "qa-agent",
+      "label": "orchestrates",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/orchestrator.md",
+        "line": 85,
+        "context": "Pipeline flow: Feature implementation → QA Agent → Test reports"
+      }
+    },
+    {
+      "source": "orchestrator-agent",
+      "target": "backend-agent",
+      "label": "orchestrates",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/orchestrator.md",
+        "line": 72,
+        "context": "Pipeline flow: Task breakdown → Backend Agent (parallel) → MirageJS models/routes"
+      }
+    },
+    {
+      "source": "AGENTS-md",
+      "target": "orchestrator-agent",
+      "label": "documents",
+      "confidence": 0.9,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/AGENTS.md",
+        "line": 1,
+        "context": "AGENTS.md references the agent team structure documented in orchestrator.md"
+      }
+    },
+    {
+      "source": "CLAUDE-md",
+      "target": "AGENTS-md",
+      "label": "references",
+      "confidence": 0.85,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/CLAUDE.md",
+        "line": 1,
+        "context": "Both files provide project guidance, AGENTS.md extends CLAUDE.md with agent team info"
+      }
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "data-layer-mappers",
+      "label": "Data Transformation Layer",
+      "type": "layer",
+      "nodes": [
+        "bookingMapper-module",
+        "hotelMapper-module",
+        "notificationMapper-module",
+        "userMapper-module",
+        "favoriteMapper-module",
+        "paymentMapper-module",
+        "reviewMapper-module",
+        "promotionMapper-module",
+        "mappers-barrel-export"
+      ],
+      "metadata": {
+        "description": "Collection of mapper modules that transform API DTOs to domain models following clean architecture principles"
+      }
+    },
+    {
+      "id": "http-client-architecture",
+      "label": "HTTP Client Architecture",
+      "type": "architecture",
+      "nodes": [
+        "IHttpClient",
+        "FetchHttpClient",
+        "isTokenExpired",
+        "getTimeUntilExpiration"
+      ],
+      "metadata": {
+        "description": "HTTP abstraction layer with token management, automatic refresh, and error interceptors"
+      }
+    },
+    {
+      "id": "react-query-hooks-layer",
+      "label": "React Query Data Fetching Layer",
+      "type": "layer",
+      "nodes": [
+        "hooks-queries-module-exports",
+        "useReviews-hook",
+        "useHotelReviews",
+        "useCreateReview",
+        "useMarkReviewHelpful"
+      ],
+      "metadata": {
+        "description": "React Query hooks for data fetching and mutations with automatic caching and invalidation"
+      }
+    },
+    {
+      "id": "agent-team-orchestration",
+      "label": "Agent Team Orchestration System",
+      "type": "architecture",
+      "nodes": [
+        "orchestrator-agent",
+        "architect-agent",
+        "qa-agent",
+        "backend-agent"
+      ],
+      "metadata": {
+        "description": "Specialized agent team for feature development with defined pipeline flow and handoff protocols"
+      }
+    },
+    {
+      "id": "review-management-flow",
+      "label": "Review Management Data Flow",
+      "type": "flow",
+      "nodes": [
+        "useHotelReviews",
+        "useCreateReview",
+        "useMarkReviewHelpful",
+        "reviewMapper-module",
+        "httpClient"
+      ],
+      "metadata": {
+        "description": "Complete flow for fetching, creating, and managing hotel reviews through React Query hooks and HTTP client"
+      }
+    }
+  ]
+}

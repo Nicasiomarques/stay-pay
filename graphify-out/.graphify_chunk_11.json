@@ -1,0 +1,1764 @@
+{
+  "nodes": [
+    {
+      "id": "glassmorphism.ts",
+      "label": "glassmorphism.ts",
+      "type": "utility",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/glassmorphism.ts",
+        "line": 1,
+        "code_snippet": "export const glassLight: ViewStyle = { backgroundColor: 'rgba(255, 255, 255, 0.15)', borderWidth: 1, borderColor: 'rgba(255, 255, 255, 0.2)' }"
+      }
+    },
+    {
+      "id": "glassLight",
+      "label": "glassLight",
+      "type": "variable",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/glassmorphism.ts",
+        "line": 14,
+        "code_snippet": "export const glassLight: ViewStyle = { backgroundColor: 'rgba(255, 255, 255, 0.15)', borderWidth: 1, borderColor: 'rgba(255, 255, 255, 0.2)' }"
+      }
+    },
+    {
+      "id": "glassMedium",
+      "label": "glassMedium",
+      "type": "variable",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/glassmorphism.ts",
+        "line": 25,
+        "code_snippet": "export const glassMedium: ViewStyle = { backgroundColor: 'rgba(255, 255, 255, 0.25)', borderWidth: 1, borderColor: 'rgba(255, 255, 255, 0.3)' }"
+      }
+    },
+    {
+      "id": "glassHeavy",
+      "label": "glassHeavy",
+      "type": "variable",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/glassmorphism.ts",
+        "line": 40,
+        "code_snippet": "export const glassHeavy: ViewStyle = { backgroundColor: 'rgba(255, 255, 255, 0.4)', borderWidth: 1, borderColor: 'rgba(255, 255, 255, 0.4)' }"
+      }
+    },
+    {
+      "id": "glassDark",
+      "label": "glassDark",
+      "type": "variable",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/glassmorphism.ts",
+        "line": 55,
+        "code_snippet": "export const glassDark: ViewStyle = { backgroundColor: 'rgba(0, 0, 0, 0.25)', borderWidth: 1, borderColor: 'rgba(255, 255, 255, 0.1)' }"
+      }
+    },
+    {
+      "id": "glassPrimary",
+      "label": "glassPrimary",
+      "type": "variable",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/glassmorphism.ts",
+        "line": 70,
+        "code_snippet": "export const glassPrimary: ViewStyle = { backgroundColor: `${colors.primary}20`, borderWidth: 1, borderColor: `${colors.primary}40` }"
+      }
+    },
+    {
+      "id": "glassSuccess",
+      "label": "glassSuccess",
+      "type": "variable",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/glassmorphism.ts",
+        "line": 85,
+        "code_snippet": "export const glassSuccess: ViewStyle = { backgroundColor: 'rgba(34, 197, 94, 0.2)', borderWidth: 1, borderColor: 'rgba(34, 197, 94, 0.3)' }"
+      }
+    },
+    {
+      "id": "createGlassStyle",
+      "label": "createGlassStyle",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/glassmorphism.ts",
+        "line": 103,
+        "code_snippet": "export function createGlassStyle(opacity: number = 0.25, borderOpacity: number = 0.3, baseColor: string = '255, 255, 255'): ViewStyle"
+      }
+    },
+    {
+      "id": "glass",
+      "label": "glass",
+      "type": "constant",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/glassmorphism.ts",
+        "line": 123,
+        "code_snippet": "export const glass = { light: glassLight, medium: glassMedium, heavy: glassHeavy, dark: glassDark, primary: glassPrimary, success: glassSuccess, custom: createGlassStyle }"
+      }
+    },
+    {
+      "id": "shadows.ts",
+      "label": "shadows.ts",
+      "type": "utility",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/shadows.ts",
+        "line": 1,
+        "code_snippet": "export const shadows = { elevation1: { shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.1, shadowRadius: 2, elevation: 1 } }"
+      }
+    },
+    {
+      "id": "shadows",
+      "label": "shadows",
+      "type": "constant",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/shadows.ts",
+        "line": 8,
+        "code_snippet": "export const shadows = { elevation1: {...}, elevation2: {...}, elevation3: {...}, card: {...}, buttonLight: {...}, buttonActive: {...}, sticky: {...}, hero: {...}, modal: {...}, dropdown: {...}, tabBar: {...} }"
+      }
+    },
+    {
+      "id": "haptics.ts",
+      "label": "haptics.ts",
+      "type": "utility",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/haptics.ts",
+        "line": 1,
+        "code_snippet": "export async function lightHaptic() { if (Platform.OS === 'ios' || Platform.OS === 'android') { try { await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); } catch (error) {} } }"
+      }
+    },
+    {
+      "id": "lightHaptic",
+      "label": "lightHaptic",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/haptics.ts",
+        "line": 13,
+        "code_snippet": "export async function lightHaptic()"
+      }
+    },
+    {
+      "id": "mediumHaptic",
+      "label": "mediumHaptic",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/haptics.ts",
+        "line": 27,
+        "code_snippet": "export async function mediumHaptic()"
+      }
+    },
+    {
+      "id": "heavyHaptic",
+      "label": "heavyHaptic",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/haptics.ts",
+        "line": 41,
+        "code_snippet": "export async function heavyHaptic()"
+      }
+    },
+    {
+      "id": "successHaptic",
+      "label": "successHaptic",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/haptics.ts",
+        "line": 55,
+        "code_snippet": "export async function successHaptic()"
+      }
+    },
+    {
+      "id": "warningHaptic",
+      "label": "warningHaptic",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/haptics.ts",
+        "line": 69,
+        "code_snippet": "export async function warningHaptic()"
+      }
+    },
+    {
+      "id": "errorHaptic",
+      "label": "errorHaptic",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/haptics.ts",
+        "line": 83,
+        "code_snippet": "export async function errorHaptic()"
+      }
+    },
+    {
+      "id": "selectionHaptic",
+      "label": "selectionHaptic",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/haptics.ts",
+        "line": 97,
+        "code_snippet": "export async function selectionHaptic()"
+      }
+    },
+    {
+      "id": "haptics",
+      "label": "haptics",
+      "type": "constant",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/haptics.ts",
+        "line": 110,
+        "code_snippet": "export const haptics = { light: lightHaptic, medium: mediumHaptic, heavy: heavyHaptic, success: successHaptic, warning: warningHaptic, error: errorHaptic, selection: selectionHaptic }"
+      }
+    },
+    {
+      "id": "formatters.ts",
+      "label": "formatters.ts",
+      "type": "utility",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/formatters.ts",
+        "line": 1,
+        "code_snippet": "export const formatCurrency = (amount: number): string => { return `${amount.toLocaleString('pt-AO')} Kz`; }"
+      }
+    },
+    {
+      "id": "formatCurrency",
+      "label": "formatCurrency",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/formatters.ts",
+        "line": 1,
+        "code_snippet": "export const formatCurrency = (amount: number): string => { return `${amount.toLocaleString('pt-AO')} Kz`; }"
+      }
+    },
+    {
+      "id": "formatPriceCompact",
+      "label": "formatPriceCompact",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/formatters.ts",
+        "line": 5,
+        "code_snippet": "export const formatPriceCompact = (amount: number): string => { if (amount >= 1000) { return `${(amount / 1000).toFixed(0)}k Kz`; } return `${amount.toLocaleString()} Kz`; }"
+      }
+    },
+    {
+      "id": "formatReviewCount",
+      "label": "formatReviewCount",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/formatters.ts",
+        "line": 12,
+        "code_snippet": "export const formatReviewCount = (count: number): string => { if (count >= 1000) { return `(${(count / 1000).toFixed(1)}K)`; } return `(${count})`; }"
+      }
+    },
+    {
+      "id": "formatGuestCount",
+      "label": "formatGuestCount",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/formatters.ts",
+        "line": 19,
+        "code_snippet": "export const formatGuestCount = (guests: { adults: number; children: number }): string => { const parts: string[] = []; if (guests.adults > 0) { parts.push(`${guests.adults} ${guests.adults === 1 ? 'adulto' : 'adultos'}`); } if (guests.children > 0) { parts.push(`${guests.children} ${guests.children === 1 ? 'criança' : 'crianças'}`); } return parts.join(', ') || '0 hóspedes'; }"
+      }
+    },
+    {
+      "id": "formatNightCount",
+      "label": "formatNightCount",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/formatters.ts",
+        "line": 33,
+        "code_snippet": "export const formatNightCount = (count: number): string => { return `${count} ${count === 1 ? 'noite' : 'noites'}`; }"
+      }
+    },
+    {
+      "id": "iconMapper.tsx",
+      "label": "iconMapper.tsx",
+      "type": "utility",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/iconMapper.tsx",
+        "line": 1,
+        "code_snippet": "export function getIcon(iconName: IconName | string, props: IconProps = {}): React.ReactElement"
+      }
+    },
+    {
+      "id": "getIcon",
+      "label": "getIcon",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/iconMapper.tsx",
+        "line": 106,
+        "code_snippet": "export function getIcon(iconName: IconName | string, props: IconProps = {}): React.ReactElement"
+      }
+    },
+    {
+      "id": "getIconComponent",
+      "label": "getIconComponent",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/iconMapper.tsx",
+        "line": 121,
+        "code_snippet": "export function getIconComponent(iconName: IconName | string): LucideIcon"
+      }
+    },
+    {
+      "id": "PromotionGateway.ts",
+      "label": "PromotionGateway",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/PromotionGateway.ts",
+        "line": 1,
+        "code_snippet": "export const createPromotionGateway = (httpClient: IHttpClient) => { const getDeals = async (limit?: number): Promise<Deal[]> => { ... }; }"
+      }
+    },
+    {
+      "id": "createPromotionGateway",
+      "label": "createPromotionGateway",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/PromotionGateway.ts",
+        "line": 20,
+        "code_snippet": "export const createPromotionGateway = (httpClient: IHttpClient) => { const getDeals = async (limit?: number): Promise<Deal[]> => { ... }; }"
+      }
+    },
+    {
+      "id": "PromotionGateway",
+      "label": "PromotionGateway",
+      "type": "type",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/PromotionGateway.ts",
+        "line": 66,
+        "code_snippet": "export type PromotionGateway = ReturnType<typeof createPromotionGateway>"
+      }
+    },
+    {
+      "id": "OffersGateway.ts",
+      "label": "OffersGateway",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/OffersGateway.ts",
+        "line": 1,
+        "code_snippet": "export const createOffersGateway = (httpClient: IHttpClient) => { const getOffers = async (params?: { page?: number; limit?: number; }): Promise<OffersListResponse> => { ... }; }"
+      }
+    },
+    {
+      "id": "createOffersGateway",
+      "label": "createOffersGateway",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/OffersGateway.ts",
+        "line": 62,
+        "code_snippet": "export const createOffersGateway = (httpClient: IHttpClient) => { const getOffers = async (params?: { page?: number; limit?: number; }): Promise<OffersListResponse> => { ... }; }"
+      }
+    },
+    {
+      "id": "OffersGateway",
+      "label": "OffersGateway",
+      "type": "type",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/OffersGateway.ts",
+        "line": 85,
+        "code_snippet": "export type OffersGateway = ReturnType<typeof createOffersGateway>"
+      }
+    },
+    {
+      "id": "NotificationGateway.ts",
+      "label": "NotificationGateway",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/NotificationGateway.ts",
+        "line": 1,
+        "code_snippet": "export const createNotificationGateway = (httpClient: IHttpClient) => { const getNotifications = async (params?: GetNotificationsParams): Promise<NotificationsResponse> => { ... }; }"
+      }
+    },
+    {
+      "id": "createNotificationGateway",
+      "label": "createNotificationGateway",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/NotificationGateway.ts",
+        "line": 24,
+        "code_snippet": "export const createNotificationGateway = (httpClient: IHttpClient) => { const getNotifications = async (params?: GetNotificationsParams): Promise<NotificationsResponse> => { ... }; }"
+      }
+    },
+    {
+      "id": "NotificationGateway",
+      "label": "NotificationGateway",
+      "type": "type",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/NotificationGateway.ts",
+        "line": 62,
+        "code_snippet": "export type NotificationGateway = ReturnType<typeof createNotificationGateway>"
+      }
+    },
+    {
+      "id": "ReviewGateway.ts",
+      "label": "ReviewGateway",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/ReviewGateway.ts",
+        "line": 1,
+        "code_snippet": "export const createReviewGateway = (httpClient: IHttpClient) => { const getHotelReviews = async (hotelId: number, params?: GetReviewsParams): Promise<HotelReviews> => { ... }; }"
+      }
+    },
+    {
+      "id": "createReviewGateway",
+      "label": "createReviewGateway",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/ReviewGateway.ts",
+        "line": 37,
+        "code_snippet": "export const createReviewGateway = (httpClient: IHttpClient) => { const getHotelReviews = async (hotelId: number, params?: GetReviewsParams): Promise<HotelReviews> => { ... }; }"
+      }
+    },
+    {
+      "id": "ReviewGateway",
+      "label": "ReviewGateway",
+      "type": "type",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/ReviewGateway.ts",
+        "line": 93,
+        "code_snippet": "export type ReviewGateway = ReturnType<typeof createReviewGateway>"
+      }
+    },
+    {
+      "id": "UploadGateway.ts",
+      "label": "UploadGateway",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/UploadGateway.ts",
+        "line": 1,
+        "code_snippet": "export const createUploadGateway = (httpClient: IHttpClient) => { const uploadFile = async (file: FormData | File, folder?: string, onProgress?: (progress: number) => void, signal?: AbortSignal): Promise<UploadResponse> => { ... }; }"
+      }
+    },
+    {
+      "id": "createUploadGateway",
+      "label": "createUploadGateway",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/UploadGateway.ts",
+        "line": 9,
+        "code_snippet": "export const createUploadGateway = (httpClient: IHttpClient) => { const uploadFile = async (file: FormData | File, folder?: string, onProgress?: (progress: number) => void, signal?: AbortSignal): Promise<UploadResponse> => { ... }; }"
+      }
+    },
+    {
+      "id": "UploadGateway",
+      "label": "UploadGateway",
+      "type": "type",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/UploadGateway.ts",
+        "line": 102,
+        "code_snippet": "export type UploadGateway = ReturnType<typeof createUploadGateway>"
+      }
+    },
+    {
+      "id": "AuthGateway.ts",
+      "label": "AuthGateway",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/AuthGateway.ts",
+        "line": 1,
+        "code_snippet": "export const createAuthGateway = (httpClient: IHttpClient) => { const login = async (credentials: DTOs.LoginRequestDTO): Promise<AuthState> => { ... }; }"
+      }
+    },
+    {
+      "id": "createAuthGateway",
+      "label": "createAuthGateway",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/AuthGateway.ts",
+        "line": 5,
+        "code_snippet": "export const createAuthGateway = (httpClient: IHttpClient) => { const login = async (credentials: DTOs.LoginRequestDTO): Promise<AuthState> => { ... }; }"
+      }
+    },
+    {
+      "id": "AuthGateway",
+      "label": "AuthGateway",
+      "type": "type",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/AuthGateway.ts",
+        "line": 79,
+        "code_snippet": "export type AuthGateway = ReturnType<typeof createAuthGateway>"
+      }
+    },
+    {
+      "id": "PaymentGateway.ts",
+      "label": "PaymentGateway",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/PaymentGateway.ts",
+        "line": 1,
+        "code_snippet": "export const createPaymentGateway = (httpClient: IHttpClient) => { const processCardPayment = async (data: ProcessCardPaymentData): Promise<PaymentResult> => { ... }; }"
+      }
+    },
+    {
+      "id": "createPaymentGateway",
+      "label": "createPaymentGateway",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/PaymentGateway.ts",
+        "line": 42,
+        "code_snippet": "export const createPaymentGateway = (httpClient: IHttpClient) => { const processCardPayment = async (data: ProcessCardPaymentData): Promise<PaymentResult> => { ... }; }"
+      }
+    },
+    {
+      "id": "PaymentGateway",
+      "label": "PaymentGateway",
+      "type": "type",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/PaymentGateway.ts",
+        "line": 112,
+        "code_snippet": "export type PaymentGateway = ReturnType<typeof createPaymentGateway>"
+      }
+    },
+    {
+      "id": "BookingGateway.ts",
+      "label": "BookingGateway",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/BookingGateway.ts",
+        "line": 1,
+        "code_snippet": "export const createBookingGateway = (httpClient: IHttpClient) => { const getUserBookings = async (params?: DTOs.UserBookingsParamsDTO): Promise<{ bookings: BookingListItem[]; meta?: {...} }> => { ... }; }"
+      }
+    },
+    {
+      "id": "createBookingGateway",
+      "label": "createBookingGateway",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/BookingGateway.ts",
+        "line": 10,
+        "code_snippet": "export const createBookingGateway = (httpClient: IHttpClient) => { const getUserBookings = async (params?: DTOs.UserBookingsParamsDTO): Promise<{ bookings: BookingListItem[]; meta?: {...} }> => { ... }; }"
+      }
+    },
+    {
+      "id": "BookingGateway",
+      "label": "BookingGateway",
+      "type": "type",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/BookingGateway.ts",
+        "line": 70,
+        "code_snippet": "export type BookingGateway = ReturnType<typeof createBookingGateway>"
+      }
+    },
+    {
+      "id": "HotelGateway.ts",
+      "label": "HotelGateway",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/HotelGateway.ts",
+        "line": 1,
+        "code_snippet": "export const createHotelGateway = (httpClient: IHttpClient) => { const getHotels = async (params?: DTOs.HotelsSearchParamsDTO): Promise<{ hotels: Hotel[]; meta?: {...} }> => { ... }; }"
+      }
+    },
+    {
+      "id": "createHotelGateway",
+      "label": "createHotelGateway",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/HotelGateway.ts",
+        "line": 11,
+        "code_snippet": "export const createHotelGateway = (httpClient: IHttpClient) => { const getHotels = async (params?: DTOs.HotelsSearchParamsDTO): Promise<{ hotels: Hotel[]; meta?: {...} }> => { ... }; }"
+      }
+    },
+    {
+      "id": "HotelGateway",
+      "label": "HotelGateway",
+      "type": "type",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/HotelGateway.ts",
+        "line": 131,
+        "code_snippet": "export type HotelGateway = ReturnType<typeof createHotelGateway>"
+      }
+    },
+    {
+      "id": "FavoriteGateway.ts",
+      "label": "FavoriteGateway",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/FavoriteGateway.ts",
+        "line": 1,
+        "code_snippet": "export const createFavoriteGateway = (httpClient: IHttpClient) => { const getUserFavorites = async (): Promise<FavoriteWithHotel[]> => { ... }; }"
+      }
+    },
+    {
+      "id": "createFavoriteGateway",
+      "label": "createFavoriteGateway",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/FavoriteGateway.ts",
+        "line": 8,
+        "code_snippet": "export const createFavoriteGateway = (httpClient: IHttpClient) => { const getUserFavorites = async (): Promise<FavoriteWithHotel[]> => { ... }; }"
+      }
+    },
+    {
+      "id": "FavoriteGateway",
+      "label": "FavoriteGateway",
+      "type": "type",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/FavoriteGateway.ts",
+        "line": 57,
+        "code_snippet": "export type FavoriteGateway = ReturnType<typeof createFavoriteGateway>"
+      }
+    },
+    {
+      "id": "repositories/index.ts",
+      "label": "repositories/index.ts",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/index.ts",
+        "line": 1,
+        "code_snippet": "export * from './HotelGateway'; export * from './BookingGateway'; export * from './FavoriteGateway'; export * from './AuthGateway'; export * from './PromotionGateway'; export * from './ProfileGateway'; export * from './NotificationGateway'; export * from './ReviewGateway'; export * from './PaymentGateway'; export * from './OffersGateway'; export * from './UploadGateway';"
+      }
+    },
+    {
+      "id": "ProfileGateway.ts",
+      "label": "ProfileGateway",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/ProfileGateway.ts",
+        "line": 1,
+        "code_snippet": "export const createProfileGateway = (httpClient: IHttpClient) => { const getProfile = async (): Promise<UserProfile> => { ... }; }"
+      }
+    },
+    {
+      "id": "createProfileGateway",
+      "label": "createProfileGateway",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/ProfileGateway.ts",
+        "line": 21,
+        "code_snippet": "export const createProfileGateway = (httpClient: IHttpClient) => { const getProfile = async (): Promise<UserProfile> => { ... }; }"
+      }
+    },
+    {
+      "id": "ProfileGateway",
+      "label": "ProfileGateway",
+      "type": "type",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/ProfileGateway.ts",
+        "line": 92,
+        "code_snippet": "export type ProfileGateway = ReturnType<typeof createProfileGateway>"
+      }
+    },
+    {
+      "id": "components/index.ts",
+      "label": "components/index.ts",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/index.ts",
+        "line": 1,
+        "code_snippet": "export * from './shared';"
+      }
+    },
+    {
+      "id": "AccessibilityFilter.tsx",
+      "label": "AccessibilityFilter",
+      "type": "component",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/filters/AccessibilityFilter.tsx",
+        "line": 55,
+        "code_snippet": "export function AccessibilityFilter({ selected, onToggle }: AccessibilityFilterProps)"
+      }
+    },
+    {
+      "id": "PriceRangeSlider.tsx",
+      "label": "PriceRangeSlider",
+      "type": "component",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/filters/PriceRangeSlider.tsx",
+        "line": 18,
+        "code_snippet": "export function PriceRangeSlider({ value, onChange }: PriceRangeSliderProps)"
+      }
+    },
+    {
+      "id": "PensaoFilters.tsx",
+      "label": "PensaoFilters",
+      "type": "component",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/filters/PensaoFilters.tsx",
+        "line": 399,
+        "code_snippet": "export function PensaoFilters({ filters, onUpdateFilter }: PensaoFiltersProps)"
+      }
+    },
+    {
+      "id": "PensaoFilterState",
+      "label": "PensaoFilterState",
+      "type": "interface",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/filters/PensaoFilters.tsx",
+        "line": 26,
+        "code_snippet": "export interface PensaoFilterState { duration: number | null; privacyOptions: string[]; amenities: string[]; roomTheme: string | null; availability: string | null; }"
+      }
+    },
+    {
+      "id": "DEFAULT_PENSAO_FILTERS",
+      "label": "DEFAULT_PENSAO_FILTERS",
+      "type": "constant",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/filters/PensaoFilters.tsx",
+        "line": 459,
+        "code_snippet": "export const DEFAULT_PENSAO_FILTERS: PensaoFilterState = { duration: null, privacyOptions: [], amenities: [], roomTheme: null, availability: null }"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "glassmorphism.ts",
+      "target": "colors",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/glassmorphism.ts",
+        "line": 8
+      }
+    },
+    {
+      "source": "glass",
+      "target": "glassLight",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/glassmorphism.ts",
+        "line": 124
+      }
+    },
+    {
+      "source": "glass",
+      "target": "glassMedium",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/glassmorphism.ts",
+        "line": 125
+      }
+    },
+    {
+      "source": "glass",
+      "target": "glassHeavy",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/glassmorphism.ts",
+        "line": 126
+      }
+    },
+    {
+      "source": "glass",
+      "target": "glassDark",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/glassmorphism.ts",
+        "line": 127
+      }
+    },
+    {
+      "source": "glass",
+      "target": "glassPrimary",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/glassmorphism.ts",
+        "line": 128
+      }
+    },
+    {
+      "source": "glass",
+      "target": "glassSuccess",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/glassmorphism.ts",
+        "line": 129
+      }
+    },
+    {
+      "source": "glass",
+      "target": "createGlassStyle",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/glassmorphism.ts",
+        "line": 130
+      }
+    },
+    {
+      "source": "haptics.ts",
+      "target": "expo-haptics",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/haptics.ts",
+        "line": 6
+      }
+    },
+    {
+      "source": "haptics.ts",
+      "target": "react-native",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/haptics.ts",
+        "line": 7
+      }
+    },
+    {
+      "source": "haptics",
+      "target": "lightHaptic",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/haptics.ts",
+        "line": 111
+      }
+    },
+    {
+      "source": "haptics",
+      "target": "mediumHaptic",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/haptics.ts",
+        "line": 112
+      }
+    },
+    {
+      "source": "haptics",
+      "target": "heavyHaptic",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/haptics.ts",
+        "line": 113
+      }
+    },
+    {
+      "source": "haptics",
+      "target": "successHaptic",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/haptics.ts",
+        "line": 114
+      }
+    },
+    {
+      "source": "haptics",
+      "target": "warningHaptic",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/haptics.ts",
+        "line": 115
+      }
+    },
+    {
+      "source": "haptics",
+      "target": "errorHaptic",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/haptics.ts",
+        "line": 116
+      }
+    },
+    {
+      "source": "haptics",
+      "target": "selectionHaptic",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/haptics.ts",
+        "line": 117
+      }
+    },
+    {
+      "source": "iconMapper.tsx",
+      "target": "lucide-react-native",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/iconMapper.tsx",
+        "line": 2
+      }
+    },
+    {
+      "source": "iconMapper.tsx",
+      "target": "react",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/iconMapper.tsx",
+        "line": 1
+      }
+    },
+    {
+      "source": "PromotionGateway.ts",
+      "target": "IHttpClient",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/PromotionGateway.ts",
+        "line": 6
+      }
+    },
+    {
+      "source": "PromotionGateway.ts",
+      "target": "@/types/dto",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/PromotionGateway.ts",
+        "line": 7
+      }
+    },
+    {
+      "source": "PromotionGateway.ts",
+      "target": "@/mappers",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/PromotionGateway.ts",
+        "line": 8
+      }
+    },
+    {
+      "source": "PromotionGateway.ts",
+      "target": "@/types",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/PromotionGateway.ts",
+        "line": 13
+      }
+    },
+    {
+      "source": "createPromotionGateway",
+      "target": "IHttpClient",
+      "label": "requires",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/PromotionGateway.ts",
+        "line": 20
+      }
+    },
+    {
+      "source": "PromotionGateway",
+      "target": "createPromotionGateway",
+      "label": "type of",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/PromotionGateway.ts",
+        "line": 66
+      }
+    },
+    {
+      "source": "OffersGateway.ts",
+      "target": "IHttpClient",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/OffersGateway.ts",
+        "line": 6
+      }
+    },
+    {
+      "source": "OffersGateway.ts",
+      "target": "@/types/offer",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/OffersGateway.ts",
+        "line": 7
+      }
+    },
+    {
+      "source": "createOffersGateway",
+      "target": "IHttpClient",
+      "label": "requires",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/OffersGateway.ts",
+        "line": 62
+      }
+    },
+    {
+      "source": "OffersGateway",
+      "target": "createOffersGateway",
+      "label": "type of",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/OffersGateway.ts",
+        "line": 85
+      }
+    },
+    {
+      "source": "NotificationGateway.ts",
+      "target": "IHttpClient",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/NotificationGateway.ts",
+        "line": 6
+      }
+    },
+    {
+      "source": "NotificationGateway.ts",
+      "target": "@/types/dto",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/NotificationGateway.ts",
+        "line": 7
+      }
+    },
+    {
+      "source": "NotificationGateway.ts",
+      "target": "@/mappers",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/NotificationGateway.ts",
+        "line": 8
+      }
+    },
+    {
+      "source": "createNotificationGateway",
+      "target": "IHttpClient",
+      "label": "requires",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/NotificationGateway.ts",
+        "line": 24
+      }
+    },
+    {
+      "source": "NotificationGateway",
+      "target": "createNotificationGateway",
+      "label": "type of",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/NotificationGateway.ts",
+        "line": 62
+      }
+    },
+    {
+      "source": "ReviewGateway.ts",
+      "target": "IHttpClient",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/ReviewGateway.ts",
+        "line": 6
+      }
+    },
+    {
+      "source": "ReviewGateway.ts",
+      "target": "@/types/dto",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/ReviewGateway.ts",
+        "line": 7
+      }
+    },
+    {
+      "source": "ReviewGateway.ts",
+      "target": "@/mappers",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/ReviewGateway.ts",
+        "line": 8
+      }
+    },
+    {
+      "source": "createReviewGateway",
+      "target": "IHttpClient",
+      "label": "requires",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/ReviewGateway.ts",
+        "line": 37
+      }
+    },
+    {
+      "source": "ReviewGateway",
+      "target": "createReviewGateway",
+      "label": "type of",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/ReviewGateway.ts",
+        "line": 93
+      }
+    },
+    {
+      "source": "UploadGateway.ts",
+      "target": "IHttpClient",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/UploadGateway.ts",
+        "line": 6
+      }
+    },
+    {
+      "source": "UploadGateway.ts",
+      "target": "@/types/dto/upload.dto",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/UploadGateway.ts",
+        "line": 7
+      }
+    },
+    {
+      "source": "createUploadGateway",
+      "target": "IHttpClient",
+      "label": "requires",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/UploadGateway.ts",
+        "line": 9
+      }
+    },
+    {
+      "source": "UploadGateway",
+      "target": "createUploadGateway",
+      "label": "type of",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/UploadGateway.ts",
+        "line": 102
+      }
+    },
+    {
+      "source": "AuthGateway.ts",
+      "target": "IHttpClient",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/AuthGateway.ts",
+        "line": 1
+      }
+    },
+    {
+      "source": "AuthGateway.ts",
+      "target": "@/types/dto",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/AuthGateway.ts",
+        "line": 2
+      }
+    },
+    {
+      "source": "AuthGateway.ts",
+      "target": "@/mappers",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/AuthGateway.ts",
+        "line": 3
+      }
+    },
+    {
+      "source": "createAuthGateway",
+      "target": "IHttpClient",
+      "label": "requires",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/AuthGateway.ts",
+        "line": 5
+      }
+    },
+    {
+      "source": "AuthGateway",
+      "target": "createAuthGateway",
+      "label": "type of",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/AuthGateway.ts",
+        "line": 79
+      }
+    },
+    {
+      "source": "PaymentGateway.ts",
+      "target": "IHttpClient",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/PaymentGateway.ts",
+        "line": 6
+      }
+    },
+    {
+      "source": "PaymentGateway.ts",
+      "target": "@/types/dto",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/PaymentGateway.ts",
+        "line": 7
+      }
+    },
+    {
+      "source": "PaymentGateway.ts",
+      "target": "@/mappers",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/PaymentGateway.ts",
+        "line": 8
+      }
+    },
+    {
+      "source": "createPaymentGateway",
+      "target": "IHttpClient",
+      "label": "requires",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/PaymentGateway.ts",
+        "line": 42
+      }
+    },
+    {
+      "source": "PaymentGateway",
+      "target": "createPaymentGateway",
+      "label": "type of",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/PaymentGateway.ts",
+        "line": 112
+      }
+    },
+    {
+      "source": "BookingGateway.ts",
+      "target": "IHttpClient",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/BookingGateway.ts",
+        "line": 1
+      }
+    },
+    {
+      "source": "BookingGateway.ts",
+      "target": "@/types/dto",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/BookingGateway.ts",
+        "line": 2
+      }
+    },
+    {
+      "source": "BookingGateway.ts",
+      "target": "@/mappers",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/BookingGateway.ts",
+        "line": 3
+      }
+    },
+    {
+      "source": "createBookingGateway",
+      "target": "IHttpClient",
+      "label": "requires",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/BookingGateway.ts",
+        "line": 10
+      }
+    },
+    {
+      "source": "BookingGateway",
+      "target": "createBookingGateway",
+      "label": "type of",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/BookingGateway.ts",
+        "line": 70
+      }
+    },
+    {
+      "source": "HotelGateway.ts",
+      "target": "IHttpClient",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/HotelGateway.ts",
+        "line": 1
+      }
+    },
+    {
+      "source": "HotelGateway.ts",
+      "target": "@/types/dto",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/HotelGateway.ts",
+        "line": 2
+      }
+    },
+    {
+      "source": "HotelGateway.ts",
+      "target": "@/mappers",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/HotelGateway.ts",
+        "line": 3
+      }
+    },
+    {
+      "source": "HotelGateway.ts",
+      "target": "@/types",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/HotelGateway.ts",
+        "line": 9
+      }
+    },
+    {
+      "source": "createHotelGateway",
+      "target": "IHttpClient",
+      "label": "requires",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/HotelGateway.ts",
+        "line": 11
+      }
+    },
+    {
+      "source": "HotelGateway",
+      "target": "createHotelGateway",
+      "label": "type of",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/HotelGateway.ts",
+        "line": 131
+      }
+    },
+    {
+      "source": "FavoriteGateway.ts",
+      "target": "IHttpClient",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/FavoriteGateway.ts",
+        "line": 1
+      }
+    },
+    {
+      "source": "FavoriteGateway.ts",
+      "target": "@/types/dto",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/FavoriteGateway.ts",
+        "line": 2
+      }
+    },
+    {
+      "source": "FavoriteGateway.ts",
+      "target": "@/mappers",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/FavoriteGateway.ts",
+        "line": 3
+      }
+    },
+    {
+      "source": "createFavoriteGateway",
+      "target": "IHttpClient",
+      "label": "requires",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/FavoriteGateway.ts",
+        "line": 8
+      }
+    },
+    {
+      "source": "FavoriteGateway",
+      "target": "createFavoriteGateway",
+      "label": "type of",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/FavoriteGateway.ts",
+        "line": 57
+      }
+    },
+    {
+      "source": "repositories/index.ts",
+      "target": "HotelGateway",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/index.ts",
+        "line": 5
+      }
+    },
+    {
+      "source": "repositories/index.ts",
+      "target": "BookingGateway",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/index.ts",
+        "line": 6
+      }
+    },
+    {
+      "source": "repositories/index.ts",
+      "target": "FavoriteGateway",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/index.ts",
+        "line": 7
+      }
+    },
+    {
+      "source": "repositories/index.ts",
+      "target": "AuthGateway",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/index.ts",
+        "line": 8
+      }
+    },
+    {
+      "source": "repositories/index.ts",
+      "target": "PromotionGateway",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/index.ts",
+        "line": 9
+      }
+    },
+    {
+      "source": "repositories/index.ts",
+      "target": "ProfileGateway",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/index.ts",
+        "line": 10
+      }
+    },
+    {
+      "source": "repositories/index.ts",
+      "target": "NotificationGateway",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/index.ts",
+        "line": 11
+      }
+    },
+    {
+      "source": "repositories/index.ts",
+      "target": "ReviewGateway",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/index.ts",
+        "line": 12
+      }
+    },
+    {
+      "source": "repositories/index.ts",
+      "target": "PaymentGateway",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/index.ts",
+        "line": 13
+      }
+    },
+    {
+      "source": "repositories/index.ts",
+      "target": "OffersGateway",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/index.ts",
+        "line": 14
+      }
+    },
+    {
+      "source": "repositories/index.ts",
+      "target": "UploadGateway",
+      "label": "exports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/index.ts",
+        "line": 15
+      }
+    },
+    {
+      "source": "ProfileGateway.ts",
+      "target": "IHttpClient",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/ProfileGateway.ts",
+        "line": 6
+      }
+    },
+    {
+      "source": "ProfileGateway.ts",
+      "target": "@/types/dto",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/ProfileGateway.ts",
+        "line": 7
+      }
+    },
+    {
+      "source": "ProfileGateway.ts",
+      "target": "@/mappers",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/ProfileGateway.ts",
+        "line": 8
+      }
+    },
+    {
+      "source": "ProfileGateway.ts",
+      "target": "@/types/dto/upload.dto",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/ProfileGateway.ts",
+        "line": 9
+      }
+    },
+    {
+      "source": "createProfileGateway",
+      "target": "IHttpClient",
+      "label": "requires",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/ProfileGateway.ts",
+        "line": 21
+      }
+    },
+    {
+      "source": "ProfileGateway",
+      "target": "createProfileGateway",
+      "label": "type of",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/repositories/ProfileGateway.ts",
+        "line": 92
+      }
+    },
+    {
+      "source": "AccessibilityFilter.tsx",
+      "target": "haptics",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/filters/AccessibilityFilter.tsx",
+        "line": 96
+      }
+    },
+    {
+      "source": "AccessibilityFilter.tsx",
+      "target": "lucide-react-native",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/filters/AccessibilityFilter.tsx",
+        "line": 10
+      }
+    },
+    {
+      "source": "AccessibilityFilter.tsx",
+      "target": "@/config/constants/filters",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/filters/AccessibilityFilter.tsx",
+        "line": 22
+      }
+    },
+    {
+      "source": "PriceRangeSlider.tsx",
+      "target": "formatCurrency",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/filters/PriceRangeSlider.tsx",
+        "line": 43
+      }
+    },
+    {
+      "source": "PriceRangeSlider.tsx",
+      "target": "@react-native-community/slider",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/filters/PriceRangeSlider.tsx",
+        "line": 8
+      }
+    },
+    {
+      "source": "PriceRangeSlider.tsx",
+      "target": "@/config/constants/filters",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/filters/PriceRangeSlider.tsx",
+        "line": 11
+      }
+    },
+    {
+      "source": "PriceRangeSlider.tsx",
+      "target": "@/utils",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/filters/PriceRangeSlider.tsx",
+        "line": 10
+      }
+    },
+    {
+      "source": "PensaoFilters.tsx",
+      "target": "haptics",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/filters/PensaoFilters.tsx",
+        "line": 23
+      }
+    },
+    {
+      "source": "PensaoFilters.tsx",
+      "target": "getIcon",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/filters/PensaoFilters.tsx",
+        "line": 24
+      }
+    },
+    {
+      "source": "PensaoFilters.tsx",
+      "target": "@/config/constants/filters",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/filters/PensaoFilters.tsx",
+        "line": 16
+      }
+    },
+    {
+      "source": "PensaoFilters.tsx",
+      "target": "lucide-react-native",
+      "label": "imports",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/filters/PensaoFilters.tsx",
+        "line": 10
+      }
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "glassmorphism-utilities",
+      "label": "Glassmorphism Style Utilities",
+      "type": "utility-group",
+      "nodes": [
+        "glassLight",
+        "glassMedium",
+        "glassHeavy",
+        "glassDark",
+        "glassPrimary",
+        "glassSuccess",
+        "createGlassStyle",
+        "glass"
+      ],
+      "metadata": {
+        "description": "Collection of glassmorphism style utilities for modern UI design with varying opacity levels and color themes"
+      }
+    },
+    {
+      "id": "haptic-feedback",
+      "label": "Haptic Feedback Utilities",
+      "type": "utility-group",
+      "nodes": [
+        "lightHaptic",
+        "mediumHaptic",
+        "heavyHaptic",
+        "successHaptic",
+        "warningHaptic",
+        "errorHaptic",
+        "selectionHaptic",
+        "haptics"
+      ],
+      "metadata": {
+        "description": "Consistent haptic feedback functions using expo-haptics for different interaction types"
+      }
+    },
+    {
+      "id": "formatters",
+      "label": "Format Utilities",
+      "type": "utility-group",
+      "nodes": [
+        "formatCurrency",
+        "formatPriceCompact",
+        "formatReviewCount",
+        "formatGuestCount",
+        "formatNightCount"
+      ],
+      "metadata": {
+        "description": "Formatting functions for currency, numbers, and display values"
+      }
+    },
+    {
+      "id": "api-gateways",
+      "label": "API Gateway Layer",
+      "type": "layer",
+      "nodes": [
+        "PromotionGateway",
+        "OffersGateway",
+        "NotificationGateway",
+        "ReviewGateway",
+        "UploadGateway",
+        "AuthGateway",
+        "PaymentGateway",
+        "BookingGateway",
+        "HotelGateway",
+        "FavoriteGateway",
+        "ProfileGateway"
+      ],
+      "metadata": {
+        "description": "All API gateway types implementing the repository pattern for backend communication"
+      }
+    },
+    {
+      "id": "filter-components",
+      "label": "Filter Components",
+      "type": "component-group",
+      "nodes": [
+        "AccessibilityFilter",
+        "PriceRangeSlider",
+        "PensaoFilters"
+      ],
+      "metadata": {
+        "description": "Reusable filter components for search and filtering functionality"
+      }
+    },
+    {
+      "id": "shadow-utilities",
+      "label": "Shadow Utilities",
+      "type": "utility-group",
+      "nodes": [
+        "shadows"
+      ],
+      "metadata": {
+        "description": "Centralized shadow style constants for consistent elevation"
+      }
+    }
+  ]
+}

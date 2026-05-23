@@ -1,0 +1,491 @@
+{
+  "nodes": [
+    {
+      "id": "dto_index",
+      "label": "DTO Barrel Export",
+      "file_type": "code",
+      "source_file": "src/types/dto/index.ts",
+      "source_location": null
+    },
+    {
+      "id": "hotels_dto_roomdto",
+      "label": "RoomDTO",
+      "file_type": "code",
+      "source_file": "src/types/dto/hotels.dto.ts",
+      "source_location": "interface RoomDTO"
+    },
+    {
+      "id": "hotels_dto_pensaodetailsdto",
+      "label": "PensaoDetailsDTO",
+      "file_type": "code",
+      "source_file": "src/types/dto/hotels.dto.ts",
+      "source_location": "interface PensaoDetailsDTO"
+    },
+    {
+      "id": "hotels_dto_hoteldto",
+      "label": "HotelDTO",
+      "file_type": "code",
+      "source_file": "src/types/dto/hotels.dto.ts",
+      "source_location": "interface HotelDTO"
+    },
+    {
+      "id": "hotels_dto_hotelsearchparamsdto",
+      "label": "HotelsSearchParamsDTO",
+      "file_type": "code",
+      "source_file": "src/types/dto/hotels.dto.ts",
+      "source_location": "interface HotelsSearchParamsDTO"
+    },
+    {
+      "id": "notifications_dto_notificationdto",
+      "label": "NotificationDTO",
+      "file_type": "code",
+      "source_file": "src/types/dto/notifications.dto.ts",
+      "source_location": "interface NotificationDTO"
+    },
+    {
+      "id": "notifications_dto_notificationtype",
+      "label": "NotificationType",
+      "file_type": "code",
+      "source_file": "src/types/dto/notifications.dto.ts",
+      "source_location": "type NotificationType"
+    },
+    {
+      "id": "reviews_dto_reviewdto",
+      "label": "ReviewDTO",
+      "file_type": "code",
+      "source_file": "src/types/dto/reviews.dto.ts",
+      "source_location": "interface ReviewDTO"
+    },
+    {
+      "id": "reviews_dto_ratingdistributiondto",
+      "label": "RatingDistributionDTO",
+      "file_type": "code",
+      "source_file": "src/types/dto/reviews.dto.ts",
+      "source_location": "interface RatingDistributionDTO"
+    },
+    {
+      "id": "contexts_onboarding",
+      "label": "OnboardingContext",
+      "file_type": "code",
+      "source_file": "src/contexts/OnboardingContext.tsx",
+      "source_location": "OnboardingContext"
+    },
+    {
+      "id": "contexts_onboardingprovider",
+      "label": "OnboardingProvider",
+      "file_type": "code",
+      "source_file": "src/contexts/OnboardingContext.tsx",
+      "source_location": "OnboardingProvider"
+    },
+    {
+      "id": "contexts_onboardinguseonboarding",
+      "label": "useOnboarding",
+      "file_type": "code",
+      "source_file": "src/contexts/OnboardingContext.tsx",
+      "source_location": "useOnboarding"
+    },
+    {
+      "id": "contexts_booking",
+      "label": "BookingContext",
+      "file_type": "code",
+      "source_file": "src/contexts/BookingContext.tsx",
+      "source_location": "BookingContext"
+    },
+    {
+      "id": "contexts_bookingprovider",
+      "label": "BookingProvider",
+      "file_type": "code",
+      "source_file": "src/contexts/BookingContext.tsx",
+      "source_location": "BookingProvider"
+    },
+    {
+      "id": "contexts_booking_usebooking",
+      "label": "useBooking",
+      "file_type": "code",
+      "source_file": "src/contexts/BookingContext.tsx",
+      "source_location": "useBooking"
+    },
+    {
+      "id": "config_dependencies_dependencycontainer",
+      "label": "DependencyContainer",
+      "file_type": "code",
+      "source_file": "src/config/dependencies.ts",
+      "source_location": "DependencyContainer"
+    },
+    {
+      "id": "config_dependencies_dependencies",
+      "label": "dependencies singleton",
+      "file_type": "code",
+      "source_file": "src/config/dependencies.ts",
+      "source_location": "dependencies"
+    },
+    {
+      "id": "config_api_getapiurl",
+      "label": "getApiBaseUrl",
+      "file_type": "code",
+      "source_file": "src/config/api.ts",
+      "source_location": "getApiBaseUrl"
+    },
+    {
+      "id": "config_api_apiconfig",
+      "label": "apiConfig",
+      "file_type": "code",
+      "source_file": "src/config/api.ts",
+      "source_location": "apiConfig"
+    },
+    {
+      "id": "config_queryclient_queryclient",
+      "label": "queryClient",
+      "file_type": "code",
+      "source_file": "src/config/queryClient.ts",
+      "source_location": "queryClient"
+    },
+    {
+      "id": "config_queryclient_querykeys",
+      "label": "queryKeys",
+      "file_type": "code",
+      "source_file": "src/config/queryClient.ts",
+      "source_location": "queryKeys"
+    },
+    {
+      "id": "config_constants_filters_propertytypes",
+      "label": "PROPERTY_TYPES",
+      "file_type": "code",
+      "source_file": "src/config/constants/filters.ts",
+      "source_location": "PROPERTY_TYPES"
+    },
+    {
+      "id": "config_constants_filters_amenitycategories",
+      "label": "AMENITY_CATEGORIES",
+      "file_type": "code",
+      "source_file": "src/config/constants/filters.ts",
+      "source_location": "AMENITY_CATEGORIES"
+    },
+    {
+      "id": "config_constants_filters_hourlydurationoptions",
+      "label": "HOURLY_DURATION_OPTIONS",
+      "file_type": "code",
+      "source_file": "src/config/constants/filters.ts",
+      "source_location": "HOURLY_DURATION_OPTIONS"
+    },
+    {
+      "id": "utils_shimmer_useshimmer",
+      "label": "useShimmer",
+      "file_type": "code",
+      "source_file": "src/utils/shimmer.ts",
+      "source_location": "useShimmer"
+    },
+    {
+      "id": "utils_toast_showtoast",
+      "label": "showToast",
+      "file_type": "code",
+      "source_file": "src/utils/toast.ts",
+      "source_location": "showToast"
+    },
+    {
+      "id": "utils_pricing_calculatebookingtotal",
+      "label": "calculateBookingTotal",
+      "file_type": "code",
+      "source_file": "src/utils/pricing.ts",
+      "source_location": "calculateBookingTotal"
+    },
+    {
+      "id": "utils_pricing_pricing",
+      "label": "PRICING constants",
+      "file_type": "code",
+      "source_file": "src/utils/pricing.ts",
+      "source_location": "PRICING"
+    },
+    {
+      "id": "utils_file_uritofile",
+      "label": "uriToFile",
+      "file_type": "code",
+      "source_file": "src/utils/file.ts",
+      "source_location": "uriToFile"
+    },
+    {
+      "id": "utils_file_compressimage",
+      "label": "compressImage",
+      "file_type": "code",
+      "source_file": "src/utils/file.ts",
+      "source_location": "compressImage"
+    },
+    {
+      "id": "utils_shadows_shadows",
+      "label": "shadows",
+      "file_type": "code",
+      "source_file": "src/utils/shadows.ts",
+      "source_location": "shadows"
+    },
+    {
+      "id": "utils_haptics_haptics",
+      "label": "haptics utilities",
+      "file_type": "code",
+      "source_file": "src/utils/haptics.ts",
+      "source_location": "haptics"
+    },
+    {
+      "id": "utils_formatters_formatcurrency",
+      "label": "formatCurrency",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.ts",
+      "source_location": "formatCurrency"
+    },
+    {
+      "id": "utils_formatters_formatpricecompact",
+      "label": "formatPriceCompact",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.ts",
+      "source_location": "formatPriceCompact"
+    },
+    {
+      "id": "config_queryclient_queryconfig",
+      "label": "queryConfig",
+      "file_type": "rationale",
+      "source_file": "src/config/queryClient.ts",
+      "source_location": "queryConfig"
+    },
+    {
+      "id": "config_dependencies_di_container",
+      "label": "Dependency Injection Container",
+      "file_type": "rationale",
+      "source_file": "src/config/dependencies.ts",
+      "source_location": null
+    },
+    {
+      "id": "config_api_environment_aware_url",
+      "label": "Environment-aware API URL configuration",
+      "file_type": "rationale",
+      "source_file": "src/config/api.ts",
+      "source_location": null
+    },
+    {
+      "id": "contexts_booking_hourly_booking_support",
+      "label": "Hourly Booking (Pensão) Support",
+      "file_type": "rationale",
+      "source_file": "src/contexts/BookingContext.tsx",
+      "source_location": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "contexts_booking_calculatetotal",
+      "target": "utils_pricing_calculatebookingtotal",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/contexts/BookingContext.tsx",
+      "source_location": "calculateTotal -> calculateBookingTotal"
+    },
+    {
+      "source": "contexts_onboardingprovider",
+      "target": "contexts_onboarding",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/contexts/OnboardingContext.tsx",
+      "source_location": "OnboardingProvider provides OnboardingContext"
+    },
+    {
+      "source": "contexts_onboardinguseonboarding",
+      "target": "contexts_onboarding",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/contexts/OnboardingContext.tsx",
+      "source_location": "useOnboarding consumes OnboardingContext"
+    },
+    {
+      "source": "contexts_bookingprovider",
+      "target": "contexts_booking",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/contexts/BookingContext.tsx",
+      "source_location": "BookingProvider provides BookingContext"
+    },
+    {
+      "source": "contexts_booking_usebooking",
+      "target": "contexts_booking",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/contexts/BookingContext.tsx",
+      "source_location": "useBooking consumes BookingContext"
+    },
+    {
+      "source": "config_dependencies_dependencycontainer",
+      "target": "config_api_apiconfig",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/config/dependencies.ts",
+      "source_location": "DependencyContainer uses apiConfig"
+    },
+    {
+      "source": "config_queryclient_queryconfig",
+      "target": "utils_toast_showtoast",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/config/queryClient.ts",
+      "source_location": "queryConfig onError handlers call showToast"
+    },
+    {
+      "source": "hotels_dto_hoteldto",
+      "target": "hotels_dto_pensaodetailsdto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/types/dto/hotels.dto.ts",
+      "source_location": "HotelDTO.pensaoDetails"
+    },
+    {
+      "source": "hotels_dto_hoteldto",
+      "target": "hotels_dto_roomdto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/types/dto/hotels.dto.ts",
+      "source_location": "HotelDTO.rooms"
+    },
+    {
+      "source": "reviews_dto_reviewdto",
+      "target": "reviews_dto_ratingdistributiondto",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/types/dto/reviews.dto.ts",
+      "source_location": "HotelReviewsResponseDTO includes both"
+    },
+    {
+      "source": "config_constants_filters_propertytypes",
+      "target": "contexts_booking_hourly_booking_support",
+      "relation": "rationale_for",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/config/constants/filters.ts",
+      "source_location": "PROPERTY_TYPES includes 'pensao' option"
+    },
+    {
+      "source": "config_constants_filters_hourlydurationoptions",
+      "target": "contexts_booking_hourly_booking_support",
+      "relation": "rationale_for",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "src/config/constants/filters.ts",
+      "source_location": "HOURLY_DURATION_OPTIONS for pensão bookings"
+    },
+    {
+      "source": "config_dependencies_di_container",
+      "target": "utils_toast_showtoast",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "src/config/dependencies.ts",
+      "source_location": "DI pattern enables consistent error handling via toast"
+    },
+    {
+      "source": "utils_formatters_formatcurrency",
+      "target": "utils_pricing_calculatebookingtotal",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/utils/formatters.ts & src/utils/pricing.ts",
+      "source_location": "Both handle pricing-related operations"
+    },
+    {
+      "source": "config_api_environment_aware_url",
+      "target": "config_dependencies_di_container",
+      "relation": "rationale_for",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "src/config/api.ts",
+      "source_location": "Environment-aware URL used by DI container"
+    },
+    {
+      "source": "config_queryclient_queryconfig",
+      "target": "config_queryclient_queryclient",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/config/queryClient.ts",
+      "source_location": "queryConfig configures queryClient"
+    },
+    {
+      "source": "dto_index",
+      "target": "hotels_dto_hoteldto",
+      "relation": "exports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/types/dto/index.ts",
+      "source_location": "barrel export"
+    },
+    {
+      "source": "dto_index",
+      "target": "notifications_dto_notificationdto",
+      "relation": "exports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/types/dto/index.ts",
+      "source_location": "barrel export"
+    },
+    {
+      "source": "dto_index",
+      "target": "reviews_dto_reviewdto",
+      "relation": "exports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/types/dto/index.ts",
+      "source_location": "barrel export"
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "react_query_configuration_stack",
+      "label": "React Query Configuration Stack",
+      "nodes": [
+        "config_queryclient_queryclient",
+        "config_queryclient_queryconfig",
+        "config_queryclient_querykeys",
+        "utils_toast_showtoast"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.95,
+      "source_file": "src/config/queryClient.ts"
+    },
+    {
+      "id": "context_provider_pattern",
+      "label": "Context Provider Pattern",
+      "nodes": [
+        "contexts_onboarding",
+        "contexts_onboardingprovider",
+        "contexts_onboardinguseonboarding",
+        "contexts_booking",
+        "contexts_bookingprovider",
+        "contexts_booking_usebooking"
+      ],
+      "relation": "implement",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/contexts/index.ts"
+    },
+    {
+      "id": "dependency_injection_gateways",
+      "label": "Dependency Injection Gateway Pattern",
+      "nodes": [
+        "config_dependencies_dependencycontainer",
+        "config_dependencies_dependencies",
+        "config_api_apiconfig",
+        "config_api_getapiurl"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.95,
+      "source_file": "src/config/dependencies.ts"
+    }
+  ],
+  "input_tokens": 15478,
+  "output_tokens": 8234
+}
