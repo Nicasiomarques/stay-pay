@@ -1,0 +1,378 @@
+// This is your Prisma schema file
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CategoryType {
+  HOTEL
+  PENSAO
+  LUXURY
+  RESORT
+  INN
+  BUDGET
+  BOUTIQUE
+  BUSINESS
+
+
+}
+
+enum UserRole {
+  USER
+  HOTEL_ADMIN
+  SUPERUSER
+}
+
+model Category {
+  id            Int             @id @default(autoincrement())
+  name          CategoryType
+  createdAt     DateTime        @default(now()) @map("created_at")
+  updatedAt     DateTime        @updatedAt @map("updated_at")
+  hotels        Hotel[]
+  hotelCategories HotelCategory[]
+
+  @@unique([name])
+  @@map("categories")
+}
+
+model Hotel {
+  id          Int                @id @default(autoincrement())
+  name        String
+  location    String
+  latitude    Float?
+  longitude   Float?
+  rating      Decimal            @db.Decimal(2, 1)
+  reviewCount Int                @default(0) @map("reviews")
+  basePrice   Decimal            @map("base_price") @db.Decimal(10, 2)
+  distance    String?
+  imageUrl    String             @map("image_url")
+  description String?            @db.Text
+  categoryId  Int                @map("category_id")
+  category    Category           @relation(fields: [categoryId], references: [id])
+
+  // Pensão-specific fields (nullable)
+  roomTheme      String?        @map("room_theme")
+  availability   String?        @map("availability")
+  pensaoAmenities Json?         @map("pensao_amenities") // Array<string>
+
+  // Special Offer Bundle - Hotel + Services with discount
+  isBundle          Boolean      @default(false) @map("is_bundle")
+  bundleTitle       String?      @map("bundle_title") // e.g., "Pacote Wellness", "Pacote Romântico"
+  bundleServices    Json?        @map("bundle_services") // Array<string> of included services
+  bundleServicePrices Json?     @map("bundle_service_prices") // Array<number> prices for each service
+  bundleDiscountPercent Int?     @map("bundle_discount_percent")
+
+  galleryImages Json?           @map("gallery_images")
+
+  createdAt DateTime             @default(now()) @map("created_at")
+  updatedAt DateTime             @updatedAt @map("updated_at")
+
+  admins                 User[]      @relation("HotelAdmin")
+  rooms                  Room[]
+  amenities              HotelAmenity[]
+  pensaoHourlyPrices     PensaoHourlyPrice[]
+  pensaoPrivacyFeatures   PensaoPrivacyFeature[]
+  reviews                Review[]
+  bookings               Booking[]
+  favorites              Favorite[]
+  staff                  Staff[]
+  policies               HotelPolicy[]
+  hotelCategories        HotelCategory[]
+  productServices        ProductService[]
+  offers                 Offer[]
+
+  @@index([location])
+  @@index([basePrice])
+  @@index([rating])
+  @@index([categoryId])
+  @@index([isBundle])
+  @@map("hotels")
+}
+
+// Hotel-Category many-to-many relationship
+model HotelCategory {
+  hotelId    Int
+  categoryId Int
+  hotel      Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([hotelId, categoryId])
+  @@index([hotelId])
+  @@index([categoryId])
+  @@map("hotel_categories")
+}
+
+model Room {
+  id        Int     @id @default(autoincrement())
+  hotelId   Int     @map("hotel_id")
+  type      String
+  price     Decimal @db.Decimal(10, 2)
+  capacity  Int
+
+  hotel Hotel @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  @@index([hotelId])
+  @@map("rooms")
+}
+
+model Amenity {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  icon        String
+  description String?
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  hotels HotelAmenity[]
+
+  @@map("amenities")
+}
+
+model HotelAmenity {
+  hotelId   Int @map("hotel_id")
+  amenityId Int @map("amenity_id")
+
+  hotel   Hotel   @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  amenity Amenity @relation(fields: [amenityId], references: [id], onDelete: Cascade)
+
+  @@id([hotelId, amenityId])
+  @@map("hotel_amenities")
+}
+
+model PensaoHourlyPrice {
+  id       Int     @id @default(autoincrement())
+  hotelId  Int     @map("hotel_id")
+  duration Int     // Hours: 2, 4, 6, 8, 12
+  price    Decimal @db.Decimal(10, 2)
+
+  hotel Hotel @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  @@unique([hotelId, duration])
+  @@index([hotelId])
+  @@map("pensao_hourly_prices")
+}
+
+model PensaoPrivacyFeature {
+  id      Int    @id @default(autoincrement())
+  hotelId Int    @map("hotel_id")
+  feature String // discrete-entrance, auto-checkin, private-garage
+
+  hotel Hotel @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  @@unique([hotelId, feature])
+  @@index([hotelId])
+  @@map("pensao_privacy_features")
+}
+
+// User model for authentication
+model User {
+  id          Int      @id @default(autoincrement())
+  email       String   @unique
+  name        String
+  password    String
+  avatar      String?  @db.Text
+  phone       String?
+  role        UserRole @default(USER)
+  hotelId     Int?     // For HOTEL_ADMIN - which hotel they manage
+  preferences Json?    @default("{ \"language\": \"pt\", \"currency\": \"AOA\", \"notifications\": true }")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  hotel       Hotel?   @relation("HotelAdmin", fields: [hotelId], references: [id])
+  reviews     Review[]
+  bookings    Booking[]
+  favorites   Favorite[]
+  createdStaff Staff[] @relation("StaffCreator")
+
+  @@index([hotelId])
+  @@index([role])
+  @@map("users")
+}
+
+// Review model - stores hotel reviews
+model Review {
+  id        Int      @id @default(autoincrement())
+  hotelId   Int      @map("hotel_id")
+  userId    Int      @map("user_id")
+  bookingId Int?     @map("booking_id") // Optional - for review per booking
+  rating    Int      // 1-5 rating
+  comment   String   @db.Text
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  hotel   Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  booking Booking? @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+
+  // Unique constraint: one review per booking (or per hotel if no booking)
+  @@unique([bookingId])
+  @@unique([hotelId, userId]) // Fallback: one review per hotel if no booking
+  @@index([hotelId])
+  @@index([userId])
+  @@index([bookingId])
+  @@index([createdAt])
+  @@index([rating])
+  @@map("reviews")
+}
+
+// Booking model - represents a hotel reservation
+model Booking {
+  id          Int       @id @default(autoincrement())
+  userId      Int       @map("user_id")
+  hotelId     Int       @map("hotel_id")
+  roomId      Int?      @map("room_id")
+  status      BookingStatus @default(PENDING)
+  checkIn     DateTime  @map("check_in")
+  checkOut    DateTime @map("check_out")
+  totalPrice  Decimal   @map("total_price") @db.Decimal(10, 2)
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  user     User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  hotel    Hotel   @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  reviews  Review[]
+
+  @@index([userId])
+  @@index([hotelId])
+  @@index([status])
+  @@map("bookings")
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+// Staff model - hotel staff members managed by hotel admins
+model Staff {
+  id          Int      @id @default(autoincrement())
+  name        String
+  email       String   @unique
+  phone       String?
+  position    String   // Receptionist, cleaner, manager, etc.
+  isActive    Boolean  @default(true)
+  hotelId     Int
+  createdById Int      // User who created this staff member
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  hotel       Hotel       @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  createdBy   User        @relation("StaffCreator", fields: [createdById], references: [id])
+
+  @@index([hotelId])
+  @@index([createdById])
+  @@map("staff")
+}
+
+// HotelPolicy model - policies for hotels (cancellation, checkin, etc.)
+model HotelPolicy {
+  id          Int      @id @default(autoincrement())
+  hotelId     Int
+  title       String
+  description String?  @db.Text
+  type        String   // cancellation, checkin, checkout, payment, pets, etc.
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  hotel       Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  @@index([hotelId])
+  @@index([type])
+  @@map("hotel_policies")
+}
+
+// Favorite model - stores user hotel favorites
+model Favorite {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  hotelId   Int      @map("hotel_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  hotel Hotel @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  // Unique constraint: one favorite per user per hotel
+  @@unique([userId, hotelId])
+  @@index([userId])
+  @@index([hotelId])
+  @@index([createdAt])
+  @@map("favorites")
+}
+
+// ProductService model - products and services with images
+model ProductService {
+  id        Int      @id @default(autoincrement())
+  hotelId   Int      @map("hotel_id")
+  name      String
+  imageUrl  String?  @map("image_url")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  hotel Hotel  @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  @@index([hotelId])
+  @@map("product_services")
+}
+
+// Offer model - multiple promotions per hotel
+model Offer {
+  id               Int          @id @default(autoincrement())
+  hotelId          Int          @map("hotel_id")
+  title            String
+  description      String?      @db.Text
+  originalPrice    Decimal      @map("original_price") @db.Decimal(10, 2)
+  discountType     DiscountType @default(PERCENTAGE)
+  discountValue    Decimal      @map("discount_value") @db.Decimal(10, 2)
+  startDate        DateTime     @map("start_date")
+  endDate          DateTime     @map("end_date")
+  visibility       Visibility   @default(PUBLIC)
+  isActive         Boolean      @default(true)
+  createdAt        DateTime     @default(now()) @map("created_at")
+  updatedAt        DateTime     @updatedAt @map("updated_at")
+
+  hotel    Hotel         @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  services OfferService[]
+
+  @@index([hotelId])
+  @@index([isActive])
+  @@index([startDate])
+  @@index([endDate])
+  @@map("offers")
+}
+
+// OfferService model - services included in an offer
+model OfferService {
+  id        Int      @id @default(autoincrement())
+  offerId   Int      @map("offer_id")
+  name      String
+  price     Decimal  @db.Decimal(10, 2)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  offer Offer @relation(fields: [offerId], references: [id], onDelete: Cascade)
+
+  @@index([offerId])
+  @@map("offer_services")
+}
+
+enum DiscountType {
+  PERCENTAGE
+  FIXED
+
+  @@map("discount_type")
+}
+
+enum Visibility {
+  PUBLIC
+  DRAFT
+
+  @@map("visibility")
+}
