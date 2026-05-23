@@ -3,6 +3,7 @@ import { Hotel } from '@/types/api';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { SearchInput } from '@/components/ui/search-input';
+import { MultiSelect } from '@/components/ui/multi-select';
 import { SelectWithSearch } from '@/components/ui/select-with-search';
 import { TableSkeleton, TablePagination } from '@/components/ui/table-skeleton';
 import { Input } from '@/components/ui/input';
@@ -18,7 +19,6 @@ interface HotelsTableProps {
 }
 
 const CATEGORIES = [
-  { value: 'all', label: 'Todas as categorias' },
   { value: 'hotel', label: 'Hotel' },
   { value: 'pensao', label: 'Pensão' },
   { value: 'luxury', label: 'Luxo' },
@@ -80,7 +80,7 @@ export function HotelsTable({
   isLoading = false 
 }: HotelsTableProps) {
   const [search, setSearch] = useState('');
-  const [categoryFilter, setCategoryFilter] = useState('all');
+  const [categoryFilter, setCategoryFilter] = useState<string[]>([]);
   const [ratingFilter, setRatingFilter] = useState(0);
   const [priceMin, setPriceMin] = useState('');
   const [priceMax, setPriceMax] = useState('');
@@ -125,10 +125,10 @@ export function HotelsTable({
     }
 
     // Category filter
-    if (categoryFilter !== 'all') {
+    if (categoryFilter.length > 0) {
       result = result.filter(hotel => {
         const cats = getHotelCategories(hotel).map(c => c.toLowerCase());
-        return cats.includes(categoryFilter.toLowerCase());
+        return categoryFilter.some(cf => cats.includes(cf));
       });
     }
 
@@ -250,11 +250,11 @@ export function HotelsTable({
     );
   }
 
-  const hasActiveFilters = search || categoryFilter !== 'all' || ratingFilter > 0 || priceMin || priceMax || statusFilter !== 'all' || dateFrom || dateTo;
+  const hasActiveFilters = search || categoryFilter.length > 0 || ratingFilter > 0 || priceMin || priceMax || statusFilter !== 'all' || dateFrom || dateTo;
 
   const clearFilters = () => {
     setSearch('');
-    setCategoryFilter('all');
+    setCategoryFilter([]);
     setRatingFilter(0);
     setPriceMin('');
     setPriceMax('');
@@ -299,13 +299,14 @@ export function HotelsTable({
                 placeholder="Buscar por nome ou localização..."
               />
             </div>
-            <div className="w-48">
-              <SelectWithSearch
-                value={categoryFilter}
+            <div className="w-56">
+              <MultiSelect
+                values={categoryFilter}
                 onChange={setCategoryFilter}
                 options={CATEGORIES}
-                placeholder="Categoria"
+                placeholder="Categorias"
                 emptyMessage="Nenhuma categoria"
+                allLabel="Todas as categorias"
               />
             </div>
             <Button
