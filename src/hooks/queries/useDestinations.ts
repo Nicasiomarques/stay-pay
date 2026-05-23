@@ -20,3 +20,13 @@ export const useDestinations = (
     ...options,
   });
 };
+
+/**
+ * Hook to fetch trending destinations
+ * Alias for useDestinations - same functionality
+ */
+export const useTrendingDestinations = (
+  options?: Omit<UseQueryOptions<Destination[]>, 'queryKey' | 'queryFn'>
+) => {
+  return useDestinations(options);
+};

@@ -8,7 +8,16 @@ import {
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
+import { Heart, Waves, Crown, Mountain, Briefcase, type LucideIcon } from 'lucide-react-native';
 import { haptics } from '@/utils/haptics';
+
+const COLLECTION_ICONS: Record<string, LucideIcon> = {
+  heart: Heart,
+  waves: Waves,
+  crown: Crown,
+  mountain: Mountain,
+  briefcase: Briefcase,
+};
 
 interface CollectionCardProps {
   id: string;
@@ -16,7 +25,7 @@ interface CollectionCardProps {
   description: string;
   hotelCount: number;
   image: string;
-  emoji?: string;
+  iconName?: string;
 }
 
 const shadowStyle = {
@@ -33,10 +42,11 @@ export function CollectionCard({
   description,
   hotelCount,
   image,
-  emoji = '',
+  iconName = '',
 }: CollectionCardProps) {
   const router = useRouter();
   const [scaleAnim] = useState(new Animated.Value(1));
+  const IconComponent = iconName ? COLLECTION_ICONS[iconName] : null;
 
   const handlePressIn = () => {
     Animated.spring(scaleAnim, {
@@ -81,7 +91,11 @@ export function CollectionCard({
             className="flex-1 justify-end p-5"
           >
             <View className="gap-1">
-              <Text className="text-[28px] mb-1">{emoji}</Text>
+              {IconComponent && (
+                <View className="mb-1">
+                  <IconComponent size={28} color="#FFFFFF" strokeWidth={1.5} />
+                </View>
+              )}
               <Text className="text-[22px] font-bold text-white leading-7">
                 {title}
               </Text>

@@ -77,6 +77,8 @@ export const queryKeys = {
       [...queryKeys.hotels.all, 'search', location, params] as const,
     availability: (hotelId: number, checkIn: string, checkOut: string) =>
       [...queryKeys.hotels.all, 'availability', hotelId, checkIn, checkOut] as const,
+    nearby: (latitude: number, longitude: number, radius?: number) =>
+      [...queryKeys.hotels.all, 'nearby', latitude, longitude, radius] as const,
   },
 
   // Destinations

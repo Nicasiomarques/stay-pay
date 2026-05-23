@@ -1,6 +1,7 @@
 /**
  * useFavorites Hook
  * React Query hooks for favorites-related queries and mutations
+ * Only fetches when user is authenticated (enabled option)
  */
 
 import { useQuery, useMutation, useQueryClient, UseQueryOptions, UseMutationOptions } from '@tanstack/react-query';
@@ -11,14 +12,22 @@ import { showToast } from '@/utils';
 
 /**
  * Hook to fetch user's favorite hotels
+ * Disabled by default when user is not authenticated
  */
 export const useFavorites = (
-  options?: Omit<UseQueryOptions<FavoriteWithHotel[]>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<FavoriteWithHotel[]>, 'queryKey' | 'queryFn'> & {
+    enabled?: boolean;
+  }
 ) => {
+  const isEnabled = options?.enabled ?? false;
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { enabled: _enabled, ...restOptions } = options ?? {};
+  
   return useQuery({
     queryKey: queryKeys.favorites.user(),
     queryFn: () => getFavoriteGateway().getUserFavorites(),
-    ...options,
+    enabled: isEnabled,
+    ...restOptions,
   });
 };
 
@@ -50,7 +59,7 @@ export const useAddFavorite = (
     onSuccess: () => {
       // Invalidate favorites to refetch updated list
       queryClient.invalidateQueries({ queryKey: queryKeys.favorites.all });
-      showToast.success('Hotel adicionado aos favoritos ❤️');
+      showToast.success('Hotel adicionado aos favoritos');
     },
     onError: () => {
       showToast.error('Não foi possível adicionar aos favoritos');

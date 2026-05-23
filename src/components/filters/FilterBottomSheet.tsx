@@ -18,7 +18,7 @@ import {
 } from 'react-native';
 import * as Animatable from 'react-native-animatable';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { X, Star, ChevronDown, ChevronUp } from 'lucide-react-native';
+import { X, Star, ChevronDown, ChevronUp, Crown, Palmtree, Building2, PiggyBank, Sparkles, Lock } from 'lucide-react-native';
 import { haptics } from '@/utils/haptics';
 
 // Importar novos componentes de filtro
@@ -42,14 +42,23 @@ const DESTINATION_TYPES = [
   { id: 'countryside', label: 'Campo' },
 ];
 
+const PROPERTY_TYPE_ICONS: Record<string, React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>> = {
+  luxury: Crown,
+  resort: Palmtree,
+  business: Building2,
+  budget: PiggyBank,
+  boutique: Sparkles,
+  pensao: Lock,
+};
+
 // Property types including pensão
 const PROPERTY_TYPES = [
-  { id: 'luxury', label: 'Luxo', emoji: '👑' },
-  { id: 'resort', label: 'Resort', emoji: '🏖️' },
-  { id: 'business', label: 'Negócios', emoji: '🏢' },
-  { id: 'budget', label: 'Econômico', emoji: '💰' },
-  { id: 'boutique', label: 'Boutique', emoji: '✨' },
-  { id: 'pensao', label: 'Pensão', emoji: '🔐' },
+  { id: 'luxury', label: 'Luxo', iconName: 'crown' },
+  { id: 'resort', label: 'Resort', iconName: 'palmtree' },
+  { id: 'business', label: 'Negócios', iconName: 'building-2' },
+  { id: 'budget', label: 'Econômico', iconName: 'piggy-bank' },
+  { id: 'boutique', label: 'Boutique', iconName: 'sparkles' },
+  { id: 'pensao', label: 'Pensão', iconName: 'lock' },
 ];
 
 // Rating options based on Figma
@@ -364,7 +373,8 @@ export function FilterBottomSheet({
                   return (
                     <AnimatedChip
                       key={type.id}
-                      label={`${type.emoji} ${type.label}`}
+                      label={type.label}
+                      icon={PROPERTY_TYPE_ICONS[type.id]}
                       isActive={isActive}
                       onPress={() => {
                         if (isActive) {

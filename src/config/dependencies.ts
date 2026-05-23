@@ -16,6 +16,7 @@ import {
   createReviewGateway,
   createPaymentGateway,
   createOffersGateway,
+  createUploadGateway,
   HotelGateway,
   BookingGateway,
   FavoriteGateway,
@@ -26,6 +27,7 @@ import {
   ReviewGateway,
   PaymentGateway,
   OffersGateway,
+  UploadGateway,
 } from '@/repositories';
 
 /**
@@ -45,6 +47,7 @@ class DependencyContainer {
   private _reviewGateway: ReviewGateway | null = null;
   private _paymentGateway: PaymentGateway | null = null;
   private _offersGateway: OffersGateway | null = null;
+  private _uploadGateway: UploadGateway | null = null;
 
   private constructor() {}
 
@@ -66,12 +69,6 @@ class DependencyContainer {
       // Base URL is configured via apiConfig (from environment or default)
       // Uses the NestJS backend API at localhost:3000/api/v1 for local development
       this._httpClient = createHttpClient(apiConfig.baseUrl);
-
-      // Set demo token for development
-      // In production, this would be handled by the auth flow
-      if (__DEV__) {
-        this._httpClient.setAuthToken('demo_token_123');
-      }
     }
     return this._httpClient;
   }
@@ -194,6 +191,16 @@ class DependencyContainer {
   }
 
   /**
+   * Get or create Upload Gateway
+   */
+  get uploadGateway(): UploadGateway {
+    if (!this._uploadGateway) {
+      this._uploadGateway = createUploadGateway(this.httpClient);
+    }
+    return this._uploadGateway;
+  }
+
+  /**
    * Reset all gateways (useful for testing or logout)
    */
   reset(): void {
@@ -208,6 +215,7 @@ class DependencyContainer {
     this._reviewGateway = null;
     this._paymentGateway = null;
     this._offersGateway = null;
+    this._uploadGateway = null;
   }
 }
 
@@ -225,4 +233,5 @@ export const getNotificationGateway = () => dependencies.notificationGateway;
 export const getReviewGateway = () => dependencies.reviewGateway;
 export const getPaymentGateway = () => dependencies.paymentGateway;
 export const getOffersGateway = () => dependencies.offersGateway;
+export const getUploadGateway = () => dependencies.uploadGateway;
 export const getHttpClient = () => dependencies.httpClient;

@@ -6,6 +6,63 @@ function generateToken() {
   return `jwt_${Math.random().toString(36).substring(2)}${Date.now()}`;
 }
 
+/**
+ * Helper function to check if a token is expired based on its expiration date
+ * @param expiresAt - ISO 8601 date string of when the token expires
+ * @returns true if token is expired, false otherwise
+ */
+function isTokenExpired(expiresAt: string): boolean {
+  if (!expiresAt) return true;
+  try {
+    const expirationTime = new Date(expiresAt).getTime();
+    return Date.now() >= expirationTime;
+  } catch {
+    return true;
+  }
+}
+
+/**
+ * Helper function to get the access token expiration from an auth token record
+ * Uses a stored value or calculates based on when the token was issued
+ */
+function getAccessTokenExpiration(authToken: any): string {
+  // If we have a stored access token expiration, use it
+  if (authToken.accessTokenExpiresAt) {
+    return authToken.accessTokenExpiresAt;
+  }
+  // Otherwise, assume access tokens expire 15 minutes after the refresh token was issued
+  // This is a simplification for the mock server
+  const refreshTokenTime = new Date(authToken.expiresAt).getTime() - (7 * 24 * 60 * 60 * 1000);
+  return new Date(refreshTokenTime + 15 * 60 * 1000).toISOString();
+}
+
+/**
+ * Middleware function to validate access token for protected routes
+ * @param request - The request object from MirageJS
+ * @param schema - The MirageJS schema
+ * @returns The auth token if valid, null otherwise
+ */
+function validateAccessToken(request: any, schema: any) {
+  const token = request.requestHeaders.authorization?.replace('Bearer ', '');
+
+  if (!token) {
+    return { valid: false, error: 'Token não fornecido' };
+  }
+
+  const authToken = schema.findBy('authToken', { token });
+  if (!authToken) {
+    return { valid: false, error: 'Token inválido' };
+  }
+
+  // Check if the access token is expired
+  const accessTokenExpiresAt = getAccessTokenExpiration(authToken);
+  if (isTokenExpired(accessTokenExpiresAt)) {
+    return { valid: false, error: 'Token expirado', expired: true };
+  }
+
+  return { valid: true, authToken };
+}
+
 export function authRoutes(server: Server<AppRegistry>) {
   // POST /api/auth/register - Register new user
   server.post('/auth/register', (schema, request) => {
@@ -51,17 +108,24 @@ export function authRoutes(server: Server<AppRegistry>) {
     const token = generateToken();
     const refreshToken = generateToken();
 
+    // Set expiration: 15 minutes for access token, 7 days for refresh token
+    const now = Date.now();
+    const accessTokenExpiresAt = new Date(now + 15 * 60 * 1000).toISOString(); // 15 minutes
+    const refreshTokenExpiresAt = new Date(now + 7 * 24 * 60 * 60 * 1000).toISOString(); // 7 days
+
     const authToken = schema.create('authToken', {
       token,
       refreshToken,
       userId: user.id,
-      expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(), // 24 hours
+      expiresAt: refreshTokenExpiresAt,
+      accessTokenExpiresAt,
     });
 
     return {
       userId: user.id,
       token,
       refreshToken,
+      expiresAt: refreshTokenExpiresAt,
       user: {
         id: user.id,
         name: user.name,
@@ -108,17 +172,24 @@ export function authRoutes(server: Server<AppRegistry>) {
     const token = generateToken();
     const refreshToken = generateToken();
 
+    // Set expiration: 15 minutes for access token, 7 days for refresh token
+    const now = Date.now();
+    const accessTokenExpiresAt = new Date(now + 15 * 60 * 1000).toISOString(); // 15 minutes
+    const refreshTokenExpiresAt = new Date(now + 7 * 24 * 60 * 60 * 1000).toISOString(); // 7 days
+
     schema.create('authToken', {
       token,
       refreshToken,
       userId: user.id,
-      expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
+      expiresAt: refreshTokenExpiresAt,
+      accessTokenExpiresAt,
     });
 
     return {
       userId: user.id,
       token,
       refreshToken,
+      expiresAt: refreshTokenExpiresAt,
       user: {
         id: user.id,
         name: user.name,
@@ -131,20 +202,20 @@ export function authRoutes(server: Server<AppRegistry>) {
 
   // POST /api/auth/logout - User logout
   server.post('/auth/logout', (schema, request) => {
-    const token = request.requestHeaders.authorization?.replace('Bearer ', '');
+    const validation = validateAccessToken(request, schema);
 
-    if (!token) {
+    if (!validation.valid) {
+      const statusCode = validation.expired ? 401 : 401;
       return new Response(
-        401,
+        statusCode,
         {},
-        { error: { code: 'UNAUTHORIZED', message: 'Token não fornecido' } }
+        { error: { code: validation.expired ? 'TOKEN_EXPIRED' : 'UNAUTHORIZED', message: validation.error } }
       );
     }
 
     // Find and delete token
-    const authToken = schema.findBy('authToken', { token });
-    if (authToken) {
-      authToken.destroy();
+    if (validation.authToken) {
+      validation.authToken.destroy();
     }
 
     return { success: true };
@@ -173,19 +244,37 @@ export function authRoutes(server: Server<AppRegistry>) {
       );
     }
 
+    // Check if the refresh token is expired
+    if (isTokenExpired(authToken.expiresAt)) {
+      // Delete the expired token
+      authToken.destroy();
+      return new Response(
+        401,
+        {},
+        { error: { code: 'REFRESH_TOKEN_EXPIRED', message: 'Refresh token expirado. Por favor, faça login novamente.' } }
+      );
+    }
+
     // Generate new tokens
     const newToken = generateToken();
     const newRefreshToken = generateToken();
 
+    // Set expiration: 15 minutes for access token, 7 days for refresh token
+    const now = Date.now();
+    const accessTokenExpiresAt = new Date(now + 15 * 60 * 1000).toISOString(); // 15 minutes
+    const refreshTokenExpiresAt = new Date(now + 7 * 24 * 60 * 60 * 1000).toISOString(); // 7 days
+
     authToken.update({
       token: newToken,
       refreshToken: newRefreshToken,
-      expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
+      expiresAt: refreshTokenExpiresAt,
+      accessTokenExpiresAt,
     });
 
     return {
       token: newToken,
       refreshToken: newRefreshToken,
+      expiresAt: refreshTokenExpiresAt,
     };
   });
 

@@ -3,9 +3,12 @@
  * Verifica o estado de autenticação e preferências para direcionar ao fluxo correto
  * 
  * Fluxo:
- * - Se tem token E tem preferências → /(tabs)
- * - Se tem token E NÃO tem preferências → /onboarding
- * - Se NÃO tem token → /onboarding (fluxo unificado com cadastro)
+ * - Se tem token E tem preferências → /(tabs) (home com experiência completa)
+ * - Se tem token E NÃO tem preferências → /onboarding (completar preferências)
+ * - Se NÃO tem token → /(tabs) (home pública - browse sem autenticação)
+ * 
+ * A Home screen é um recurso público. Usuários não autenticados podem navegar hotéis.
+ * Ações protegidas (favoritos, reservas, perfil) mostram prompt de login.
  */
 
 import { useEffect, useState } from 'react';
@@ -14,7 +17,6 @@ import { Redirect } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const AUTH_TOKEN_KEY = '@staygo:auth_token';
-const ONBOARDING_COMPLETED_KEY = '@staygo:onboarding_completed';
 const ONBOARDING_PREFERENCES_KEY = '@staygo:onboarding_preferences';
 
 type AppState = 'loading' | 'tabs' | 'onboarding';
@@ -31,22 +33,28 @@ export default function AppIndex() {
       // Verificar token de autenticação
       const token = await AsyncStorage.getItem(AUTH_TOKEN_KEY);
       
+      if (!token) {
+        // Usuário não autenticado → Ir direto para Home (experiência pública)
+        // Pode navegar hotéis sem login; ações protegidas pedem autenticação
+        setAppState('tabs');
+        return;
+      }
+
       // Verificar se o onboarding foi completado (preferências salvas)
       const preferencesJson = await AsyncStorage.getItem(ONBOARDING_PREFERENCES_KEY);
       const hasPreferences = preferencesJson ? JSON.parse(preferencesJson).completedAt !== null : false;
 
-      if (token && hasPreferences) {
-        // Usuário autenticado E com preferências → Ir para tabs
+      if (hasPreferences) {
+        // Usuário autenticado E com preferências → Ir para tabs (experiência completa)
         setAppState('tabs');
       } else {
-        // Não tem token ou não tem preferências → Ir para onboarding
-        // (O onboarding agora inclui o cadastro)
+        // Autenticado mas sem preferências → Completar onboarding
         setAppState('onboarding');
       }
     } catch (error) {
       console.error('Erro ao verificar estado do app:', error);
-      // Em caso de erro, ir para onboarding
-      setAppState('onboarding');
+      // Em caso de erro, ir para tabs (home pública) em vez de onboarding
+      setAppState('tabs');
     }
   };
 

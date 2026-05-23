@@ -3,7 +3,6 @@ import {
   Text,
   ScrollView,
   TouchableOpacity,
-  Image,
   ActivityIndicator,
   Alert,
 } from 'react-native';
@@ -19,12 +18,14 @@ import {
   HelpCircle,
   LogOut,
   ChevronRight,
-  Edit3,
 } from 'lucide-react-native';
-import { useUserProfile, useUploadAvatar, useUnreadNotificationsCount, useLogout } from '@/hooks/queries';
+import { useUserProfile, useUploadAvatar, useLogout } from '@/hooks/queries';
 import { useRecentlyViewed } from '@/hooks/useRecentlyViewed';
+import { ImagePicker, AuthPrompt, useAuthCheck } from '@/components/ui';
 import { haptics } from '@/utils/haptics';
 import { shadows } from '@/utils/shadows';
+import { FileInfo, createFormDataFromFileInfo } from '@/utils/file';
+import { useState } from 'react';
 
 const MENU_SECTIONS = [
   {
@@ -47,11 +48,36 @@ const MENU_SECTIONS = [
 
 export default function ProfileScreen() {
   const router = useRouter();
-  const { data: profile, isLoading } = useUserProfile();
+  const isAuthenticated = useAuthCheck();
+  const { data: profile, isLoading } = useUserProfile({ enabled: isAuthenticated === true });
   const uploadAvatarMutation = useUploadAvatar();
-  const { data: unreadNotifications = 0 } = useUnreadNotificationsCount();
   const logoutMutation = useLogout();
   const { clearRecentlyViewed } = useRecentlyViewed();
+  const [previewAvatar, setPreviewAvatar] = useState<string | null>(null);
+
+  // Show loading while checking auth
+  if (isAuthenticated === null) {
+    return (
+      <SafeAreaView className="flex-1 bg-gray-50">
+        <View className="flex-1 justify-center items-center bg-white">
+          <ActivityIndicator size="large" color="#0E64D2" />
+          <Text className="mt-4 text-base text-gray-500">
+            Carregando...
+          </Text>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  // Show auth prompt if not authenticated
+  if (!isAuthenticated) {
+    return (
+      <AuthPrompt
+        icon="profile"
+        onSecondaryAction={() => router.push('/')}
+      />
+    );
+  }
 
   const handleMenuPress = (route: string) => {
     haptics.light();
@@ -59,9 +85,23 @@ export default function ProfileScreen() {
     console.log('Navigate to:', route);
   };
 
-  const handleEditProfile = () => {
-    haptics.light();
-    uploadAvatarMutation.mutate();
+  const handleImageSelected = (uri: string, file: FileInfo) => {
+    // Show preview immediately (optimistic update)
+    setPreviewAvatar(uri);
+    
+    // Create FormData and upload
+    const formData = createFormDataFromFileInfo(file);
+    uploadAvatarMutation.mutate(formData, {
+      onError: () => {
+        // Revert preview on error
+        setPreviewAvatar(null);
+      }
+    });
+  };
+
+  const handleImageRemoved = () => {
+    setPreviewAvatar(null);
+    // Optionally: call API to remove avatar
   };
 
   const handleLogout = () => {
@@ -121,23 +161,23 @@ export default function ProfileScreen() {
             </View>
           ) : (
             <>
-              <View className="relative mb-4">
-                <Image
-                  source={{ uri: profile?.avatar || defaultAvatar }}
-                  className="w-20 h-20 rounded-full bg-gray-200"
+              <View className="mb-4 items-center">
+                <ImagePicker
+                  onImageSelected={handleImageSelected}
+                  currentImage={previewAvatar || profile?.avatar || undefined}
+                  placeholder="Selecionar foto"
+                  allowCamera={true}
+                  allowGallery={true}
+                  allowRemove={true}
+                  isLoading={uploadAvatarMutation.isPending}
+                  onImageRemoved={handleImageRemoved}
+                  size={100}
+                  aspect={[1, 1]}
+                  compress={true}
+                  maxWidth={400}
+                  maxHeight={400}
+                  quality={0.8}
                 />
-                <TouchableOpacity
-                  className="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-secondary items-center justify-center border-2 border-white"
-                  onPress={handleEditProfile}
-                  activeOpacity={0.8}
-                  disabled={uploadAvatarMutation.isPending}
-                >
-                  {uploadAvatarMutation.isPending ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
-                  ) : (
-                    <Edit3 size={14} color="#FFFFFF" strokeWidth={2} />
-                  )}
-                </TouchableOpacity>
               </View>
 
               <Text className="text-xl font-semibold text-gray-900 mb-1">
@@ -206,13 +246,6 @@ export default function ProfileScreen() {
                       <View className="flex-row items-center gap-3">
                         <View className="w-9 h-9 rounded-lg bg-secondary/10 items-center justify-center relative">
                           <IconComponent size={20} color="#10B981" strokeWidth={2} />
-                          {item.route === '/profile/notifications' && unreadNotifications > 0 && (
-                            <View className="absolute -top-1 -right-1 min-w-[18px] h-[18px] rounded-full bg-red-500 items-center justify-center px-1">
-                              <Text className="text-[10px] font-bold text-white">
-                                {unreadNotifications > 9 ? '9+' : unreadNotifications}
-                              </Text>
-                            </View>
-                          )}
                         </View>
                         <Text className="text-base text-gray-900 font-medium">
                           {item.label}

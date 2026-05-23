@@ -2,13 +2,89 @@ import { Server, Response } from 'miragejs';
 import type { Request } from 'miragejs';
 import type { AppRegistry } from '../server';
 
+function withPriceRange(hotel: any) {
+  const rooms = hotel.rooms || [];
+  if (rooms.length === 0) {
+    return {
+      ...hotel,
+      minPrice: hotel.price,
+      maxPrice: hotel.price,
+    };
+  }
+  const prices = rooms.map((r: any) => r.price);
+  return {
+    ...hotel,
+    minPrice: Math.min(...prices),
+    maxPrice: Math.max(...prices),
+  };
+}
+
+function haversineDistance(
+  lat1: number, lng1: number,
+  lat2: number, lng2: number
+): number {
+  const R = 6371;
+  const dLat = ((lat2 - lat1) * Math.PI) / 180;
+  const dLng = ((lng2 - lng1) * Math.PI) / 180;
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos((lat1 * Math.PI) / 180) *
+      Math.cos((lat2 * Math.PI) / 180) *
+      Math.sin(dLng / 2) *
+      Math.sin(dLng / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c;
+}
+
 export function hotelsRoutes(server: Server<AppRegistry>) {
   // IMPORTANT: Register specific routes BEFORE generic ones with params
   // MirageJS matches routes in order, so /api/hotels/featured must come before /api/hotels/:id
 
   console.log('🔧 Registering hotels routes...');
 
-  // GET /api/hotels/featured - Get featured hotels
+  // GET /api/hotels/nearby - Get hotels near a location
+  server.get('/hotels/nearby', (schema, request) => {
+    const getParam = (key: string): string | undefined => {
+      const value = request.queryParams[key];
+      if (!value) return undefined;
+      return Array.isArray(value) ? value[0] : value;
+    };
+
+    const latParam = getParam('latitude');
+    const lngParam = getParam('longitude');
+    const radiusParam = getParam('radius');
+
+    if (!latParam || !lngParam) {
+      return new Response(400, {}, {
+        error: { code: 'VALIDATION_ERROR', message: 'latitude and longitude are required' }
+      });
+    }
+
+    const userLat = parseFloat(latParam);
+    const userLng = parseFloat(lngParam);
+    const radius = radiusParam ? parseFloat(radiusParam) : 10;
+
+    let hotels = schema.all('hotel').models;
+
+    const nearby = hotels
+      .map(hotel => {
+        const lat = hotel.latitude;
+        const lng = hotel.longitude;
+        if (lat == null || lng == null) return null;
+        const dist = haversineDistance(userLat, userLng, lat, lng);
+        return { hotel, distance: dist };
+      })
+      .filter((item): item is NonNullable<typeof item> => item !== null && item.distance <= radius)
+      .sort((a, b) => a.distance - b.distance)
+       .map(({ hotel, distance }) => ({
+         ...hotel,
+         distance: `${distance.toFixed(1)} km`,
+       }));
+
+     return { hotels: nearby.map(withPriceRange) };
+   });
+
+   // GET /api/hotels/featured - Get featured hotels
   server.get('/hotels/featured', (schema, request) => {
     console.log('✅ Featured hotels route hit');
     const limitParam = request.queryParams.limit;
@@ -20,7 +96,7 @@ export function hotelsRoutes(server: Server<AppRegistry>) {
       .sort((a, b) => b.rating - a.rating)
       .slice(0, limit);
 
-    return { hotels: featured };
+    return { hotels: featured.map(withPriceRange) };
   });
 
   // GET /api/hotels/popular - Get popular hotels
@@ -35,7 +111,7 @@ export function hotelsRoutes(server: Server<AppRegistry>) {
       .sort((a, b) => b.rating - a.rating)
       .slice(0, limit);
 
-    return { hotels: popular };
+    return { hotels: popular.map(withPriceRange) };
   });
 
   // GET /api/hotels/:hotelId/rooms/availability - Check room availability
@@ -92,7 +168,7 @@ export function hotelsRoutes(server: Server<AppRegistry>) {
       );
     }
 
-    return { hotel };
+    return { hotel: withPriceRange(hotel) };
   });
 
   // GET /api/hotels - Search and filter hotels
@@ -131,12 +207,17 @@ export function hotelsRoutes(server: Server<AppRegistry>) {
       );
     }
 
-    // Filter by price range
-    if (minPrice) {
-      hotels = hotels.filter(hotel => hotel.price >= parseInt(minPrice));
-    }
-    if (maxPrice) {
-      hotels = hotels.filter(hotel => hotel.price <= parseInt(maxPrice));
+    // Filter by price range (intersection with hotel's price range)
+    if (minPrice || maxPrice) {
+      const min = minPrice ? parseInt(minPrice) : -Infinity;
+      const max = maxPrice ? parseInt(maxPrice) : Infinity;
+
+      hotels = hotels.filter(hotel => {
+        const roomPrices = (hotel.rooms || []).map((r: any) => r.price);
+        const hMin = roomPrices.length > 0 ? Math.min(...roomPrices) : hotel.price;
+        const hMax = roomPrices.length > 0 ? Math.max(...roomPrices) : hotel.price;
+        return hMax >= min && hMin <= max;
+      });
     }
 
     // Filter by rating
@@ -202,7 +283,7 @@ export function hotelsRoutes(server: Server<AppRegistry>) {
     const paginatedHotels = hotels.slice(startIndex, endIndex);
 
     return {
-      hotels: paginatedHotels,
+      hotels: paginatedHotels.map(withPriceRange),
       meta: {
         total,
         page: pageNum,

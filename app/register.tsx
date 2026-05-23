@@ -41,7 +41,7 @@ export default function RegisterScreen() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [acceptTerms, setAcceptTerms] = useState(false);
-  
+
   const [errors, setErrors] = useState<{
     name?: string;
     email?: string;
@@ -96,7 +96,6 @@ export default function RegisterScreen() {
         name,
         email,
         password,
-        phone: '+244', // Phone temporário - será solicitado no onboarding
       });
     } catch (error) {
       // Se o registro real falhar, fazer mock para desenvolvimento

@@ -11,3 +11,4 @@ export * from './profile.dto';
 export * from './notifications.dto';
 export * from './reviews.dto';
 export * from './payments.dto';
+export * from './upload.dto';

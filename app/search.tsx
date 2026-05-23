@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import {
   View,
   Text,
@@ -9,7 +9,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { ArrowLeft, SlidersHorizontal, MapPin } from 'lucide-react-native';
 
-import { useHotels, useSearchHotels } from '@/hooks/queries';
+import { useHotels, useSearchHotels, useIsAuthenticated, useFavorites, useToggleFavorite } from '@/hooks/queries';
 import { useBooking } from '@/contexts';
 import { FilterBottomSheet } from '@/components/filters/FilterBottomSheet';
 import { FilterState, DEFAULT_FILTERS } from '@/types/filters';
@@ -23,6 +23,18 @@ export default function SearchScreen() {
   const { booking } = useBooking();
   const [filterVisible, setFilterVisible] = useState(false);
   const [activeFilters, setActiveFilters] = useState<FilterState | null>(null);
+
+  const isUserAuthenticated = useIsAuthenticated();
+
+  const { data: favorites } = useFavorites({
+    enabled: isUserAuthenticated === true
+  });
+  const toggleFavoriteMutation = useToggleFavorite();
+
+  const favoriteHotelIds = useMemo(() => {
+    if (!favorites) return new Set<number>();
+    return new Set(favorites.map(fav => fav.hotelId));
+  }, [favorites]);
 
   const { data, isLoading, error } = booking.searchLocation
     ? useSearchHotels(booking.searchLocation)
@@ -135,7 +147,9 @@ export default function SearchScreen() {
             rating={item.rating}
             reviews={item.reviews}
             price={item.price}
-            useInternalFavorite
+            isFavorite={favoriteHotelIds.has(item.id)}
+            onFavoritePress={() => toggleFavoriteMutation.mutate({ hotelId: item.id, isFavorite: favoriteHotelIds.has(item.id) })}
+            isAuthenticated={isUserAuthenticated}
             category={item.category}
             pensaoDetails={item.pensaoDetails}
           />

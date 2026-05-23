@@ -47,6 +47,11 @@ export const useLogin = (
       try {
         await AsyncStorage.setItem(AUTH_TOKEN_KEY, data.token);
         await AsyncStorage.setItem(REFRESH_TOKEN_KEY, data.refreshToken);
+        
+        // Store token expiration if available
+        if (data.expiresAt) {
+          await AsyncStorage.setItem('@staygo:token_expires_at', data.expiresAt);
+        }
       } catch (error) {
         console.error("Error storing auth tokens:", error);
       }
@@ -203,11 +208,36 @@ export const useResetPassword = (
 
 /**
  * Initialize auth from AsyncStorage on app load
+ * Validates token and clears if expired
  */
 export const initializeAuth = async () => {
   try {
     const token = await AsyncStorage.getItem(AUTH_TOKEN_KEY);
+    const expiresAt = await AsyncStorage.getItem('@staygo:token_expires_at');
+    
     if (token) {
+      // If we don't have expiration data, clear the token to be safe
+      // This handles legacy tokens stored before expiresAt was saved
+      if (!expiresAt) {
+        console.log('Token without expiration data found, clearing for safety...');
+        await AsyncStorage.multiRemove([AUTH_TOKEN_KEY, REFRESH_TOKEN_KEY, '@staygo:token_expires_at']);
+        dependencies.httpClient.setAuthToken(null);
+        return;
+      }
+      
+      // Check if token is expired
+      const expirationTime = new Date(expiresAt).getTime();
+      const currentTime = Date.now();
+      
+      // If token is expired or will expire in next 5 minutes, clear it
+      if (currentTime >= expirationTime - 5 * 60 * 1000) {
+        console.log('Token expired or about to expire, clearing...');
+        await AsyncStorage.multiRemove([AUTH_TOKEN_KEY, REFRESH_TOKEN_KEY, '@staygo:token_expires_at']);
+        dependencies.httpClient.setAuthToken(null);
+        return;
+      }
+      
+      // Token is valid, set it
       dependencies.httpClient.setAuthToken(token);
     }
   } catch (error) {
@@ -225,4 +255,38 @@ export const getStoredRefreshToken = async (): Promise<string | null> => {
     console.error("Error getting refresh token:", error);
     return null;
   }
+};
+
+/**
+ * Check if user is authenticated (async - for use in effects)
+ * Returns true if auth token exists
+ */
+export const isAuthenticated = async (): Promise<boolean> => {
+  try {
+    const token = await AsyncStorage.getItem(AUTH_TOKEN_KEY);
+    return !!token;
+  } catch (error) {
+    console.error("Error checking authentication:", error);
+    return false;
+  }
+};
+
+import { useState, useEffect } from 'react';
+
+/**
+ * Hook to check if user is authenticated
+ * Returns boolean | null (null while loading)
+ */
+export const useIsAuthenticated = (): boolean | null => {
+  const [authenticated, setAuthenticated] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const checkAuth = async () => {
+      const auth = await isAuthenticated();
+      setAuthenticated(auth);
+    };
+    checkAuth();
+  }, []);
+
+  return authenticated;
 };

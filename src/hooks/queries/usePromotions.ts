@@ -40,14 +40,26 @@ export const useTrendingDestinations = (
 /**
  * Hook to fetch last minute deals
  * Refetches more frequently since deals expire
+ * 
+ * NOTE: This endpoint is not implemented in the real backend (NestJS).
+ * It only exists in MirageJS mock. Returns empty array when using real API.
  */
 export const useLastMinuteDeals = (
   limit?: number,
   options?: Omit<UseQueryOptions<LastMinuteDeal[]>, 'queryKey' | 'queryFn'>
 ) => {
+  // Check if using real API (not MirageJS)
+  const isRealAPI = !__DEV__ || process.env.EXPO_PUBLIC_USE_REAL_API === 'true';
+  
   return useQuery({
     queryKey: queryKeys.promotions.lastMinuteDeals(limit),
-    queryFn: () => getPromotionGateway().getLastMinuteDeals(limit),
+    queryFn: async () => {
+      if (isRealAPI) {
+        console.log('[useLastMinuteDeals] Endpoint not available in real API, returning empty array');
+        return [] as LastMinuteDeal[];
+      }
+      return getPromotionGateway().getLastMinuteDeals(limit);
+    },
     // Refetch more frequently since deals expire
     staleTime: 60 * 1000, // 1 minute
     ...options,

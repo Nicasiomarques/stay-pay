@@ -24,8 +24,8 @@ interface SearchHeaderProps {
 
 export function SearchHeader({
   onSearchPress,
-  userName = 'Nicasio Silva',
-  location = 'Norway',
+  userName,
+  location = 'Angola',
   mode = 'hotels',
   onModeChange,
 }: SearchHeaderProps) {
@@ -43,6 +43,11 @@ export function SearchHeader({
     haptics.light();
     onSearchPress();
   };
+
+  // Determine greeting based on auth status
+  const greeting = userName
+    ? `Oie, ${userName}! Diz-nos para onde`
+    : 'Descubre o teu próximo';
 
   return (
     <View
@@ -77,9 +82,11 @@ export function SearchHeader({
           {/* Greeting Text - Animated */}
           <Animatable.View animation="fadeInUp" delay={100} duration={400} className="mb-4">
             <Text className="text-white text-2xl font-bold">
-              Oie, {userName}! Diz-nos para onde
+              {greeting}
             </Text>
-            <Text className="text-white text-2xl font-bold">queres ir</Text>
+            <Text className="text-white text-2xl font-bold">
+              {userName ? 'queres ir' : 'destino'}
+            </Text>
           </Animatable.View>
 
           {/* Mode Toggle - Hotels / Por Hora */}

@@ -15,22 +15,22 @@ export const createFavoriteGateway = (httpClient: IHttpClient) => {
     return mapFavoritesResponseToFavoritesWithHotels(response.data.favorites);
   };
 
-  const addFavorite = async (hotelId: number): Promise<{ message: string }> => {
-    const response = await httpClient.post<DTOs.AddFavoriteResponseDTO>(
+  const addFavorite = async (hotelId: number): Promise<{ success: boolean }> => {
+    await httpClient.post<DTOs.AddFavoriteResponseDTO>(
       '/favorites',
       { hotelId }
     );
-    return { message: response.data.message };
+    return { success: true };
   };
 
-  const removeFavorite = async (hotelId: number): Promise<{ message: string }> => {
-    const response = await httpClient.delete<DTOs.RemoveFavoriteResponseDTO>(
+  const removeFavorite = async (hotelId: number): Promise<{ success: boolean }> => {
+    await httpClient.delete<{ message: string }>(
       `/favorites/${hotelId}`
     );
-    return { message: response.data.message };
+    return { success: true };
   };
 
-  const toggleFavorite = async (hotelId: number, isFavorite: boolean): Promise<{ message: string }> => {
+  const toggleFavorite = async (hotelId: number, isFavorite: boolean): Promise<{ success: boolean }> => {
     if (isFavorite) {
       return removeFavorite(hotelId);
     } else {

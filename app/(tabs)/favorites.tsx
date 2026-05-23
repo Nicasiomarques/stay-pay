@@ -2,19 +2,23 @@ import { useState, useCallback } from 'react';
 import { View, Text, FlatList, ActivityIndicator, RefreshControl } from 'react-native';
 import * as Animatable from 'react-native-animatable';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
 import { useQueryClient } from '@tanstack/react-query';
 import { HotelCardLarge } from '@/components/home';
 import { useFavorites, useToggleFavorite } from '@/hooks/queries';
-import { AuthGuardScreen, useAuthCheck } from '@/components/ui';
+import { AuthPrompt, useAuthCheck } from '@/components/ui';
 import { colors } from '@theme';
 import { haptics } from '@/utils/haptics';
 
 export default function FavoritesScreen() {
+  const router = useRouter();
   const isAuthenticated = useAuthCheck();
   const [refreshing, setRefreshing] = useState(false);
   const queryClient = useQueryClient();
   
-  const { data: favorites, isLoading, error, refetch } = useFavorites();
+  const { data: favorites, isLoading, error, refetch } = useFavorites({ 
+    enabled: isAuthenticated === true 
+  });
   const toggleFavoriteMutation = useToggleFavorite();
 
   const handleRemoveFavorite = (hotelId: number) => {
@@ -42,16 +46,13 @@ export default function FavoritesScreen() {
     );
   }
 
-  // Show auth guard if not authenticated
+  // Show auth prompt if not authenticated
   if (!isAuthenticated) {
     return (
-      <SafeAreaView className="flex-1 bg-gray-50">
-        <AuthGuardScreen
-          title="Autenticação necessária"
-          message="Você precisa fazer login para acessar seus favoritos"
-          buttonText="Fazer Login"
-        />
-      </SafeAreaView>
+      <AuthPrompt
+        icon="favorites"
+        onSecondaryAction={() => router.push('/')}
+      />
     );
   }
 
@@ -134,8 +135,8 @@ export default function FavoritesScreen() {
                 reviews={item.hotel.reviews}
                 price={item.hotel.price}
                 isFavorite={true}
-                useInternalFavorite={false}
                 onFavoritePress={() => handleRemoveFavorite(item.hotel.id)}
+                isAuthenticated={true}
               />
             </Animatable.View>
           )}

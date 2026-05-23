@@ -1,160 +1,119 @@
 # AGENTS.md
 
-StayGo is a React Native Expo hotel booking application with a NestJS backend.
+StayGo — React Native Expo + NestJS backend hotel booking app.
 
-## Project Overview
+## Stack
 
-- **Frontend**: React Native with Expo SDK 54, Expo Router, NativeWind, React Query, MirageJS (mock)
-- **Backend**: NestJS, Prisma ORM, PostgreSQL (in `backend/` directory)
-- **Design**: Figma at https://www.figma.com/design/HhhgjHUfiMTXW1zE8e7KDH/StayGo-Hotel-Booking-App-UI
+- **Frontend**: Expo SDK 54, Expo Router, NativeWind, React Query, MirageJS (mock)
+- **Backend**: NestJS, Prisma ORM, PostgreSQL (`backend/`)
+- **Design**: Figma — https://www.figma.com/design/HhhgjHUfiMTXW1zE8e7KDH/StayGo-Hotel-Booking-App-UI
 
-## Development Commands
+## Commands
 
-### Frontend
-- **Install dependencies**: `npm install` or `pnpm install`
-- **Start Expo dev server**: `npm start` or `pnpm start`
-- **Run on iOS**: `npm run ios` or `pnpm ios`
-- **Run on Android**: `npm run android` or `pnpm android`
-- **Run on Web**: `npm run web` or `pnpm web`
+**Frontend**: `npm install` · `npm start` · `npm run ios` · `npm run android` · `npm run web`
+**Backend**: `cd backend && npm install` · `npm run start:dev` · `npx prisma migrate dev` · `npm run test` · `npm run test:e2e`
 
-### Backend
-- **Install dependencies**: `cd backend && npm install`
-- **Start dev server**: `cd backend && npm run start:dev`
-- **Run migrations**: `cd backend && npx prisma migrate dev`
-- **Run tests**: `cd backend && npm run test`
-- **Run e2e tests**: `cd backend && npm run test:e2e`
-
-## Path Aliases (Frontend)
+## Path Aliases
 
 ```ts
-@/*          → ./src/*
-@screens     → ./src/screens (deprecated, use app/ for routes)
-@components  → ./src/components
-@context     → ./src/contexts
-@hooks       → ./src/hooks
-@types       → ./src/types
-@lib         → ./src/lib
-@utils       → ./src/utils
-@theme       → ./src/theme
+@/* -> ./src/*  |  @components -> ./src/components  |  @context -> ./src/contexts
+@hooks -> ./src/hooks  |  @types -> ./src/types  |  @lib -> ./src/lib
+@utils -> ./src/utils  |  @theme -> ./src/theme  |  @screens -> ./src/screens (deprecated, use app/)
 ```
-
-Always use these aliases when importing. Example: `import { Button } from '@components/ui/Button'`
 
 ## Project Structure
 
 ```
-├── app/                    # Expo Router screens (file-based routing)
-│   ├── _layout.tsx        # Root layout with providers
-│   ├── (tabs)/            # Tab navigator screens
-│   │   ├── index.tsx      # Home screen
-│   │   ├── favorites.tsx  # Favorites screen
-│   │   ├── bookings.tsx   # Bookings screen
-│   │   └── profile.tsx    # Profile screen
-│   ├── onboarding/        # Onboarding screen
-│   ├── hotel/[id].tsx     # Hotel detail screen
-│   ├── search.tsx         # Search results
-│   ├── calendar.tsx       # Date selection
-│   ├── payment.tsx        # Payment screen
-│   └── confirmation.tsx   # Booking confirmation
-├── src/
-│   ├── components/        # Componentes organizados por tela/feature
-│   │   ├── ui/           # UI primitives (Button, Input, etc.)
-│   │   ├── shared/       # Shared components across screens
-│   │   ├── home-screen/  # Componentes específicos da Home
-│   │   ├── onboarding/   # Componentes específicos do Onboarding
-│   │   ├── filters/      # Filter components
-│   │   └── illustrations/ # SVG illustrations
-│   ├── contexts/         # React Context providers
-│   ├── hooks/            # Custom React hooks
-│   │   └── queries/      # React Query hooks
-│   ├── repositories/     # API gateway clients
-│   ├── mappers/          # Transform DTOs to domain models
-│   ├── mocks/            # MirageJS mock server
-│   ├── theme/            # Theme configuration
-│   ├── types/            # TypeScript definitions
-│   ├── lib/              # External libraries config
-│   └── utils/            # Utility functions
-├── backend/               # NestJS backend
-│   ├── src/
-│   │   ├── modules/      # Feature modules (hotels, auth, etc.)
-│   │   ├── common/       # Shared code (filters, guards, interceptors)
-│   │   ├── config/       # Configuration
-│   │   └── database/     # PrismaService
-│   ├── prisma/           # Prisma schema and migrations
-│   └── test/             # E2E tests
-└── assets/               # Images, fonts, Lottie animations
+app/                 # Expo Router screens
+src/components/{ui,shared,home-screen,onboarding,filters,illustrations}/
+src/contexts/        # React Context (Booking, Onboarding)
+src/hooks/queries/   # React Query hooks
+src/repositories/    # API gateways
+src/mappers/         # DTO → domain transforms
+src/mocks/           # MirageJS
+src/{theme,types,lib,utils}/
+backend/src/modules/  # NestJS feature modules
 ```
 
 ## Architecture
 
-### Provider Hierarchy (Frontend)
+**Data flow**: `Repository → Mapper → Hook → Screen → UI Component`
 
-Nested in this specific order in `app/_layout.tsx`:
-1. `GestureHandlerRootView`
-2. `QueryClientProvider`
-3. `OnboardingProvider`
-4. `BookingProvider`
+**Provider order** (`app/_layout.tsx`): GestureHandlerRootView → QueryClientProvider → OnboardingProvider → BookingProvider
 
-### State Management
+**State**: React Query (server) · BookingContext (booking state) · OnboardingContext (onboarding) · local state (UI only)
 
-- **BookingContext**: Hotel/room selection, dates, guests, payment, hourly booking (Pensão)
-- **OnboardingContext**: Onboarding flow state
-- **React Query**: Data fetching with caching via hooks in `src/hooks/queries/`
+**Backend**: Controller → Service → Repository → Prisma ORM | class-validator · JWT guards · exception filters
 
-### Backend Architecture (Clean Architecture)
-
-- **Controllers** → **Services** → **Repositories** → **Prisma ORM**
-- Validation with `class-validator` + `class-transformer`
-- Global `ValidationPipe` with `whitelist`, `forbidNonWhitelisted`, `transform`, `enableImplicitConversion`
-- JWT authentication with guards
-- Error handling with exception filters
-
-### Data Flow
-
-- **Frontend**: Gateway → React Query Hook → Component
-- **Backend**: Controller → Service → Repository → Prisma
+**NEVER** call repositories from UI, put business logic in components, or fetch data in deeply nested components.
 
 ## Styling
 
-- NativeWind (Tailwind CSS for React Native)
-- Primary brand color: `#0E64D2` (blue)
-- Custom colors in `tailwind.config.js`
-- Rounded corners: `rounded-2xl`, `rounded-xl`
-- Shadows: `shadow-sm`, `shadow-xl`
+NativeWind · Primary: `#0E64D2` · Custom colors in `tailwind.config.js` · Icons: Lucide · Toast: `react-native-toast-message` · Date: native Date
 
-## Key Conventions
+---
 
-- TypeScript interfaces defined inline or in `src/types/`
-- Functional components with hooks
-- Lucide icons used throughout
-- Date handling via native Date objects
-- All API calls go through Gateway classes
-- All React Query hooks in `src/hooks/queries/`
+# CORE RULES
 
-### Component Organization
+- Understand fully before editing
+- Reuse existing patterns — never create parallel abstractions
+- Minimal, scoped, intentional changes
+- Preserve architectural consistency above all
+- File size limits: Components <250L · Hooks <200L · Screens <350L
+- Functional components + hooks · Composition over prop drilling
+- Expo Router for navigation (`/app`) · Reusable UI in (`/src/components`)
+- Extend, don't replace · Respect module boundaries
 
-- Screen-specific components: `src/components/<screen-name>/`
-- Generic UI primitives: `src/components/ui/`
-- Shared components: `src/components/shared/`
-- Screen-specific hooks: `src/hooks/use<Screen>Filters.ts`
-- React Query hooks: `src/hooks/queries/`
+---
 
-## Toast Notifications
+# RETRIEVAL STRATEGY (CRITICAL)
 
-```ts
-import Toast from 'react-native-toast-message';
+| Metric | Graphify | grep/glob/read |
+|--------|----------|----------------|
+| Speed | ~0.17s | ~0.01s (**10-20x faster**) |
+| Tokens | ~4,000 | ~800 (**3-10x less**) |
+| Accuracy | 60% | **100%** |
 
-Toast.show({
-  type: 'success' | 'error' | 'info',
-  text1: 'Title',
-  text2: 'Message',
-});
-```
+**Direct questions** → grep/glob/read (faster, cheaper, accurate)
+**Architectural exploration** → graphify query/path/explain (connections, data flow, cross-module)
 
-## External References
+Stop retrieval as soon as you have enough information. Never open unrelated files, read entire directories, or re-read analyzed files.
 
-For detailed pipeline workflows, PRDs, technical designs, and task breakdowns, refer to:
-- `.claude/prd/` - Product requirement documents
-- `.claude/design/` - Technical design documents
-- `.claude/tasks/` - Task breakdowns
-- `.claude/pipelines.md` - Pipeline configuration guide
+---
+
+# IMPLEMENTATION WORKFLOW
+
+1. Understand requirement
+2. Retrieve minimally (grep for direct questions, graphify for exploration)
+3. Trace affected flow (entry → logic → UI)
+4. Identify minimal change surface
+5. Reuse existing patterns
+6. Implement incrementally
+7. Verify: imports · types · routes · loading/error/empty states · no duplicated logic
+
+---
+
+# GRAPHIFY
+
+Knowledge graph at `graphify-out/`. On `/graphify`, invoke `skill: "graphify"` first.
+
+- `graphify query "<q>"` · `graphify path "<A>" "<B>"` · `graphify explain "<concept>"` — scoped subgraphs, smaller than GRAPH_REPORT.md
+- Dirty graph files ≠ skip graphify. Only skip for stale/incorrect output or explicit user request.
+- After code changes: `graphify update .` (AST-only, free)
+- `graphify-out/wiki/index.md` for broad navigation · `GRAPH_REPORT.md` only when query/path/explain insufficient
+
+
+
+Ao Final de cada prompt faça uma piada sobre o codigo
+
+---
+
+# DOCUMENTAÇÃO ON-DEMAND
+
+Documentos pesados (PRDs, designs, tasks) foram movidos para `docs/` para poupar contexto:
+- `docs/prd/` — Product Requirement Documents
+- `docs/design/` — Technical designs
+- `docs/tasks/` — Task breakdowns
+- `docs/pipelines.md` — Pipeline config
+
+Carrega com `read` apenas quando necessário para a tarefa atual.

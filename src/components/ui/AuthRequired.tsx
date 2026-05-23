@@ -35,8 +35,8 @@ export function AuthRequired({
     if (onLoginPress) {
       onLoginPress();
     } else {
-      // Navigate to login - for now navigate to onboarding
-      router.push('/onboarding');
+      // Navigate to login screen
+      router.push('/auth');
     }
   }, [onLoginPress, router]);
 

@@ -1,22 +1,24 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { View, Text, ScrollView, Dimensions, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { useBooking } from '@/contexts';
+import { useBooking, useUserLocation } from '@/contexts';
 import {
   usePopularHotels,
   useTrendingDestinations,
-  useLastMinuteDeals,
   useUserProfile,
   useHotels,
   useOffers,
+  useIsAuthenticated,
+  useFavorites,
+  useToggleFavorite,
+  useNearbyHotels,
 } from '@/hooks/queries';
 import {
   SearchHeader,
   HotelCardCompact,
   DestinationCard,
   RecentlyViewedCard,
-  LastMinuteCard,
   SectionHeader,
   OfferCard,
 } from '@/components/home-screen';
@@ -35,14 +37,40 @@ export default function HomeScreen() {
   const { setSearchLocation } = useBooking();
   const [searchModalVisible, setSearchModalVisible] = useState(false);
   const [searchMode, setSearchMode] = useState<'hotels' | 'pensoes'>('hotels');
+  
+  // Check if user is authenticated
+  const isUserAuthenticated = useIsAuthenticated();
 
-  // Fetch data from API
+  // Fetch data from API - public data (doesn't require auth)
   const { data: popularHotels, isLoading: isLoadingHotels } = usePopularHotels();
   const { data: trendingDestinations, isLoading: isLoadingDestinations } = useTrendingDestinations();
-  const { data: lastMinuteDeals, isLoading: isLoadingLastMinute } = useLastMinuteDeals();
-  const { data: userProfile } = useUserProfile();
+  
+  // Private data - only fetch when authenticated
+  const { data: userProfile } = useUserProfile({ 
+    enabled: isUserAuthenticated === true 
+  });
+  
+  // Favorites - single query at screen level instead of per-card
+  const { data: favorites } = useFavorites({ 
+    enabled: isUserAuthenticated === true 
+  });
+  const toggleFavoriteMutation = useToggleFavorite();
+
+  // Build a set of favorited hotel IDs for quick lookup
+  const favoriteHotelIds = useMemo(() => {
+    if (!favorites) return new Set<number>();
+    return new Set(favorites.map(fav => fav.hotelId));
+  }, [favorites]);
+  
   const { recentlyViewed } = useRecentlyViewed();
   const { data: offersData, isLoading: isLoadingOffers } = useOffers({ limit: 10 });
+
+  const { userLocation, requestPermission } = useUserLocation();
+  const { data: nearbyHotels, isLoading: isLoadingNearby } = useNearbyHotels(
+    userLocation?.latitude ?? null,
+    userLocation?.longitude ?? null,
+    20
+  );
 
   // Fetch all hotels to filter pensões
   const { data: allHotelsData } = useHotels();
@@ -154,6 +182,9 @@ export default function HomeScreen() {
                   price={pensao.price}
                   category={pensao.category}
                   pensaoDetails={pensao.pensaoDetails}
+                  isFavorite={favoriteHotelIds.has(pensao.id)}
+                  onFavoritePress={() => toggleFavoriteMutation.mutate({ hotelId: pensao.id, isFavorite: favoriteHotelIds.has(pensao.id) })}
+                  isAuthenticated={isUserAuthenticated}
                   style={{ width: CARD_WIDTH }}
                 />
               ))}
@@ -172,9 +203,9 @@ export default function HomeScreen() {
               showsHorizontalScrollIndicator={false}
               contentContainerStyle={{ paddingHorizontal: 20 }}
             >
-              {trendingDestinations?.map((destination) => (
+              {trendingDestinations?.map((destination, index) => (
                 <DestinationCard
-                  key={destination.id}
+                  key={destination.id || `${destination.name}-${index}`}
                   name={destination.name}
                   province={destination.province}
                   image={destination.image}
@@ -189,8 +220,23 @@ export default function HomeScreen() {
 
         {/* Perto de Você */}
         <View className="mt-6">
-          <SectionHeader title="Perto de Você" onSeeAll={handleSeeAll} />
-          {isLoadingHotels ? (
+          <SectionHeader
+            title="Perto de Você"
+            onSeeAll={!userLocation ? () => requestPermission() : handleSeeAll}
+          />
+          {!userLocation ? (
+            <TouchableOpacity
+              onPress={requestPermission}
+              className="mx-5 p-4 bg-white rounded-2xl border border-gray-200 items-center"
+            >
+              <Text className="text-gray-500 text-sm text-center">
+                Ative a localização para descobrir hotéis perto de si
+              </Text>
+              <Text className="text-[#0E64D2] text-sm font-medium mt-2">
+                Ativar Localização
+              </Text>
+            </TouchableOpacity>
+          ) : isLoadingNearby ? (
             <LoadingText />
           ) : (
             <ScrollView
@@ -198,7 +244,10 @@ export default function HomeScreen() {
               showsHorizontalScrollIndicator={false}
               contentContainerStyle={{ paddingHorizontal: 20, gap: CARD_GAP }}
             >
-              {popularHotels?.slice(0, 6).map((hotel) => (
+              {(nearbyHotels && nearbyHotels.length > 0
+                ? nearbyHotels.slice(0, 6)
+                : popularHotels?.slice(0, 6) ?? []
+              ).map((hotel) => (
                 <HotelCardCompact
                   key={hotel.id}
                   id={hotel.id}
@@ -207,35 +256,10 @@ export default function HomeScreen() {
                   image={hotel.image}
                   rating={hotel.rating}
                   price={hotel.price}
+                  isFavorite={favoriteHotelIds.has(hotel.id)}
+                  onFavoritePress={() => toggleFavoriteMutation.mutate({ hotelId: hotel.id, isFavorite: favoriteHotelIds.has(hotel.id) })}
+                  isAuthenticated={isUserAuthenticated}
                   style={{ width: CARD_WIDTH }}
-                />
-              ))}
-            </ScrollView>
-          )}
-        </View>
-
-        {/* Ofertas de Última Hora */}
-        <View className="mt-6">
-          <SectionHeader title="Última Hora" onSeeAll={handleSeeAll} />
-          {isLoadingLastMinute ? (
-            <LoadingText />
-          ) : (
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={{ paddingHorizontal: 20 }}
-            >
-              {lastMinuteDeals?.map((deal) => (
-                <LastMinuteCard
-                  key={deal.id}
-                  id={deal.id}
-                  name={deal.name}
-                  location={deal.location}
-                  image={deal.image}
-                  rating={deal.rating}
-                  originalPrice={deal.originalPrice}
-                  discountedPrice={deal.discountedPrice}
-                  expiresIn={deal.expiresIn}
                 />
               ))}
             </ScrollView>
@@ -276,7 +300,7 @@ export default function HomeScreen() {
               showsHorizontalScrollIndicator={false}
               contentContainerStyle={{ paddingHorizontal: 20, gap: CARD_GAP }}
             >
-              {popularHotels?.slice(0, 8).map((hotel) => (
+{popularHotels?.slice(0, 8).map((hotel) => (
                 <HotelCardCompact
                   key={hotel.id}
                   id={hotel.id}
@@ -285,6 +309,9 @@ export default function HomeScreen() {
                   image={hotel.image}
                   rating={hotel.rating}
                   price={hotel.price}
+                  isFavorite={favoriteHotelIds.has(hotel.id)}
+                  onFavoritePress={() => toggleFavoriteMutation.mutate({ hotelId: hotel.id, isFavorite: favoriteHotelIds.has(hotel.id) })}
+                  isAuthenticated={isUserAuthenticated}
                   style={{ width: CARD_WIDTH }}
                 />
               ))}

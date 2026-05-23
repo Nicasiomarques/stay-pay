@@ -8,3 +8,6 @@ export { default as PriceDisplay } from './PriceDisplay';
 export { Loading, LoadingText } from './Loading';
 export { AuthRequired, useIsAuthenticated, AuthGuard } from './AuthRequired';
 export { AuthGuardScreen, useAuthCheck, AuthLoadingScreen } from './AuthGuardScreen';
+export { AuthPrompt } from './AuthPrompt';
+export { default as ImagePicker } from './ImagePicker';
+export { MultiImagePicker } from './MultiImagePicker';

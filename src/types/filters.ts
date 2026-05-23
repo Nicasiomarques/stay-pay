@@ -45,7 +45,7 @@ export interface FilterOption {
 export interface PropertyType {
   id: string;
   label: string;
-  emoji: string;
+  iconName: string;
 }
 
 export interface AmenityCategory {

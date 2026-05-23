@@ -10,7 +10,7 @@ import * as Animatable from 'react-native-animatable';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Lock } from 'lucide-react-native';
-import { Button } from '@/components/ui';
+import { Button } from './button';
 import { colors } from '@theme';
 
 const AUTH_TOKEN_KEY = '@staygo:auth_token';
@@ -40,7 +40,7 @@ export function AuthGuardScreen({
   title = 'Autenticação necessária',
   message = 'Você precisa fazer login para acessar este recurso',
   buttonText = 'Fazer Login',
-  redirectTo = '/onboarding',
+  redirectTo = '/auth',
 }: AuthGuardScreenProps) {
   const router = useRouter();
 

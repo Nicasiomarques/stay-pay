@@ -99,6 +99,17 @@ export const createHotelGateway = (httpClient: IHttpClient) => {
     };
   };
 
+  const getNearbyHotels = async (
+    latitude: number,
+    longitude: number,
+    radius?: number,
+  ): Promise<Hotel[]> => {
+    const response = await httpClient.get<DTOs.HotelsListResponseDTO>('/hotels/nearby', {
+      params: { latitude, longitude, radius: radius ?? 10 },
+    });
+    return mapHotelDTOsToHotels(response.data.hotels);
+  };
+
   const searchHotels = async (
     location: string,
     otherParams?: Omit<DTOs.HotelsSearchParamsDTO, 'location'>
@@ -125,6 +136,7 @@ export const createHotelGateway = (httpClient: IHttpClient) => {
     getDestinations,
     checkRoomAvailability,
     searchHotels,
+    getNearbyHotels,
   };
 };
 

@@ -22,18 +22,24 @@ import { queryKeys } from "@/config/queryClient";
 
 /**
  * Hook to fetch user's bookings
+ * Disabled by default - pass enabled: true when user is authenticated
  */
 export const useBookings = (
   params?: UserBookingsParamsDTO,
   options?: Omit<
     UseQueryOptions<{ bookings: BookingListItem[]; meta?: any }>,
     "queryKey" | "queryFn"
-  >
+  > & { enabled?: boolean }
 ) => {
+  const isEnabled = options?.enabled ?? false;
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { enabled: _enabled, ...restOptions } = options ?? {};
+
   return useQuery({
     queryKey: queryKeys.bookings.list(params),
     queryFn: () => getBookingGateway().getUserBookings(params),
-    ...options,
+    enabled: isEnabled,
+    ...restOptions,
   });
 };
 

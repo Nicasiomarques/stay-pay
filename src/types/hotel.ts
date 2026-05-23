@@ -28,9 +28,13 @@ export interface Hotel {
   id: number;
   name: string;
   location: string;
+  latitude?: number;
+  longitude?: number;
   rating: number;
   reviews: number;
   price: number;
+  minPrice: number;
+  maxPrice: number;
   distance?: string;
   image: string;
   description: string;

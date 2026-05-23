@@ -81,6 +81,23 @@ export const useSearchHotels = (
 };
 
 /**
+ * Hook to fetch nearby hotels
+ */
+export const useNearbyHotels = (
+  latitude: number | null,
+  longitude: number | null,
+  radius?: number,
+  options?: Omit<UseQueryOptions<Hotel[]>, 'queryKey' | 'queryFn'>
+) => {
+  return useQuery({
+    queryKey: queryKeys.hotels.nearby(latitude ?? 0, longitude ?? 0, radius),
+    queryFn: () => getHotelGateway().getNearbyHotels(latitude!, longitude!, radius),
+    enabled: latitude != null && longitude != null,
+    ...options,
+  });
+};
+
+/**
  * Hook to check room availability
  */
 export const useRoomAvailability = (

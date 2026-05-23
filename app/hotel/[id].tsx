@@ -29,11 +29,12 @@ import {
   ChevronRight,
 } from 'lucide-react-native';
 import { useBooking } from '@/contexts';
-import { useHotel, useFavorites, useToggleFavorite, useHotelReviews } from '@/hooks/queries';
+import { useHotel, useFavorites, useToggleFavorite, useHotelReviews, useIsAuthenticated } from '@/hooks/queries';
 import { useRecentlyViewed } from '@/hooks/useRecentlyViewed';
 import { haptics } from '@/utils/haptics';
 import { shadows } from '@/utils/shadows';
 import { formatCurrency } from '@/utils/formatters';
+import { showToast } from '@/utils';
 import { colors } from '@theme';
 import { PensaoBookingSection } from '@/components/hotel/PensaoBookingSection';
 
@@ -50,7 +51,10 @@ export default function HotelDetailScreen() {
 
   const hotelId = Number(id);
   const { data: hotel, isLoading, error } = useHotel(hotelId);
-  const { data: favorites } = useFavorites();
+
+  // Check auth state for favorites
+  const isAuthenticated = useIsAuthenticated();
+  const { data: favorites } = useFavorites({ enabled: isAuthenticated === true });
   const toggleFavoriteMutation = useToggleFavorite();
   const { data: reviewsData } = useHotelReviews(hotelId, { limit: 3 });
   const { addRecentlyViewed } = useRecentlyViewed();
@@ -94,6 +98,13 @@ export default function HotelDetailScreen() {
   };
 
   const handleFavorite = () => {
+    // If not authenticated, redirect to login
+    if (!isAuthenticated) {
+      showToast.info('Faça login para salvar favoritos');
+      router.push('/auth');
+      return;
+    }
+
     haptics.medium();
     heartRef.current?.pulse?.(400);
     toggleFavoriteMutation.mutate({ hotelId, isFavorite });

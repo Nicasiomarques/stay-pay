@@ -4,34 +4,48 @@
  */
 
 import { Hotel } from '@/types';
-import { HotelDTO } from '@/types/dto';
-import { mapHotelDTOToHotel } from './hotelMapper';
+import { FavoriteHotelDTO, FavoriteDTO } from '@/types/dto';
 
 /**
  * Favorite with hotel details
  */
 export interface FavoriteWithHotel {
   id: number;
+  createdAt: string;
   hotelId: number;
-  addedAt: string;
   hotel: Hotel;
 }
 
 /**
+ * Maps FavoriteHotelDTO to Hotel
+ */
+const mapFavoriteHotelDTOToHotel = (hotelDto: FavoriteHotelDTO): Hotel => {
+  return {
+    id: String(hotelDto.id),
+    name: hotelDto.name,
+    location: hotelDto.location,
+    rating: hotelDto.rating,
+    reviews: hotelDto.reviewCount,
+    price: hotelDto.price,
+    distance: hotelDto.distance,
+    image: hotelDto.image,
+    description: hotelDto.description,
+    amenities: hotelDto.amenities,
+    category: hotelDto.category,
+  };
+};
+
+/**
  * Maps API favorite response to FavoriteWithHotel
  */
-export const mapFavoriteResponseToFavoriteWithHotel = (favorite: {
-  id: number;
-  userId: string;
-  hotelId: number;
-  addedAt: string;
-  hotel: HotelDTO;
-}): FavoriteWithHotel => {
+export const mapFavoriteResponseToFavoriteWithHotel = (
+  favorite: FavoriteDTO
+): FavoriteWithHotel => {
   return {
     id: favorite.id,
-    hotelId: favorite.hotelId,
-    addedAt: favorite.addedAt,
-    hotel: mapHotelDTOToHotel(favorite.hotel),
+    hotelId: favorite.hotel.id,
+    createdAt: favorite.createdAt,
+    hotel: mapFavoriteHotelDTOToHotel(favorite.hotel),
   };
 };
 
@@ -39,13 +53,7 @@ export const mapFavoriteResponseToFavoriteWithHotel = (favorite: {
  * Maps an array of favorites
  */
 export const mapFavoritesResponseToFavoritesWithHotels = (
-  favorites: Array<{
-    id: number;
-    userId: string;
-    hotelId: number;
-    addedAt: string;
-    hotel: HotelDTO;
-  }> | undefined
+  favorites: FavoriteDTO[] | undefined
 ): FavoriteWithHotel[] => {
   if (!favorites || !Array.isArray(favorites)) {
     return [];

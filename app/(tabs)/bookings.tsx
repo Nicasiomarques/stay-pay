@@ -6,6 +6,7 @@ import { useRouter } from 'expo-router';
 import { Card, Button } from '@/components/ui';
 import { Calendar, MapPin, ChevronRight, Star } from 'lucide-react-native';
 import { useBookings } from '@/hooks/queries';
+import { AuthPrompt, useAuthCheck } from '@/components/ui';
 import { colors } from '@theme';
 import { BookingListItem } from '@/mappers';
 
@@ -16,7 +17,8 @@ interface BookingWithReviewStatus extends BookingListItem {
 
 export default function BookingsScreen() {
   const router = useRouter();
-  const { data, isLoading, error, refetch } = useBookings();
+  const isAuthenticated = useAuthCheck();
+  const { data, isLoading, error, refetch } = useBookings(undefined, { enabled: isAuthenticated === true });
 
   // Process bookings to determine which can be reviewed
   const processedBookings = useMemo((): BookingWithReviewStatus[] => {
@@ -35,6 +37,30 @@ export default function BookingsScreen() {
       };
     });
   }, [data?.bookings]);
+
+  // Show loading while checking auth
+  if (isAuthenticated === null) {
+    return (
+      <SafeAreaView className="flex-1 bg-gray-50">
+        <View className="flex-1 justify-center items-center bg-white">
+          <ActivityIndicator size="large" color={colors.primary} />
+          <Text className="mt-4 text-base text-gray-500">
+            Carregando...
+          </Text>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  // Show auth prompt if not authenticated
+  if (!isAuthenticated) {
+    return (
+      <AuthPrompt
+        icon="bookings"
+        onSecondaryAction={() => router.push('/')}
+      />
+    );
+  }
 
   if (isLoading) {
     return (

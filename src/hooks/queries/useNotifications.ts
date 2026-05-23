@@ -18,28 +18,52 @@ import { showToast } from '@/utils';
 
 /**
  * Hook to fetch user notifications
+ * 
+ * NOTE: This endpoint is not implemented in the real backend (NestJS).
+ * It only exists in MirageJS mock. Returns empty data when using real API.
  */
 export const useNotifications = (
   params?: GetNotificationsParams,
   options?: Omit<UseQueryOptions<NotificationsResponse>, 'queryKey' | 'queryFn'>
 ) => {
+  // Check if using real API (not MirageJS)
+  const isRealAPI = !__DEV__ || process.env.EXPO_PUBLIC_USE_REAL_API === 'true';
+  
   return useQuery({
     queryKey: queryKeys.notifications.list(params),
-    queryFn: () => getNotificationGateway().getNotifications(params),
+    queryFn: async () => {
+      if (isRealAPI) {
+        console.log('[useNotifications] Endpoint not available in real API, returning empty data');
+        return { notifications: [], unreadCount: 0, meta: { total: 0, page: 1, perPage: 10, totalPages: 0 } } as NotificationsResponse;
+      }
+      return getNotificationGateway().getNotifications(params);
+    },
     ...options,
   });
 };
 
 /**
  * Hook to fetch unread notifications count
+ * 
+ * NOTE: This endpoint is not implemented in the real backend (NestJS).
+ * It only exists in MirageJS mock. Returns 0 when using real API.
  */
 export const useUnreadNotificationsCount = (
-  options?: Omit<UseQueryOptions<NotificationsResponse, Error, number>, 'queryKey' | 'queryFn' | 'select'>
+  options?: Omit<UseQueryOptions<number>, 'queryKey' | 'queryFn'>
 ) => {
+  // Check if using real API (not MirageJS)
+  const isRealAPI = !__DEV__ || process.env.EXPO_PUBLIC_USE_REAL_API === 'true';
+  
   return useQuery({
     queryKey: queryKeys.notifications.unreadCount(),
-    queryFn: () => getNotificationGateway().getNotifications({ unreadOnly: true }),
-    select: (data) => data.unreadCount,
+    queryFn: async () => {
+      if (isRealAPI) {
+        console.log('[useUnreadNotificationsCount] Endpoint not available in real API, returning 0');
+        return 0;
+      }
+      const data = await getNotificationGateway().getNotifications({ unreadOnly: true });
+      return data.unreadCount;
+    },
     ...options,
   });
 };

@@ -4,12 +4,13 @@
  */
 
 export interface UserDTO {
-  id: string;
+  id: number;
   name: string;
   email: string;
   phone: string;
   avatar: string | null;
   createdAt: string;
+  updatedAt: string;
   preferences: {
     language: string;
     currency: string;
@@ -29,14 +30,14 @@ export interface LoginResponseDTO {
   user: UserDTO;
   token: string;
   refreshToken: string;
-  message: string;
+  expiresAt: string;
 }
 
 export interface RegisterResponseDTO {
   user: UserDTO;
   token: string;
   refreshToken: string;
-  message: string;
+  expiresAt: string;
 }
 
 export interface RefreshTokenResponseDTO {
@@ -68,7 +69,7 @@ export interface RegisterRequestDTO {
   name: string;
   email: string;
   password: string;
-  phone: string;
+  avatar?: string;
 }
 
 export interface RefreshTokenRequestDTO {

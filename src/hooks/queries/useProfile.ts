@@ -10,22 +10,43 @@ import {
   UseQueryOptions,
   UseMutationOptions,
 } from '@tanstack/react-query';
-import { getProfileGateway } from '@/config/dependencies';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getProfileGateway, dependencies } from '@/config/dependencies';
 import { queryKeys } from '@/config/queryClient';
 import { UserProfile } from '@/mappers';
 import { UpdateProfileData } from '@/repositories/ProfileGateway';
 import { showToast } from '@/utils';
 
+interface UseUserProfileOptions extends Omit<UseQueryOptions<UserProfile>, 'queryKey' | 'queryFn'> {
+  enabled?: boolean;
+}
+
+const AUTH_TOKEN_KEY = '@staygo:auth_token';
+const REFRESH_TOKEN_KEY = '@staygo:refresh_token';
+const TOKEN_EXPIRES_KEY = '@staygo:token_expires_at';
+
 /**
  * Hook to fetch current user's profile
+ * Disabled by default - pass enabled: true when user is authenticated
+ * Handles 401 errors silently without clearing all cache
  */
 export const useUserProfile = (
-  options?: Omit<UseQueryOptions<UserProfile>, 'queryKey' | 'queryFn'>
+  options?: UseUserProfileOptions
 ) => {
+  const isEnabled = options?.enabled ?? false;
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { enabled: _enabled, ...restOptions } = options ?? {};
+  
   return useQuery({
     queryKey: queryKeys.profile.current(),
     queryFn: () => getProfileGateway().getProfile(),
-    ...options,
+    enabled: isEnabled,
+    retry: (failureCount, error: any) => {
+      if (error?.status === 401) return false;
+      return failureCount < 3;
+    },
+    refetchOnWindowFocus: false,
+    ...restOptions,
   });
 };
 
@@ -55,17 +76,20 @@ export const useUpdateProfile = (
  * Hook to upload avatar
  */
 export const useUploadAvatar = (
-  options?: UseMutationOptions<string, Error, void>
+  options?: UseMutationOptions<{
+    url: string;
+    filename: string;
+  }, Error, File | FormData>
 ) => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: () => getProfileGateway().uploadAvatar(),
-    onSuccess: (avatarUrl) => {
+    mutationFn: (file: File | FormData) => getProfileGateway().uploadAvatar(file),
+    onSuccess: (uploadResponse) => {
       // Update cached profile with new avatar
       queryClient.setQueryData<UserProfile | undefined>(
         queryKeys.profile.current(),
-        (oldData) => oldData ? { ...oldData, avatar: avatarUrl } : undefined
+        (oldData) => oldData ? { ...oldData, avatar: uploadResponse.url } : undefined
       );
       showToast.success('Foto atualizada com sucesso');
     },

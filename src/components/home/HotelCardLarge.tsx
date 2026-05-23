@@ -7,7 +7,6 @@ import { shadows } from '@/utils/shadows';
 import { useRouter } from 'expo-router';
 import { StarRating, FavoriteButton } from '@/components/ui';
 import { formatCurrency, formatReviewCount } from '@/utils/formatters';
-import { useFavorites, useToggleFavorite } from '@/hooks/queries';
 import { PensaoDetails } from '@/types/hotel';
 
 interface HotelCardLargeProps {
@@ -23,12 +22,12 @@ interface HotelCardLargeProps {
   guests?: number;
   isFavorite?: boolean;
   onFavoritePress?: () => void;
-  /** Use internal favorite state from API instead of props */
-  useInternalFavorite?: boolean;
   /** Hotel category (e.g. hotel, pensao, luxury, resort) */
   category?: string;
   /** Pensão details for hourly pricing */
   pensaoDetails?: PensaoDetails;
+  /** Whether user is authenticated - required for favorite functionality */
+  isAuthenticated?: boolean | null;
 }
 
 export const HotelCardLarge = memo(function HotelCardLarge({
@@ -42,27 +41,17 @@ export const HotelCardLarge = memo(function HotelCardLarge({
   beds = 2,
   baths = 2,
   guests = 4,
-  isFavorite: isFavoriteProp = false,
+  isFavorite = false,
   onFavoritePress,
-  useInternalFavorite = true,
   category,
   pensaoDetails,
+  isAuthenticated = false,
 }: HotelCardLargeProps) {
   const router = useRouter();
   const cardRef = useRef<any>(null);
 
-  // Get favorites from API
-  const { data: favorites } = useFavorites();
-  const toggleFavoriteMutation = useToggleFavorite();
-
-  // Check if hotel is in favorites list
-  const isInFavorites = favorites?.some((fav) => fav.hotelId === id) ?? false;
-  const isFavorite = useInternalFavorite ? isInFavorites : isFavoriteProp;
-
-  // Check if this is a pensão
   const isPensao = category === 'pensao';
 
-  // Get minimum hourly price for pensões
   const getMinHourlyPrice = () => {
     if (!pensaoDetails?.hourlyPrices || pensaoDetails.hourlyPrices.length === 0) {
       return { price: price, duration: 1 };
@@ -90,12 +79,15 @@ export const HotelCardLarge = memo(function HotelCardLarge({
   };
 
   const handleFavorite = () => {
-    if (onFavoritePress) {
-      onFavoritePress();
-    } else {
-      haptics.medium();
-      toggleFavoriteMutation.mutate({ hotelId: id, isFavorite });
+    if (!isAuthenticated) {
+      const { showToast } = require('@/utils');
+      showToast.info('Faça login para salvar favoritos');
+      router.push('/auth');
+      return;
     }
+
+    haptics.medium();
+    onFavoritePress?.();
   };
 
   return (
@@ -180,8 +172,6 @@ export const HotelCardLarge = memo(function HotelCardLarge({
     </Animatable.View>
   );
 }, (prevProps, nextProps) => {
-  // Custom comparison to avoid unnecessary re-renders
-  // Only re-render if props that affect rendering change
   return (
     prevProps.id === nextProps.id &&
     prevProps.name === nextProps.name &&
@@ -190,6 +180,7 @@ export const HotelCardLarge = memo(function HotelCardLarge({
     prevProps.rating === nextProps.rating &&
     prevProps.reviews === nextProps.reviews &&
     prevProps.price === nextProps.price &&
+    prevProps.isFavorite === nextProps.isFavorite &&
     prevProps.category === nextProps.category
   );
 });

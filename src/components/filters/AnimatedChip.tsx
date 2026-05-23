@@ -1,15 +1,17 @@
 import { useRef } from 'react';
-import { TouchableOpacity, Text } from 'react-native';
+import { TouchableOpacity, Text, View } from 'react-native';
 import * as Animatable from 'react-native-animatable';
 import { haptics } from '@/utils/haptics';
+import { colors } from '@theme';
 
 interface AnimatedChipProps {
   label: string;
+  icon?: React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>;
   isActive: boolean;
   onPress: () => void;
 }
 
-export function AnimatedChip({ label, isActive, onPress }: AnimatedChipProps) {
+export function AnimatedChip({ label, icon: Icon, isActive, onPress }: AnimatedChipProps) {
   const chipRef = useRef<any>(null);
 
   const handlePressIn = () => {
@@ -25,10 +27,12 @@ export function AnimatedChip({ label, isActive, onPress }: AnimatedChipProps) {
     onPress();
   };
 
+  const iconColor = isActive ? '#FFFFFF' : colors.gray500;
+
   return (
     <Animatable.View ref={chipRef}>
       <TouchableOpacity
-        className={`px-4 py-2.5 rounded-full border ${
+        className={`flex-row items-center px-4 py-2.5 rounded-full border ${
           isActive
             ? 'bg-secondary border-secondary'
             : 'bg-gray-100 border-gray-200'
@@ -38,6 +42,11 @@ export function AnimatedChip({ label, isActive, onPress }: AnimatedChipProps) {
         onPress={handlePress}
         activeOpacity={1}
       >
+        {Icon && (
+          <View className="mr-1.5">
+            <Icon size={14} color={iconColor} strokeWidth={2} />
+          </View>
+        )}
         <Text
           className={`text-sm font-medium ${
             isActive ? 'text-white' : 'text-gray-600'

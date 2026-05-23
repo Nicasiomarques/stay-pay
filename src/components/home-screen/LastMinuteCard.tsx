@@ -5,7 +5,6 @@ import { haptics } from '@/utils/haptics';
 import { useRouter } from 'expo-router';
 import { StarRating, FavoriteButton } from '@/components/ui';
 import { formatCurrency } from '@/utils/formatters';
-import { useFavorites, useToggleFavorite } from '@/hooks/queries';
 
 interface LastMinuteCardProps {
   id: number;
@@ -16,6 +15,9 @@ interface LastMinuteCardProps {
   originalPrice: number;
   discountedPrice: number;
   expiresIn: string;
+  isFavorite?: boolean;
+  onFavoritePress?: () => void;
+  isAuthenticated?: boolean | null;
 }
 
 export const LastMinuteCard = React.memo(function LastMinuteCard({
@@ -27,15 +29,11 @@ export const LastMinuteCard = React.memo(function LastMinuteCard({
   originalPrice,
   discountedPrice,
   expiresIn,
+  isFavorite = false,
+  onFavoritePress,
+  isAuthenticated = false,
 }: LastMinuteCardProps) {
   const router = useRouter();
-
-  // Get favorites from API
-  const { data: favorites } = useFavorites();
-  const toggleFavoriteMutation = useToggleFavorite();
-
-  // Check if hotel is in favorites list
-  const isFavorite = favorites?.some((fav) => fav.hotelId === id) ?? false;
 
   const handlePress = () => {
     haptics.light();
@@ -43,8 +41,15 @@ export const LastMinuteCard = React.memo(function LastMinuteCard({
   };
 
   const handleFavorite = () => {
+    if (!isAuthenticated) {
+      const { showToast } = require('@/utils');
+      showToast.info('Faça login para salvar favoritos');
+      router.push('/auth');
+      return;
+    }
+
     haptics.medium();
-    toggleFavoriteMutation.mutate({ hotelId: id, isFavorite });
+    onFavoritePress?.();
   };
 
   const discountPercent = Math.round(

@@ -27,6 +27,8 @@ export interface Hotel {
   id: number;
   name: string;
   location: string;
+  latitude?: number;
+  longitude?: number;
   rating: number;
   reviews: number;
   price: number;
@@ -129,7 +131,8 @@ export interface AuthToken {
   token: string;
   refreshToken: string;
   userId: string;
-  expiresAt: string;
+  expiresAt: string; // Refresh token expiration (7 days)
+  accessTokenExpiresAt?: string; // Access token expiration (15 minutes)
 }
 
 export interface Destination {

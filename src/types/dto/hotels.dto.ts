@@ -24,9 +24,13 @@ export interface HotelDTO {
   id: number;
   name: string;
   location: string;
+  latitude?: number;
+  longitude?: number;
   rating: number;
   reviews: number;
   price: number;
+  minPrice: number;
+  maxPrice: number;
   distance: string;
   image: string;
   description: string;
@@ -78,6 +82,9 @@ export interface RoomAvailabilityResponseDTO {
 // API Request types
 export interface HotelsSearchParamsDTO {
   location?: string;
+  latitude?: number;
+  longitude?: number;
+  radius?: number;
   checkIn?: string;
   checkOut?: string;
   guests?: number;
