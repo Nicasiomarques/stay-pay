@@ -1,20 +1,42 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/api';
 import type { Hotel, HotelListResponse, HotelDetailResponse } from '@/types/api';
+import type { HotelFiltersQuery } from '@/types/hotel-filters';
 
-export const useHotels = (params?: { location?: string; limit?: number }) => {
+interface HotelsResult {
+  hotels: Hotel[];
+  meta: {
+    total: number;
+    page: number;
+    perPage: number;
+    totalPages: number;
+  } | null;
+}
+
+export const useHotels = (filters?: HotelFiltersQuery) => {
   return useQuery({
-    queryKey: ['hotels', params],
-    queryFn: async () => {
-      console.log('[useHotels] Fetching hotels with params:', params);
+    queryKey: ['hotels', filters],
+    queryFn: async (): Promise<HotelsResult> => {
       const queryParams = new URLSearchParams();
-      if (params?.location) queryParams.append('location', params.location);
-      if (params?.limit) queryParams.append('limit', params.limit.toString());
+      if (filters?.location) queryParams.append('location', filters.location);
+      if (filters?.minPrice !== undefined) queryParams.append('minPrice', filters.minPrice.toString());
+      if (filters?.maxPrice !== undefined) queryParams.append('maxPrice', filters.maxPrice.toString());
+      if (filters?.minRating !== undefined) queryParams.append('minRating', filters.minRating.toString());
+      if (filters?.amenities && filters.amenities.length > 0) {
+        filters.amenities.forEach((a) => queryParams.append('amenities', a));
+      }
+      if (filters?.categories && filters.categories.length > 0) {
+        filters.categories.forEach((c) => queryParams.append('categories', c));
+      }
+      if (filters?.sortBy) queryParams.append('sortBy', filters.sortBy);
+      if (filters?.page) queryParams.append('page', filters.page.toString());
+      if (filters?.limit) queryParams.append('limit', filters.limit.toString());
       const queryString = queryParams.toString();
-      console.log('[useHotels] Request URL:', `/hotels${queryString ? `?${queryString}` : ''}`);
       const response = await api.get<HotelListResponse>(`/hotels${queryString ? `?${queryString}` : ''}`);
-      console.log('[useHotels] Response data:', response.data);
-      return response.data.hotels;
+      return {
+        hotels: response.data.hotels,
+        meta: response.data.meta,
+      };
     },
   });
 };

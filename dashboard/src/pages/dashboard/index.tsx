@@ -6,7 +6,7 @@ import { TopHeader } from '@/components/dashboard/TopHeader';
 import { StatCard } from '@/components/dashboard/StatCard';
 import { useDashboardStats, useRecentBookings } from '@/hooks/useDashboard';
 import { useStaff, useCreateStaff, useUpdateStaff, useDeleteStaff } from '@/hooks/useStaff';
-import { useHotels, useHotel, useCreateHotel, useUpdateHotel, useDeleteHotel } from '@/hooks/useHotels';
+import { useHotel, useCreateHotel, useUpdateHotel, useDeleteHotel } from '@/hooks/useHotels';
 import { useRooms, useCreateRoom, useUpdateRoom, useDeleteRoom } from '@/hooks/useRooms';
 import { StaffTable } from '@/components/dashboard/tables/StaffTable';
 import { HotelsTable } from '@/components/dashboard/tables/HotelsTable';
@@ -198,7 +198,6 @@ function OverviewTab() {
 
 function HotelsTab() {
   const { user } = useAuth();
-  const { data: hotels, isLoading } = useHotels();
   const createHotel = useCreateHotel();
   const updateHotel = useUpdateHotel();
   const deleteHotel = useDeleteHotel();
@@ -206,7 +205,6 @@ function HotelsTab() {
   const [showModal, setShowModal] = useState(false);
   const [selectedHotelId, setSelectedHotelId] = useState<number | null>(null);
 
-  // Only fetch hotel details when editing/viewing
   const shouldFetchHotel = showModal && selectedHotelId !== null;
   const { data: editingHotel } = useHotel(selectedHotelId ?? 0, !shouldFetchHotel);
 
@@ -249,28 +247,20 @@ function HotelsTab() {
           <h1 className="text-3xl font-bold text-gray-900">Hotéis</h1>
           <p className="text-gray-500 mt-1">Gerencie os hotéis da plataforma</p>
         </div>
-        {user?.role === 'SUPERUSER' && (
-          <Button onClick={() => setShowModal(true)} className="flex items-center gap-2">
-            <Plus size={18} />
-            Adicionar Hotel
-          </Button>
-        )}
+{user?.role === 'SUPERUSER' && (
+        <Button onClick={() => setShowModal(true)} className="flex items-center gap-2">
+          <Plus size={18} />
+          Adicionar Hotel
+        </Button>
+      )}
       </div>
 
-      {isLoading ? (
-        <Card>
-          <CardContent className="pt-6">
-            <div className="h-64 bg-gray-200 animate-pulse rounded-lg" />
-          </CardContent>
-        </Card>
-      ) : (
-        <HotelsTable
-          hotels={hotels || []}
-          onEdit={handleEdit}
-          onDelete={handleDelete}
-          onView={handleView}
-        />
-      )}
+      <HotelsTable
+        onEdit={handleEdit}
+        onDelete={handleDelete}
+        onView={handleView}
+        onCreate={user?.role === 'SUPERUSER' ? () => setShowModal(true) : undefined}
+      />
 
       <HotelModal
         hotel={editingHotel}
