@@ -11,7 +11,7 @@ import { DashboardService } from './dashboard.service';
 import { JwtAuthGuard } from '@config/jwt/jwt-auth.guard';
 import { RolesGuard } from '@common/guards/roles.guard';
 import { Roles } from '@common/decorators/roles.decorator';
-import { CurrentUser } from '@common/decorators/current-user.decorator';
+import { CurrentUser, CurrentUserData } from '@common/decorators/current-user.decorator';
 import { UserRole } from '@generated/prisma/client';
 
 @ApiTags('dashboard')
@@ -33,7 +33,10 @@ export class DashboardController {
     status: 403,
     description: 'Forbidden - cannot access other hotel',
   })
-  async getStats(@Query('hotelId') hotelId?: string, @CurrentUser() user?: any) {
+  async getStats(
+    @Query('hotelId') hotelId: string | undefined,
+    @CurrentUser() user: CurrentUserData,
+  ) {
     const hotelIdNum = hotelId ? parseInt(hotelId) : user.hotelId;
 
     if (user.role === UserRole.SUPERUSER && !hotelId) {
@@ -41,7 +44,8 @@ export class DashboardController {
       return this.dashboardService.getSuperuserStats();
     }
 
-    return this.dashboardService.getHotelStats(hotelIdNum, user.role, user.hotelId);
+    // A HOTEL_ADMIN always has a hotelId; a SUPERUSER reaching here passed one explicitly.
+    return this.dashboardService.getHotelStats(hotelIdNum as number, user.role, user.hotelId);
   }
 
   @Get('revenue')
@@ -54,9 +58,9 @@ export class DashboardController {
     description: 'Revenue data',
   })
   async getRevenueData(
-    @Query('hotelId') hotelId?: string,
+    @Query('hotelId') hotelId: string | undefined,
     @Query('period') period: string = '30d',
-    @CurrentUser() user?: any,
+    @CurrentUser() user: CurrentUserData,
   ) {
     const hotelIdNum = hotelId ? parseInt(hotelId) : user.hotelId;
 
@@ -73,9 +77,9 @@ export class DashboardController {
     description: 'Recent bookings',
   })
   async getRecentBookings(
-    @Query('hotelId') hotelId?: string,
+    @Query('hotelId') hotelId: string | undefined,
     @Query('limit') limit: string = '20',
-    @CurrentUser() user?: any,
+    @CurrentUser() user: CurrentUserData,
   ) {
     const hotelIdNum = hotelId ? parseInt(hotelId) : user.hotelId;
     const limitNum = parseInt(limit) || 20;
@@ -95,7 +99,7 @@ export class DashboardController {
     status: 404,
     description: 'Hotel not found',
   })
-  async getOccupancyRate(@Param('hotelId') hotelId: string, @CurrentUser() user?: any) {
+  async getOccupancyRate(@Param('hotelId') hotelId: string, @CurrentUser() user: CurrentUserData) {
     return this.dashboardService.getOccupancyRate(parseInt(hotelId), user.role, user.hotelId);
   }
 }

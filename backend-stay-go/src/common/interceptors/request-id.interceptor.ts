@@ -6,7 +6,7 @@ import { randomUUID } from 'crypto';
 export class RequestIdInterceptor implements NestInterceptor {
   private readonly logger = new Logger(RequestIdInterceptor.name);
 
-  intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
+  intercept(context: ExecutionContext, next: CallHandler<unknown>): Observable<unknown> {
     const request = context.switchToHttp().getRequest();
     const response = context.switchToHttp().getResponse();
 

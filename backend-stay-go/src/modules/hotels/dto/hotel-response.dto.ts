@@ -59,9 +59,9 @@ export interface HotelDTO {
   price: number;
   minPrice: number;
   maxPrice: number;
-  distance?: string;
+  distance?: string | null;
   image: string;
-  description?: string;
+  description?: string | null;
   amenities: string[];
   images: string[];
   rooms: RoomDTO[];

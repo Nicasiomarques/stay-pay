@@ -2,7 +2,7 @@ import { Injectable, NotFoundException, ConflictException } from '@nestjs/common
 import { PrismaService } from '@config/prisma/prisma.service';
 import { CreateStaffDto } from './dto/create-staff.dto';
 import { UpdateStaffDto } from './dto/update-staff.dto';
-import { UserRole } from '@generated/prisma/client';
+import { Prisma, UserRole } from '@generated/prisma/client';
 import { CurrentUserData } from '@common/decorators/current-user.decorator';
 import { assertHotelAccess } from '@common/utils/hotel-access';
 
@@ -56,7 +56,7 @@ export class StaffService {
   }
 
   async findAll(hotelId?: number, userRole?: UserRole, userHotelId?: number | null) {
-    const whereClause: any = {};
+    const whereClause: Prisma.StaffWhereInput = {};
 
     if (hotelId) {
       // Check permissions
@@ -66,7 +66,7 @@ export class StaffService {
       whereClause.hotelId = hotelId;
     } else if (userRole === UserRole.HOTEL_ADMIN) {
       // Hotel admin without hotelId filter only sees their hotel's staff
-      whereClause.hotelId = userHotelId;
+      whereClause.hotelId = userHotelId as number; // a HOTEL_ADMIN always has a hotelId
     }
 
     return this.prisma.staff.findMany({
@@ -178,7 +178,7 @@ export class StaffService {
   }
 
   async getStats(hotelId?: number, userRole?: UserRole, userHotelId?: number | null) {
-    const whereClause: any = {};
+    const whereClause: Prisma.StaffWhereInput = {};
 
     if (hotelId) {
       if (userRole === UserRole.HOTEL_ADMIN && hotelId !== userHotelId) {
@@ -186,7 +186,7 @@ export class StaffService {
       }
       whereClause.hotelId = hotelId;
     } else if (userRole === UserRole.HOTEL_ADMIN) {
-      whereClause.hotelId = userHotelId;
+      whereClause.hotelId = userHotelId as number; // a HOTEL_ADMIN always has a hotelId
     }
 
     const [total, active, inactive] = await Promise.all([

@@ -44,13 +44,16 @@ export class HttpExceptionFilter implements ExceptionFilter {
       const exceptionResponse = exception.getResponse();
 
       if (typeof exceptionResponse === 'object' && exceptionResponse !== null) {
-        message = (exceptionResponse as any).message || message;
+        const responseMessage =
+          (exceptionResponse as { message?: string | string[] }).message || message;
 
         // Handle class-validator errors
-        if (Array.isArray(message)) {
-          details = this.extractValidationErrors(message);
+        if (Array.isArray(responseMessage)) {
+          details = this.extractValidationErrors(responseMessage);
           message = 'Erro de validação';
           errorCode = 'VALIDATION_ERROR';
+        } else {
+          message = responseMessage;
         }
       } else if (typeof exceptionResponse === 'string') {
         message = exceptionResponse;

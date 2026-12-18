@@ -19,9 +19,8 @@ export class HealthService {
   async check(): Promise<HealthCheckResult> {
     const checks = await Promise.allSettled([this.checkDatabase()]);
 
-    const databaseStatus =
-      checks[0].status === 'fulfilled' && (checks[0] as any).value ? 'up' : 'down';
-    const allHealthy = checks.every((r) => r.status === 'fulfilled' && (r as any).value);
+    const databaseStatus = checks[0].status === 'fulfilled' && checks[0].value ? 'up' : 'down';
+    const allHealthy = checks.every((r) => r.status === 'fulfilled' && r.value);
 
     const status = allHealthy ? 'healthy' : 'degraded';
 

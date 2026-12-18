@@ -1,5 +1,8 @@
 import { BadGatewayException, BadRequestException, ForbiddenException } from '@nestjs/common';
 import { BookingStatus, PaymentStatus, Prisma, UserRole } from '@generated/prisma/client';
+import { PrismaService } from '@config/prisma/prisma.service';
+import { PaymentSettlementService } from '@modules/payments/payment-settlement.service';
+import { BookingExpiryService } from './booking-expiry.service';
 import { BookingsService } from './bookings.service';
 
 const dec = (n: number) => new Prisma.Decimal(n);
@@ -34,7 +37,7 @@ function booking(over: Record<string, unknown> = {}) {
 }
 
 function setup(row = booking()) {
-  let current: any = row;
+  let current: Record<string, unknown> = row;
   const tx = {
     booking: {
       updateMany: jest.fn().mockImplementation(({ data }) => {
@@ -43,19 +46,24 @@ function setup(row = booking()) {
       }),
     },
   };
-  const prisma: any = {
+  const prisma = {
     booking: {
       findUnique: jest.fn().mockImplementation(() => Promise.resolve(current)),
       findUniqueOrThrow: jest.fn().mockImplementation(() => Promise.resolve(current)),
     },
-    $transaction: jest.fn().mockImplementation((fn: any) => fn(tx)),
+    $transaction: jest.fn().mockImplementation((fn: (t: typeof tx) => unknown) => fn(tx)),
   };
-  const settlement: any = {
+  const settlement = {
     refundSucceededPayments: jest.fn().mockResolvedValue([77]),
     markCancelled: jest.fn().mockResolvedValue(undefined),
   };
-  const expiry = { sweep: jest.fn().mockResolvedValue({ expired: 0, completed: 0 }) } as any;
-  return { service: new BookingsService(prisma, settlement, expiry), settlement, tx };
+  const expiry = { sweep: jest.fn().mockResolvedValue({ expired: 0, completed: 0 }) };
+  const service = new BookingsService(
+    prisma as unknown as PrismaService,
+    settlement as unknown as PaymentSettlementService,
+    expiry as unknown as BookingExpiryService,
+  );
+  return { service, settlement, tx };
 }
 
 const owner = { id: 5, role: UserRole.USER };

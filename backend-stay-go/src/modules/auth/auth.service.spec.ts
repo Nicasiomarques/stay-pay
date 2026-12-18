@@ -1,6 +1,8 @@
 import { UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { UserRole } from '@generated/prisma/client';
+import { PrismaService } from '@config/prisma/prisma.service';
+import { UsersService } from '@modules/users/users.service';
 import { AuthService } from './auth.service';
 import { hashToken } from './utils/token.utils';
 
@@ -21,37 +23,48 @@ interface Row {
   replacedById: number | null;
 }
 
+type NewRow = Pick<Row, 'userId' | 'tokenHash' | 'expiresAt'> & Partial<Row>;
+
+type PrismaMock = {
+  refreshToken: Record<'create' | 'findUnique' | 'update' | 'updateMany', jest.Mock>;
+  $transaction: jest.Mock;
+};
+
 /** Minimal in-memory stand-in for prisma.refreshToken. */
 function createPrismaMock() {
   const rows: Row[] = [];
-  const matches = (r: Row, where: any) =>
-    Object.entries(where).every(([k, v]) => (r as any)[k] === v);
+  const matches = (r: Row, where: Partial<Row>) =>
+    (Object.entries(where) as [keyof Row, unknown][]).every(([k, v]) => r[k] === v);
   const refreshToken = {
-    create: jest.fn(async ({ data }: any) => {
+    create: jest.fn(async ({ data }: { data: NewRow }) => {
       const row: Row = { id: rows.length + 1, revokedAt: null, replacedById: null, ...data };
       rows.push(row);
       return row;
     }),
-    findUnique: jest.fn(async ({ where }: any) => rows.find((r) => matches(r, where)) ?? null),
-    update: jest.fn(async ({ where, data }: any) => {
+    findUnique: jest.fn(
+      async ({ where }: { where: Partial<Row> }) => rows.find((r) => matches(r, where)) ?? null,
+    ),
+    update: jest.fn(async ({ where, data }: { where: { id: number }; data: Partial<Row> }) => {
       const row = rows.find((r) => r.id === where.id)!;
       return Object.assign(row, data);
     }),
-    updateMany: jest.fn(async ({ where, data }: any) => {
+    updateMany: jest.fn(async ({ where, data }: { where: Partial<Row>; data: Partial<Row> }) => {
       const hits = rows.filter((r) => matches(r, where));
       hits.forEach((r) => Object.assign(r, data));
       return { count: hits.length };
     }),
   };
-  const prisma: any = { refreshToken };
-  prisma.$transaction = jest.fn((fn: any) => fn(prisma));
+  const prisma = { refreshToken } as PrismaMock;
+  prisma.$transaction = jest.fn((fn: (tx: PrismaMock) => unknown) => fn(prisma));
   return { prisma, rows };
 }
 
 describe('AuthService', () => {
   const jwt = new JwtService({ secret: 'test-secret' });
-  let usersService: any;
-  let prisma: any;
+  let usersService: jest.Mocked<
+    Pick<UsersService, 'findByEmail' | 'validatePassword' | 'findById' | 'create'>
+  >;
+  let prisma: PrismaMock;
   let rows: Row[];
   let service: AuthService;
 
@@ -63,7 +76,11 @@ describe('AuthService', () => {
       findById: jest.fn().mockResolvedValue(user),
       create: jest.fn().mockResolvedValue(user),
     };
-    service = new AuthService(usersService, jwt, prisma);
+    service = new AuthService(
+      usersService as unknown as UsersService,
+      jwt,
+      prisma as unknown as PrismaService,
+    );
   });
 
   describe('login', () => {

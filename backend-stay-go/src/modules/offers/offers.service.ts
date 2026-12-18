@@ -1,4 +1,5 @@
 import { Injectable, NotFoundException, Logger } from '@nestjs/common';
+import { Hotel } from '@generated/prisma/client';
 import { PrismaService } from '@config/prisma/prisma.service';
 import { CacheService } from '@config/cache/cache.service';
 import { ListOffersDto } from './dto/list-offers.dto';
@@ -111,7 +112,7 @@ export class OffersService {
     return response;
   }
 
-  private mapHotelToOffer(hotel: any): any {
+  private mapHotelToOffer(hotel: Hotel) {
     const basePrice = Number(hotel.basePrice);
     const services = (hotel.bundleServices as string[]) || [];
     const servicePrices = (hotel.bundleServicePrices as number[]) || [];

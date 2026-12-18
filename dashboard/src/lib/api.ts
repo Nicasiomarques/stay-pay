@@ -1,4 +1,5 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
+import Router from 'next/router';
 import tokenCookies from './tokenCookies';
 import { logger } from './logger';
 
@@ -95,7 +96,7 @@ api.interceptors.response.use(
         tokenCookies.removeAll();
 
         if (typeof window !== 'undefined') {
-          window.location.href = '/login';
+          void Router.replace('/login');
         }
       } finally {
         isRefreshing = false;

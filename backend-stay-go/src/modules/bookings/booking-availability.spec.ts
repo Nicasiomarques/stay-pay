@@ -68,7 +68,8 @@ describe('availability rules', () => {
       checkIn: { lt: range.checkOut },
       checkOut: { gt: range.checkIn },
     });
-    const pendingBranch = (where.OR as any[])[1];
+    type PendingBranch = { status: BookingStatus; OR: { createdAt: { gte: Date } }[] };
+    const pendingBranch = (where.OR as unknown as PendingBranch[])[1];
     expect(pendingBranch.status).toBe(BookingStatus.PENDING);
     expect(pendingBranch.OR[1].createdAt.gte.toISOString()).toBe('2027-01-01T11:30:00.000Z');
   });

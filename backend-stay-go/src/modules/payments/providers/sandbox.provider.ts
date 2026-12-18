@@ -70,7 +70,7 @@ export class SandboxPaymentProvider implements PaymentProvider {
     if (!isValidWebhookSignature(rawBody, signature, process.env.PAYMENTS_WEBHOOK_SECRET)) {
       throw new UnauthorizedException('Assinatura do webhook inválida');
     }
-    let payload: any;
+    let payload: { reference?: unknown; status?: unknown; failureReason?: unknown } | null;
     try {
       payload = JSON.parse(rawBody.toString('utf8'));
     } catch {
@@ -80,12 +80,13 @@ export class SandboxPaymentProvider implements PaymentProvider {
       PaymentTransactionStatus.SUCCEEDED,
       PaymentTransactionStatus.FAILED,
     ];
-    if (typeof payload?.reference !== 'string' || !allowed.includes(payload?.status)) {
+    const status = payload?.status as PaymentTransactionStatus;
+    if (typeof payload?.reference !== 'string' || !allowed.includes(status)) {
       throw new UnauthorizedException('Payload do webhook inválido');
     }
     return {
       reference: payload.reference,
-      status: payload.status,
+      status,
       failureReason: typeof payload.failureReason === 'string' ? payload.failureReason : null,
     };
   }

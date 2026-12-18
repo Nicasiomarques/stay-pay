@@ -1,4 +1,5 @@
 import { Injectable, NotFoundException, Logger } from '@nestjs/common';
+import { ProductService } from '@generated/prisma/client';
 import { PrismaService } from '@config/prisma/prisma.service';
 import { CreateProductServiceDto } from './dto/create-product-service.dto';
 import { UpdateProductServiceDto } from './dto/update-product-service.dto';
@@ -79,7 +80,7 @@ export class ProductServicesService {
     return existing;
   }
 
-  private mapToDTO(service: any): ProductServiceResponseDto {
+  private mapToDTO(service: ProductService): ProductServiceResponseDto {
     return {
       id: service.id,
       hotelId: service.hotelId,

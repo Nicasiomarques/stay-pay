@@ -19,7 +19,7 @@ class SpecialOfferDto {
   id: number;
 
   @ApiProperty({ description: 'Bundle title (e.g., Pacote Wellness)' })
-  title: string;
+  title: string | null;
 
   @ApiPropertyOptional({ description: 'Bundle description' })
   description?: string;

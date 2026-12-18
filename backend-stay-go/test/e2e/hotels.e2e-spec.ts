@@ -58,7 +58,7 @@ describe('Hotels API (e2e)', () => {
         .expect(200)
         .expect((res) => {
           expect(res.body.hotels).toBeDefined();
-          res.body.hotels.forEach((hotel: any) => {
+          res.body.hotels.forEach((hotel: { price: number; rating: number }) => {
             expect(hotel.price).toBeGreaterThanOrEqual(10000);
             expect(hotel.price).toBeLessThanOrEqual(50000);
           });
@@ -71,7 +71,7 @@ describe('Hotels API (e2e)', () => {
         .expect(200)
         .expect((res) => {
           expect(res.body.hotels).toBeDefined();
-          res.body.hotels.forEach((hotel: any) => {
+          res.body.hotels.forEach((hotel: { price: number; rating: number }) => {
             expect(hotel.rating).toBeGreaterThanOrEqual(4.5);
           });
         });

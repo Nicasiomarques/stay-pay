@@ -1,5 +1,6 @@
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@generated/prisma/client';
+import { PrismaService } from '@config/prisma/prisma.service';
 import { BookingCreationService } from './booking-creation.service';
 import { CreateBookingDto } from './dto/create-booking.dto';
 
@@ -18,7 +19,7 @@ function makePrisma(
     quantity: 1,
   };
   const txErrors = [...(overrides.txErrors ?? [])];
-  const created: any[] = [];
+  const created: Record<string, unknown>[] = [];
   const tx = {
     room: { findUnique: jest.fn().mockResolvedValue({ quantity: room.quantity }) },
     booking: {
@@ -38,7 +39,7 @@ function makePrisma(
       }),
     },
   };
-  const prisma: any = {
+  const prisma = {
     hotel: {
       findUnique: jest
         .fn()
@@ -63,12 +64,12 @@ function makePrisma(
       findUnique: jest.fn().mockResolvedValue({ name: 'Ana', email: 'ana@x.ao', phone: null }),
     },
     booking: { count: jest.fn().mockResolvedValue(overrides.activeHolds ?? 0) },
-    $transaction: jest.fn().mockImplementation((fn: any) => {
+    $transaction: jest.fn().mockImplementation((fn: (t: typeof tx) => unknown) => {
       const err = txErrors.shift();
       return err ? Promise.reject(err) : fn(tx);
     }),
   };
-  return { prisma, tx, created };
+  return { prisma: prisma as unknown as typeof prisma & PrismaService, tx, created };
 }
 
 const dto = (over: Partial<CreateBookingDto> = {}): CreateBookingDto => ({

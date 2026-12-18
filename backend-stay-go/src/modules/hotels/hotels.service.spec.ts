@@ -3,7 +3,7 @@ import { NotFoundException } from '@nestjs/common';
 import { PrismaService } from '@config/prisma/prisma.service';
 import { CacheService } from '@config/cache/cache.service';
 import { HotelsService } from './hotels.service';
-import { ListHotelsDto } from './dto/list-hotels.dto';
+import { ListHotelsDto, SortByEnum } from './dto/list-hotels.dto';
 
 describe('HotelsService', () => {
   let service: HotelsService;
@@ -183,7 +183,7 @@ describe('HotelsService', () => {
       mockPrismaService.hotel.findMany.mockResolvedValue([]);
       mockPrismaService.hotel.count.mockResolvedValue(0);
 
-      const query: ListHotelsDto = { sortBy: 'price-asc' as any, page: 1, limit: 10 };
+      const query: ListHotelsDto = { sortBy: SortByEnum.PRICE_ASC, page: 1, limit: 10 };
       await service.getHotels(query);
 
       const orderBy = mockPrismaService.hotel.findMany.mock.calls[0][0].orderBy;
@@ -208,7 +208,7 @@ describe('HotelsService', () => {
       mockPrismaService.hotel.findMany.mockResolvedValue([]);
       mockPrismaService.hotel.count.mockResolvedValue(0);
 
-      const query: ListHotelsDto = { sortBy: 'price-desc' as any, page: 1, limit: 10 };
+      const query: ListHotelsDto = { sortBy: SortByEnum.PRICE_DESC, page: 1, limit: 10 };
       await service.getHotels(query);
 
       const orderBy = mockPrismaService.hotel.findMany.mock.calls[0][0].orderBy;
@@ -220,7 +220,7 @@ describe('HotelsService', () => {
       mockPrismaService.hotel.findMany.mockResolvedValue([]);
       mockPrismaService.hotel.count.mockResolvedValue(0);
 
-      const query: ListHotelsDto = { sortBy: 'rating' as any, page: 1, limit: 10 };
+      const query: ListHotelsDto = { sortBy: SortByEnum.RATING, page: 1, limit: 10 };
       await service.getHotels(query);
 
       const orderBy = mockPrismaService.hotel.findMany.mock.calls[0][0].orderBy;
@@ -232,7 +232,7 @@ describe('HotelsService', () => {
       mockPrismaService.hotel.findMany.mockResolvedValue([]);
       mockPrismaService.hotel.count.mockResolvedValue(0);
 
-      const query: ListHotelsDto = { sortBy: 'distance' as any, page: 1, limit: 10 };
+      const query: ListHotelsDto = { sortBy: SortByEnum.DISTANCE, page: 1, limit: 10 };
       await service.getHotels(query);
 
       const orderBy = mockPrismaService.hotel.findMany.mock.calls[0][0].orderBy;

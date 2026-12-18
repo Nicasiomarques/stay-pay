@@ -1,10 +1,12 @@
+import { Logger } from '@nestjs/common';
 import { BookingStatus } from '@generated/prisma/client';
+import { PrismaService } from '@config/prisma/prisma.service';
 import { BookingExpiryService } from './booking-expiry.service';
 import { expiredHoldsWhere } from './booking-availability';
 
 function setup(updateMany = jest.fn().mockResolvedValue({ count: 0 })) {
-  const prisma: any = { booking: { updateMany } };
-  return { service: new BookingExpiryService(prisma), updateMany };
+  const prisma = { booking: { updateMany } };
+  return { service: new BookingExpiryService(prisma as unknown as PrismaService), updateMany };
 }
 
 describe('BookingExpiryService', () => {
@@ -40,7 +42,9 @@ describe('BookingExpiryService', () => {
 
   it('never throws when the database fails', async () => {
     const { service } = setup(jest.fn().mockRejectedValue(new Error('db down')));
-    jest.spyOn((service as any).logger, 'error').mockImplementation(() => undefined);
+    jest
+      .spyOn((service as unknown as { logger: Logger }).logger, 'error')
+      .mockImplementation(() => undefined);
     await expect(service.sweep(now)).resolves.toEqual({ expired: 0, completed: 0 });
   });
 });

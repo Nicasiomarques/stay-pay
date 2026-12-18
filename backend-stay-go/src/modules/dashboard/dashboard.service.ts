@@ -1,12 +1,12 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '@config/prisma/prisma.service';
-import { UserRole } from '@generated/prisma/client';
+import { Prisma, UserRole } from '@generated/prisma/client';
 
 @Injectable()
 export class DashboardService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async getHotelStats(hotelId: number, userRole: UserRole, userHotelId?: number) {
+  async getHotelStats(hotelId: number, userRole: UserRole, userHotelId?: number | null) {
     // Check permissions
     if (userRole === UserRole.HOTEL_ADMIN && hotelId !== userHotelId) {
       throw new NotFoundException('Hotel não encontrado');
@@ -226,7 +226,7 @@ export class DashboardService {
     hotelId: number | null,
     period: string,
     userRole: UserRole,
-    userHotelId?: number,
+    userHotelId?: number | null,
   ) {
     // Check permissions
     if (userRole === UserRole.HOTEL_ADMIN && hotelId && hotelId !== userHotelId) {
@@ -253,7 +253,7 @@ export class DashboardService {
         startDate = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
     }
 
-    const whereClause: any = {
+    const whereClause: Prisma.BookingWhereInput = {
       status: { in: ['CONFIRMED', 'COMPLETED'] },
       createdAt: { gte: startDate },
     };
@@ -277,7 +277,9 @@ export class DashboardService {
     });
 
     // Group by date (simplified - in production use proper date truncation)
-    const revenueByDate = bookings.reduce((acc: any, booking) => {
+    const revenueByDate = bookings.reduce<
+      Record<string, { date: string; revenue: number; count: number }>
+    >((acc, booking) => {
       const date = booking.createdAt.toISOString().split('T')[0];
       if (!acc[date]) {
         acc[date] = { date, revenue: 0, count: 0 };
@@ -299,7 +301,7 @@ export class DashboardService {
     hotelId: number | null,
     limit: number,
     userRole: UserRole,
-    userHotelId?: number,
+    userHotelId?: number | null,
   ) {
     // Check permissions
     if (userRole === UserRole.HOTEL_ADMIN && hotelId && hotelId !== userHotelId) {
@@ -341,7 +343,7 @@ export class DashboardService {
     return bookings;
   }
 
-  async getOccupancyRate(hotelId: number, userRole: UserRole, userHotelId?: number) {
+  async getOccupancyRate(hotelId: number, userRole: UserRole, userHotelId?: number | null) {
     // Check permissions
     if (userRole === UserRole.HOTEL_ADMIN && hotelId !== userHotelId) {
       throw new NotFoundException('Hotel não encontrado');

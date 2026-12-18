@@ -94,7 +94,7 @@ export class UsersService {
     }
 
     // Prepare update data
-    const updateData: any = {};
+    const updateData: Prisma.UserUpdateInput = {};
 
     if (dto.name !== undefined) {
       updateData.name = dto.name;
@@ -110,7 +110,7 @@ export class UsersService {
 
     if (dto.preferences) {
       // Merge preferences with existing ones
-      const currentPreferences = (user.preferences as any) || {};
+      const currentPreferences = (user.preferences as Prisma.JsonObject) || {};
       updateData.preferences = {
         ...currentPreferences,
         ...dto.preferences,

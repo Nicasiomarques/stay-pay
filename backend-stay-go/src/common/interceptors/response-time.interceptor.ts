@@ -7,7 +7,7 @@ export class ResponseTimeInterceptor implements NestInterceptor {
   private readonly logger = new Logger(ResponseTimeInterceptor.name);
   private readonly SLOW_REQUEST_THRESHOLD = 1000; // 1 second
 
-  intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
+  intercept(context: ExecutionContext, next: CallHandler<unknown>): Observable<unknown> {
     const request = context.switchToHttp().getRequest();
     const response = context.switchToHttp().getResponse();
     const requestId = request.requestId || 'unknown';

@@ -1,5 +1,6 @@
 import { BadRequestException, Injectable, NotFoundException, Logger } from '@nestjs/common';
 import { CreateHotelDto, OfferInputDto, UpdateHotelDto } from './dto/upsert-hotel.dto';
+import { CategoryType, Prisma } from '@generated/prisma/client';
 import { PrismaService } from '@config/prisma/prisma.service';
 import { CacheService } from '@config/cache/cache.service';
 import { ListHotelsDto } from './dto/list-hotels.dto';
@@ -13,6 +14,33 @@ import {
   ProductServiceDTO,
   OfferDTO,
 } from './dto/hotel-response.dto';
+
+type HotelBaseRelations = Prisma.HotelGetPayload<{
+  include: { category: true; rooms: true; amenities: { include: { amenity: true } } };
+}>;
+
+type HotelOptionalRelations = Prisma.HotelGetPayload<{
+  include: {
+    hotelCategories: { include: { category: true } };
+    pensaoHourlyPrices: true;
+    pensaoPrivacyFeatures: true;
+    productServices: true;
+    offers: true;
+  };
+}>;
+
+/** Hotel as loaded by the various queries in this service (relations vary per query). */
+type HotelWithRelations = HotelBaseRelations &
+  Partial<
+    Pick<
+      HotelOptionalRelations,
+      | 'hotelCategories'
+      | 'pensaoHourlyPrices'
+      | 'pensaoPrivacyFeatures'
+      | 'productServices'
+      | 'offers'
+    >
+  > & { reviews?: { rating: number }[] };
 
 @Injectable()
 export class HotelsService {
@@ -187,7 +215,7 @@ export class HotelsService {
     // Attach categories
     if (categories && Array.isArray(categories) && categories.length > 0) {
       const categoryRecords = await this.prisma.category.findMany({
-        where: { name: { in: categories.map((c: string) => c.toUpperCase()) as any } },
+        where: { name: { in: categories.map((c: string) => c.toUpperCase()) as CategoryType[] } },
       });
       if (categoryRecords.length > 0) {
         await this.prisma.hotelCategory.createMany({
@@ -221,7 +249,8 @@ export class HotelsService {
     });
 
     this.clearHotelCache(hotel.id);
-    return this.mapToDTO(fullHotel);
+    // The hotel was created above in this same request, so it always exists here.
+    return this.mapToDTO(fullHotel as HotelWithRelations);
   }
 
   async updateHotel(id: number, data: UpdateHotelDto) {
@@ -249,7 +278,7 @@ export class HotelsService {
       if (categories && Array.isArray(categories)) {
         await tx.hotelCategory.deleteMany({ where: { hotelId: id } });
         const categoryRecords = await tx.category.findMany({
-          where: { name: { in: categories.map((c: string) => c.toUpperCase()) as any } },
+          where: { name: { in: categories.map((c: string) => c.toUpperCase()) as CategoryType[] } },
         });
         if (categoryRecords.length > 0) {
           await tx.hotelCategory.createMany({
@@ -296,6 +325,17 @@ export class HotelsService {
   async setThumbnail(id: number, imageIndex: number) {
     const hotel = await this.prisma.hotel.findUnique({
       where: { id },
+      include: {
+        category: true,
+        rooms: true,
+        amenities: { include: { amenity: true } },
+        pensaoHourlyPrices: true,
+        pensaoPrivacyFeatures: true,
+        reviews: true,
+        productServices: true,
+        offers: true,
+        hotelCategories: { include: { category: true } },
+      },
     });
 
     if (!hotel) {
@@ -385,8 +425,8 @@ export class HotelsService {
     });
   }
 
-  private buildWhereClause(filters: Partial<ListHotelsDto>): any {
-    const where: any = {};
+  private buildWhereClause(filters: Partial<ListHotelsDto>): Prisma.HotelWhereInput {
+    const where: Prisma.HotelWhereInput = {};
 
     if (filters.location) {
       where.OR = [
@@ -396,13 +436,14 @@ export class HotelsService {
     }
 
     if (filters.minPrice !== undefined || filters.maxPrice !== undefined) {
-      where.basePrice = {};
+      const basePrice: Prisma.DecimalFilter<'Hotel'> = {};
       if (filters.minPrice !== undefined) {
-        where.basePrice.gte = filters.minPrice;
+        basePrice.gte = filters.minPrice;
       }
       if (filters.maxPrice !== undefined) {
-        where.basePrice.lte = filters.maxPrice;
+        basePrice.lte = filters.maxPrice;
       }
+      where.basePrice = basePrice;
     }
 
     if (filters.minRating !== undefined) {
@@ -427,15 +468,15 @@ export class HotelsService {
 
     if (filters.categories && filters.categories.length > 0) {
       where.category = {
-        name: { in: filters.categories.map((c) => c.toUpperCase()) },
+        name: { in: filters.categories.map((c) => c.toUpperCase()) as CategoryType[] },
       };
     }
 
     return where;
   }
 
-  private buildOrderBy(sortBy?: string): any {
-    const orderMap: Record<string, any> = {
+  private buildOrderBy(sortBy?: string): Prisma.HotelOrderByWithRelationInput {
+    const orderMap: Record<string, Prisma.HotelOrderByWithRelationInput> = {
       'price-asc': { basePrice: 'asc' },
       'price-desc': { basePrice: 'desc' },
       rating: { rating: 'desc' },
@@ -458,7 +499,7 @@ export class HotelsService {
     return `hotels:${params.toString()}`;
   }
 
-  private mapToDTOs(hotels: any[]): HotelDTO[] {
+  private mapToDTOs(hotels: HotelWithRelations[]): HotelDTO[] {
     return hotels.map((h) => this.mapToDTO(h));
   }
 
@@ -493,7 +534,7 @@ export class HotelsService {
     };
   }
 
-  private mapToDTO(hotel: any): HotelDTO {
+  private mapToDTO(hotel: HotelWithRelations): HotelDTO {
     const {
       category,
       amenities,
@@ -510,7 +551,9 @@ export class HotelsService {
     const averageRating =
       reviewCount > 0
         ? Number(
-            (reviews.reduce((sum: number, r: any) => sum + r.rating, 0) / reviewCount).toFixed(1),
+            ((reviews ?? []).reduce((sum: number, r) => sum + r.rating, 0) / reviewCount).toFixed(
+              1,
+            ),
           )
         : null;
 
@@ -519,12 +562,12 @@ export class HotelsService {
     const basePrice = Number(hotel.basePrice);
 
     // Calculate min and max prices from rooms
-    const roomPrices = rooms.length > 0 ? rooms.map((r: any) => Number(r.price)) : [basePrice];
+    const roomPrices = rooms.length > 0 ? rooms.map((r) => Number(r.price)) : [basePrice];
     const minPrice = Math.min(...roomPrices);
     const maxPrice = Math.max(...roomPrices);
 
     // Map rooms with composite IDs
-    const mappedRooms: RoomDTO[] = rooms.map((r: any) => ({
+    const mappedRooms: RoomDTO[] = rooms.map((r) => ({
       id: `${hotel.id}-${r.id}`,
       type: r.type,
       price: Number(r.price),
@@ -532,16 +575,16 @@ export class HotelsService {
     }));
 
     // Map amenities array (using amenity name)
-    const mappedAmenities = amenities.map((a: any) => a.amenity.name);
+    const mappedAmenities = amenities.map((a) => a.amenity.name);
 
     // Map categories (multiple categories support)
     const categories =
       hotelCategories && hotelCategories.length > 0
-        ? hotelCategories.map((hc: any) => hc.category.name.toLowerCase())
+        ? hotelCategories.map((hc) => hc.category.name.toLowerCase())
         : [category.name.toLowerCase()];
 
     // Map product services with icons
-    const mappedProductServices: ProductServiceDTO[] = (productServices || []).map((ps: any) => ({
+    const mappedProductServices: ProductServiceDTO[] = (productServices || []).map((ps) => ({
       id: ps.id,
       name: ps.name,
       icon: this.getIconForService(ps.name),
@@ -549,7 +592,7 @@ export class HotelsService {
     }));
 
     // Map offers
-    const mappedOffers: OfferDTO[] = (offers || []).map((o: any) => {
+    const mappedOffers: OfferDTO[] = (offers || []).map((o) => {
       const discountValue = Number(o.discountValue);
       const discountType = o.discountType || 'PERCENTAGE';
       const discountPercent = discountType === 'PERCENTAGE' ? Number(discountValue) : 0;
@@ -609,11 +652,11 @@ export class HotelsService {
     if (category.name === 'PENSAO') {
       const pensaoDetails: PensaoDetailsDTO = {
         hourlyPrices:
-          hotel.pensaoHourlyPrices?.map((p: any) => ({
+          hotel.pensaoHourlyPrices?.map((p) => ({
             duration: p.duration,
             price: Number(p.price),
           })) || [],
-        privacyFeatures: hotel.pensaoPrivacyFeatures?.map((p: any) => p.feature) || [],
+        privacyFeatures: hotel.pensaoPrivacyFeatures?.map((p) => p.feature) || [],
         roomTheme: hotel.roomTheme || undefined,
         pensaoAmenities: (hotel.pensaoAmenities as string[]) || [],
         availability: hotel.availability || '24h',

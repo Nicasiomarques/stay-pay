@@ -5,6 +5,7 @@ import {
   ConflictException,
   Logger,
 } from '@nestjs/common';
+import { Prisma } from '@generated/prisma/client';
 import { PrismaService } from '@config/prisma/prisma.service';
 import { CacheService } from '@config/cache/cache.service';
 import { CreateReviewDto } from './dto/create-review.dto';
@@ -17,6 +18,10 @@ import {
   ReviewDetailResponseDto,
   ReviewDto,
 } from './dto/review-response.dto';
+
+type ReviewWithUser = Prisma.ReviewGetPayload<{
+  include: { user: { select: { id: true; name: true; avatar: true } } };
+}>;
 
 @Injectable()
 export class ReviewsService {
@@ -399,8 +404,8 @@ export class ReviewsService {
     );
   }
 
-  private buildOrderBy(sortBy: SortByEnum): any {
-    const orderMap: Record<string, any> = {
+  private buildOrderBy(sortBy: SortByEnum): Prisma.ReviewOrderByWithRelationInput {
+    const orderMap: Record<string, Prisma.ReviewOrderByWithRelationInput> = {
       [SortByEnum.DATE_ASC]: { createdAt: 'asc' },
       [SortByEnum.DATE_DESC]: { createdAt: 'desc' },
       [SortByEnum.RATING_ASC]: { rating: 'asc' },
@@ -409,11 +414,11 @@ export class ReviewsService {
     return orderMap[sortBy] || { createdAt: 'desc' };
   }
 
-  private mapToDTOs(reviews: any[]): ReviewDto[] {
+  private mapToDTOs(reviews: ReviewWithUser[]): ReviewDto[] {
     return reviews.map((r) => this.mapToDTO(r));
   }
 
-  private mapToDTO(review: any): ReviewDto {
+  private mapToDTO(review: ReviewWithUser): ReviewDto {
     return {
       id: review.id,
       rating: review.rating,

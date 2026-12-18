@@ -1,4 +1,5 @@
 import { Injectable, NotFoundException, ConflictException, Logger } from '@nestjs/common';
+import { Prisma } from '@generated/prisma/client';
 import { PrismaService } from '@config/prisma/prisma.service';
 import { CacheService } from '@config/cache/cache.service';
 import { CreateFavoriteDto } from './dto/create-favorite.dto';
@@ -8,6 +9,16 @@ import {
   FavoriteResponseDto,
   FavoriteCheckResponseDto,
 } from './dto/favorite-response.dto';
+
+type FavoriteWithHotel = Prisma.FavoriteGetPayload<{
+  include: {
+    hotel: {
+      include: { category: true; amenities: { include: { amenity: true } }; rooms: true };
+    };
+  };
+}>;
+
+type FavoriteDto = FavoritesListResponseDto['favorites'][number];
 
 @Injectable()
 export class FavoritesService {
@@ -183,11 +194,11 @@ export class FavoritesService {
     };
   }
 
-  private mapToDTOs(favorites: any[]): any[] {
+  private mapToDTOs(favorites: FavoriteWithHotel[]): FavoriteDto[] {
     return favorites.map((f) => this.mapToDTO(f));
   }
 
-  private mapToDTO(favorite: any): any {
+  private mapToDTO(favorite: FavoriteWithHotel): FavoriteDto {
     const { category, amenities, rooms } = favorite.hotel;
 
     // Calculate minimum price from rooms
@@ -206,7 +217,7 @@ export class FavoritesService {
         distance: favorite.hotel.distance || '',
         image: favorite.hotel.imageUrl,
         description: favorite.hotel.description || '',
-        amenities: amenities.map((a: any) => a.amenity.name),
+        amenities: amenities.map((a) => a.amenity.name),
         category: category.name.toLowerCase(),
       },
     };
