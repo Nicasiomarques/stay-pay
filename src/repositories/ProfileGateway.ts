@@ -35,11 +35,16 @@ export const createProfileGateway = (httpClient: IHttpClient) => {
   };
 
   /**
-   * Upload profile avatar
+   * Upload profile avatar — POST /users/avatar { avatar: "data:image/...;base64,..." }
+   * @returns the stored avatar (data URL)
    */
-  const uploadAvatar = async (): Promise<string> => {
-    const response = await httpClient.post<DTOs.UploadAvatarResponseDTO>('/users/profile/avatar');
-    return response.data.avatarUrl;
+  const uploadAvatar = async (avatarDataUrl: string): Promise<{ avatar: string }> => {
+    const response = await httpClient.post<{ avatar: string }>(
+      '/users/avatar',
+      { avatar: avatarDataUrl },
+      { timeout: 60000 }
+    );
+    return response.data;
   };
 
   /**

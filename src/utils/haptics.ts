@@ -14,7 +14,7 @@ export async function lightHaptic() {
   if (Platform.OS === 'ios' || Platform.OS === 'android') {
     try {
       await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    } catch (error) {
+    } catch {
       // Haptics not available, fail silently
     }
   }
@@ -28,7 +28,7 @@ export async function mediumHaptic() {
   if (Platform.OS === 'ios' || Platform.OS === 'android') {
     try {
       await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    } catch (error) {
+    } catch {
       // Haptics not available, fail silently
     }
   }
@@ -42,7 +42,7 @@ export async function heavyHaptic() {
   if (Platform.OS === 'ios' || Platform.OS === 'android') {
     try {
       await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
-    } catch (error) {
+    } catch {
       // Haptics not available, fail silently
     }
   }
@@ -56,7 +56,7 @@ export async function successHaptic() {
   if (Platform.OS === 'ios' || Platform.OS === 'android') {
     try {
       await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    } catch (error) {
+    } catch {
       // Haptics not available, fail silently
     }
   }
@@ -70,7 +70,7 @@ export async function warningHaptic() {
   if (Platform.OS === 'ios' || Platform.OS === 'android') {
     try {
       await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
-    } catch (error) {
+    } catch {
       // Haptics not available, fail silently
     }
   }
@@ -84,7 +84,7 @@ export async function errorHaptic() {
   if (Platform.OS === 'ios' || Platform.OS === 'android') {
     try {
       await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
-    } catch (error) {
+    } catch {
       // Haptics not available, fail silently
     }
   }
@@ -98,7 +98,7 @@ export async function selectionHaptic() {
   if (Platform.OS === 'ios' || Platform.OS === 'android') {
     try {
       await Haptics.selectionAsync();
-    } catch (error) {
+    } catch {
       // Haptics not available, fail silently
     }
   }

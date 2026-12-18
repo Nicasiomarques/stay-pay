@@ -49,6 +49,7 @@ export const colors = {
 
   // Status Colors
   status: {
+    pending: '#F59E0B',
     confirmed: '#10B981',
     completed: '#3B82F6',
     cancelled: '#EF4444',

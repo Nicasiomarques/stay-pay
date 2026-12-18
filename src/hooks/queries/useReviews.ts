@@ -19,7 +19,7 @@ import {
   CreateReviewResult,
   MarkHelpfulResult,
 } from '@/repositories/ReviewGateway';
-import { showToast } from '@/utils';
+import { showToast, getApiErrorMessage } from '@/utils';
 
 /**
  * Hook to fetch hotel reviews
@@ -51,12 +51,18 @@ export const useCreateReview = (
     onSuccess: () => {
       // Invalidate reviews queries for this hotel
       queryClient.invalidateQueries({ queryKey: queryKeys.reviews.hotel(hotelId) });
+      // The booking can no longer be reviewed (canReview comes from the API)
+      queryClient.invalidateQueries({ queryKey: queryKeys.bookings.all });
       // Also invalidate hotel detail to update rating
       queryClient.invalidateQueries({ queryKey: queryKeys.hotels.detail(hotelId) });
       showToast.success('Avaliação enviada com sucesso');
     },
-    onError: () => {
-      showToast.error('Erro ao enviar avaliação');
+    onError: (error) => {
+      showToast.error(
+        getApiErrorMessage(error, 'Erro ao enviar avaliação', {
+          409: 'Já avaliou esta estadia.',
+        })
+      );
     },
     ...options,
   });

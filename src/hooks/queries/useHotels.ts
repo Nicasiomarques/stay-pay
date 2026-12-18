@@ -7,6 +7,7 @@ import { useQuery, UseQueryOptions } from '@tanstack/react-query';
 import { getHotelGateway } from '@/config/dependencies';
 import { queryKeys } from '@/config/queryClient';
 import { Hotel } from '@/types';
+import { RoomAvailability } from '@/mappers';
 import { HotelsSearchParamsDTO } from '@/types/dto';
 
 /**
@@ -81,6 +82,23 @@ export const useSearchHotels = (
 };
 
 /**
+ * Hook to fetch nearby hotels
+ */
+export const useNearbyHotels = (
+  latitude: number | null,
+  longitude: number | null,
+  radius?: number,
+  options?: Omit<UseQueryOptions<Hotel[]>, 'queryKey' | 'queryFn'>
+) => {
+  return useQuery({
+    queryKey: queryKeys.hotels.nearby(latitude ?? 0, longitude ?? 0, radius),
+    queryFn: () => getHotelGateway().getNearbyHotels(latitude!, longitude!, radius),
+    enabled: latitude != null && longitude != null,
+    ...options,
+  });
+};
+
+/**
  * Hook to check room availability
  */
 export const useRoomAvailability = (
@@ -88,7 +106,7 @@ export const useRoomAvailability = (
   checkIn: string,
   checkOut: string,
   guests: number,
-  options?: Omit<UseQueryOptions<{ available: boolean; rooms: any[] }>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<RoomAvailability>, 'queryKey' | 'queryFn'>
 ) => {
   return useQuery({
     queryKey: queryKeys.hotels.availability(hotelId, checkIn, checkOut),

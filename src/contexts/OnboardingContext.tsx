@@ -12,6 +12,7 @@ import type {
   TravelStyle,
   BudgetRange,
   Amenity,
+  UserRegistration,
 } from '@types';
 import { STEP_ORDER, MAX_AMENITIES } from '@types';
 import { useOnboardingPreferences } from '@/hooks/useOnboardingPreferences';
@@ -28,9 +29,15 @@ const DEFAULT_PREFERENCES: OnboardingPreferences = {
 };
 
 const initialState: OnboardingState = {
-  currentStep: 'welcome',
+  currentStep: 'register',
   preferences: DEFAULT_PREFERENCES,
   isComplete: false,
+};
+
+const DEFAULT_REGISTRATION: UserRegistration = {
+  name: '',
+  email: '',
+  password: '',
 };
 
 interface OnboardingProviderProps {
@@ -39,6 +46,7 @@ interface OnboardingProviderProps {
 
 export function OnboardingProvider({ children }: OnboardingProviderProps) {
   const [state, setState] = useState<OnboardingState>(initialState);
+  const [registrationData, setRegistrationDataState] = useState<UserRegistration>(DEFAULT_REGISTRATION);
   const { savePreferences, markAsComplete, markAsSkipped } = useOnboardingPreferences();
 
   const currentStepIndex = useMemo(
@@ -77,6 +85,10 @@ export function OnboardingProvider({ children }: OnboardingProviderProps) {
         phoneCountryCode: countryCode,
       },
     }));
+  }, []);
+
+  const setRegistrationData = useCallback((data: Partial<UserRegistration>) => {
+    setRegistrationDataState(prev => ({ ...prev, ...data }));
   }, []);
 
   const setTravelStyle = useCallback((style: TravelStyle) => {
@@ -160,6 +172,8 @@ export function OnboardingProvider({ children }: OnboardingProviderProps) {
       canGoBack,
       currentStepIndex,
       totalSteps,
+      registrationData,
+      setRegistrationData,
       setPhoneNumber,
       setTravelStyle,
       setBudgetRange,
@@ -176,6 +190,8 @@ export function OnboardingProvider({ children }: OnboardingProviderProps) {
       canGoBack,
       currentStepIndex,
       totalSteps,
+      registrationData,
+      setRegistrationData,
       setPhoneNumber,
       setTravelStyle,
       setBudgetRange,

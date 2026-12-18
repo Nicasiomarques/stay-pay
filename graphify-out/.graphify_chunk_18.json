@@ -1,0 +1,980 @@
+{
+  "nodes": [
+    {
+      "id": "task-breakdown-agent",
+      "label": "Task Breakdown Agent",
+      "type": "agent",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/task-breakdown.md",
+        "description": "Breaks down technical designs into implementable tasks with dependencies and estimates",
+        "permissions": "edit: ask, bash: deny",
+        "output": ".claude/tasks/[feature].md",
+        "language": "Portuguese"
+      }
+    },
+    {
+      "id": "pm-agent",
+      "label": "PM Agent",
+      "type": "agent",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/pm.md",
+        "description": "Creates Product Requirement Documents (PRDs) from feature requests",
+        "permissions": "edit: ask, bash: deny",
+        "output": ".claude/prd/[feature].md",
+        "language": "Portuguese"
+      }
+    },
+    {
+      "id": "devops-agent",
+      "label": "DevOps Agent",
+      "type": "agent",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/devops.md",
+        "description": "Manages CI/CD, deployments, infrastructure, and release management",
+        "permissions": "edit: ask, bash: selective allow",
+        "output": ".claude/devops/[feature]-deployment.md",
+        "tools": ["GitHub Actions", "EAS Build", "TestFlight", "Play Store"]
+      }
+    },
+    {
+      "id": "mobile-agent",
+      "label": "Mobile Agent",
+      "type": "agent",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/mobile.md",
+        "description": "Implements React Native frontend features",
+        "permissions": "edit: allow",
+        "output": "app/, src/components/, src/contexts/, src/hooks/, src/repositories/",
+        "framework": "React Native Expo SDK 54"
+      }
+    },
+    {
+      "id": "security-agent",
+      "label": "Security Agent",
+      "type": "agent",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/security.md",
+        "description": "Conducts security reviews, vulnerability assessments, and OWASP compliance",
+        "permissions": "edit: deny",
+        "output": ".claude/security/[feature]-security.md",
+        "standards": ["OWASP Mobile Top 10", "LGPD", "PCI DSS"]
+      }
+    },
+    {
+      "id": "pm-skill",
+      "label": "PM Skill",
+      "type": "skill",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/pm/SKILL.md",
+        "description": "Slash command for creating PRDs",
+        "command": "/pm",
+        "includes": ["PRD template", "User stories", "RICE prioritization", "Risk assessment"]
+      }
+    },
+    {
+      "id": "pipeline-skill",
+      "label": "Pipeline Skill",
+      "type": "skill",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/pipeline/SKILL.md",
+        "description": "Execute complete development pipeline from idea to deployment",
+        "command": "/pipeline",
+        "flow": ["PM", "Architect", "Task Breakdown", "Backend+Mobile", "QA", "Security", "DevOps"]
+      }
+    },
+    {
+      "id": "artifacts-skill",
+      "label": "Artifacts Skill",
+      "type": "skill",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/artifacts/SKILL.md",
+        "description": "View and manage agent artifacts",
+        "command": "/artifacts",
+        "types": ["PRD", "TDD", "Tasks", "QA Reports", "Security Reports", "Deployment Reports"]
+      }
+    },
+    {
+      "id": "tasks-skill",
+      "label": "Tasks Skill",
+      "type": "skill",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/tasks/SKILL.md",
+        "description": "Break down technical design into implementable tasks",
+        "command": "/tasks",
+        "output": ".claude/tasks/[feature].md"
+      }
+    },
+    {
+      "id": "backend-real-skill",
+      "label": "Backend Real Skill",
+      "type": "skill",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/backend-real/SKILL.md",
+        "description": "Implement backend with NestJS, Prisma, PostgreSQL",
+        "command": "/backend-real",
+        "tech_stack": ["NestJS", "Prisma ORM", "PostgreSQL"]
+      }
+    },
+    {
+      "id": "security-skill",
+      "label": "Security Skill",
+      "type": "skill",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/security/SKILL.md",
+        "description": "Security review and vulnerability assessment",
+        "command": "/security",
+        "checks": ["OWASP Mobile Top 10", "Dependencies", "Compliance"]
+      }
+    },
+    {
+      "id": "deploy-skill",
+      "label": "Deploy Skill",
+      "type": "skill",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/deploy/SKILL.md",
+        "description": "Deploy to staging and manage releases",
+        "command": "/deploy",
+        "environments": ["Staging", "Production"]
+      }
+    },
+    {
+      "id": "show-skill",
+      "label": "Show Skill",
+      "type": "skill",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/show/SKILL.md",
+        "description": "Show content of specific artifact",
+        "command": "/show",
+        "views": ["PRD", "Design", "Tasks", "QA", "Security", "Deployment"]
+      }
+    },
+    {
+      "id": "qa-skill",
+      "label": "QA Skill",
+      "type": "skill",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/qa/SKILL.md",
+        "description": "Test feature and create quality report",
+        "command": "/qa",
+        "testing": ["Functional", "UI/UX", "Performance", "Edge Cases"]
+      }
+    },
+    {
+      "id": "backend-skill",
+      "label": "Backend Skill",
+      "type": "skill",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/backend/SKILL.md",
+        "description": "Implement backend features (MirageJS models, routes, API)",
+        "command": "/backend",
+        "framework": "MirageJS"
+      }
+    },
+    {
+      "id": "status-skill",
+      "label": "Status Skill",
+      "type": "skill",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/status/SKILL.md",
+        "description": "Check pipeline status and view artifacts",
+        "command": "/status",
+        "displays": ["Pipeline Status", "Feature Summary", "Artifacts Overview"]
+      }
+    },
+    {
+      "id": "architect-skill",
+      "label": "Architect Skill",
+      "type": "skill",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/architect/SKILL.md",
+        "description": "Create technical design document from PRD",
+        "command": "/architect",
+        "output": ".claude/design/[feature]-technical-design.md"
+      }
+    },
+    {
+      "id": "mobile-skill",
+      "label": "Mobile Skill",
+      "type": "skill",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/mobile/SKILL.md",
+        "description": "Implement mobile features (React Native UI, components, screens)",
+        "command": "/mobile",
+        "tech_stack": ["React Native", "Expo Router", "NativeWind", "React Query"]
+      }
+    },
+    {
+      "id": "dev-skill",
+      "label": "Dev Skill",
+      "type": "skill",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/dev/SKILL.md",
+        "description": "Implement feature (backend + mobile parallel)",
+        "command": "/dev",
+        "parallel": ["Backend Agent", "Mobile Agent"]
+      }
+    },
+    {
+      "id": "prd-template",
+      "label": "PRD Template",
+      "type": "template",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/pm/SKILL.md",
+        "sections": ["Executive Summary", "User Stories", "Functional Requirements", "Non-Functional Requirements", "UI/UX Requirements", "Technical Considerations", "Dependencies", "Success Criteria"]
+      }
+    },
+    {
+      "id": "tdd-template",
+      "label": "Technical Design Template",
+      "type": "template",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/architect/SKILL.md",
+        "sections": ["System Architecture", "Component Hierarchy", "API Design", "State Management", "Navigation Flow", "Implementation Strategy", "Testing Strategy"]
+      }
+    },
+    {
+      "id": "task-breakdown-template",
+      "label": "Task Breakdown Template",
+      "type": "template",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/task-breakdown.md",
+        "structure": ["Backend Tasks", "Frontend Tasks", "Testing Tasks", "Dependency Graph", "Sprint Recommendations"]
+      }
+    },
+    {
+      "id": "qa-report-template",
+      "label": "QA Report Template",
+      "type": "template",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/qa/SKILL.md",
+        "sections": ["Executive Summary", "Test Results", "Bugs Found", "Performance Metrics", "Recommendations"]
+      }
+    },
+    {
+      "id": "security-report-template",
+      "label": "Security Report Template",
+      "type": "template",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/security/SKILL.md",
+        "sections": ["Executive Summary", "Detailed Findings", "OWASP Compliance", "Dependency Scan", "Compliance Status"]
+      }
+    },
+    {
+      "id": "deployment-report-template",
+      "label": "Deployment Report Template",
+      "type": "template",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/devops.md",
+        "sections": ["Deployment Summary", "Features Deployed", "Build Information", "Test Results", "Deployment Steps", "Rollback Plan"]
+      }
+    },
+    {
+      "id": "rice-prioritization",
+      "label": "RICE Prioritization Framework",
+      "type": "framework",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/pm/SKILL.md",
+        "formula": "(Reach × Impact × Confidence) / Effort",
+        "components": ["Reach", "Impact", "Confidence", "Effort"]
+      }
+    },
+    {
+      "id": "moscow-method",
+      "label": "MoSCoW Prioritization",
+      "type": "framework",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/pm/SKILL.md",
+        "categories": ["Must Have", "Should Have", "Could Have", "Won't Have"]
+      }
+    },
+    {
+      "id": "invest-criteria",
+      "label": "INVEST Criteria",
+      "type": "framework",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/pm/SKILL.md",
+        "principles": ["Independent", "Negotiable", "Valuable", "Estimable", "Small", "Testable"]
+      }
+    },
+    {
+      "id": "owasp-mobile-top10",
+      "label": "OWASP Mobile Top 10",
+      "type": "standard",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/security/SKILL.md",
+        "risks": ["M1: Improper Platform Usage", "M2: Insecure Data Storage", "M3: Insecure Communication", "M4: Insecure Authentication", "M5: Insufficient Cryptography", "M6: Insecure Authorization", "M7: Client Code Quality", "M8: Code Tampering", "M9: Reverse Engineering", "M10: Extraneous Functionality"]
+      }
+    },
+    {
+      "id": "miragejs-patterns",
+      "label": "MirageJS Best Practices",
+      "type": "pattern",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/backend/SKILL.md",
+        "patterns": ["Modular Organization", "Models and Relationships", "Routes Organization", "Factories", "Seeds", "Error Handling", "Authentication Mocking"]
+      }
+    },
+    {
+      "id": "nestjs-patterns",
+      "label": "NestJS Best Practices",
+      "type": "pattern",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/backend-real/SKILL.md",
+        "patterns": ["Clean Architecture", "Module Pattern", "Repository Pattern", "DTO Validation", "Error Handling", "Caching"]
+      }
+    },
+    {
+      "id": "react-native-patterns",
+      "label": "React Native Best Practices",
+      "type": "pattern",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/mobile/SKILL.md",
+        "patterns": ["Performance Optimization", "Component Structure", "State Management", "Hooks Patterns", "Error Handling"]
+      }
+    },
+    {
+      "id": "expo-router-patterns",
+      "label": "Expo Router Patterns",
+      "type": "pattern",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/mobile/SKILL.md",
+        "patterns": ["File-Based Routing", "Typed Navigation", "Route Organization", "Data Loading"]
+      }
+    },
+    {
+      "id": "nativewind-patterns",
+      "label": "NativeWind Best Practices",
+      "type": "pattern",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/mobile/SKILL.md",
+        "patterns": ["Styling Fundamentals", "Design System Integration", "Semantic Class Naming", "Dark Mode Support"]
+      }
+    },
+    {
+      "id": "react-query-patterns",
+      "label": "React Query Patterns",
+      "type": "pattern",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/mobile/SKILL.md",
+        "patterns": ["Caching Strategies", "Cache Invalidation", "Error Handling", "Data Transformation"]
+      }
+    },
+    {
+      "id": "staygo-pipeline",
+      "label": "StayGo Development Pipeline",
+      "type": "flow",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/pipeline/SKILL.md",
+        "stages": ["PM Agent (PRD)", "Architect Agent (TDD)", "Task Breakdown (Tasks)", "Backend+Mobile (Implementation)", "QA Agent (Testing)", "Security Agent (Review)", "DevOps Agent (Deploy)"]
+      }
+    },
+    {
+      "id": "artifact-management",
+      "label": "Artifact Management System",
+      "type": "system",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/artifacts/SKILL.md",
+        "directories": [".claude/prd/", ".claude/design/", ".claude/tasks/", ".claude/qa/", ".claude/security/", ".claude/devops/"]
+      }
+    },
+    {
+      "id": "deployment-workflow",
+      "label": "Deployment Workflow",
+      "type": "flow",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/devops.md",
+        "stages": ["Staging Deployment", "Smoke Tests", "24h Monitor", "Production Approval", "Staged Rollout"]
+      }
+    },
+    {
+      "id": "ci-cd-pipeline",
+      "label": "CI/CD Pipeline",
+      "type": "pipeline",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/devops.md",
+        "tools": ["GitHub Actions", "EAS Build"],
+        "stages": ["Lint", "Unit Tests", "E2E Tests", "Build iOS", "Build Android"]
+      }
+    },
+    {
+      "id": "testing-pyramid",
+      "label": "Testing Pyramid",
+      "type": "framework",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/qa/SKILL.md",
+        "levels": ["Unit Tests", "Integration Tests", "E2E Tests"]
+      }
+    },
+    {
+      "id": "bug-severity-classification",
+      "label": "Bug Severity Classification",
+      "type": "classification",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/qa/SKILL.md",
+        "levels": ["Critical (Blocker)", "High (Major)", "Medium (Minor)", "Low (Trivial)"]
+      }
+    },
+    {
+      "id": "security-severity-classification",
+      "label": "Security Severity Classification",
+      "type": "classification",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/security.md",
+        "levels": ["Critical", "High", "Medium", "Low"]
+      }
+    },
+    {
+      "id": "feature-flags",
+      "label": "Feature Flags",
+      "type": "config",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/devops.md",
+        "purpose": "Enable gradual rollout and instant disable"
+      }
+    },
+    {
+      "id": "rollback-plan",
+      "label": "Rollback Plan",
+      "type": "procedure",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/devops.md",
+        "types": ["Quick Rollback", "Hotfix Process"]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "pm-skill",
+      "target": "pm-agent",
+      "label": "invokes",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/pm/SKILL.md",
+        "context": "PM skill invokes PM Agent to create PRD"
+      }
+    },
+    {
+      "source": "pm-agent",
+      "target": "prd-template",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/pm.md",
+        "context": "PM Agent uses PRD template for document structure"
+      }
+    },
+    {
+      "source": "pm-agent",
+      "target": "rice-prioritization",
+      "label": "applies",
+      "confidence": 0.95,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/pm/SKILL.md",
+        "context": "PM Agent applies RICE prioritization framework"
+      }
+    },
+    {
+      "source": "pm-agent",
+      "target": "moscow-method",
+      "label": "applies",
+      "confidence": 0.95,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/pm/SKILL.md",
+        "context": "PM Agent applies MoSCoW prioritization method"
+      }
+    },
+    {
+      "source": "pm-agent",
+      "target": "invest-criteria",
+      "label": "follows",
+      "confidence": 0.9,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/pm/SKILL.md",
+        "context": "PM Agent follows INVEST criteria for user stories"
+      }
+    },
+    {
+      "source": "architect-skill",
+      "target": "tdd-template",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/architect/SKILL.md",
+        "context": "Architect skill uses Technical Design template"
+      }
+    },
+    {
+      "source": "task-breakdown-agent",
+      "target": "task-breakdown-template",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/task-breakdown.md",
+        "context": "Task Breakdown Agent uses task breakdown template"
+      }
+    },
+    {
+      "source": "backend-skill",
+      "target": "mobile-agent",
+      "label": "provides_input",
+      "confidence": 0.95,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/backend/SKILL.md",
+        "context": "Backend skill provides API for mobile implementation"
+      }
+    },
+    {
+      "source": "mobile-skill",
+      "target": "mobile-agent",
+      "label": "invokes",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/mobile/SKILL.md",
+        "context": "Mobile skill invokes Mobile Agent"
+      }
+    },
+    {
+      "source": "mobile-agent",
+      "target": "react-native-patterns",
+      "label": "follows",
+      "confidence": 0.95,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/mobile/SKILL.md",
+        "context": "Mobile Agent follows React Native best practices"
+      }
+    },
+    {
+      "source": "mobile-agent",
+      "target": "expo-router-patterns",
+      "label": "implements",
+      "confidence": 0.95,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/mobile/SKILL.md",
+        "context": "Mobile Agent implements Expo Router patterns"
+      }
+    },
+    {
+      "source": "mobile-agent",
+      "target": "nativewind-patterns",
+      "label": "uses",
+      "confidence": 0.95,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/mobile/SKILL.md",
+        "context": "Mobile Agent uses NativeWind patterns"
+      }
+    },
+    {
+      "source": "mobile-agent",
+      "target": "react-query-patterns",
+      "label": "implements",
+      "confidence": 0.95,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/mobile/SKILL.md",
+        "context": "Mobile Agent implements React Query patterns"
+      }
+    },
+    {
+      "source": "backend-skill",
+      "target": "miragejs-patterns",
+      "label": "follows",
+      "confidence": 0.95,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/backend/SKILL.md",
+        "context": "Backend skill follows MirageJS best practices"
+      }
+    },
+    {
+      "source": "backend-real-skill",
+      "target": "nestjs-patterns",
+      "label": "follows",
+      "confidence": 0.95,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/backend-real/SKILL.md",
+        "context": "Backend real skill follows NestJS best practices"
+      }
+    },
+    {
+      "source": "qa-skill",
+      "target": "qa-report-template",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/qa/SKILL.md",
+        "context": "QA skill uses QA report template"
+      }
+    },
+    {
+      "source": "qa-skill",
+      "target": "testing-pyramid",
+      "label": "implements",
+      "confidence": 0.9,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/qa/SKILL.md",
+        "context": "QA skill implements testing pyramid strategy"
+      }
+    },
+    {
+      "source": "qa-skill",
+      "target": "bug-severity-classification",
+      "label": "uses",
+      "confidence": 0.95,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/qa/SKILL.md",
+        "context": "QA skill uses bug severity classification"
+      }
+    },
+    {
+      "source": "security-skill",
+      "target": "security-agent",
+      "label": "invokes",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/security/SKILL.md",
+        "context": "Security skill invokes Security Agent"
+      }
+    },
+    {
+      "source": "security-agent",
+      "target": "security-report-template",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/security.md",
+        "context": "Security Agent uses security report template"
+      }
+    },
+    {
+      "source": "security-agent",
+      "target": "owasp-mobile-top10",
+      "label": "validates_against",
+      "confidence": 0.95,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/security.md",
+        "context": "Security Agent validates against OWASP Mobile Top 10"
+      }
+    },
+    {
+      "source": "security-agent",
+      "target": "security-severity-classification",
+      "label": "uses",
+      "confidence": 0.95,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/security.md",
+        "context": "Security Agent uses security severity classification"
+      }
+    },
+    {
+      "source": "deploy-skill",
+      "target": "devops-agent",
+      "label": "invokes",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/deploy/SKILL.md",
+        "context": "Deploy skill invokes DevOps Agent"
+      }
+    },
+    {
+      "source": "devops-agent",
+      "target": "deployment-report-template",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/devops.md",
+        "context": "DevOps Agent uses deployment report template"
+      }
+    },
+    {
+      "source": "devops-agent",
+      "target": "deployment-workflow",
+      "label": "executes",
+      "confidence": 0.95,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/devops.md",
+        "context": "DevOps Agent executes deployment workflow"
+      }
+    },
+    {
+      "source": "devops-agent",
+      "target": "ci-cd-pipeline",
+      "label": "manages",
+      "confidence": 0.95,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/devops.md",
+        "context": "DevOps Agent manages CI/CD pipeline"
+      }
+    },
+    {
+      "source": "devops-agent",
+      "target": "feature-flags",
+      "label": "configures",
+      "confidence": 0.9,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/devops.md",
+        "context": "DevOps Agent configures feature flags"
+      }
+    },
+    {
+      "source": "devops-agent",
+      "target": "rollback-plan",
+      "label": "creates",
+      "confidence": 0.95,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/agents/devops.md",
+        "context": "DevOps Agent creates rollback plan"
+      }
+    },
+    {
+      "source": "pipeline-skill",
+      "target": "staygo-pipeline",
+      "label": "executes",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/pipeline/SKILL.md",
+        "context": "Pipeline skill executes StayGo development pipeline"
+      }
+    },
+    {
+      "source": "staygo-pipeline",
+      "target": "pm-agent",
+      "label": "stage_1",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/pipeline/SKILL.md",
+        "context": "Pipeline stage 1: PM Agent creates PRD"
+      }
+    },
+    {
+      "source": "staygo-pipeline",
+      "target": "architect-skill",
+      "label": "stage_2",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/pipeline/SKILL.md",
+        "context": "Pipeline stage 2: Architect creates TDD"
+      }
+    },
+    {
+      "source": "staygo-pipeline",
+      "target": "task-breakdown-agent",
+      "label": "stage_3",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/pipeline/SKILL.md",
+        "context": "Pipeline stage 3: Task Breakdown creates tasks"
+      }
+    },
+    {
+      "source": "staygo-pipeline",
+      "target": "dev-skill",
+      "label": "stage_4",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/pipeline/SKILL.md",
+        "context": "Pipeline stage 4: Dev skill implements backend+mobile"
+      }
+    },
+    {
+      "source": "staygo-pipeline",
+      "target": "qa-skill",
+      "label": "stage_5",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/pipeline/SKILL.md",
+        "context": "Pipeline stage 5: QA skill tests feature"
+      }
+    },
+    {
+      "source": "staygo-pipeline",
+      "target": "security-skill",
+      "label": "stage_6",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/pipeline/SKILL.md",
+        "context": "Pipeline stage 6: Security skill reviews implementation"
+      }
+    },
+    {
+      "source": "staygo-pipeline",
+      "target": "deploy-skill",
+      "label": "stage_7",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/pipeline/SKILL.md",
+        "context": "Pipeline stage 7: Deploy skill deploys to staging"
+      }
+    },
+    {
+      "source": "dev-skill",
+      "target": "backend-skill",
+      "label": "runs_parallel",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/dev/SKILL.md",
+        "context": "Dev skill runs backend and mobile in parallel"
+      }
+    },
+    {
+      "source": "dev-skill",
+      "target": "mobile-skill",
+      "label": "runs_parallel",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/dev/SKILL.md",
+        "context": "Dev skill runs backend and mobile in parallel"
+      }
+    },
+    {
+      "source": "artifacts-skill",
+      "target": "artifact-management",
+      "label": "manages",
+      "confidence": 0.95,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/artifacts/SKILL.md",
+        "context": "Artifacts skill manages artifact directories"
+      }
+    },
+    {
+      "source": "status-skill",
+      "target": "staygo-pipeline",
+      "label": "monitors",
+      "confidence": 0.95,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/status/SKILL.md",
+        "context": "Status skill monitors pipeline progress"
+      }
+    },
+    {
+      "source": "show-skill",
+      "target": "artifact-management",
+      "label": "reads",
+      "confidence": 0.95,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/show/SKILL.md",
+        "context": "Show skill reads artifact files"
+      }
+    },
+    {
+      "source": "qa-skill",
+      "target": "deploy-skill",
+      "label": "blocks",
+      "confidence": 0.9,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/deploy/SKILL.md",
+        "context": "QA approval blocks deployment"
+      }
+    },
+    {
+      "source": "security-skill",
+      "target": "deploy-skill",
+      "label": "blocks",
+      "confidence": 0.9,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.opencode/skills/deploy/SKILL.md",
+        "context": "Security approval blocks deployment"
+      }
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "staygo-development-workflow",
+      "label": "StayGo Development Workflow",
+      "type": "flow",
+      "nodes": ["pm-agent", "architect-skill", "task-breakdown-agent", "backend-skill", "mobile-skill", "qa-skill", "security-skill", "devops-agent"],
+      "metadata": {
+        "description": "Complete development workflow from PRD to deployment",
+        "artifact_locations": [".claude/prd/", ".claude/design/", ".claude/tasks/", ".claude/qa/", ".claude/security/", ".claude/devops/"]
+      }
+    },
+    {
+      "id": "quality-gates",
+      "label": "Quality Gates",
+      "type": "validation",
+      "nodes": ["qa-skill", "security-skill", "deploy-skill"],
+      "metadata": {
+        "description": "Quality gates that must be passed before deployment",
+        "required_approvals": ["QA", "Security"]
+      }
+    },
+    {
+      "id": "implementation-phase",
+      "label": "Implementation Phase",
+      "type": "phase",
+      "nodes": ["backend-skill", "mobile-skill", "miragejs-patterns", "react-native-patterns", "nestjs-patterns"],
+      "metadata": {
+        "description": "Phase where backend and frontend are implemented in parallel"
+      }
+    },
+    {
+      "id": "planning-phase",
+      "label": "Planning Phase",
+      "type": "phase",
+      "nodes": ["pm-agent", "architect-skill", "task-breakdown-agent", "prd-template", "tdd-template", "task-breakdown-template"],
+      "metadata": {
+        "description": "Phase where requirements are gathered, designed, and broken down into tasks"
+      }
+    },
+    {
+      "id": "validation-phase",
+      "label": "Validation Phase",
+      "type": "phase",
+      "nodes": ["qa-skill", "security-skill", "testing-pyramid", "owasp-mobile-top10"],
+      "metadata": {
+        "description": "Phase where implementation is tested and validated"
+      }
+    },
+    {
+      "id": "deployment-phase",
+      "label": "Deployment Phase",
+      "type": "phase",
+      "nodes": ["devops-agent", "deploy-skill", "ci-cd-pipeline", "deployment-workflow", "rollback-plan"],
+      "metadata": {
+        "description": "Phase where feature is deployed to staging and production"
+      }
+    },
+    {
+      "id": "agent-skills-mapping",
+      "label": "Agent-Skills Mapping",
+      "type": "mapping",
+      "nodes": ["pm-skill", "tasks-skill", "backend-skill", "mobile-skill", "qa-skill", "security-skill", "deploy-skill", "architect-skill", "status-skill", "dev-skill", "show-skill", "artifacts-skill", "backend-real-skill"],
+      "metadata": {
+        "description": "Mapping between slash commands and their implementation"
+      }
+    },
+    {
+      "id": "templating-system",
+      "label": "Templating System",
+      "type": "system",
+      "nodes": ["prd-template", "tdd-template", "task-breakdown-template", "qa-report-template", "security-report-template", "deployment-report-template"],
+      "metadata": {
+        "description": "Templates used across the development workflow"
+      }
+    },
+    {
+      "id": "prioritization-frameworks",
+      "label": "Prioritization Frameworks",
+      "type": "framework_group",
+      "nodes": ["rice-prioritization", "moscow-method", "invest-criteria"],
+      "metadata": {
+        "description": "Frameworks used for prioritization in PRD creation"
+      }
+    },
+    {
+      "id": "security-standards",
+      "label": "Security Standards",
+      "type": "compliance",
+      "nodes": ["owasp-mobile-top10", "security-severity-classification", "security-agent"],
+      "metadata": {
+        "description": "Security standards and compliance requirements"
+      }
+    },
+    {
+      "id": "tech-stack-best-practices",
+      "label": "Tech Stack Best Practices",
+      "type": "pattern_group",
+      "nodes": ["miragejs-patterns", "nestjs-patterns", "react-native-patterns", "expo-router-patterns", "nativewind-patterns", "react-query-patterns"],
+      "metadata": {
+        "description": "Best practices for the StayGo tech stack"
+      }
+    }
+  ]
+}

@@ -1,0 +1,468 @@
+{
+  "nodes": [
+    {
+      "id": "interceptors_request-id_interceptor",
+      "label": "RequestIdInterceptor",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/common/interceptors/request-id.interceptor.ts"
+    },
+    {
+      "id": "interceptors_response-time_interceptor",
+      "label": "ResponseTimeInterceptor",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/common/interceptors/response-time.interceptor.ts"
+    },
+    {
+      "id": "decorators_current-user_decorator",
+      "label": "CurrentUser Decorator",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/common/decorators/current-user.decorator.ts"
+    },
+    {
+      "id": "decorators_roles_decorator",
+      "label": "Roles Decorator",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/common/decorators/roles.decorator.ts"
+    },
+    {
+      "id": "guards_roles_guard",
+      "label": "RolesGuard",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/common/guards/roles.guard.ts"
+    },
+    {
+      "id": "guards_hotel-admin_guard",
+      "label": "HotelAdminGuard",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/common/guards/hotel-admin.guard.ts"
+    },
+    {
+      "id": "offers_offers_module",
+      "label": "OffersModule",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/offers/offers.module.ts"
+    },
+    {
+      "id": "offers_offers_controller",
+      "label": "OffersController",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/offers/offers.controller.ts"
+    },
+    {
+      "id": "offers_offers_service",
+      "label": "OffersService",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/offers/offers.service.ts"
+    },
+    {
+      "id": "offers_dto_list-offers_dto",
+      "label": "ListOffersDto",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/offers/dto/list-offers.dto.ts"
+    },
+    {
+      "id": "offers_dto_offer-response_dto",
+      "label": "OfferResponseDto",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/offers/dto/offer-response.dto.ts"
+    },
+    {
+      "id": "bookings_bookings_controller",
+      "label": "BookingsController",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/bookings/bookings.controller.ts"
+    },
+    {
+      "id": "bookings_bookings_module",
+      "label": "BookingsModule",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/bookings/bookings.module.ts"
+    },
+    {
+      "id": "bookings_bookings_service",
+      "label": "BookingsService",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/bookings/bookings.service.ts"
+    },
+    {
+      "id": "bookings_dto_update-booking-status_dto",
+      "label": "UpdateBookingStatusDto",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/bookings/dto/update-booking-status.dto.ts"
+    },
+    {
+      "id": "auth_auth_controller",
+      "label": "AuthController",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/auth/auth.controller.ts"
+    },
+    {
+      "id": "auth_auth_service",
+      "label": "AuthService",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/auth/auth.service.ts"
+    },
+    {
+      "id": "auth_auth_module",
+      "label": "AuthModule",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/auth/auth.module.ts"
+    },
+    {
+      "id": "auth_dto_login_dto",
+      "label": "LoginDto",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/auth/dto/login.dto.ts"
+    },
+    {
+      "id": "auth_dto_refresh_dto",
+      "label": "RefreshDto",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/auth/dto/refresh.dto.ts"
+    },
+    {
+      "id": "auth_dto_register_dto",
+      "label": "RegisterDto",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/auth/dto/register.dto.ts"
+    },
+    {
+      "id": "role-based-access-control",
+      "label": "Role-Based Access Control Pattern",
+      "file_type": "concept",
+      "source_file": "backend-stay-go/src/common/guards/roles.guard.ts"
+    },
+    {
+      "id": "hotel-authorization-pattern",
+      "label": "Hotel-Level Authorization Pattern",
+      "file_type": "concept",
+      "source_file": "backend-stay-go/src/common/guards/hotel-admin.guard.ts"
+    },
+    {
+      "id": "bundle-offer-model",
+      "label": "Bundle Offer Model",
+      "file_type": "concept",
+      "source_file": "backend-stay-go/src/modules/offers/offers.service.ts"
+    },
+    {
+      "id": "booking-state-machine",
+      "label": "Booking State Machine",
+      "file_type": "concept",
+      "source_file": "backend-stay-go/src/modules/bookings/bookings.service.ts"
+    },
+    {
+      "id": "jwt-token-generation",
+      "label": "JWT Token Generation Strategy",
+      "file_type": "concept",
+      "source_file": "backend-stay-go/src/modules/auth/auth.service.ts"
+    },
+    {
+      "id": "request-correlation",
+      "label": "Request Correlation Pattern",
+      "file_type": "concept",
+      "source_file": "backend-stay-go/src/common/interceptors/request-id.interceptor.ts"
+    },
+    {
+      "id": "response-monitoring",
+      "label": "Response Time Monitoring Pattern",
+      "file_type": "concept",
+      "source_file": "backend-stay-go/src/common/interceptors/response-time.interceptor.ts"
+    }
+  ],
+  "edges": [
+    {
+      "source": "offers_offers_controller",
+      "target": "offers_offers_service",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/offers/offers.controller.ts"
+    },
+    {
+      "source": "offers_offers_service",
+      "target": "offers_dto_list-offers_dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/offers/offers.service.ts"
+    },
+    {
+      "source": "offers_offers_service",
+      "target": "offers_dto_offer-response_dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/offers/offers.service.ts"
+    },
+    {
+      "source": "offers_offers_controller",
+      "target": "offers_dto_list-offers_dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/offers/offers.controller.ts"
+    },
+    {
+      "source": "offers_offers_controller",
+      "target": "offers_dto_offer-response_dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/offers/offers.controller.ts"
+    },
+    {
+      "source": "bookings_bookings_controller",
+      "target": "bookings_bookings_service",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/bookings/bookings.controller.ts"
+    },
+    {
+      "source": "bookings_bookings_controller",
+      "target": "bookings_dto_update-booking-status_dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/bookings/bookings.controller.ts"
+    },
+    {
+      "source": "bookings_bookings_controller",
+      "target": "decorators_current-user_decorator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/bookings/bookings.controller.ts"
+    },
+    {
+      "source": "bookings_bookings_controller",
+      "target": "decorators_roles_decorator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/bookings/bookings.controller.ts"
+    },
+    {
+      "source": "bookings_bookings_controller",
+      "target": "guards_roles_guard",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/bookings/bookings.controller.ts"
+    },
+    {
+      "source": "bookings_bookings_service",
+      "target": "bookings_dto_update-booking-status_dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/bookings/bookings.service.ts"
+    },
+    {
+      "source": "auth_auth_controller",
+      "target": "auth_auth_service",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/auth/auth.controller.ts"
+    },
+    {
+      "source": "auth_auth_controller",
+      "target": "auth_dto_login_dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/auth/auth.controller.ts"
+    },
+    {
+      "source": "auth_auth_controller",
+      "target": "auth_dto_register_dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/auth/auth.controller.ts"
+    },
+    {
+      "source": "auth_auth_controller",
+      "target": "auth_dto_refresh_dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/auth/auth.controller.ts"
+    },
+    {
+      "source": "auth_auth_controller",
+      "target": "decorators_current-user_decorator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/auth/auth.controller.ts"
+    },
+    {
+      "source": "auth_auth_service",
+      "target": "auth_dto_login_dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/auth/auth.service.ts"
+    },
+    {
+      "source": "auth_auth_service",
+      "target": "auth_dto_register_dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/auth/auth.service.ts"
+    },
+    {
+      "source": "auth_auth_service",
+      "target": "auth_dto_refresh_dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/auth/auth.service.ts"
+    },
+    {
+      "source": "guards_roles_guard",
+      "target": "decorators_roles_decorator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/common/guards/roles.guard.ts"
+    },
+    {
+      "source": "guards_hotel-admin_guard",
+      "target": "decorators_roles_decorator",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend-stay-go/src/common/guards/hotel-admin.guard.ts"
+    },
+    {
+      "source": "guards_roles_guard",
+      "target": "role-based-access-control",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/common/guards/roles.guard.ts"
+    },
+    {
+      "source": "guards_hotel-admin_guard",
+      "target": "hotel-authorization-pattern",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/common/guards/hotel-admin.guard.ts"
+    },
+    {
+      "source": "offers_offers_service",
+      "target": "bundle-offer-model",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/offers/offers.service.ts"
+    },
+    {
+      "source": "bookings_bookings_service",
+      "target": "booking-state-machine",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/bookings/bookings.service.ts"
+    },
+    {
+      "source": "auth_auth_service",
+      "target": "jwt-token-generation",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/auth/auth.service.ts"
+    },
+    {
+      "source": "interceptors_request-id_interceptor",
+      "target": "request-correlation",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/common/interceptors/request-id.interceptor.ts"
+    },
+    {
+      "source": "interceptors_response-time_interceptor",
+      "target": "response-monitoring",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/common/interceptors/response-time.interceptor.ts"
+    },
+    {
+      "source": "interceptors_response-time_interceptor",
+      "target": "interceptors_request-id_interceptor",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend-stay-go/src/common/interceptors/response-time.interceptor.ts"
+    },
+    {
+      "source": "decorators_roles_decorator",
+      "target": "role-based-access-control",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/common/decorators/roles.decorator.ts"
+    },
+    {
+      "source": "decorators_current-user_decorator",
+      "target": "role-based-access-control",
+      "relation": "rationale_for",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend-stay-go/src/common/decorators/current-user.decorator.ts"
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "auth-flow",
+      "label": "Authentication Flow Components",
+      "nodes": [
+        "auth_auth_controller",
+        "auth_auth_service",
+        "auth_dto_login_dto",
+        "auth_dto_register_dto",
+        "auth_dto_refresh_dto"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.95,
+      "source_file": "backend-stay-go/src/modules/auth"
+    },
+    {
+      "id": "authorization-layer",
+      "label": "Authorization Layer",
+      "nodes": [
+        "guards_roles_guard",
+        "guards_hotel-admin_guard",
+        "decorators_roles_decorator",
+        "decorators_current-user_decorator"
+      ],
+      "relation": "form",
+      "confidence": "INFERRED",
+      "confidence_score": 0.9,
+      "source_file": "backend-stay-go/src/common"
+    },
+    {
+      "id": "booking-management-flow",
+      "label": "Booking Management Flow",
+      "nodes": [
+        "bookings_bookings_controller",
+        "bookings_bookings_service",
+        "bookings_dto_update-booking-status_dto"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.95,
+      "source_file": "backend-stay-go/src/modules/bookings"
+    }
+  ],
+  "input_tokens": 6783,
+  "output_tokens": 2458
+}

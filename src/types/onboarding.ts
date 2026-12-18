@@ -2,7 +2,15 @@
  * Tipos para o fluxo de onboarding com preferências do cliente
  */
 
-export type OnboardingStep = 'welcome' | 'travelStyle' | 'budget' | 'amenities';
+export type OnboardingStep = 'register' | 'welcome' | 'travelStyle' | 'budget' | 'amenities';
+
+// Dados de cadastro do usuário
+export interface UserRegistration {
+  name: string;
+  email: string;
+  password: string;
+  phone?: string;
+}
 
 export type TravelStyle = 'business' | 'leisure' | 'family' | 'romantic';
 
@@ -34,6 +42,9 @@ export interface OnboardingContextType {
   canGoBack: boolean;
   currentStepIndex: number;
   totalSteps: number;
+  // Dados de cadastro
+  registrationData: UserRegistration;
+  setRegistrationData: (data: Partial<UserRegistration>) => void;
   // Setters de dados
   setPhoneNumber: (phone: string, countryCode: string) => void;
   setTravelStyle: (style: TravelStyle) => void;
@@ -77,4 +88,4 @@ export const AMENITY_OPTIONS: PreferenceOption<Amenity>[] = [
 
 export const MAX_AMENITIES = 3;
 
-export const STEP_ORDER: OnboardingStep[] = ['welcome', 'travelStyle', 'budget', 'amenities'];
+export const STEP_ORDER: OnboardingStep[] = ['register', 'welcome', 'travelStyle', 'budget', 'amenities'];

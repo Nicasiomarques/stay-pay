@@ -42,7 +42,7 @@ export function IsometricHotel({ width = 280, height = 280 }: IsometricHotelProp
         }),
       ])
     ).start();
-  }, []);
+  }, [fadeAnim, floatAnim]);
 
   return (
     <View className="items-center justify-center">

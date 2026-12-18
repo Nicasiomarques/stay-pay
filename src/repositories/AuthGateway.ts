@@ -10,6 +10,7 @@ export const createAuthGateway = (httpClient: IHttpClient) => {
       user: mapUserDTOToUser(response.data.user),
       token: response.data.token,
       refreshToken: response.data.refreshToken,
+      expiresAt: response.data.expiresAt,
     };
   };
 
@@ -23,11 +24,15 @@ export const createAuthGateway = (httpClient: IHttpClient) => {
       user: mapUserDTOToUser(response.data.user),
       token: response.data.token,
       refreshToken: response.data.refreshToken,
+      expiresAt: response.data.expiresAt,
     };
   };
 
-  const logout = async (): Promise<{ message: string }> => {
-    const response = await httpClient.post<DTOs.LogoutResponseDTO>("/auth/logout");
+  const logout = async (refreshToken?: string | null): Promise<{ message: string }> => {
+    const response = await httpClient.post<DTOs.LogoutResponseDTO>(
+      "/auth/logout",
+      refreshToken ? { refreshToken } : {}
+    );
     return { message: response.data.message };
   };
 

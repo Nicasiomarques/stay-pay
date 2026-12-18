@@ -1,0 +1,452 @@
+{
+  "nodes": [
+    {
+      "id": "hotels_hotelsservice",
+      "label": "HotelsService",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/hotels/hotels.service.ts",
+      "source_location": "line 22",
+      "rationale": "Service implementing hotel business logic, caching, and data transformation. Key methods: getHotels, getHotelById, createHotel, updateHotel, deleteHotel"
+    },
+    {
+      "id": "hotels_hotelscontroller",
+      "label": "HotelsController",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/hotels/hotels.controller.ts",
+      "source_location": "line 36",
+      "rationale": "REST API controller for hotels endpoint with JWT authentication and role-based access control"
+    },
+    {
+      "id": "hotels_hotelsmodule",
+      "label": "HotelsModule",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/hotels/hotels.module.ts",
+      "source_location": "line 7",
+      "rationale": "NestJS module coordinating hotels controller, service, and dependencies (Prisma, Cache)"
+    },
+    {
+      "id": "hotels_listhotelsdto",
+      "label": "ListHotelsDto",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/hotels/dto/list-hotels.dto.ts",
+      "source_location": "line 21",
+      "rationale": "DTO for hotel listing query parameters with filters (location, price, rating, amenities, categories, sortBy, pagination)"
+    },
+    {
+      "id": "hotels_hotelresponsedto",
+      "label": "HotelResponseDto",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/hotels/dto/hotel-response.dto.ts",
+      "source_location": "line 79",
+      "rationale": "Response DTO for hotel listings with hotels array and pagination metadata"
+    },
+    {
+      "id": "hotels_hoteldetailresponsedto",
+      "label": "HotelDetailResponseDto",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/hotels/dto/hotel-response.dto.ts",
+      "source_location": "line 87",
+      "rationale": "Response DTO for single hotel detail view"
+    },
+    {
+      "id": "hotels_hoteldto",
+      "label": "HotelDTO",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/hotels/dto/hotel-response.dto.ts",
+      "source_location": "line 50",
+      "rationale": "Core hotel data structure with rooms, categories, pensaoDetails, bundle offers, productServices, and offers"
+    },
+    {
+      "id": "hotels_sortbyenum",
+      "label": "SortByEnum",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/hotels/dto/list-hotels.dto.ts",
+      "source_location": "line 14",
+      "rationale": "Enum for hotel sorting options: price-asc, price-desc, rating, distance"
+    },
+    {
+      "id": "favorites_favoritesservice",
+      "label": "FavoritesService",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/favorites/favorites.service.ts",
+      "source_location": "line 18",
+      "rationale": "Service managing user favorites with caching (30s TTL). Methods: addFavorite, removeFavorite, getFavorites, checkFavorite"
+    },
+    {
+      "id": "favorites_favoritescontroller",
+      "label": "FavoritesController",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/favorites/favorites.controller.ts",
+      "source_location": "line 40",
+      "rationale": "REST API controller for favorites endpoints requiring JWT authentication"
+    },
+    {
+      "id": "favorites_favoritesmodule",
+      "label": "FavoritesModule",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/favorites/favorites.module.ts",
+      "source_location": "line 8",
+      "rationale": "NestJS module for favorites feature with Prisma, Cache, and JWT dependencies"
+    },
+    {
+      "id": "favorites_createfavoritedto",
+      "label": "CreateFavoriteDto",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/favorites/dto/create-favorite.dto.ts",
+      "source_location": "line 4",
+      "rationale": "DTO for adding hotel to favorites (requires hotelId)"
+    },
+    {
+      "id": "favorites_listfavoritesdto",
+      "label": "ListFavoritesDto",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/favorites/dto/list-favorites.dto.ts",
+      "source_location": "line 5",
+      "rationale": "DTO for listing favorites with pagination (page, limit)"
+    },
+    {
+      "id": "favorites_favoriteresponsedto",
+      "label": "FavoriteResponseDto",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/favorites/dto/favorite-response.dto.ts",
+      "source_location": "line 62",
+      "rationale": "Response DTO for favorite creation operation"
+    },
+    {
+      "id": "favorites_favoriteslistresponsedto",
+      "label": "FavoritesListResponseDto",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/favorites/dto/favorite-response.dto.ts",
+      "source_location": "line 49",
+      "rationale": "Response DTO for favorites list with pagination metadata"
+    },
+    {
+      "id": "health_healthservice",
+      "label": "HealthService",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/health/health.service.ts",
+      "source_location": "line 14",
+      "rationale": "Service for health check endpoint monitoring database connectivity"
+    },
+    {
+      "id": "health_healthcontroller",
+      "label": "HealthController",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/health/health.controller.ts",
+      "source_location": "line 7",
+      "rationale": "REST controller exposing health check endpoint"
+    },
+    {
+      "id": "health_healthmodule",
+      "label": "HealthModule",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/health/health.module.ts",
+      "source_location": "line 5",
+      "rationale": "NestJS module for health monitoring feature"
+    },
+    {
+      "id": "admin_adminservice",
+      "label": "AdminService",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/admin/admin.service.ts",
+      "source_location": "line 8",
+      "rationale": "Service for managing admin users (HOTEL_ADMIN, SUPERUSER) with CRUD operations and statistics"
+    },
+    {
+      "id": "admin_admincontroller",
+      "label": "AdminController",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/admin/admin.controller.ts",
+      "source_location": "line 33",
+      "rationale": "REST controller for admin management with role-based access control (SUPERUSER role required for most operations)"
+    },
+    {
+      "id": "admin_adminmodule",
+      "label": "AdminModule",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/admin/admin.module.ts",
+      "source_location": "line 6",
+      "rationale": "NestJS module for admin management feature"
+    },
+    {
+      "id": "admin_adminresponsedto",
+      "label": "AdminResponseDto",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/admin/dto/admin-response.dto.ts",
+      "source_location": "line 4",
+      "rationale": "Response DTO for admin user data with id, email, name, role, hotelId, phone, timestamps"
+    }
+  ],
+  "edges": [
+    {
+      "source": "hotels_hotelscontroller",
+      "target": "hotels_hotelsservice",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/hotels/hotels.controller.ts",
+      "source_location": "line 62"
+    },
+    {
+      "source": "hotels_hotelsmodule",
+      "target": "hotels_hotelscontroller",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/hotels/hotels.module.ts",
+      "source_location": "line 9"
+    },
+    {
+      "source": "hotels_hotelsmodule",
+      "target": "hotels_hotelsservice",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/hotels/hotels.module.ts",
+      "source_location": "line 10"
+    },
+    {
+      "source": "hotels_hotelsservice",
+      "target": "hotels_listhotelsdto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/hotels/hotels.service.ts",
+      "source_location": "line 8"
+    },
+    {
+      "source": "hotels_hotelsservice",
+      "target": "hotels_hoteldto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/hotels/hotels.service.ts",
+      "source_location": "line 10"
+    },
+    {
+      "source": "hotels_hotelsservice",
+      "target": "hotels_hotelresponsedto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/hotels/hotels.service.ts",
+      "source_location": "line 11"
+    },
+    {
+      "source": "hotels_hotelsservice",
+      "target": "hotels_hoteldetailresponsedto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/hotels/hotels.service.ts",
+      "source_location": "line 12"
+    },
+    {
+      "source": "hotels_hotelcontroller",
+      "target": "hotels_listhotelsdto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/hotels/hotels.controller.ts",
+      "source_location": "line 22"
+    },
+    {
+      "source": "hotels_hotelscontroller",
+      "target": "hotels_hotelresponsedto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/hotels/hotels.controller.ts",
+      "source_location": "line 23"
+    },
+    {
+      "source": "favorites_favoritescontroller",
+      "target": "favorites_favoritesservice",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/favorites/favorites.controller.ts",
+      "source_location": "line 58"
+    },
+    {
+      "source": "favorites_favoritesmodule",
+      "target": "favorites_favoritescontroller",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/favorites/favorites.module.ts",
+      "source_location": "line 10"
+    },
+    {
+      "source": "favorites_favoritesmodule",
+      "target": "favorites_favoritesservice",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/favorites/favorites.module.ts",
+      "source_location": "line 11"
+    },
+    {
+      "source": "favorites_favoritesservice",
+      "target": "favorites_createfavoritedto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/favorites/favorites.service.ts",
+      "source_location": "line 9"
+    },
+    {
+      "source": "favorites_favoritesservice",
+      "target": "favorites_listfavoritesdto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/favorites/favorites.service.ts",
+      "source_location": "line 10"
+    },
+    {
+      "source": "favorites_favoritesservice",
+      "target": "favorites_favoriteresponsedto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/favorites/favorites.service.ts",
+      "source_location": "line 12"
+    },
+    {
+      "source": "favorites_favoritescontroller",
+      "target": "favorites_createfavoritedto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/favorites/favorites.controller.ts",
+      "source_location": "line 23"
+    },
+    {
+      "source": "favorites_favoritescontroller",
+      "target": "favorites_listfavoritesdto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/favorites/favorites.controller.ts",
+      "source_location": "line 24"
+    },
+    {
+      "source": "health_healthcontroller",
+      "target": "health_healthservice",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/health/health.controller.ts",
+      "source_location": "line 15"
+    },
+    {
+      "source": "health_healthmodule",
+      "target": "health_healthcontroller",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/health/health.module.ts",
+      "source_location": "line 6"
+    },
+    {
+      "source": "health_healthmodule",
+      "target": "health_healthservice",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/health/health.module.ts",
+      "source_location": "line 7"
+    },
+    {
+      "source": "admin_admincontroller",
+      "target": "admin_adminservice",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/admin/admin.controller.ts",
+      "source_location": "line 56"
+    },
+    {
+      "source": "admin_adminmodule",
+      "target": "admin_admincontroller",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/admin/admin.module.ts",
+      "source_location": "line 8"
+    },
+    {
+      "source": "admin_adminmodule",
+      "target": "admin_adminservice",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/admin/admin.module.ts",
+      "source_location": "line 9"
+    },
+    {
+      "source": "favorites_favoritesservice",
+      "target": "hotels_hotelsservice",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend-stay-go/src/modules/favorites/favorites.service.ts",
+      "source_location": "line 34",
+      "rationale": "FavoritesService queries Prisma for hotel data (line 34), same data source as HotelsService"
+    },
+    {
+      "source": "admin_adminservice",
+      "target": "hotels_hotelsservice",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend-stay-go/src/modules/admin/admin.service.ts",
+      "source_location": "line 28",
+      "rationale": "AdminService validates hotel existence (line 28), sharing hotel entity reference with HotelsService"
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "hotels_module_architecture",
+      "label": "Hotels Module Architecture Pattern",
+      "nodes": [
+        "hotels_hotelsmodule",
+        "hotels_hotelscontroller",
+        "hotels_hotelsservice"
+      ],
+      "relation": "implement",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/hotels/hotels.module.ts"
+    },
+    {
+      "id": "favorites_module_architecture",
+      "label": "Favorites Module Architecture Pattern",
+      "nodes": [
+        "favorites_favoritesmodule",
+        "favorites_favoritescontroller",
+        "favorites_favoritesservice"
+      ],
+      "relation": "implement",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/favorites/favorites.module.ts"
+    },
+    {
+      "id": "caching_pattern",
+      "label": "Caching Pattern Across Services",
+      "nodes": [
+        "hotels_hotelsservice",
+        "favorites_favoritesservice"
+      ],
+      "relation": "participate_in",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend-stay-go/src/modules/hotels/hotels.service.ts",
+      "rationale": "Both services implement cache-first pattern with CacheService dependency and TTL-based invalidation"
+    }
+  ],
+  "input_tokens": 25300,
+  "output_tokens": 8500
+}

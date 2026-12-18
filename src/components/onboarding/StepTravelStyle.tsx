@@ -3,7 +3,7 @@
  * Segunda tela do onboarding - Estilo de viagem preferido
  */
 
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
 import * as Animatable from 'react-native-animatable';
 import { useOnboarding } from '@/contexts';
 import { TRAVEL_STYLE_OPTIONS, TravelStyle } from '@types';

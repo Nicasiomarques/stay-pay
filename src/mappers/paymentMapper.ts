@@ -3,96 +3,44 @@
  * Transforms payment DTOs to domain models
  */
 
-import {
-  ProcessPaymentResponseDTO,
-  MobileMoneyResponseDTO,
-  PaymentStatusResponseDTO,
-  RefundResponseDTO,
-  PaymentStatus,
-} from '@/types/dto';
+import { PaymentDTO, PaymentResponseDTO, PaymentMethodType, PaymentStatus } from '@/types/dto';
+import { BookingDetail, mapBookingDTOToBookingDetail } from './bookingMapper';
 
-/**
- * Domain model for Payment Result
- */
-export interface PaymentResult {
-  transactionId: string;
-  status: PaymentStatus;
+export interface Payment {
+  id: string;
   bookingId: string;
+  reference: string;
+  method: PaymentMethodType;
+  provider: string;
   amount: number;
-  currency: string;
-  timestamp: string;
-}
-
-/**
- * Domain model for Mobile Money Result
- */
-export interface MobileMoneyResult {
-  transactionId: string;
+  currency: 'AOA';
   status: PaymentStatus;
-  message: string;
+  checkoutUrl: string | null;
+  failureReason: string | null;
+  createdAt: string;
 }
 
-/**
- * Domain model for Payment Status
- */
-export interface PaymentStatusResult {
-  transactionId: string;
-  status: PaymentStatus;
-  bookingId: string;
+/** Payment together with the booking it pays (POST /payments, GET /payments/:id) */
+export interface PaymentWithBooking {
+  payment: Payment;
+  booking: BookingDetail;
 }
 
-/**
- * Domain model for Refund Result
- */
-export interface RefundResult {
-  refundId: string;
-  status: string;
-  estimatedTime: string;
-}
+export const mapPaymentDTOToPayment = (dto: PaymentDTO): Payment => ({
+  id: String(dto.id),
+  bookingId: String(dto.bookingId),
+  reference: dto.reference,
+  method: dto.method,
+  provider: dto.provider,
+  amount: dto.amount,
+  currency: dto.currency,
+  status: dto.status,
+  checkoutUrl: dto.checkoutUrl,
+  failureReason: dto.failureReason,
+  createdAt: dto.createdAt,
+});
 
-/**
- * Maps ProcessPaymentResponseDTO to PaymentResult domain model
- */
-export const mapPaymentResponseToPaymentResult = (dto: ProcessPaymentResponseDTO): PaymentResult => {
-  return {
-    transactionId: dto.transactionId,
-    status: dto.status,
-    bookingId: dto.bookingId,
-    amount: dto.amount,
-    currency: dto.currency,
-    timestamp: dto.timestamp,
-  };
-};
-
-/**
- * Maps MobileMoneyResponseDTO to MobileMoneyResult domain model
- */
-export const mapMobileMoneyResponseToResult = (dto: MobileMoneyResponseDTO): MobileMoneyResult => {
-  return {
-    transactionId: dto.transactionId,
-    status: dto.status,
-    message: dto.message,
-  };
-};
-
-/**
- * Maps PaymentStatusResponseDTO to PaymentStatusResult domain model
- */
-export const mapPaymentStatusResponseToResult = (dto: PaymentStatusResponseDTO): PaymentStatusResult => {
-  return {
-    transactionId: dto.transactionId,
-    status: dto.status,
-    bookingId: dto.bookingId,
-  };
-};
-
-/**
- * Maps RefundResponseDTO to RefundResult domain model
- */
-export const mapRefundResponseToResult = (dto: RefundResponseDTO): RefundResult => {
-  return {
-    refundId: dto.refundId,
-    status: dto.status,
-    estimatedTime: dto.estimatedTime,
-  };
-};
+export const mapPaymentResponseDTO = (dto: PaymentResponseDTO): PaymentWithBooking => ({
+  payment: mapPaymentDTOToPayment(dto.payment),
+  booking: mapBookingDTOToBookingDetail(dto.booking),
+});

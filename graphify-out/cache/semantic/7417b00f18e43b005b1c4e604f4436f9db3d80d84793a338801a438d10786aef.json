@@ -1,0 +1,1 @@
+{"nodes": [{"id": "favorites_listfavoritesdto", "label": "ListFavoritesDto", "file_type": "code", "source_file": "backend-stay-go/src/modules/favorites/dto/list-favorites.dto.ts", "source_location": "line 5", "rationale": "DTO for listing favorites with pagination (page, limit)"}], "edges": [], "hyperedges": []}

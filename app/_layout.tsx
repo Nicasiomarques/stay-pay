@@ -5,18 +5,12 @@ import { Stack } from 'expo-router';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import Toast from 'react-native-toast-message';
-import { BookingProvider, OnboardingProvider } from '@/contexts';
+import { BookingProvider, OnboardingProvider, LocationProvider } from '@/contexts';
 import { queryClient } from '@/config/queryClient';
-import { makeServer } from '@/mocks';
 import { initializeAuth } from '@/hooks/queries';
 
-// Initialize MirageJS server for development
-if (__DEV__) {
-  makeServer({ environment: 'development' });
-}
-
 export default function RootLayout() {
-  // Initialize auth from AsyncStorage on app start
+  // Load the session from SecureStore (migrating legacy AsyncStorage tokens once)
   useEffect(() => {
     initializeAuth();
   }, []);
@@ -25,6 +19,7 @@ export default function RootLayout() {
     <GestureHandlerRootView className="flex-1">
       <QueryClientProvider client={queryClient}>
         <OnboardingProvider>
+          <LocationProvider>
           <BookingProvider>
             <Stack
               screenOptions={{
@@ -33,9 +28,12 @@ export default function RootLayout() {
               }}
             >
               <Stack.Screen name="index" />
+              <Stack.Screen name="auth" />
+              <Stack.Screen name="register" />
               <Stack.Screen name="(tabs)" />
             </Stack>
           </BookingProvider>
+          </LocationProvider>
         </OnboardingProvider>
       </QueryClientProvider>
       <Toast />

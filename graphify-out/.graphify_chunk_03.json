@@ -1,0 +1,1105 @@
+{
+  "nodes": [
+    {
+      "id": "hooks_usebookings",
+      "label": "useBookings Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useBookings.ts"
+    },
+    {
+      "id": "hooks_usebookings_usebookings",
+      "label": "useBookings Query Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useBookings.ts"
+    },
+    {
+      "id": "hooks_usebookings_usebookingstats",
+      "label": "useBookingStats Query Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useBookings.ts"
+    },
+    {
+      "id": "hooks_usebookings_useupdatebookingstatus",
+      "label": "useUpdateBookingStatus Mutation Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useBookings.ts"
+    },
+    {
+      "id": "hooks_useadmin",
+      "label": "useAdmin Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useAdmin.ts"
+    },
+    {
+      "id": "hooks_useadmin_useadmins",
+      "label": "useAdmins Query Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useAdmin.ts"
+    },
+    {
+      "id": "hooks_useadmin_usecreateadmin",
+      "label": "useCreateAdmin Mutation Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useAdmin.ts"
+    },
+    {
+      "id": "hooks_useadmin_useupdateadmin",
+      "label": "useUpdateAdmin Mutation Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useAdmin.ts"
+    },
+    {
+      "id": "hooks_useadmin_usedeleteadmin",
+      "label": "useDeleteAdmin Mutation Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useAdmin.ts"
+    },
+    {
+      "id": "hooks_usehotels",
+      "label": "useHotels Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useHotels.ts"
+    },
+    {
+      "id": "hooks_usehotels_usehotels",
+      "label": "useHotels Query Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useHotels.ts"
+    },
+    {
+      "id": "hooks_usehotels_usehotel",
+      "label": "useHotel Query Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useHotels.ts"
+    },
+    {
+      "id": "hooks_usehotels_usecreatehotel",
+      "label": "useCreateHotel Mutation Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useHotels.ts"
+    },
+    {
+      "id": "hooks_usehotels_useupdatehotel",
+      "label": "useUpdateHotel Mutation Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useHotels.ts"
+    },
+    {
+      "id": "hooks_usehotels_usedeletehotel",
+      "label": "useDeleteHotel Mutation Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useHotels.ts"
+    },
+    {
+      "id": "hooks_usestaff",
+      "label": "useStaff Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useStaff.ts"
+    },
+    {
+      "id": "hooks_usestaff_usestaff",
+      "label": "useStaff Query Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useStaff.ts"
+    },
+    {
+      "id": "hooks_usestaff_usecreatestaff",
+      "label": "useCreateStaff Mutation Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useStaff.ts"
+    },
+    {
+      "id": "hooks_usestaff_useupdatestaff",
+      "label": "useUpdateStaff Mutation Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useStaff.ts"
+    },
+    {
+      "id": "hooks_usestaff_usedeletestaff",
+      "label": "useDeleteStaff Mutation Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useStaff.ts"
+    },
+    {
+      "id": "hooks_userooms",
+      "label": "useRooms Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useRooms.ts"
+    },
+    {
+      "id": "hooks_userooms_userooms",
+      "label": "useRooms Query Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useRooms.ts"
+    },
+    {
+      "id": "hooks_userooms_useroom",
+      "label": "useRoom Query Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useRooms.ts"
+    },
+    {
+      "id": "hooks_userooms_usecreateroom",
+      "label": "useCreateRoom Mutation Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useRooms.ts"
+    },
+    {
+      "id": "hooks_userooms_useupdateroom",
+      "label": "useUpdateRoom Mutation Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useRooms.ts"
+    },
+    {
+      "id": "hooks_userooms_usedeleteroom",
+      "label": "useDeleteRoom Mutation Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useRooms.ts"
+    },
+    {
+      "id": "hooks_usedashboard",
+      "label": "useDashboard Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useDashboard.ts"
+    },
+    {
+      "id": "hooks_usedashboard_usedashboardstats",
+      "label": "useDashboardStats Query Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useDashboard.ts"
+    },
+    {
+      "id": "hooks_usedashboard_userevenuedata",
+      "label": "useRevenueData Query Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useDashboard.ts"
+    },
+    {
+      "id": "hooks_usedashboard_useoccupancydata",
+      "label": "useOccupancyData Query Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useDashboard.ts"
+    },
+    {
+      "id": "hooks_usedashboard_userecentbookings",
+      "label": "useRecentBookings Query Hook",
+      "file_type": "code",
+      "source_file": "dashboard/src/hooks/useDashboard.ts"
+    },
+    {
+      "id": "lib_utils",
+      "label": "Utils Library",
+      "file_type": "code",
+      "source_file": "dashboard/src/lib/utils.ts"
+    },
+    {
+      "id": "lib_utils_cn",
+      "label": "cn Utility Function",
+      "file_type": "code",
+      "source_file": "dashboard/src/lib/utils.ts"
+    },
+    {
+      "id": "lib_utils_formatcurrency",
+      "label": "formatCurrency Utility Function",
+      "file_type": "code",
+      "source_file": "dashboard/src/lib/utils.ts"
+    },
+    {
+      "id": "lib_utils_formatdate",
+      "label": "formatDate Utility Function",
+      "file_type": "code",
+      "source_file": "dashboard/src/lib/utils.ts"
+    },
+    {
+      "id": "lib_utils_formatdatetime",
+      "label": "formatDateTime Utility Function",
+      "file_type": "code",
+      "source_file": "dashboard/src/lib/utils.ts"
+    },
+    {
+      "id": "lib_api",
+      "label": "API Client",
+      "file_type": "code",
+      "source_file": "dashboard/src/lib/api.ts"
+    },
+    {
+      "id": "lib_api_instance",
+      "label": "Axios API Instance",
+      "file_type": "code",
+      "source_file": "dashboard/src/lib/api.ts"
+    },
+    {
+      "id": "lib_api_request_interceptor",
+      "label": "API Request Interceptor",
+      "file_type": "code",
+      "source_file": "dashboard/src/lib/api.ts"
+    },
+    {
+      "id": "lib_api_response_interceptor",
+      "label": "API Response Interceptor",
+      "file_type": "code",
+      "source_file": "dashboard/src/lib/api.ts"
+    },
+    {
+      "id": "lib_tokencookies",
+      "label": "Token Cookies Module",
+      "file_type": "code",
+      "source_file": "dashboard/src/lib/tokenCookies.ts"
+    },
+    {
+      "id": "lib_tokencookies_tokencookies",
+      "label": "tokenCookies Object",
+      "file_type": "code",
+      "source_file": "dashboard/src/lib/tokenCookies.ts"
+    },
+    {
+      "id": "pages_index",
+      "label": "Home Page",
+      "file_type": "code",
+      "source_file": "dashboard/src/pages/index.tsx"
+    },
+    {
+      "id": "pages_login",
+      "label": "Login Page",
+      "file_type": "code",
+      "source_file": "dashboard/src/pages/login.tsx"
+    },
+    {
+      "id": "pages__document",
+      "label": "Document Component",
+      "file_type": "code",
+      "source_file": "dashboard/src/pages/_document.tsx"
+    },
+    {
+      "id": "pages__app",
+      "label": "App Component",
+      "file_type": "code",
+      "source_file": "dashboard/src/pages/_app.tsx"
+    },
+    {
+      "id": "pages__app_queryclient",
+      "label": "React Query Client",
+      "file_type": "code",
+      "source_file": "dashboard/src/pages/_app.tsx"
+    },
+    {
+      "id": "pages_dashboard_index",
+      "label": "Dashboard Page",
+      "file_type": "code",
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "id": "pages_dashboard_index_overviewtab",
+      "label": "OverviewTab Component",
+      "file_type": "code",
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "id": "pages_dashboard_index_hotelstab",
+      "label": "HotelsTab Component",
+      "file_type": "code",
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "id": "pages_dashboard_index_roomstab",
+      "label": "RoomsTab Component",
+      "file_type": "code",
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "id": "pages_dashboard_index_bookingstab",
+      "label": "BookingsTab Component",
+      "file_type": "code",
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "id": "pages_dashboard_index_stafftab",
+      "label": "StaffTab Component",
+      "file_type": "code",
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "id": "pages_dashboard_index_analyticstab",
+      "label": "AnalyticsTab Component",
+      "file_type": "code",
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "id": "pages_dashboard_index_adminstab",
+      "label": "AdminsTab Component",
+      "file_type": "code",
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "id": "pages_dashboard_index_settingstab",
+      "label": "SettingsTab Component",
+      "file_type": "code",
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "id": "pages_dashboard_index_accessdenied",
+      "label": "AccessDenied Component",
+      "file_type": "code",
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "id": "backend_nestcli",
+      "label": "NestJS CLI Configuration",
+      "file_type": "code",
+      "source_file": "backend-stay-go/nest-cli.json"
+    },
+    {
+      "id": "backend_jest",
+      "label": "Jest Configuration",
+      "file_type": "code",
+      "source_file": "backend-stay-go/jest.config.js"
+    },
+    {
+      "id": "backend_package",
+      "label": "Backend Package Configuration",
+      "file_type": "code",
+      "source_file": "backend-stay-go/package.json"
+    },
+    {
+      "id": "backend_tsconfigbuild",
+      "label": "TypeScript Build Configuration",
+      "file_type": "code",
+      "source_file": "backend-stay-go/tsconfig.build.json"
+    },
+    {
+      "id": "backend_eslintrc",
+      "label": "ESLint Configuration",
+      "file_type": "code",
+      "source_file": "backend-stay-go/.eslintrc.js"
+    },
+    {
+      "id": "backend_tsconfig",
+      "label": "TypeScript Configuration",
+      "file_type": "code",
+      "source_file": "backend-stay-go/tsconfig.json"
+    },
+    {
+      "id": "concept_react_query_hooks",
+      "label": "React Query Custom Hooks Pattern",
+      "file_type": "concept",
+      "source_file": "dashboard/src/hooks/useBookings.ts"
+    },
+    {
+      "id": "concept_mutation_cache_invalidation",
+      "label": "Mutation Cache Invalidation Pattern",
+      "file_type": "concept",
+      "source_file": "dashboard/src/hooks/useBookings.ts"
+    },
+    {
+      "id": "concept_jwt_refresh_flow",
+      "label": "JWT Token Refresh Flow",
+      "file_type": "concept",
+      "source_file": "dashboard/src/lib/api.ts"
+    },
+    {
+      "id": "concept_cookie_auth_storage",
+      "label": "Cookie-based Authentication Storage",
+      "file_type": "concept",
+      "source_file": "dashboard/src/lib/tokenCookies.ts"
+    },
+    {
+      "id": "concept_role_based_access_control",
+      "label": "Role-based Access Control",
+      "file_type": "concept",
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "id": "concept_dashboard_tab_navigation",
+      "label": "Dashboard Tab Navigation Pattern",
+      "file_type": "concept",
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "id": "concept_aoa_localization",
+      "label": "Angolan Localization (AOA Currency)",
+      "file_type": "concept",
+      "source_file": "dashboard/src/lib/utils.ts"
+    },
+    {
+      "id": "concept_nestjs_path_aliases",
+      "label": "NestJS Path Aliases Configuration",
+      "file_type": "concept",
+      "source_file": "backend-stay-go/tsconfig.json"
+    }
+  ],
+  "edges": [
+    {
+      "source": "hooks_usebookings_usebookings",
+      "target": "lib_api_instance",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useBookings.ts"
+    },
+    {
+      "source": "hooks_usebookings_usebookingstats",
+      "target": "lib_api_instance",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useBookings.ts"
+    },
+    {
+      "source": "hooks_usebookings_useupdatebookingstatus",
+      "target": "lib_api_instance",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useBookings.ts"
+    },
+    {
+      "source": "hooks_usebookings_useupdatebookingstatus",
+      "target": "concept_mutation_cache_invalidation",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useBookings.ts"
+    },
+    {
+      "source": "hooks_useadmin_useadmins",
+      "target": "lib_api_instance",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useAdmin.ts"
+    },
+    {
+      "source": "hooks_useadmin_usecreateadmin",
+      "target": "lib_api_instance",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useAdmin.ts"
+    },
+    {
+      "source": "hooks_useadmin_usecreateadmin",
+      "target": "concept_mutation_cache_invalidation",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useAdmin.ts"
+    },
+    {
+      "source": "hooks_useadmin_useupdateadmin",
+      "target": "lib_api_instance",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useAdmin.ts"
+    },
+    {
+      "source": "hooks_useadmin_usedeleteadmin",
+      "target": "lib_api_instance",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useAdmin.ts"
+    },
+    {
+      "source": "hooks_usehotels_usehotels",
+      "target": "lib_api_instance",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useHotels.ts"
+    },
+    {
+      "source": "hooks_usehotels_usehotel",
+      "target": "lib_api_instance",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useHotels.ts"
+    },
+    {
+      "source": "hooks_usehotels_usecreatehotel",
+      "target": "lib_api_instance",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useHotels.ts"
+    },
+    {
+      "source": "hooks_usehotels_usecreatehotel",
+      "target": "concept_mutation_cache_invalidation",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useHotels.ts"
+    },
+    {
+      "source": "hooks_usehotels_useupdatehotel",
+      "target": "lib_api_instance",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useHotels.ts"
+    },
+    {
+      "source": "hooks_usehotels_usedeletehotel",
+      "target": "lib_api_instance",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useHotels.ts"
+    },
+    {
+      "source": "hooks_usestaff_usestaff",
+      "target": "lib_api_instance",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useStaff.ts"
+    },
+    {
+      "source": "hooks_usestaff_usecreatestaff",
+      "target": "lib_api_instance",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useStaff.ts"
+    },
+    {
+      "source": "hooks_usestaff_usecreatestaff",
+      "target": "concept_mutation_cache_invalidation",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useStaff.ts"
+    },
+    {
+      "source": "hooks_usestaff_useupdatestaff",
+      "target": "lib_api_instance",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useStaff.ts"
+    },
+    {
+      "source": "hooks_usestaff_usedeletestaff",
+      "target": "lib_api_instance",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useStaff.ts"
+    },
+    {
+      "source": "hooks_userooms_userooms",
+      "target": "lib_api_instance",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useRooms.ts"
+    },
+    {
+      "source": "hooks_userooms_useroom",
+      "target": "lib_api_instance",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useRooms.ts"
+    },
+    {
+      "source": "hooks_userooms_usecreateroom",
+      "target": "lib_api_instance",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useRooms.ts"
+    },
+    {
+      "source": "hooks_userooms_usecreateroom",
+      "target": "concept_mutation_cache_invalidation",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useRooms.ts"
+    },
+    {
+      "source": "hooks_userooms_useupdateroom",
+      "target": "lib_api_instance",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useRooms.ts"
+    },
+    {
+      "source": "hooks_userooms_usedeleteroom",
+      "target": "lib_api_instance",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useRooms.ts"
+    },
+    {
+      "source": "hooks_usedashboard_usedashboardstats",
+      "target": "lib_api_instance",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useDashboard.ts"
+    },
+    {
+      "source": "hooks_usedashboard_userevenuedata",
+      "target": "lib_api_instance",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useDashboard.ts"
+    },
+    {
+      "source": "hooks_usedashboard_useoccupancydata",
+      "target": "lib_api_instance",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useDashboard.ts"
+    },
+    {
+      "source": "hooks_usedashboard_userecentbookings",
+      "target": "lib_api_instance",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useDashboard.ts"
+    },
+    {
+      "source": "lib_api_request_interceptor",
+      "target": "lib_tokencookies_tokencookies",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/lib/api.ts"
+    },
+    {
+      "source": "lib_api_response_interceptor",
+      "target": "lib_api_instance",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/lib/api.ts"
+    },
+    {
+      "source": "lib_api_response_interceptor",
+      "target": "lib_tokencookies_tokencookies",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/lib/api.ts"
+    },
+    {
+      "source": "lib_api_response_interceptor",
+      "target": "concept_jwt_refresh_flow",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/lib/api.ts"
+    },
+    {
+      "source": "lib_tokencookies_tokencookies",
+      "target": "concept_cookie_auth_storage",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/lib/tokenCookies.ts"
+    },
+    {
+      "source": "lib_utils_formatcurrency",
+      "target": "concept_aoa_localization",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/lib/utils.ts"
+    },
+    {
+      "source": "pages__app_queryclient",
+      "target": "concept_react_query_hooks",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/pages/_app.tsx"
+    },
+    {
+      "source": "pages_dashboard_index",
+      "target": "concept_role_based_access_control",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "source": "pages_dashboard_index",
+      "target": "concept_dashboard_tab_navigation",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "source": "pages_dashboard_index_overviewtab",
+      "target": "hooks_usedashboard_usedashboardstats",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "source": "pages_dashboard_index_overviewtab",
+      "target": "hooks_usedashboard_userecentbookings",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "source": "pages_dashboard_index_hotelstab",
+      "target": "hooks_usehotels_usehotels",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "source": "pages_dashboard_index_hotelstab",
+      "target": "hooks_usehotels_usehotel",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "source": "pages_dashboard_index_hotelstab",
+      "target": "hooks_usehotels_usecreatehotel",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "source": "pages_dashboard_index_hotelstab",
+      "target": "hooks_usehotels_useupdatehotel",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "source": "pages_dashboard_index_hotelstab",
+      "target": "hooks_usehotels_usedeletehotel",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "source": "pages_dashboard_index_roomstab",
+      "target": "hooks_userooms_userooms",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "source": "pages_dashboard_index_roomstab",
+      "target": "hooks_userooms_usecreateroom",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "source": "pages_dashboard_index_roomstab",
+      "target": "hooks_userooms_useupdateroom",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "source": "pages_dashboard_index_roomstab",
+      "target": "hooks_userooms_usedeleteroom",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "source": "pages_dashboard_index_stafftab",
+      "target": "hooks_usestaff_usestaff",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "source": "pages_dashboard_index_stafftab",
+      "target": "hooks_usestaff_usecreatestaff",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "source": "pages_dashboard_index_stafftab",
+      "target": "hooks_usestaff_useupdatestaff",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "source": "pages_dashboard_index_stafftab",
+      "target": "hooks_usestaff_usedeletestaff",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "source": "backend_tsconfig",
+      "target": "concept_nestjs_path_aliases",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/tsconfig.json"
+    },
+    {
+      "source": "backend_jest",
+      "target": "concept_nestjs_path_aliases",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/jest.config.js"
+    },
+    {
+      "source": "hooks_usebookings",
+      "target": "concept_react_query_hooks",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useBookings.ts"
+    },
+    {
+      "source": "hooks_useadmin",
+      "target": "concept_react_query_hooks",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useAdmin.ts"
+    },
+    {
+      "source": "hooks_usehotels",
+      "target": "concept_react_query_hooks",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useHotels.ts"
+    },
+    {
+      "source": "hooks_usestaff",
+      "target": "concept_react_query_hooks",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useStaff.ts"
+    },
+    {
+      "source": "hooks_userooms",
+      "target": "concept_react_query_hooks",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useRooms.ts"
+    },
+    {
+      "source": "hooks_usedashboard",
+      "target": "concept_react_query_hooks",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useDashboard.ts"
+    },
+    {
+      "source": "hooks_usebookings_useupdatebookingstatus",
+      "target": "hooks_usebookings_usebookings",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useBookings.ts"
+    },
+    {
+      "source": "hooks_useadmin_usecreateadmin",
+      "target": "hooks_useadmin_useadmins",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useAdmin.ts"
+    },
+    {
+      "source": "hooks_useadmin_useupdateadmin",
+      "target": "hooks_useadmin_useadmins",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useAdmin.ts"
+    },
+    {
+      "source": "hooks_useadmin_usedeleteadmin",
+      "target": "hooks_useadmin_useadmins",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useAdmin.ts"
+    },
+    {
+      "source": "hooks_usehotels_usecreatehotel",
+      "target": "hooks_usehotels_usehotels",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useHotels.ts"
+    },
+    {
+      "source": "hooks_usehotels_useupdatehotel",
+      "target": "hooks_usehotels_usehotels",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useHotels.ts"
+    },
+    {
+      "source": "hooks_usehotels_usedeletehotel",
+      "target": "hooks_usehotels_usehotels",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useHotels.ts"
+    },
+    {
+      "source": "hooks_usestaff_usecreatestaff",
+      "target": "hooks_usestaff_usestaff",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useStaff.ts"
+    },
+    {
+      "source": "hooks_usestaff_useupdatestaff",
+      "target": "hooks_usestaff_usestaff",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useStaff.ts"
+    },
+    {
+      "source": "hooks_usestaff_usedeletestaff",
+      "target": "hooks_usestaff_usestaff",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useStaff.ts"
+    },
+    {
+      "source": "hooks_userooms_usecreateroom",
+      "target": "hooks_userooms_userooms",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useRooms.ts"
+    },
+    {
+      "source": "hooks_userooms_useupdateroom",
+      "target": "hooks_userooms_userooms",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useRooms.ts"
+    },
+    {
+      "source": "hooks_userooms_useupdateroom",
+      "target": "hooks_userooms_useroom",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useRooms.ts"
+    },
+    {
+      "source": "hooks_userooms_usedeleteroom",
+      "target": "hooks_userooms_userooms",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks/useRooms.ts"
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "crud_hooks_pattern",
+      "label": "CRUD Hooks Pattern",
+      "nodes": [
+        "hooks_usehotels_usehotels",
+        "hooks_usehotels_usecreatehotel",
+        "hooks_usehotels_useupdatehotel",
+        "hooks_usehotels_usedeletehotel",
+        "hooks_usestaff_usestaff",
+        "hooks_usestaff_usecreatestaff",
+        "hooks_usestaff_useupdatestaff",
+        "hooks_usestaff_usedeletestaff",
+        "hooks_userooms_userooms",
+        "hooks_userooms_usecreateroom",
+        "hooks_userooms_useupdateroom",
+        "hooks_userooms_usedeleteroom",
+        "hooks_useadmin_useadmins",
+        "hooks_useadmin_usecreateadmin",
+        "hooks_useadmin_useupdateadmin",
+        "hooks_useadmin_usedeleteadmin"
+      ],
+      "relation": "implement",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/hooks"
+    },
+    {
+      "id": "dashboard_hooks_usage",
+      "label": "Dashboard Hooks Usage",
+      "nodes": [
+        "pages_dashboard_index_overviewtab",
+        "pages_dashboard_index_hotelstab",
+        "pages_dashboard_index_roomstab",
+        "pages_dashboard_index_stafftab",
+        "hooks_usedashboard_usedashboardstats",
+        "hooks_usedashboard_userecentbookings",
+        "hooks_usehotels_usehotels",
+        "hooks_userooms_userooms",
+        "hooks_usestaff_usestaff"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/pages/dashboard/index.tsx"
+    },
+    {
+      "id": "auth_integration_flow",
+      "label": "Authentication Integration Flow",
+      "nodes": [
+        "lib_api_instance",
+        "lib_api_request_interceptor",
+        "lib_api_response_interceptor",
+        "lib_tokencookies_tokencookies",
+        "concept_jwt_refresh_flow",
+        "concept_cookie_auth_storage"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "dashboard/src/lib/api.ts"
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0
+}

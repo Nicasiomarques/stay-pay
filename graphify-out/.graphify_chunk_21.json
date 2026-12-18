@@ -1,0 +1,347 @@
+{
+  "nodes": [
+    {
+      "id": "pm-skill",
+      "label": "PM Agent",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/skills/pm.md",
+        "description": "Product Requirement Document creation skill",
+        "command": "/pm <feature description>",
+        "creates": "PRD documents with user stories, requirements, success criteria",
+        "output_location": ".claude/prd/[feature].md"
+      }
+    },
+    {
+      "id": "mobile-skill",
+      "label": "Mobile Agent",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/skills/mobile.md",
+        "description": "React Native mobile development skill",
+        "command": "/mobile <task breakdown or feature>",
+        "creates": "Screens, components, hooks, contexts, gateways",
+        "tech_stack": "React Native, Expo Router, NativeWind, React Query"
+      }
+    },
+    {
+      "id": "security-skill",
+      "label": "Security Agent",
+      "type": "module",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/skills/security.md",
+        "description": "Security review and vulnerability assessment",
+        "command": "/security <feature name>",
+        "output_location": ".claude/security/[feature]-security.md",
+        "frameworks": "OWASP Mobile Top 10, LGPD, PCI DSS"
+      }
+    },
+    {
+      "id": "upload-implementation",
+      "label": "Upload Implementation",
+      "type": "feature",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/docs/UPLOAD_IMPLEMENTATION.md",
+        "status": "Complete",
+        "files_created": 5,
+        "files_modified": 9,
+        "dependencies": ["expo-image-picker", "expo-image-manipulator"]
+      }
+    },
+    {
+      "id": "implementation-summary",
+      "label": "Implementation Summary",
+      "type": "document",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/docs/IMPLEMENTATION_SUMMARY.md",
+        "description": "Upload file integration summary"
+      }
+    },
+    {
+      "id": "ux-improvements-doc",
+      "label": "UX Improvements Analysis",
+      "type": "document",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/dashboard/src/docs/ux-improvements.md",
+        "components_analyzed": ["HotelsTable", "StaffTable", "StaffForm", "HotelModal", "RoomModal"]
+      }
+    },
+    {
+      "id": "backend-api",
+      "label": "StayGo Hotels API",
+      "type": "api",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/backend-stay-go/README.md",
+        "tech_stack": "NestJS, Prisma, PostgreSQL 16",
+        "endpoints": ["GET /api/hotels", "GET /api/hotels/:id", "GET /health"],
+        "features": ["Hotel listing", "Filters", "Pagination", "Pensão support", "Caching"]
+      }
+    },
+    {
+      "id": "docker-compose-config",
+      "label": "Docker Compose Configuration",
+      "type": "config",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/backend-stay-go/docker-compose.yml",
+        "services": ["PostgreSQL 16 Alpine"],
+        "ports": ["5432:5432"]
+      }
+    },
+    {
+      "id": "security-readme",
+      "label": "Security README",
+      "type": "document",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/backend-stay-go/.claude/security/README.md",
+        "frameworks": ["OWASP Mobile Top 10", "LGPD", "PCI DSS"]
+      }
+    },
+    {
+      "id": "hotels-api-security",
+      "label": "Hotels API Security Review",
+      "type": "document",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/backend-stay-go/.claude/security/hotels-api-security.md",
+        "review_date": "2026-05-09",
+        "overall_risk": "Medium",
+        "findings": 13,
+        "high_severity": 6,
+        "medium_severity": 7
+      }
+    },
+    {
+      "id": "qa-report",
+      "label": "Hotels API QA Report",
+      "type": "document",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/backend-stay-go/.claude/qa/hotels-api-report.md",
+        "test_date": "2026-05-09",
+        "status": "APPROVED FOR PRODUCTION",
+        "test_coverage": "100%",
+        "pass_rate": "100%"
+      }
+    },
+    {
+      "id": "ci-workflow",
+      "label": "CI Workflow",
+      "type": "config",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/backend-stay-go/.github/workflows/ci.yml",
+        "triggers": ["push to main/develop", "pull_request"],
+        "jobs": ["test", "build"],
+        "database": "PostgreSQL 16 Alpine service"
+      }
+    },
+    {
+      "id": "deploy-workflow",
+      "label": "Deploy Workflow",
+      "type": "config",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/backend-stay-go/.github/workflows/deploy.yml",
+        "trigger": "push to main",
+        "platform": "Railway",
+        "service": "staygo-api"
+      }
+    },
+    {
+      "id": "miragejs-server",
+      "label": "MirageJS Mock Server",
+      "type": "service",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mocks/README.md",
+        "endpoints": 33,
+        "features": ["Auth", "Bookings", "Hotels", "Profile", "Favorites", "Reviews", "Payments", "Notifications"]
+      }
+    },
+    {
+      "id": "gitignore-config",
+      "label": "Git Ignore Configuration",
+      "type": "config",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.gitignore",
+        "excludes": ["node_modules", ".expo", "dist", "web-build", "ios", "android"]
+      }
+    },
+    {
+      "id": "fastlane-config",
+      "label": "Fastlane Configuration",
+      "type": "config",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/fastlane/Fastfile",
+        "status": "referenced but not readable"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "pm-skill",
+      "target": "mobile-skill",
+      "label": "feeds_into",
+      "confidence": 0.9,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/skills/pm.md",
+        "context": "After creating PRD, use /architect or /pipeline for technical design and implementation"
+      }
+    },
+    {
+      "source": "mobile-skill",
+      "target": "security-skill",
+      "label": "requires_review",
+      "confidence": 0.95,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/skills/mobile.md",
+        "context": "After mobile implementation, use /security for security review"
+      }
+    },
+    {
+      "source": "upload-implementation",
+      "target": "mobile-skill",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/docs/UPLOAD_IMPLEMENTATION.md",
+        "context": "Upload feature created following mobile development patterns"
+      }
+    },
+    {
+      "source": "upload-implementation",
+      "target": "security-skill",
+      "label": "requires_security_review",
+      "confidence": 0.85,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/docs/UPLOAD_IMPLEMENTATION.md",
+        "context": "File upload requires security considerations for validation and storage"
+      }
+    },
+    {
+      "source": "backend-api",
+      "target": "hotels-api-security",
+      "label": "reviewed_by",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/backend-stay-go/.claude/security/hotels-api-security.md",
+        "context": "Security review performed on Hotels API backend"
+      }
+    },
+    {
+      "source": "backend-api",
+      "target": "qa-report",
+      "label": "tested_by",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/backend-stay-go/.claude/qa/hotels-api-report.md",
+        "context": "QA testing performed on Hotels API endpoints"
+      }
+    },
+    {
+      "source": "backend-api",
+      "target": "docker-compose-config",
+      "label": "configured_with",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/backend-stay-go/docker-compose.yml",
+        "context": "Backend API uses PostgreSQL from docker-compose"
+      }
+    },
+    {
+      "source": "backend-api",
+      "target": "ci-workflow",
+      "label": "tested_in",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/backend-stay-go/.github/workflows/ci.yml",
+        "context": "CI workflow runs tests on backend code"
+      }
+    },
+    {
+      "source": "backend-api",
+      "target": "deploy-workflow",
+      "label": "deployed_via",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/backend-stay-go/.github/workflows/deploy.yml",
+        "context": "Deploy workflow deploys backend to Railway"
+      }
+    },
+    {
+      "source": "miragejs-server",
+      "target": "mobile-skill",
+      "label": "supports_development",
+      "confidence": 0.95,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/mocks/README.md",
+        "context": "MirageJS provides mock API for mobile development"
+      }
+    },
+    {
+      "source": "hotels-api-security",
+      "target": "security-skill",
+      "label": "generated_by",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/skills/security.md",
+        "context": "Security review document generated by Security Agent"
+      }
+    },
+    {
+      "source": "qa-report",
+      "target": "hotels-api-security",
+      "label": "complements",
+      "confidence": 0.8,
+      "metadata": {
+        "context": "QA report validates functionality, security review validates security posture"
+      }
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "claude-skills-ecosystem",
+      "label": "Claude Skills Development Pipeline",
+      "type": "architecture",
+      "nodes": ["pm-skill", "mobile-skill", "security-skill"],
+      "metadata": {
+        "description": "Specialized agents for product management, mobile development, and security review",
+        "workflow": "PM -> Mobile -> Security"
+      }
+    },
+    {
+      "id": "backend-architecture",
+      "label": "Backend Architecture",
+      "type": "architecture",
+      "nodes": ["backend-api", "docker-compose-config", "ci-workflow", "deploy-workflow"],
+      "metadata": {
+        "description": "NestJS backend with PostgreSQL database, CI/CD pipelines",
+        "deployment": "Railway platform"
+      }
+    },
+    {
+      "id": "quality-assurance",
+      "label": "Quality Assurance Pipeline",
+      "type": "flow",
+      "nodes": ["backend-api", "qa-report", "hotels-api-security"],
+      "metadata": {
+        "description": "API development followed by QA testing and security review",
+        "status": "APPROVED FOR PRODUCTION"
+      }
+    },
+    {
+      "id": "mobile-development-stack",
+      "label": "Mobile Development Stack",
+      "type": "layer",
+      "nodes": ["mobile-skill", "upload-implementation", "miragejs-server"],
+      "metadata": {
+        "description": "React Native development with mock API support and file upload capabilities"
+      }
+    },
+    {
+      "id": "security-frameworks",
+      "label": "Security Compliance Frameworks",
+      "type": "concept",
+      "nodes": ["security-skill", "security-readme", "hotels-api-security"],
+      "metadata": {
+        "description": "Security assessment based on OWASP, LGPD, and PCI DSS frameworks",
+        "findings": "13 vulnerabilities identified (6 High, 7 Medium)"
+      }
+    }
+  ]
+}

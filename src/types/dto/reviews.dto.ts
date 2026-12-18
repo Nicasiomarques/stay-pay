@@ -3,22 +3,22 @@
  * These types represent the raw data structure from the API
  */
 
-export interface ReviewAuthorDTO {
+/** Review as returned by the backend (GET /hotels/:id/reviews, POST /hotels/:id/reviews) */
+export interface ReviewUserDTO {
+  id: number;
   name: string;
-  avatar: string;
+  avatar?: string;
 }
 
 export interface ReviewDTO {
   id: number;
   hotelId: number;
-  userId: string;
-  bookingId: string;
-  author: ReviewAuthorDTO;
   rating: number;
-  date: string;
   comment: string;
-  helpful: number;
-  images: string[];
+  createdAt: string;
+  updatedAt: string;
+  helpfulCount: number;
+  user: ReviewUserDTO;
 }
 
 export interface RatingDistributionDTO {
@@ -29,26 +29,33 @@ export interface RatingDistributionDTO {
   1: number;
 }
 
+/** GET /hotels/:hotelId/reviews */
 export interface HotelReviewsResponseDTO {
   reviews: ReviewDTO[];
-  total: number;
+  meta: { total: number; page: number; perPage: number; totalPages: number };
+}
+
+/** GET /hotels/:hotelId/reviews/average */
+export interface HotelRatingAverageDTO {
   averageRating: number;
+  totalReviews: number;
   ratingDistribution: RatingDistributionDTO;
 }
 
+/** Backend sort keys (ListReviewsDto.sortBy) */
+export type ReviewSortDTO = 'date-desc' | 'date-asc' | 'rating-desc' | 'rating-asc';
+
 export interface CreateReviewRequestDTO {
-  bookingId: string;
+  bookingId?: number;
   rating: number;
   comment: string;
-  images?: string[];
 }
 
 export interface CreateReviewResponseDTO {
-  reviewId: number;
-  status: string;
+  review: ReviewDTO;
 }
 
+/** POST /reviews/:id/helpful */
 export interface MarkHelpfulResponseDTO {
-  success: boolean;
   helpfulCount: number;
 }

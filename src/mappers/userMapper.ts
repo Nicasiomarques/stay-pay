@@ -3,7 +3,8 @@
  * Transforms API DTOs to domain models used in components
  */
 
-import { UserDTO, LoginRequestDTO, RegisterRequestDTO, UserProfileDTO } from '@/types/dto';
+import { UserDTO, LoginRequestDTO, RegisterRequestDTO } from '@/types/dto';
+import { UserProfileDTO } from '@/types/dto/profile.dto';
 
 /**
  * User model for components
@@ -12,9 +13,10 @@ export interface User {
   id: string;
   name: string;
   email: string;
-  phone: string;
+  phone?: string;
   avatar: string | null;
   createdAt: string;
+  updatedAt: string;
   preferences: {
     language: string;
     currency: string;
@@ -45,6 +47,7 @@ export interface AuthState {
   user: User;
   token: string;
   refreshToken: string;
+  expiresAt: string;
 }
 
 /**
@@ -52,12 +55,13 @@ export interface AuthState {
  */
 export const mapUserDTOToUser = (userDTO: UserDTO): User => {
   return {
-    id: userDTO.id,
+    id: String(userDTO.id),
     name: userDTO.name,
     email: userDTO.email,
     phone: userDTO.phone,
     avatar: userDTO.avatar,
     createdAt: userDTO.createdAt,
+    updatedAt: userDTO.updatedAt,
     preferences: userDTO.preferences,
   };
 };
@@ -87,7 +91,9 @@ export interface RegistrationData {
   name: string;
   email: string;
   password: string;
-  phone: string;
+  /** Not accepted by POST /auth/register — saved with PATCH /users/profile right after */
+  phone?: string;
+  avatar?: string;
 }
 
 /**
@@ -98,7 +104,6 @@ export const mapRegistrationDataToDTO = (data: RegistrationData): RegisterReques
     name: data.name,
     email: data.email,
     password: data.password,
-    phone: data.phone,
   };
 };
 
@@ -107,17 +112,18 @@ export const mapRegistrationDataToDTO = (data: RegistrationData): RegisterReques
  */
 export const mapUserProfileDTOToUserProfile = (profileDTO: UserProfileDTO): UserProfile => {
   return {
-    id: profileDTO.id,
+    id: String(profileDTO.id),
     name: profileDTO.name,
     email: profileDTO.email,
     phone: profileDTO.phone,
     avatar: profileDTO.avatar,
     createdAt: profileDTO.createdAt,
+    updatedAt: profileDTO.updatedAt,
     preferences: profileDTO.preferences,
-    statistics: {
-      bookings: profileDTO.statistics.bookings,
-      reviews: profileDTO.statistics.reviews,
-      favorites: profileDTO.statistics.favorites,
+    statistics: profileDTO.statistics || {
+      bookings: 0,
+      reviews: 0,
+      favorites: 0,
     },
   };
 };

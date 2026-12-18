@@ -11,6 +11,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
+import type { TextInputInstance } from 'react-native';
 import { Search } from 'lucide-react-native';
 import { colors } from '@theme';
 import { useDebounce } from '@/hooks/useDebounce';
@@ -33,7 +34,7 @@ export function LocationAutocomplete({
   placeholder = 'Para onde vai?',
   autoFocus = true,
 }: LocationAutocompleteProps) {
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<TextInputInstance>(null);
   const debouncedQuery = useDebounce(value, 300);
   const suggestions = useLocationSuggestions(debouncedQuery);
 

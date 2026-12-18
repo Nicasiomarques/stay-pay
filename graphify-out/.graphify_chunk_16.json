@@ -1,0 +1,1950 @@
+{
+  "nodes": [
+    {
+      "id": "hook:useRecentlyViewed",
+      "label": "useRecentlyViewed",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/useRecentlyViewed.ts",
+        "line": 26,
+        "code_snippet": "export function useRecentlyViewed()",
+        "docstring": "Hook to manage recently viewed hotels\nPersists data in AsyncStorage",
+        "signature": "useRecentlyViewed(): { recentlyViewed: RecentlyViewedItem[], isLoading: boolean, addRecentlyViewed: (hotel: Hotel | RecentlyViewedItem) => void, removeRecentlyViewed: (hotelId: number) => void, clearRecentlyViewed: () => Promise<void> }",
+        "attributes": {
+          "storage_key": "@staygo:recently_viewed",
+          "max_items": 10,
+          "persists": "AsyncStorage"
+        }
+      }
+    },
+    {
+      "id": "type:RecentlyViewedItem",
+      "label": "RecentlyViewedItem",
+      "type": "interface",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/useRecentlyViewed.ts",
+        "line": 13,
+        "code_snippet": "interface RecentlyViewedItem",
+        "signature": "{ id: number, name: string, image: string, rating: number, price: number, viewedAt: string }"
+      }
+    },
+    {
+      "id": "hook:useFilteredHotels",
+      "label": "useFilteredHotels",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/useFilteredHotels.ts",
+        "line": 10,
+        "code_snippet": "export function useFilteredHotels(hotels: Hotel[], filters: FilterState)",
+        "docstring": "Applies filters to hotel list",
+        "signature": "useFilteredHotels(hotels: Hotel[], filters: FilterState): Hotel[]"
+      }
+    },
+    {
+      "id": "hook:useFilterState",
+      "label": "useFilterState",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/useFilterState.ts",
+        "line": 9,
+        "code_snippet": "export function useFilterState(initialFilters?: Partial<FilterState>)",
+        "docstring": "Manages filter state with helper functions",
+        "signature": "useFilterState(initialFilters?: Partial<FilterState>): { filters: FilterState, updateFilter: <K>(key: K, value: FilterState[K]) => void, toggleArrayFilter: (key, value) => void, resetFilters: () => void, activeFiltersCount: number, hasActiveFilters: boolean }"
+      }
+    },
+    {
+      "id": "hook:usePersonalization",
+      "label": "usePersonalization",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/usePersonalization.ts",
+        "line": 31,
+        "code_snippet": "export function usePersonalization()",
+        "docstring": "Manages user personalization data and recommendations",
+        "signature": "usePersonalization(): PersonalizationData & { isLoading: boolean, addSearchToHistory: (location: string, guests: number) => Promise<void>, addFavoriteLocation: (location: string) => Promise<void>, clearPersonalizationData: () => Promise<void> }",
+        "attributes": {
+          "persists": "AsyncStorage",
+          "storage_keys": ["@staygo:first_visit", "@staygo:search_history", "@staygo:last_search", "@staygo:favorite_locations"]
+        }
+      }
+    },
+    {
+      "id": "type:SearchHistoryItem",
+      "label": "SearchHistoryItem",
+      "type": "interface",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/usePersonalization.ts",
+        "line": 17,
+        "code_snippet": "export interface SearchHistoryItem",
+        "signature": "{ location: string, guests: number, timestamp: number }"
+      }
+    },
+    {
+      "id": "type:PersonalizationData",
+      "label": "PersonalizationData",
+      "type": "interface",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/usePersonalization.ts",
+        "line": 23,
+        "code_snippet": "export interface PersonalizationData",
+        "signature": "{ isFirstVisit: boolean, lastSearch?: SearchHistoryItem, searchHistory: SearchHistoryItem[], favoriteLocations: string[], recommendedDestination?: string }"
+      }
+    },
+    {
+      "id": "function:getRecommendedDestination",
+      "label": "getRecommendedDestination",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/usePersonalization.ts",
+        "line": 153,
+        "code_snippet": "function getRecommendedDestination(history: SearchHistoryItem[], favorites: string[]): string | undefined",
+        "docstring": "Simple rule-based recommendation algorithm",
+        "signature": "getRecommendedDestination(history: SearchHistoryItem[], favorites: string[]): string | undefined"
+      }
+    },
+    {
+      "id": "hook:useOnboardingPreferences",
+      "label": "useOnboardingPreferences",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/useOnboardingPreferences.ts",
+        "line": 25,
+        "code_snippet": "export function useOnboardingPreferences()",
+        "docstring": "Gerencia a persistência das preferências do onboarding via AsyncStorage",
+        "signature": "useOnboardingPreferences(): { preferences: OnboardingPreferences, isLoading: boolean, isComplete: boolean, wasSkipped: boolean, savePreferences: (prefs: OnboardingPreferences) => Promise<void>, markAsComplete: () => Promise<void>, markAsSkipped: () => Promise<void>, resetPreferences: () => Promise<void> }",
+        "attributes": {
+          "storage_keys": ["@staygo:onboarding_preferences", "@staygo:onboarding_completed", "@staygo:onboarding_skipped"]
+        }
+      }
+    },
+    {
+      "id": "hook:useLocationSuggestions",
+      "label": "useLocationSuggestions",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/useLocationSuggestions.ts",
+        "line": 15,
+        "code_snippet": "export function useLocationSuggestions(query: string): LocationSuggestion[]",
+        "docstring": "Provides autocomplete suggestions for location search",
+        "signature": "useLocationSuggestions(query: string): LocationSuggestion[]"
+      }
+    },
+    {
+      "id": "type:LocationSuggestion",
+      "label": "LocationSuggestion",
+      "type": "interface",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/useLocationSuggestions.ts",
+        "line": 9,
+        "code_snippet": "export interface LocationSuggestion",
+        "signature": "{ name: string, hotelCount: number, type: 'location' | 'popular' }"
+      }
+    },
+    {
+      "id": "hook:useDebounce",
+      "label": "useDebounce",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/useDebounce.ts",
+        "line": 8,
+        "code_snippet": "export function useDebounce<T>(value: T, delay: number): T",
+        "docstring": "Debounces a value with a specified delay",
+        "signature": "useDebounce<T>(value: T, delay: number): T"
+      }
+    },
+    {
+      "id": "hook:useCollections",
+      "label": "useCollections",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/useCollections.ts",
+        "line": 18,
+        "code_snippet": "export function useCollections(): Collection[]",
+        "docstring": "Returns mock hotel collections data",
+        "signature": "useCollections(): Collection[]",
+        "attributes": {
+          "collections": ["romantic", "beach", "luxury", "adventure", "business"]
+        }
+      }
+    },
+    {
+      "id": "type:Collection",
+      "label": "Collection",
+      "type": "interface",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/useCollections.ts",
+        "line": 9,
+        "code_snippet": "export interface Collection",
+        "signature": "{ id: string, title: string, description: string, hotelCount: number, image: string, iconName: string }"
+      }
+    },
+    {
+      "id": "hook:useScrollPosition",
+      "label": "useScrollPosition",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/useScrollPosition.ts",
+        "line": 14,
+        "code_snippet": "export function useScrollPosition(options: ScrollPositionOptions = {})",
+        "docstring": "Tracks scroll position with throttling for performance",
+        "signature": "useScrollPosition(options?: ScrollPositionOptions): { scrollY: number, isVisible: boolean, handleScroll: (event: NativeSyntheticEvent<NativeScrollEvent>) => void }"
+      }
+    },
+    {
+      "id": "hook:query:useUploadFile",
+      "label": "useUploadFile",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useUpload.ts",
+        "line": 14,
+        "code_snippet": "export const useUploadFile = (options?: UseMutationOptions<UploadResponse, Error, { file: FormData | File, folder?: string, onProgress?: (progress: number) => void, signal?: AbortSignal }>)",
+        "docstring": "Hook to upload a generic file",
+        "signature": "useUploadFile(options?: UseMutationOptions): UseMutationResult<UploadResponse, Error, UploadParams>"
+      }
+    },
+    {
+      "id": "hook:query:useUploadAvatarMutation",
+      "label": "useUploadAvatarMutation",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useUpload.ts",
+        "line": 45,
+        "code_snippet": "export const useUploadAvatarMutation = (options?: UseMutationOptions<UploadResponse, Error, { file: File | FormData, signal?: AbortSignal }>)",
+        "docstring": "Hook to upload avatar",
+        "signature": "useUploadAvatarMutation(options?: UseMutationOptions): UseMutationResult<UploadResponse, Error, { file: File | FormData, signal?: AbortSignal }>"
+      }
+    },
+    {
+      "id": "function:createUploadAbortController",
+      "label": "createUploadAbortController",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useUpload.ts",
+        "line": 76,
+        "code_snippet": "export const createUploadAbortController = (): AbortController",
+        "docstring": "Create an AbortController for upload cancellation",
+        "signature": "createUploadAbortController(): AbortController"
+      }
+    },
+    {
+      "id": "hook:query:useDeals",
+      "label": "useDeals",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/usePromotions.ts",
+        "line": 15,
+        "code_snippet": "export const useDeals = (limit?: number, options?: Omit<UseQueryOptions<Deal[]>, 'queryKey' | 'queryFn'>)",
+        "docstring": "Hook to fetch special deals",
+        "signature": "useDeals(limit?: number, options?: UseQueryOptions): UseQueryResult<Deal[]>"
+      }
+    },
+    {
+      "id": "hook:query:useTrendingDestinations",
+      "label": "useTrendingDestinations",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/usePromotions.ts",
+        "line": 29,
+        "code_snippet": "export const useTrendingDestinations = (params?: TrendingDestinationsParams, options?: Omit<UseQueryOptions<TrendingDestination[]>, 'queryKey' | 'queryFn'>)",
+        "docstring": "Hook to fetch trending destinations",
+        "signature": "useTrendingDestinations(params?: TrendingDestinationsParams, options?: UseQueryOptions): UseQueryResult<TrendingDestination[]>"
+      }
+    },
+    {
+      "id": "hook:query:useLastMinuteDeals",
+      "label": "useLastMinuteDeals",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/usePromotions.ts",
+        "line": 47,
+        "code_snippet": "export const useLastMinuteDeals = (limit?: number, options?: Omit<UseQueryOptions<LastMinuteDeal[]>, 'queryKey' | 'queryFn'>)",
+        "docstring": "Hook to fetch last minute deals - NOTE: This endpoint is not implemented in the real backend (NestJS)",
+        "signature": "useLastMinuteDeals(limit?: number, options?: UseQueryOptions): UseQueryResult<LastMinuteDeal[]>",
+        "attributes": {
+          "mock_only": true,
+          "staleTime": 60000
+        }
+      }
+    },
+    {
+      "id": "hook:query:useBookings",
+      "label": "useBookings",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useBookings.ts",
+        "line": 27,
+        "code_snippet": "export const useBookings = (params?: UserBookingsParamsDTO, options?: Omit<UseQueryOptions<{ bookings: BookingListItem[]; meta?: any }>, 'queryKey' | 'queryFn'> & { enabled?: boolean })",
+        "docstring": "Hook to fetch user's bookings - Disabled by default",
+        "signature": "useBookings(params?: UserBookingsParamsDTO, options?: UseQueryOptions & { enabled?: boolean }): UseQueryResult<{ bookings: BookingListItem[], meta?: any }>"
+      }
+    },
+    {
+      "id": "hook:query:useBooking",
+      "label": "useBooking",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useBookings.ts",
+        "line": 49,
+        "code_snippet": "export const useBooking = (bookingId: string, options?: Omit<UseQueryOptions<BookingDetail>, 'queryKey' | 'queryFn'>)",
+        "docstring": "Hook to fetch single booking by ID",
+        "signature": "useBooking(bookingId: string, options?: UseQueryOptions): UseQueryResult<BookingDetail>"
+      }
+    },
+    {
+      "id": "hook:query:useCreateBooking",
+      "label": "useCreateBooking",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useBookings.ts",
+        "line": 64,
+        "code_snippet": "export const useCreateBooking = (options?: UseMutationOptions<{ booking: BookingDetail; message: string }, Error, CreateBookingParams>)",
+        "docstring": "Hook to create a new booking",
+        "signature": "useCreateBooking(options?: UseMutationOptions): UseMutationResult<{ booking: BookingDetail, message: string }, Error, CreateBookingParams>"
+      }
+    },
+    {
+      "id": "hook:query:useCancelBooking",
+      "label": "useCancelBooking",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useBookings.ts",
+        "line": 89,
+        "code_snippet": "export const useCancelBooking = (options?: UseMutationOptions<{ booking: BookingDetail; message: string }, Error, string>)",
+        "docstring": "Hook to cancel a booking",
+        "signature": "useCancelBooking(options?: UseMutationOptions): UseMutationResult<{ booking: BookingDetail, message: string }, Error, string>"
+      }
+    },
+    {
+      "id": "hook:query:useUpcomingBookings",
+      "label": "useUpcomingBookings",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useBookings.ts",
+        "line": 117,
+        "code_snippet": "export const useUpcomingBookings = (options?: Omit<UseQueryOptions<{ bookings: BookingListItem[]; meta?: any }>, 'queryKey' | 'queryFn'>)",
+        "docstring": "Hook to fetch upcoming bookings",
+        "signature": "useUpcomingBookings(options?: UseQueryOptions): UseQueryResult<{ bookings: BookingListItem[], meta?: any }>"
+      }
+    },
+    {
+      "id": "hook:query:useCompletedBookings",
+      "label": "useCompletedBookings",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useBookings.ts",
+        "line": 133,
+        "code_snippet": "export const useCompletedBookings = (options?: Omit<UseQueryOptions<{ bookings: BookingListItem[]; meta?: any }>, 'queryKey' | 'queryFn'>)",
+        "docstring": "Hook to fetch completed bookings",
+        "signature": "useCompletedBookings(options?: UseQueryOptions): UseQueryResult<{ bookings: BookingListItem[], meta?: any }>"
+      }
+    },
+    {
+      "id": "hook:query:useCancelledBookings",
+      "label": "useCancelledBookings",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useBookings.ts",
+        "line": 149,
+        "code_snippet": "export const useCancelledBookings = (options?: Omit<UseQueryOptions<{ bookings: BookingListItem[]; meta?: any }>, 'queryKey' | 'queryFn'>)",
+        "docstring": "Hook to fetch cancelled bookings",
+        "signature": "useCancelledBookings(options?: UseQueryOptions): UseQueryResult<{ bookings: BookingListItem[], meta?: any }>"
+      }
+    },
+    {
+      "id": "hook:query:useProcessCardPayment",
+      "label": "useProcessCardPayment",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/usePayments.ts",
+        "line": 31,
+        "code_snippet": "export const useProcessCardPayment = (options?: UseMutationOptions<PaymentResult, Error, ProcessCardPaymentData>)",
+        "docstring": "Hook to process card payment",
+        "signature": "useProcessCardPayment(options?: UseMutationOptions): UseMutationResult<PaymentResult, Error, ProcessCardPaymentData>"
+      }
+    },
+    {
+      "id": "hook:query:useProcessMobileMoneyPayment",
+      "label": "useProcessMobileMoneyPayment",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/usePayments.ts",
+        "line": 55,
+        "code_snippet": "export const useProcessMobileMoneyPayment = (options?: UseMutationOptions<MobileMoneyResult, Error, ProcessMobileMoneyData>)",
+        "docstring": "Hook to process mobile money payment",
+        "signature": "useProcessMobileMoneyPayment(options?: UseMutationOptions): UseMutationResult<MobileMoneyResult, Error, ProcessMobileMoneyData>"
+      }
+    },
+    {
+      "id": "hook:query:usePaymentStatus",
+      "label": "usePaymentStatus",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/usePayments.ts",
+        "line": 77,
+        "code_snippet": "export const usePaymentStatus = (transactionId: string, options?: Omit<UseQueryOptions<PaymentStatusResult>, 'queryKey' | 'queryFn'>)",
+        "docstring": "Hook to check payment status",
+        "signature": "usePaymentStatus(transactionId: string, options?: UseQueryOptions): UseQueryResult<PaymentStatusResult>",
+        "attributes": {
+          "refetchInterval": 3000,
+          "conditional": "status !== 'pending'"
+        }
+      }
+    },
+    {
+      "id": "hook:query:useRequestRefund",
+      "label": "useRequestRefund",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/usePayments.ts",
+        "line": 99,
+        "code_snippet": "export const useRequestRefund = (options?: UseMutationOptions<RefundResult, Error, RefundData>)",
+        "docstring": "Hook to request refund",
+        "signature": "useRequestRefund(options?: UseMutationOptions): UseMutationResult<RefundResult, Error, RefundData>"
+      }
+    },
+    {
+      "id": "hook:query:useOffers",
+      "label": "useOffers",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useOffers.ts",
+        "line": 19,
+        "code_snippet": "export const useOffers = (params?: OffersParams, options?: Omit<UseQueryOptions<{ offers: Offer[]; meta?: any }>, 'queryKey' | 'queryFn'>)",
+        "docstring": "Hook to fetch special offers list with optional pagination",
+        "signature": "useOffers(params?: OffersParams, options?: UseQueryOptions): UseQueryResult<{ offers: Offer[], meta?: any }>",
+        "attributes": {
+          "staleTime": 300000
+        }
+      }
+    },
+    {
+      "id": "hook:query:useDestinations",
+      "label": "useDestinations",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useDestinations.ts",
+        "line": 14,
+        "code_snippet": "export const useDestinations = (options?: Omit<UseQueryOptions<Destination[]>, 'queryKey' | 'queryFn'>)",
+        "docstring": "Hook to fetch popular destinations",
+        "signature": "useDestinations(options?: UseQueryOptions): UseQueryResult<Destination[]>"
+      }
+    },
+    {
+      "id": "hook:query:useHotels",
+      "label": "useHotels",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useHotels.ts",
+        "line": 15,
+        "code_snippet": "export const useHotels = (params?: HotelsSearchParamsDTO, options?: Omit<UseQueryOptions<{ hotels: Hotel[]; meta?: any }>, 'queryKey' | 'queryFn'>)",
+        "docstring": "Hook to fetch hotels list with optional filters",
+        "signature": "useHotels(params?: HotelsSearchParamsDTO, options?: UseQueryOptions): UseQueryResult<{ hotels: Hotel[], meta?: any }>"
+      }
+    },
+    {
+      "id": "hook:query:useHotel",
+      "label": "useHotel",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useHotels.ts",
+        "line": 29,
+        "code_snippet": "export const useHotel = (id: number, options?: Omit<UseQueryOptions<Hotel>, 'queryKey' | 'queryFn'>)",
+        "docstring": "Hook to fetch single hotel by ID",
+        "signature": "useHotel(id: number, options?: UseQueryOptions): UseQueryResult<Hotel>"
+      }
+    },
+    {
+      "id": "hook:query:useFeaturedHotels",
+      "label": "useFeaturedHotels",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useHotels.ts",
+        "line": 44,
+        "code_snippet": "export const useFeaturedHotels = (options?: Omit<UseQueryOptions<Hotel[]>, 'queryKey' | 'queryFn'>)",
+        "docstring": "Hook to fetch featured hotels",
+        "signature": "useFeaturedHotels(options?: UseQueryOptions): UseQueryResult<Hotel[]>"
+      }
+    },
+    {
+      "id": "hook:query:usePopularHotels",
+      "label": "usePopularHotels",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useHotels.ts",
+        "line": 57,
+        "code_snippet": "export const usePopularHotels = (options?: Omit<UseQueryOptions<Hotel[]>, 'queryKey' | 'queryFn'>)",
+        "docstring": "Hook to fetch popular hotels",
+        "signature": "usePopularHotels(options?: UseQueryOptions): UseQueryResult<Hotel[]>"
+      }
+    },
+    {
+      "id": "hook:query:useSearchHotels",
+      "label": "useSearchHotels",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useHotels.ts",
+        "line": 70,
+        "code_snippet": "export const useSearchHotels = (location: string, otherParams?: Omit<HotelsSearchParamsDTO, 'location'>, options?: Omit<UseQueryOptions<Hotel[]>, 'queryKey' | 'queryFn'>)",
+        "docstring": "Hook to search hotels by location",
+        "signature": "useSearchHotels(location: string, otherParams?: HotelsSearchParamsDTO, options?: UseQueryOptions): UseQueryResult<Hotel[]>"
+      }
+    },
+    {
+      "id": "hook:query:useRoomAvailability",
+      "label": "useRoomAvailability",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useHotels.ts",
+        "line": 86,
+        "code_snippet": "export const useRoomAvailability = (hotelId: number, checkIn: string, checkOut: string, guests: number, options?: Omit<UseQueryOptions<{ available: boolean; rooms: any[] }>, 'queryKey' | 'queryFn'>)",
+        "docstring": "Hook to check room availability",
+        "signature": "useRoomAvailability(hotelId: number, checkIn: string, checkOut: string, guests: number, options?: UseQueryOptions): UseQueryResult<{ available: boolean, rooms: any[] }>"
+      }
+    },
+    {
+      "id": "hook:query:useLogin",
+      "label": "useLogin",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 29,
+        "code_snippet": "export const useLogin = (options?: UseMutationOptions<AuthState, Error, LoginCredentials>)",
+        "docstring": "Hook to login",
+        "signature": "useLogin(options?: UseMutationOptions): UseMutationResult<AuthState, Error, LoginCredentials>"
+      }
+    },
+    {
+      "id": "hook:query:useRegister",
+      "label": "useRegister",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 71,
+        "code_snippet": "export const useRegister = (options?: UseMutationOptions<AuthState, Error, RegistrationData>)",
+        "docstring": "Hook to register",
+        "signature": "useRegister(options?: UseMutationOptions): UseMutationResult<AuthState, Error, RegistrationData>"
+      }
+    },
+    {
+      "id": "hook:query:useLogout",
+      "label": "useLogout",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 108,
+        "code_snippet": "export const useLogout = (options?: UseMutationOptions<{ message: string }, Error, void>)",
+        "docstring": "Hook to logout",
+        "signature": "useLogout(options?: UseMutationOptions): UseMutationResult<{ message: string }, Error, void>"
+      }
+    },
+    {
+      "id": "hook:query:useRefreshToken",
+      "label": "useRefreshToken",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 138,
+        "code_snippet": "export const useRefreshToken = (options?: UseMutationOptions<{ token: string; refreshToken: string; expiresAt: string }, Error, string>)",
+        "docstring": "Hook to refresh auth token",
+        "signature": "useRefreshToken(options?: UseMutationOptions): UseMutationResult<{ token: string, refreshToken: string, expiresAt: string }, Error, string>"
+      }
+    },
+    {
+      "id": "hook:query:useForgotPassword",
+      "label": "useForgotPassword",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 167,
+        "code_snippet": "export const useForgotPassword = (options?: UseMutationOptions<{ message: string; resetToken: string }, Error, string>)",
+        "docstring": "Hook to request password reset",
+        "signature": "useForgotPassword(options?: UseMutationOptions): UseMutationResult<{ message: string, resetToken: string }, Error, string>"
+      }
+    },
+    {
+      "id": "hook:query:useResetPassword",
+      "label": "useResetPassword",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 189,
+        "code_snippet": "export const useResetPassword = (options?: UseMutationOptions<{ message: string }, Error, { resetToken: string; newPassword: string }>)",
+        "docstring": "Hook to reset password",
+        "signature": "useResetPassword(options?: UseMutationOptions): UseMutationResult<{ message: string }, Error, { resetToken: string, newPassword: string }>"
+      }
+    },
+    {
+      "id": "function:initializeAuth",
+      "label": "initializeAuth",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 213,
+        "code_snippet": "export const initializeAuth = async ()",
+        "docstring": "Initialize auth from AsyncStorage on app load - Validates token and clears if expired",
+        "signature": "initializeAuth(): Promise<void>"
+      }
+    },
+    {
+      "id": "function:getStoredRefreshToken",
+      "label": "getStoredRefreshToken",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 251,
+        "code_snippet": "export const getStoredRefreshToken = async (): Promise<string | null>",
+        "docstring": "Get stored refresh token",
+        "signature": "getStoredRefreshToken(): Promise<string | null>"
+      }
+    },
+    {
+      "id": "function:isAuthenticated",
+      "label": "isAuthenticated",
+      "type": "function",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 264,
+        "code_snippet": "export const isAuthenticated = async (): Promise<boolean>",
+        "docstring": "Check if user is authenticated (async - for use in effects)",
+        "signature": "isAuthenticated(): Promise<boolean>"
+      }
+    },
+    {
+      "id": "hook:query:useIsAuthenticated",
+      "label": "useIsAuthenticated",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 280,
+        "code_snippet": "export const useIsAuthenticated = (): boolean | null",
+        "docstring": "Hook to check if user is authenticated",
+        "signature": "useIsAuthenticated(): boolean | null"
+      }
+    },
+    {
+      "id": "hook:query:useFavorites",
+      "label": "useFavorites",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useFavorites.ts",
+        "line": 17,
+        "code_snippet": "export const useFavorites = (options?: Omit<UseQueryOptions<FavoriteWithHotel[]>, 'queryKey' | 'queryFn'> & { enabled?: boolean })",
+        "docstring": "Hook to fetch user's favorite hotels - Disabled by default when user is not authenticated",
+        "signature": "useFavorites(options?: UseQueryOptions & { enabled?: boolean }): UseQueryResult<FavoriteWithHotel[]>"
+      }
+    },
+    {
+      "id": "hook:query:useCheckFavorite",
+      "label": "useCheckFavorite",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useFavorites.ts",
+        "line": 37,
+        "code_snippet": "export const useCheckFavorite = (hotelId: number, options?: Omit<UseQueryOptions<{ hotelId: number; isFavorited: boolean }, Error>, 'queryKey' | 'queryFn'>)",
+        "docstring": "Hook to check if a specific hotel is favorited",
+        "signature": "useCheckFavorite(hotelId: number, options?: UseQueryOptions): UseQueryResult<{ hotelId: number, isFavorited: boolean }, Error>"
+      }
+    },
+    {
+      "id": "hook:query:useAddFavorite",
+      "label": "useAddFavorite",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useFavorites.ts",
+        "line": 52,
+        "code_snippet": "export const useAddFavorite = (options?: Omit<UseMutationOptions<{ message: string }, Error, number>, 'mutationFn'>)",
+        "docstring": "Hook to add a hotel to favorites (mutation)",
+        "signature": "useAddFavorite(options?: UseMutationOptions): UseMutationResult<{ message: string }, Error, number>"
+      }
+    },
+    {
+      "id": "hook:query:useRemoveFavorite",
+      "label": "useRemoveFavorite",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useFavorites.ts",
+        "line": 74,
+        "code_snippet": "export const useRemoveFavorite = (options?: Omit<UseMutationOptions<{ message: string }, Error, number>, 'mutationFn'>)",
+        "docstring": "Hook to remove a hotel from favorites (mutation)",
+        "signature": "useRemoveFavorite(options?: UseMutationOptions): UseMutationResult<{ message: string }, Error, number>"
+      }
+    },
+    {
+      "id": "hook:query:useToggleFavorite",
+      "label": "useToggleFavorite",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useFavorites.ts",
+        "line": 96,
+        "code_snippet": "export const useToggleFavorite = (options?: Omit<UseMutationOptions<{ message: string }, Error, { hotelId: number; isFavorite: boolean }, { previousFavorites: FavoriteWithHotel[] | undefined }>, 'mutationFn'>)",
+        "docstring": "Hook to toggle favorite status with optimistic updates",
+        "signature": "useToggleFavorite(options?: UseMutationOptions): UseMutationResult<{ message: string }, Error, { hotelId: number, isFavorite: boolean }, { previousFavorites: FavoriteWithHotel[] | undefined }>"
+      }
+    },
+    {
+      "id": "hook:query:useNotifications",
+      "label": "useNotifications",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useNotifications.ts",
+        "line": 25,
+        "code_snippet": "export const useNotifications = (params?: GetNotificationsParams, options?: Omit<UseQueryOptions<NotificationsResponse>, 'queryKey' | 'queryFn'>)",
+        "docstring": "Hook to fetch user notifications - NOTE: This endpoint is not implemented in the real backend (NestJS)",
+        "signature": "useNotifications(params?: GetNotificationsParams, options?: UseQueryOptions): UseQueryResult<NotificationsResponse>",
+        "attributes": {
+          "mock_only": true
+        }
+      }
+    },
+    {
+      "id": "hook:query:useUnreadNotificationsCount",
+      "label": "useUnreadNotificationsCount",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useNotifications.ts",
+        "line": 51,
+        "code_snippet": "export const useUnreadNotificationsCount = (options?: Omit<UseQueryOptions<number>, 'queryKey' | 'queryFn'>)",
+        "docstring": "Hook to fetch unread notifications count - NOTE: This endpoint is not implemented in the real backend (NestJS)",
+        "signature": "useUnreadNotificationsCount(options?: UseQueryOptions): UseQueryResult<number>",
+        "attributes": {
+          "mock_only": true
+        }
+      }
+    },
+    {
+      "id": "hook:query:useMarkNotificationAsRead",
+      "label": "useMarkNotificationAsRead",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useNotifications.ts",
+        "line": 74,
+        "code_snippet": "export const useMarkNotificationAsRead = (options?: UseMutationOptions<boolean, Error, number>)",
+        "docstring": "Hook to mark a notification as read",
+        "signature": "useMarkNotificationAsRead(options?: UseMutationOptions): UseMutationResult<boolean, Error, number>"
+      }
+    },
+    {
+      "id": "hook:query:useMarkAllNotificationsAsRead",
+      "label": "useMarkAllNotificationsAsRead",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useNotifications.ts",
+        "line": 95,
+        "code_snippet": "export const useMarkAllNotificationsAsRead = (options?: UseMutationOptions<boolean, Error, void>)",
+        "docstring": "Hook to mark all notifications as read",
+        "signature": "useMarkAllNotificationsAsRead(options?: UseMutationOptions): UseMutationResult<boolean, Error, void>"
+      }
+    },
+    {
+      "id": "hook:query:useUserProfile",
+      "label": "useUserProfile",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useProfile.ts",
+        "line": 33,
+        "code_snippet": "export const useUserProfile = (options?: UseUserProfileOptions)",
+        "docstring": "Hook to fetch current user's profile - Disabled by default",
+        "signature": "useUserProfile(options?: UseUserProfileOptions): UseQueryResult<UserProfile>"
+      }
+    },
+    {
+      "id": "hook:query:useUpdateProfile",
+      "label": "useUpdateProfile",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useProfile.ts",
+        "line": 56,
+        "code_snippet": "export const useUpdateProfile = (options?: UseMutationOptions<UserProfile, Error, UpdateProfileData>)",
+        "docstring": "Hook to update user profile",
+        "signature": "useUpdateProfile(options?: UseMutationOptions): UseMutationResult<UserProfile, Error, UpdateProfileData>"
+      }
+    },
+    {
+      "id": "hook:query:useUploadAvatar",
+      "label": "useUploadAvatar",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useProfile.ts",
+        "line": 78,
+        "code_snippet": "export const useUploadAvatar = (options?: UseMutationOptions<{ url: string; filename: string }, Error, File | FormData>)",
+        "docstring": "Hook to upload avatar",
+        "signature": "useUploadAvatar(options?: UseMutationOptions): UseMutationResult<{ url: string, filename: string }, Error, File | FormData>"
+      }
+    },
+    {
+      "id": "hook:query:useDeleteAccount",
+      "label": "useDeleteAccount",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useProfile.ts",
+        "line": 106,
+        "code_snippet": "export const useDeleteAccount = (options?: UseMutationOptions<boolean, Error, void>)",
+        "docstring": "Hook to delete user account",
+        "signature": "useDeleteAccount(options?: UseMutationOptions): UseMutationResult<boolean, Error, void>"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "hook:useRecentlyViewed",
+      "target": "type:RecentlyViewedItem",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/useRecentlyViewed.ts",
+        "line": 27,
+        "context": "useState<RecentlyViewedItem[]>"
+      }
+    },
+    {
+      "source": "hook:useRecentlyViewed",
+      "target": "type:Hotel",
+      "label": "transforms",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/useRecentlyViewed.ts",
+        "line": 61,
+        "context": "addRecentlyViewed accepts Hotel | RecentlyViewedItem"
+      }
+    },
+    {
+      "source": "hook:useRecentlyViewed",
+      "target": "module:AsyncStorage",
+      "label": "persists_to",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/useRecentlyViewed.ts",
+        "line": 37,
+        "context": "AsyncStorage.getItem(STORAGE_KEY)"
+      }
+    },
+    {
+      "source": "hook:useFilteredHotels",
+      "target": "type:Hotel",
+      "label": "filters",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/useFilteredHotels.ts",
+        "line": 10,
+        "context": "useFilteredHotels(hotels: Hotel[], filters: FilterState)"
+      }
+    },
+    {
+      "source": "hook:useFilteredHotels",
+      "target": "type:FilterState",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/useFilteredHotels.ts",
+        "line": 10,
+        "context": "filters: FilterState parameter"
+      }
+    },
+    {
+      "source": "hook:useFilterState",
+      "target": "type:FilterState",
+      "label": "manages",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/useFilterState.ts",
+        "line": 10,
+        "context": "useState<FilterState>"
+      }
+    },
+    {
+      "source": "hook:usePersonalization",
+      "target": "type:PersonalizationData",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/usePersonalization.ts",
+        "line": 32,
+        "context": "useState<PersonalizationData>"
+      }
+    },
+    {
+      "source": "hook:usePersonalization",
+      "target": "type:SearchHistoryItem",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/usePersonalization.ts",
+        "line": 54,
+        "context": "SearchHistoryItem[]"
+      }
+    },
+    {
+      "source": "hook:usePersonalization",
+      "target": "module:AsyncStorage",
+      "label": "persists_to",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/usePersonalization.ts",
+        "line": 46,
+        "context": "AsyncStorage.getItem(STORAGE_KEYS.FIRST_VISIT)"
+      }
+    },
+    {
+      "source": "hook:usePersonalization",
+      "target": "function:getRecommendedDestination",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/usePersonalization.ts",
+        "line": 64,
+        "context": "getRecommendedDestination(parsedHistory, parsedFavorites)"
+      }
+    },
+    {
+      "source": "function:getRecommendedDestination",
+      "target": "type:SearchHistoryItem",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/usePersonalization.ts",
+        "line": 153,
+        "context": "history: SearchHistoryItem[] parameter"
+      }
+    },
+    {
+      "source": "hook:useOnboardingPreferences",
+      "target": "type:OnboardingPreferences",
+      "label": "manages",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/useOnboardingPreferences.ts",
+        "line": 26,
+        "context": "useState<OnboardingPreferences>"
+      }
+    },
+    {
+      "source": "hook:useOnboardingPreferences",
+      "target": "module:AsyncStorage",
+      "label": "persists_to",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/useOnboardingPreferences.ts",
+        "line": 38,
+        "context": "AsyncStorage.getItem(STORAGE_KEYS.ONBOARDING_PREFERENCES)"
+      }
+    },
+    {
+      "source": "hook:useLocationSuggestions",
+      "target": "hook:query:useHotels",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/useLocationSuggestions.ts",
+        "line": 7,
+        "context": "import { useHotels } from './queries'"
+      }
+    },
+    {
+      "source": "hook:useLocationSuggestions",
+      "target": "type:LocationSuggestion",
+      "label": "returns",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/useLocationSuggestions.ts",
+        "line": 15,
+        "context": "useLocationSuggestions(query: string): LocationSuggestion[]"
+      }
+    },
+    {
+      "source": "hook:useLocationSuggestions",
+      "target": "type:Hotel",
+      "label": "extracts_data_from",
+      "confidence": 0.9,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/useLocationSuggestions.ts",
+        "line": 23,
+        "context": "Extracts locations from hotels"
+      }
+    },
+    {
+      "source": "hook:useCollections",
+      "target": "type:Collection",
+      "label": "returns",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/useCollections.ts",
+        "line": 18,
+        "context": "useCollections(): Collection[]"
+      }
+    },
+    {
+      "source": "hook:query:useUploadFile",
+      "target": "gateway:UploadGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useUpload.ts",
+        "line": 29,
+        "context": "getUploadGateway().uploadFile(file, folder, onProgress, signal)"
+      }
+    },
+    {
+      "source": "hook:query:useUploadFile",
+      "target": "utility:showToast",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useUpload.ts",
+        "line": 8,
+        "context": "import { showToast } from '@/utils'"
+      }
+    },
+    {
+      "source": "hook:query:useUploadFile",
+      "target": "utility:haptics",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useUpload.ts",
+        "line": 9,
+        "context": "import { haptics } from '@/utils/haptics'"
+      }
+    },
+    {
+      "source": "hook:query:useUploadAvatarMutation",
+      "target": "gateway:UploadGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useUpload.ts",
+        "line": 58,
+        "context": "getUploadGateway().uploadAvatar(file, signal)"
+      }
+    },
+    {
+      "source": "hook:query:useDeals",
+      "target": "gateway:PromotionGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/usePromotions.ts",
+        "line": 21,
+        "context": "getPromotionGateway().getDeals(limit)"
+      }
+    },
+    {
+      "source": "hook:query:useDeals",
+      "target": "type:Deal",
+      "label": "returns",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/usePromotions.ts",
+        "line": 9,
+        "context": "import { Deal } from '@/types'"
+      }
+    },
+    {
+      "source": "hook:query:useTrendingDestinations",
+      "target": "gateway:PromotionGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/usePromotions.ts",
+        "line": 35,
+        "context": "getPromotionGateway().getTrendingDestinations(params)"
+      }
+    },
+    {
+      "source": "hook:query:useLastMinuteDeals",
+      "target": "gateway:PromotionGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/usePromotions.ts",
+        "line": 61,
+        "context": "getPromotionGateway().getLastMinuteDeals(limit)"
+      }
+    },
+    {
+      "source": "hook:query:useBookings",
+      "target": "gateway:BookingGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useBookings.ts",
+        "line": 40,
+        "context": "getBookingGateway().getUserBookings(params)"
+      }
+    },
+    {
+      "source": "hook:query:useBooking",
+      "target": "gateway:BookingGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useBookings.ts",
+        "line": 54,
+        "context": "getBookingGateway().getBookingById(bookingId)"
+      }
+    },
+    {
+      "source": "hook:query:useCreateBooking",
+      "target": "gateway:BookingGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useBookings.ts",
+        "line": 76,
+        "context": "getBookingGateway().createBooking(dto)"
+      }
+    },
+    {
+      "source": "hook:query:useCreateBooking",
+      "target": "module:QueryClient",
+      "label": "invalidates",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useBookings.ts",
+        "line": 80,
+        "context": "queryClient.invalidateQueries({ queryKey: queryKeys.bookings.all })"
+      }
+    },
+    {
+      "source": "hook:query:useCancelBooking",
+      "target": "gateway:BookingGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useBookings.ts",
+        "line": 100,
+        "context": "getBookingGateway().cancelBooking(bookingId)"
+      }
+    },
+    {
+      "source": "hook:query:useCancelBooking",
+      "target": "module:QueryClient",
+      "label": "updates",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useBookings.ts",
+        "line": 103,
+        "context": "queryClient.setQueryData(queryKeys.bookings.detail(bookingId), data.booking)"
+      }
+    },
+    {
+      "source": "hook:query:useUpcomingBookings",
+      "target": "gateway:BookingGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useBookings.ts",
+        "line": 125,
+        "context": "getBookingGateway().getUserBookings({ status: 'upcoming' })"
+      }
+    },
+    {
+      "source": "hook:query:useCompletedBookings",
+      "target": "gateway:BookingGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useBookings.ts",
+        "line": 141,
+        "context": "getBookingGateway().getUserBookings({ status: 'completed' })"
+      }
+    },
+    {
+      "source": "hook:query:useCancelledBookings",
+      "target": "gateway:BookingGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useBookings.ts",
+        "line": 156,
+        "context": "getBookingGateway().getUserBookings({ status: 'cancelled' })"
+      }
+    },
+    {
+      "source": "hook:query:useProcessCardPayment",
+      "target": "gateway:PaymentGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/usePayments.ts",
+        "line": 37,
+        "context": "getPaymentGateway().processCardPayment(data)"
+      }
+    },
+    {
+      "source": "hook:query:useProcessCardPayment",
+      "target": "module:QueryClient",
+      "label": "invalidates",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/usePayments.ts",
+        "line": 40,
+        "context": "queryClient.invalidateQueries({ queryKey: queryKeys.bookings.all })"
+      }
+    },
+    {
+      "source": "hook:query:useProcessMobileMoneyPayment",
+      "target": "gateway:PaymentGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/usePayments.ts",
+        "line": 59,
+        "context": "getPaymentGateway().processMobileMoneyPayment(data)"
+      }
+    },
+    {
+      "source": "hook:query:usePaymentStatus",
+      "target": "gateway:PaymentGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/usePayments.ts",
+        "line": 82,
+        "context": "getPaymentGateway().checkPaymentStatus(transactionId)"
+      }
+    },
+    {
+      "source": "hook:query:usePaymentStatus",
+      "target": "module:QueryClient",
+      "label": "polls",
+      "confidence": 0.9,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/usePayments.ts",
+        "line": 85,
+        "context": "refetchInterval: 3000 while status is pending"
+      }
+    },
+    {
+      "source": "hook:query:useRequestRefund",
+      "target": "gateway:PaymentGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/usePayments.ts",
+        "line": 105,
+        "context": "getPaymentGateway().requestRefund(data)"
+      }
+    },
+    {
+      "source": "hook:query:useOffers",
+      "target": "gateway:OffersGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useOffers.ts",
+        "line": 25,
+        "context": "getOffersGateway().getOffers(params)"
+      }
+    },
+    {
+      "source": "hook:query:useOffers",
+      "target": "type:Offer",
+      "label": "returns",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useOffers.ts",
+        "line": 9,
+        "context": "import { Offer } from '@/types/offer'"
+      }
+    },
+    {
+      "source": "hook:query:useDestinations",
+      "target": "gateway:HotelGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useDestinations.ts",
+        "line": 19,
+        "context": "getHotelGateway().getDestinations()"
+      }
+    },
+    {
+      "source": "hook:query:useHotels",
+      "target": "gateway:HotelGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useHotels.ts",
+        "line": 21,
+        "context": "getHotelGateway().getHotels(params)"
+      }
+    },
+    {
+      "source": "hook:query:useHotels",
+      "target": "type:Hotel",
+      "label": "returns",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useHotels.ts",
+        "line": 9,
+        "context": "import { Hotel } from '@/types'"
+      }
+    },
+    {
+      "source": "hook:query:useHotel",
+      "target": "gateway:HotelGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useHotels.ts",
+        "line": 35,
+        "context": "getHotelGateway().getHotelById(id)"
+      }
+    },
+    {
+      "source": "hook:query:useFeaturedHotels",
+      "target": "gateway:HotelGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useHotels.ts",
+        "line": 49,
+        "context": "getHotelGateway().getFeaturedHotels()"
+      }
+    },
+    {
+      "source": "hook:query:usePopularHotels",
+      "target": "gateway:HotelGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useHotels.ts",
+        "line": 62,
+        "context": "getHotelGateway().getPopularHotels()"
+      }
+    },
+    {
+      "source": "hook:query:useSearchHotels",
+      "target": "gateway:HotelGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useHotels.ts",
+        "line": 77,
+        "context": "getHotelGateway().searchHotels(location, otherParams)"
+      }
+    },
+    {
+      "source": "hook:query:useRoomAvailability",
+      "target": "gateway:HotelGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useHotels.ts",
+        "line": 96,
+        "context": "getHotelGateway().checkRoomAvailability({ hotelId, checkIn, checkOut, guests })"
+      }
+    },
+    {
+      "source": "hook:query:useLogin",
+      "target": "gateway:AuthGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 37,
+        "context": "getAuthGateway().login(dto)"
+      }
+    },
+    {
+      "source": "hook:query:useLogin",
+      "target": "module:AsyncStorage",
+      "label": "persists_to",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 48,
+        "context": "AsyncStorage.setItem(AUTH_TOKEN_KEY, data.token)"
+      }
+    },
+    {
+      "source": "hook:query:useLogin",
+      "target": "client:HttpClient",
+      "label": "configures",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 41,
+        "context": "dependencies.httpClient.setAuthToken(data.token)"
+      }
+    },
+    {
+      "source": "hook:query:useLogin",
+      "target": "module:QueryClient",
+      "label": "updates",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 44,
+        "context": "queryClient.setQueryData(queryKeys.auth.user(), data.user)"
+      }
+    },
+    {
+      "source": "hook:query:useRegister",
+      "target": "gateway:AuthGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 78,
+        "context": "getAuthGateway().register(dto)"
+      }
+    },
+    {
+      "source": "hook:query:useRegister",
+      "target": "module:AsyncStorage",
+      "label": "persists_to",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 90,
+        "context": "AsyncStorage.setItem(AUTH_TOKEN_KEY, data.token)"
+      }
+    },
+    {
+      "source": "hook:query:useRegister",
+      "target": "client:HttpClient",
+      "label": "configures",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 83,
+        "context": "dependencies.httpClient.setAuthToken(data.token)"
+      }
+    },
+    {
+      "source": "hook:query:useLogout",
+      "target": "gateway:AuthGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 114,
+        "context": "getAuthGateway().logout()"
+      }
+    },
+    {
+      "source": "hook:query:useLogout",
+      "target": "module:QueryClient",
+      "label": "clears",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 120,
+        "context": "queryClient.clear()"
+      }
+    },
+    {
+      "source": "hook:query:useLogout",
+      "target": "module:AsyncStorage",
+      "label": "clears",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 124,
+        "context": "AsyncStorage.multiRemove([AUTH_TOKEN_KEY, REFRESH_TOKEN_KEY])"
+      }
+    },
+    {
+      "source": "hook:query:useLogout",
+      "target": "client:HttpClient",
+      "label": "clears",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 117,
+        "context": "dependencies.httpClient.setAuthToken(null)"
+      }
+    },
+    {
+      "source": "hook:query:useRefreshToken",
+      "target": "gateway:AuthGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 146,
+        "context": "getAuthGateway().refreshToken(refreshToken)"
+      }
+    },
+    {
+      "source": "hook:query:useRefreshToken",
+      "target": "client:HttpClient",
+      "label": "configures",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 150,
+        "context": "dependencies.httpClient.setAuthToken(data.token)"
+      }
+    },
+    {
+      "source": "hook:query:useForgotPassword",
+      "target": "gateway:AuthGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 175,
+        "context": "getAuthGateway().forgotPassword(email)"
+      }
+    },
+    {
+      "source": "hook:query:useResetPassword",
+      "target": "gateway:AuthGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 198,
+        "context": "getAuthGateway().resetPassword(resetToken, newPassword)"
+      }
+    },
+    {
+      "source": "function:initializeAuth",
+      "target": "module:AsyncStorage",
+      "label": "reads_from",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 215,
+        "context": "AsyncStorage.getItem(AUTH_TOKEN_KEY)"
+      }
+    },
+    {
+      "source": "function:initializeAuth",
+      "target": "client:HttpClient",
+      "label": "configures",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 241,
+        "context": "dependencies.httpClient.setAuthToken(token)"
+      }
+    },
+    {
+      "source": "function:getStoredRefreshToken",
+      "target": "module:AsyncStorage",
+      "label": "reads_from",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 253,
+        "context": "AsyncStorage.getItem(REFRESH_TOKEN_KEY)"
+      }
+    },
+    {
+      "source": "function:isAuthenticated",
+      "target": "module:AsyncStorage",
+      "label": "reads_from",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 266,
+        "context": "AsyncStorage.getItem(AUTH_TOKEN_KEY)"
+      }
+    },
+    {
+      "source": "hook:query:useIsAuthenticated",
+      "target": "function:isAuthenticated",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useAuth.ts",
+        "line": 285,
+        "context": "const auth = await isAuthenticated()"
+      }
+    },
+    {
+      "source": "hook:query:useFavorites",
+      "target": "gateway:FavoriteGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useFavorites.ts",
+        "line": 28,
+        "context": "getFavoriteGateway().getUserFavorites()"
+      }
+    },
+    {
+      "source": "hook:query:useCheckFavorite",
+      "target": "gateway:FavoriteGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useFavorites.ts",
+        "line": 43,
+        "context": "getFavoriteGateway().checkFavorite(hotelId)"
+      }
+    },
+    {
+      "source": "hook:query:useAddFavorite",
+      "target": "gateway:FavoriteGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useFavorites.ts",
+        "line": 58,
+        "context": "getFavoriteGateway().addFavorite(hotelId)"
+      }
+    },
+    {
+      "source": "hook:query:useAddFavorite",
+      "target": "module:QueryClient",
+      "label": "invalidates",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useFavorites.ts",
+        "line": 61,
+        "context": "queryClient.invalidateQueries({ queryKey: queryKeys.favorites.all })"
+      }
+    },
+    {
+      "source": "hook:query:useRemoveFavorite",
+      "target": "gateway:FavoriteGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useFavorites.ts",
+        "line": 80,
+        "context": "getFavoriteGateway().removeFavorite(hotelId)"
+      }
+    },
+    {
+      "source": "hook:query:useRemoveFavorite",
+      "target": "module:QueryClient",
+      "label": "invalidates",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useFavorites.ts",
+        "line": 83,
+        "context": "queryClient.invalidateQueries({ queryKey: queryKeys.favorites.all })"
+      }
+    },
+    {
+      "source": "hook:query:useToggleFavorite",
+      "target": "gateway:FavoriteGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useFavorites.ts",
+        "line": 116,
+        "context": "getFavoriteGateway().toggleFavorite(hotelId, isFavorite)"
+      }
+    },
+    {
+      "source": "hook:query:useToggleFavorite",
+      "target": "module:QueryClient",
+      "label": "optimistically_updates",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useFavorites.ts",
+        "line": 132,
+        "context": "queryClient.setQueryData<FavoriteWithHotel[]>(queryKeys.favorites.user(), previousFavorites.filter(...))"
+      }
+    },
+    {
+      "source": "hook:query:useNotifications",
+      "target": "gateway:NotificationGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useNotifications.ts",
+        "line": 39,
+        "context": "getNotificationGateway().getNotifications(params)"
+      }
+    },
+    {
+      "source": "hook:query:useUnreadNotificationsCount",
+      "target": "gateway:NotificationGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useNotifications.ts",
+        "line": 64,
+        "context": "getNotificationGateway().getNotifications({ unreadOnly: true })"
+      }
+    },
+    {
+      "source": "hook:query:useMarkNotificationAsRead",
+      "target": "gateway:NotificationGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useNotifications.ts",
+        "line": 80,
+        "context": "getNotificationGateway().markAsRead(notificationId)"
+      }
+    },
+    {
+      "source": "hook:query:useMarkNotificationAsRead",
+      "target": "module:QueryClient",
+      "label": "invalidates",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useNotifications.ts",
+        "line": 83,
+        "context": "queryClient.invalidateQueries({ queryKey: queryKeys.notifications.all })"
+      }
+    },
+    {
+      "source": "hook:query:useMarkAllNotificationsAsRead",
+      "target": "gateway:NotificationGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useNotifications.ts",
+        "line": 101,
+        "context": "getNotificationGateway().markAllAsRead()"
+      }
+    },
+    {
+      "source": "hook:query:useMarkAllNotificationsAsRead",
+      "target": "module:QueryClient",
+      "label": "invalidates",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useNotifications.ts",
+        "line": 104,
+        "context": "queryClient.invalidateQueries({ queryKey: queryKeys.notifications.all })"
+      }
+    },
+    {
+      "source": "hook:query:useUserProfile",
+      "target": "gateway:ProfileGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useProfile.ts",
+        "line": 42,
+        "context": "getProfileGateway().getProfile()"
+      }
+    },
+    {
+      "source": "hook:query:useUpdateProfile",
+      "target": "gateway:ProfileGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useProfile.ts",
+        "line": 62,
+        "context": "getProfileGateway().updateProfile(data)"
+      }
+    },
+    {
+      "source": "hook:query:useUpdateProfile",
+      "target": "module:QueryClient",
+      "label": "updates",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useProfile.ts",
+        "line": 65,
+        "context": "queryClient.setQueryData(queryKeys.profile.current(), updatedProfile)"
+      }
+    },
+    {
+      "source": "hook:query:useUploadAvatar",
+      "target": "gateway:ProfileGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useProfile.ts",
+        "line": 87,
+        "context": "getProfileGateway().uploadAvatar(file)"
+      }
+    },
+    {
+      "source": "hook:query:useUploadAvatar",
+      "target": "module:QueryClient",
+      "label": "updates",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useProfile.ts",
+        "line": 90,
+        "context": "queryClient.setQueryData<UserProfile | undefined>(queryKeys.profile.current(), (oldData) => oldData ? { ...oldData, avatar: uploadResponse.url } : undefined)"
+      }
+    },
+    {
+      "source": "hook:query:useDeleteAccount",
+      "target": "gateway:ProfileGateway",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useProfile.ts",
+        "line": 112,
+        "context": "getProfileGateway().deleteAccount()"
+      }
+    },
+    {
+      "source": "hook:query:useDeleteAccount",
+      "target": "module:QueryClient",
+      "label": "clears",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/queries/useProfile.ts",
+        "line": 115,
+        "context": "queryClient.clear()"
+      }
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "hyper:hooks:storage",
+      "label": "AsyncStorage Persistence Hooks",
+      "type": "feature",
+      "nodes": [
+        "hook:useRecentlyViewed",
+        "hook:usePersonalization",
+        "hook:useOnboardingPreferences",
+        "hook:query:useLogin",
+        "hook:query:useRegister",
+        "hook:query:useLogout",
+        "function:initializeAuth",
+        "function:getStoredRefreshToken",
+        "function:isAuthenticated"
+      ],
+      "metadata": {
+        "description": "Hooks that persist data to AsyncStorage for offline capability and session management"
+      }
+    },
+    {
+      "id": "hyper:hooks:queries:authentication",
+      "label": "Authentication Query Hooks",
+      "type": "flow",
+      "nodes": [
+        "hook:query:useLogin",
+        "hook:query:useRegister",
+        "hook:query:useLogout",
+        "hook:query:useRefreshToken",
+        "hook:query:useForgotPassword",
+        "hook:query:useResetPassword",
+        "function:initializeAuth",
+        "function:getStoredRefreshToken",
+        "function:isAuthenticated",
+        "hook:query:useIsAuthenticated"
+      ],
+      "metadata": {
+        "description": "Complete authentication flow including login, register, logout, token management, and password reset"
+      }
+    },
+    {
+      "id": "hyper:hooks:queries:bookings",
+      "label": "Booking Management Hooks",
+      "type": "flow",
+      "nodes": [
+        "hook:query:useBookings",
+        "hook:query:useBooking",
+        "hook:query:useCreateBooking",
+        "hook:query:useCancelBooking",
+        "hook:query:useUpcomingBookings",
+        "hook:query:useCompletedBookings",
+        "hook:query:useCancelledBookings"
+      ],
+      "metadata": {
+        "description": "Hooks for managing hotel bookings including CRUD operations and status-based filtering"
+      }
+    },
+    {
+      "id": "hyper:hooks:queries:payments",
+      "label": "Payment Processing Hooks",
+      "type": "flow",
+      "nodes": [
+        "hook:query:useProcessCardPayment",
+        "hook:query:useProcessMobileMoneyPayment",
+        "hook:query:usePaymentStatus",
+        "hook:query:useRequestRefund"
+      ],
+      "metadata": {
+        "description": "Hooks for processing payments, checking status, and handling refunds with support for card and mobile money"
+      }
+    },
+    {
+      "id": "hyper:hooks:queries:hotels",
+      "label": "Hotel Query Hooks",
+      "type": "feature",
+      "nodes": [
+        "hook:query:useHotels",
+        "hook:query:useHotel",
+        "hook:query:useFeaturedHotels",
+        "hook:query:usePopularHotels",
+        "hook:query:useSearchHotels",
+        "hook:query:useRoomAvailability",
+        "hook:query:useDestinations"
+      ],
+      "metadata": {
+        "description": "Hooks for fetching hotel data including lists, details, featured/popular hotels, search, and availability checking"
+      }
+    },
+    {
+      "id": "hyper:hooks:queries:favorites",
+      "label": "Favorites Management Hooks",
+      "type": "feature",
+      "nodes": [
+        "hook:query:useFavorites",
+        "hook:query:useCheckFavorite",
+        "hook:query:useAddFavorite",
+        "hook:query:useRemoveFavorite",
+        "hook:query:useToggleFavorite"
+      ],
+      "metadata": {
+        "description": "Hooks for managing user favorite hotels with optimistic updates"
+      }
+    },
+    {
+      "id": "hyper:hooks:queries:promotions",
+      "label": "Promotion and Offer Hooks",
+      "type": "feature",
+      "nodes": [
+        "hook:query:useDeals",
+        "hook:query:useTrendingDestinations",
+        "hook:query:useLastMinuteDeals",
+        "hook:query:useOffers"
+      ],
+      "metadata": {
+        "description": "Hooks for fetching promotional content including deals, trending destinations, and special offers"
+      }
+    },
+    {
+      "id": "hyper:hooks:filtering",
+      "label": "Hotel Filtering Hooks",
+      "type": "feature",
+      "nodes": [
+        "hook:useFilterState",
+        "hook:useFilteredHotels",
+        "hook:useLocationSuggestions"
+      ],
+      "metadata": {
+        "description": "Hooks for managing filter state and applying filters to hotel lists"
+      }
+    },
+    {
+      "id": "hyper:hooks:user_data",
+      "label": "User Data Hooks",
+      "type": "feature",
+      "nodes": [
+        "hook:query:useUserProfile",
+        "hook:query:useUpdateProfile",
+        "hook:query:useUploadAvatar",
+        "hook:query:useDeleteAccount",
+        "hook:usePersonalization",
+        "hook:useOnboardingPreferences"
+      ],
+      "metadata": {
+        "description": "Hooks for managing user profile data and personalization settings"
+      }
+    },
+    {
+      "id": "hyper:hooks:mock_only",
+      "label": "Mock-Only API Hooks",
+      "type": "layer",
+      "nodes": [
+        "hook:query:useLastMinuteDeals",
+        "hook:query:useNotifications",
+        "hook:query:useUnreadNotificationsCount"
+      ],
+      "metadata": {
+        "description": "Hooks that only work with MirageJS mock server and return empty data when using real API"
+      }
+    }
+  ]
+}

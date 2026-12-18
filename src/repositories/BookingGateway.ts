@@ -4,25 +4,18 @@ import {
   mapBookingDTOToBookingDetail,
   mapBookingListDTOsToBookingListItems,
   BookingDetail,
-  BookingListItem,
+  BookingsPage,
 } from '@/mappers';
 
 export const createBookingGateway = (httpClient: IHttpClient) => {
-  const getUserBookings = async (params?: DTOs.UserBookingsParamsDTO): Promise<{
-    bookings: BookingListItem[];
-    meta?: {
-      total: number;
-      upcoming: number;
-      completed: number;
-      cancelled: number;
-    };
-  }> => {
+  /** GET /users/bookings — own bookings, optional status filter + counters in meta */
+  const getUserBookings = async (params?: DTOs.UserBookingsParamsDTO): Promise<BookingsPage> => {
     const response = await httpClient.get<DTOs.UserBookingsResponseDTO>('/users/bookings', {
-      params: params as Record<string, string | number | boolean | undefined>,
+      params: params ? { ...params } : undefined,
     });
 
     return {
-      bookings: mapBookingListDTOsToBookingListItems(response.data.bookings),
+      bookings: mapBookingListDTOsToBookingListItems(response.data.bookings ?? []),
       meta: response.data.meta,
     };
   };
@@ -32,14 +25,12 @@ export const createBookingGateway = (httpClient: IHttpClient) => {
     return mapBookingDTOToBookingDetail(response.data.booking);
   };
 
+  /** POST /bookings — the booking starts PENDING/UNPAID; prices are computed by the server */
   const createBooking = async (bookingData: DTOs.CreateBookingRequestDTO): Promise<{
     booking: BookingDetail;
     message: string;
   }> => {
-    const response = await httpClient.post<DTOs.CreateBookingResponseDTO>(
-      '/bookings',
-      bookingData
-    );
+    const response = await httpClient.post<DTOs.CreateBookingResponseDTO>('/bookings', bookingData);
 
     return {
       booking: mapBookingDTOToBookingDetail(response.data.booking),
@@ -47,11 +38,15 @@ export const createBookingGateway = (httpClient: IHttpClient) => {
     };
   };
 
-  const cancelBooking = async (bookingId: string): Promise<{
+  const cancelBooking = async (bookingId: string, reason?: string): Promise<{
     booking: BookingDetail;
     message: string;
   }> => {
-    const response = await httpClient.patch<DTOs.CancelBookingResponseDTO>(`/bookings/${bookingId}/cancel`);
+    const body: DTOs.CancelBookingRequestDTO = reason ? { reason } : {};
+    const response = await httpClient.patch<DTOs.CancelBookingResponseDTO>(
+      `/bookings/${bookingId}/cancel`,
+      body
+    );
 
     return {
       booking: mapBookingDTOToBookingDetail(response.data.booking),

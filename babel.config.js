@@ -23,7 +23,7 @@ module.exports = function(api) {
           },
         },
       ],
-      'react-native-reanimated/plugin',
+      // react-native-worklets/plugin is added automatically by babel-preset-expo
     ],
   };
 };

@@ -1,0 +1,1 @@
+{"nodes": [{"id": "rooms_create-room.dto", "label": "CreateRoomDto", "file_type": "code", "source_file": "backend-stay-go/src/modules/rooms/dto/create-room.dto.ts", "source_location": null}], "edges": [], "hyperedges": []}

@@ -17,3 +17,19 @@ export function calculateBookingTotal(
   const fee = includeServiceFee ? PRICING.SERVICE_FEE : 0;
   return subtotal + fee + tax;
 }
+
+export interface PriceBreakdownValues {
+  subtotal: number;
+  serviceFee: number;
+  tax: number;
+  total: number;
+}
+
+/**
+ * Local price estimate (same constants as the server). The server always
+ * recalculates the final price when the booking is created.
+ */
+export function estimatePriceBreakdown(subtotal: number): PriceBreakdownValues {
+  const tax = Math.round(subtotal * PRICING.TAX_RATE);
+  return { subtotal, serviceFee: PRICING.SERVICE_FEE, tax, total: subtotal + PRICING.SERVICE_FEE + tax };
+}

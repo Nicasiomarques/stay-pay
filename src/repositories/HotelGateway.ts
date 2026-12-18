@@ -3,10 +3,12 @@ import * as DTOs from '@/types/dto';
 import {
   mapHotelDTOsToHotels,
   mapHotelDTOToHotel,
-  mapDestinationDTOsToDestinations,
+  mapHotelsToDestinations,
+  mapRoomAvailabilityDTO,
   Destination,
+  RoomAvailability,
 } from '@/mappers';
-import { Hotel, Room } from '@/types';
+import { Hotel } from '@/types';
 
 export const createHotelGateway = (httpClient: IHttpClient) => {
   const getHotels = async (params?: DTOs.HotelsSearchParamsDTO): Promise<{
@@ -34,24 +36,39 @@ export const createHotelGateway = (httpClient: IHttpClient) => {
   };
 
   const getFeaturedHotels = async (): Promise<Hotel[]> => {
-    const response = await httpClient.get<DTOs.FeaturedHotelsResponseDTO>('/hotels/featured');
+    // Backend doesn't have /hotels/featured endpoint yet
+    // Use the main hotels endpoint with limit for now
+    // TODO: Implement featured endpoint in backend or use a filter
+    const response = await httpClient.get<DTOs.HotelsListResponseDTO>('/hotels', {
+      params: { limit: 10, sortBy: 'rating' },
+    });
     return mapHotelDTOsToHotels(response.data.hotels);
   };
 
   const getPopularHotels = async (): Promise<Hotel[]> => {
-    const response = await httpClient.get<DTOs.PopularHotelsResponseDTO>('/hotels/popular');
+    // Backend doesn't have /hotels/popular endpoint yet
+    // Use the main hotels endpoint with limit for now
+    // TODO: Implement popular endpoint in backend or use a filter
+    const response = await httpClient.get<DTOs.HotelsListResponseDTO>('/hotels', {
+      params: { limit: 10, sortBy: 'rating' },
+    });
     return mapHotelDTOsToHotels(response.data.hotels);
   };
 
+  /**
+   * Destinations derived from real hotels (there is no /destinations endpoint):
+   * top cities by number of hotels.
+   */
   const getDestinations = async (): Promise<Destination[]> => {
-    const response = await httpClient.get<DTOs.DestinationsResponseDTO>('/destinations');
-    return mapDestinationDTOsToDestinations(response.data.destinations);
+    const response = await httpClient.get<DTOs.HotelsListResponseDTO>('/hotels', {
+      params: { limit: 50, sortBy: 'rating' },
+    });
+    return mapHotelsToDestinations(mapHotelDTOsToHotels(response.data.hotels));
   };
 
-  const checkRoomAvailability = async (params: DTOs.RoomAvailabilityParamsDTO): Promise<{
-    available: boolean;
-    rooms: Room[];
-  }> => {
+  const checkRoomAvailability = async (
+    params: DTOs.RoomAvailabilityParamsDTO
+  ): Promise<RoomAvailability> => {
     const response = await httpClient.get<DTOs.RoomAvailabilityResponseDTO>(
       `/hotels/${params.hotelId}/rooms/availability`,
       {
@@ -62,27 +79,28 @@ export const createHotelGateway = (httpClient: IHttpClient) => {
         },
       }
     );
+    return mapRoomAvailabilityDTO(response.data);
+  };
 
-    return {
-      available: response.data.available,
-      rooms: response.data.rooms.map((room: DTOs.RoomDTO) => ({
-        id: room.id,
-        type: room.type,
-        price: room.price,
-        capacity: room.capacity,
-      })),
-    };
+  const getNearbyHotels = async (
+    latitude: number,
+    longitude: number,
+    radius?: number,
+  ): Promise<Hotel[]> => {
+    const response = await httpClient.get<DTOs.HotelsListResponseDTO>('/hotels/nearby', {
+      params: { latitude, longitude, radius: radius ?? 10 },
+    });
+    return mapHotelDTOsToHotels(response.data.hotels);
   };
 
   const searchHotels = async (
     location: string,
     otherParams?: Omit<DTOs.HotelsSearchParamsDTO, 'location'>
   ): Promise<Hotel[]> => {
+    const queryParams = { location, ...otherParams };
+
     const response = await httpClient.get<DTOs.HotelsListResponseDTO>('/hotels', {
-      params: {
-        location,
-        ...otherParams,
-      },
+      params: queryParams,
     });
 
     return mapHotelDTOsToHotels(response.data.hotels);
@@ -96,6 +114,7 @@ export const createHotelGateway = (httpClient: IHttpClient) => {
     getDestinations,
     checkRoomAvailability,
     searchHotels,
+    getNearbyHotels,
   };
 };
 

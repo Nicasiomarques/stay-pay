@@ -1,0 +1,1 @@
+{"nodes": [{"id": "admin_adminresponsedto", "label": "AdminResponseDto", "file_type": "code", "source_file": "backend-stay-go/src/modules/admin/dto/admin-response.dto.ts", "source_location": "line 4", "rationale": "Response DTO for admin user data with id, email, name, role, hotelId, phone, timestamps"}], "edges": [], "hyperedges": []}

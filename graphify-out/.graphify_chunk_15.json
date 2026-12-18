@@ -1,0 +1,973 @@
+{
+  "nodes": [
+    {
+      "id": "node_15_001",
+      "label": "RecentSearches",
+      "type": "component",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/search/RecentSearches.tsx",
+        "line": 65,
+        "code_snippet": "export function RecentSearches({ onSelectSearch }: RecentSearchesProps)",
+        "docstring": "Component that displays recent search history as animated chips with remove functionality",
+        "signature": "(props: RecentSearchesProps) => JSX.Element"
+      }
+    },
+    {
+      "id": "node_15_002",
+      "label": "AnimatedSearchChip",
+      "type": "component",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/search/RecentSearches.tsx",
+        "line": 20,
+        "code_snippet": "function AnimatedSearchChip({ search, index, onSelect, onRemove }: AnimatedChipProps)",
+        "docstring": "Animated chip component for individual recent search items",
+        "signature": "(props: AnimatedChipProps) => JSX.Element"
+      }
+    },
+    {
+      "id": "node_15_003",
+      "label": "LocationSuggestionItem",
+      "type": "component",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/search/LocationSuggestionItem.tsx",
+        "line": 19,
+        "code_snippet": "export function LocationSuggestionItem({ name, hotelCount, onPress }: LocationSuggestionItemProps)",
+        "docstring": "Individual suggestion row in autocomplete dropdown with press animation",
+        "signature": "(props: LocationSuggestionItemProps) => JSX.Element"
+      }
+    },
+    {
+      "id": "node_15_004",
+      "label": "SkeletonHeroCard",
+      "type": "component",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/skeletons/SkeletonHeroCard.tsx",
+        "line": 10,
+        "code_snippet": "export function SkeletonHeroCard()",
+        "docstring": "Animated skeleton loading state for hero/featured cards",
+        "signature": "() => JSX.Element"
+      }
+    },
+    {
+      "id": "node_15_005",
+      "label": "SkeletonHotelDetail",
+      "type": "component",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/skeletons/SkeletonHotelDetail.tsx",
+        "line": 10,
+        "code_snippet": "export function SkeletonHotelDetail()",
+        "docstring": "Modern loading skeleton for hotel detail page",
+        "signature": "() => JSX.Element"
+      }
+    },
+    {
+      "id": "node_15_006",
+      "label": "SkeletonHotelCard",
+      "type": "component",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/skeletons/SkeletonHotelCard.tsx",
+        "line": 15,
+        "code_snippet": "export function SkeletonHotelCard()",
+        "docstring": "Skeleton loading state for hotel cards",
+        "signature": "() => JSX.Element"
+      }
+    },
+    {
+      "id": "node_15_007",
+      "label": "OnboardingIllustration",
+      "type": "component",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/OnboardingIllustration.tsx",
+        "line": 34,
+        "code_snippet": "export function OnboardingIllustration({ type }: OnboardingIllustrationProps)",
+        "docstring": "Composed icon illustrations for each onboarding step with floating animations",
+        "signature": "(props: OnboardingIllustrationProps) => JSX.Element"
+      }
+    },
+    {
+      "id": "node_15_008",
+      "label": "PreferenceCard",
+      "type": "component",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/PreferenceCard.tsx",
+        "line": 56,
+        "code_snippet": "export function PreferenceCard({ label, description, icon, selected, onPress, variant, disabled, animationDelay }: PreferenceCardProps)",
+        "docstring": "Selectable card component for onboarding preference options with grid and list variants",
+        "signature": "(props: PreferenceCardProps) => JSX.Element"
+      }
+    },
+    {
+      "id": "node_15_009",
+      "label": "WelcomeHeader",
+      "type": "component",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/WelcomeHeader.tsx",
+        "line": 4,
+        "code_snippet": "export function WelcomeHeader()",
+        "docstring": "Welcome header with hotel icon, title, and trust signals",
+        "signature": "() => JSX.Element"
+      }
+    },
+    {
+      "id": "node_15_010",
+      "label": "StepRegister",
+      "type": "component",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepRegister.tsx",
+        "line": 25,
+        "code_snippet": "export function StepRegister()",
+        "docstring": "Registration screen with form validation, phone input with Angola flag, and social login options",
+        "signature": "() => JSX.Element"
+      }
+    },
+    {
+      "id": "node_15_011",
+      "label": "StepAmenities",
+      "type": "component",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepAmenities.tsx",
+        "line": 13,
+        "code_snippet": "export function StepAmenities()",
+        "docstring": "Fourth onboarding screen for priority amenities selection with max limit",
+        "signature": "() => JSX.Element"
+      }
+    },
+    {
+      "id": "node_15_012",
+      "label": "StepTravelStyle",
+      "type": "component",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepTravelStyle.tsx",
+        "line": 13,
+        "code_snippet": "export function StepTravelStyle()",
+        "docstring": "Second onboarding screen for travel style preference selection",
+        "signature": "() => JSX.Element"
+      }
+    },
+    {
+      "id": "node_15_013",
+      "label": "StepIndicator",
+      "type": "component",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepIndicator.tsx",
+        "line": 14,
+        "code_snippet": "export function StepIndicator({ currentStep, totalSteps }: StepIndicatorProps)",
+        "docstring": "Progress indicator for onboarding flow with animated dots",
+        "signature": "(props: StepIndicatorProps) => JSX.Element"
+      }
+    },
+    {
+      "id": "node_15_014",
+      "label": "StepBudget",
+      "type": "component",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepBudget.tsx",
+        "line": 13,
+        "code_snippet": "export function StepBudget()",
+        "docstring": "Third onboarding screen for budget range selection in list format",
+        "signature": "() => JSX.Element"
+      }
+    },
+    {
+      "id": "node_15_015",
+      "label": "OnboardingForm",
+      "type": "component",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/OnboardingForm.tsx",
+        "line": 11,
+        "code_snippet": "export function OnboardingForm({ phone, onPhoneChange, onContinue }: OnboardingFormProps)",
+        "docstring": "Phone input form with social login options for onboarding",
+        "signature": "(props: OnboardingFormProps) => JSX.Element"
+      }
+    },
+    {
+      "id": "node_15_016",
+      "label": "StepWelcome",
+      "type": "component",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepWelcome.tsx",
+        "line": 13,
+        "code_snippet": "export function StepWelcome()",
+        "docstring": "First onboarding screen with isometric hotel illustration and phone input",
+        "signature": "() => JSX.Element"
+      }
+    },
+    {
+      "id": "node_15_017",
+      "label": "colors",
+      "type": "constant",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/theme/colors.ts",
+        "line": 6,
+        "code_snippet": "export const colors = { primary: '#0E64D2', ... }",
+        "docstring": "StayGo theme color palette with primary brand color, neutral grays, semantic colors, and text colors",
+        "signature": "const colors: Colors"
+      }
+    },
+    {
+      "id": "node_15_018",
+      "label": "useTrendingDestinations",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/useTrendingDestinations.ts",
+        "line": 19,
+        "code_snippet": "export function useTrendingDestinations(): TrendingDestination[]",
+        "docstring": "Hook that returns mock trending destinations data for Angola cities",
+        "signature": "() => TrendingDestination[]"
+      }
+    },
+    {
+      "id": "node_15_019",
+      "label": "TrendingDestination",
+      "type": "type",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/useTrendingDestinations.ts",
+        "line": 9,
+        "code_snippet": "export interface TrendingDestination",
+        "docstring": "Interface for trending destination data structure",
+        "signature": "interface TrendingDestination"
+      }
+    },
+    {
+      "id": "node_15_020",
+      "label": "RecentSearchesService",
+      "type": "service",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/search/RecentSearches.tsx",
+        "line": 6,
+        "code_snippet": "import { RecentSearchesService } from '@/services/recentSearches'",
+        "docstring": "Service for managing recent search history persistence",
+        "signature": "class RecentSearchesService"
+      }
+    },
+    {
+      "id": "node_15_021",
+      "label": "useShimmer",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/skeletons/SkeletonHeroCard.tsx",
+        "line": 8,
+        "code_snippet": "import { useShimmer, shimmerColors } from '@/utils/shimmer'",
+        "docstring": "Utility hook for creating shimmer animation effects in skeleton loaders",
+        "signature": "useShimmer() => { translateX: Animated.Value }"
+      }
+    },
+    {
+      "id": "node_15_022",
+      "label": "shimmerColors",
+      "type": "constant",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/skeletons/SkeletonHeroCard.tsx",
+        "line": 8,
+        "code_snippet": "import { useShimmer, shimmerColors } from '@/utils/shimmer'",
+        "docstring": "Color constants for shimmer animation base and highlight states",
+        "signature": "const shimmerColors: { base: string, highlight: string }"
+      }
+    },
+    {
+      "id": "node_15_023",
+      "label": "useOnboarding",
+      "type": "hook",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepTravelStyle.tsx",
+        "line": 8,
+        "code_snippet": "import { useOnboarding } from '@/contexts'",
+        "docstring": "Context hook for accessing onboarding state and methods",
+        "signature": "useOnboarding() => { state: OnboardingState, setTravelStyle, setBudgetRange, toggleAmenity, ... }"
+      }
+    },
+    {
+      "id": "node_15_024",
+      "label": "TRAVEL_STYLE_OPTIONS",
+      "type": "constant",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepTravelStyle.tsx",
+        "line": 9,
+        "code_snippet": "import { TRAVEL_STYLE_OPTIONS, TravelStyle } from '@types'",
+        "docstring": "Configuration options for travel style preferences",
+        "signature": "const TRAVEL_STYLE_OPTIONS: TravelStyleOption[]"
+      }
+    },
+    {
+      "id": "node_15_025",
+      "label": "TravelStyle",
+      "type": "type",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepTravelStyle.tsx",
+        "line": 9,
+        "code_snippet": "import { TRAVEL_STYLE_OPTIONS, TravelStyle } from '@types'",
+        "docstring": "Type alias for travel style preference identifiers",
+        "signature": "type TravelStyle"
+      }
+    },
+    {
+      "id": "node_15_026",
+      "label": "BUDGET_OPTIONS",
+      "type": "constant",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepBudget.tsx",
+        "line": 9,
+        "code_snippet": "import { BUDGET_OPTIONS, BudgetRange } from '@types'",
+        "docstring": "Configuration options for budget range preferences",
+        "signature": "const BUDGET_OPTIONS: BudgetOption[]"
+      }
+    },
+    {
+      "id": "node_15_027",
+      "label": "BudgetRange",
+      "type": "type",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepBudget.tsx",
+        "line": 9,
+        "code_snippet": "import { BUDGET_OPTIONS, BudgetRange } from '@types'",
+        "docstring": "Type alias for budget range identifiers",
+        "signature": "type BudgetRange"
+      }
+    },
+    {
+      "id": "node_15_028",
+      "label": "AMENITY_OPTIONS",
+      "type": "constant",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepAmenities.tsx",
+        "line": 9,
+        "code_snippet": "import { AMENITY_OPTIONS, MAX_AMENITIES, Amenity } from '@types'",
+        "docstring": "Configuration options for amenity preferences",
+        "signature": "const AMENITY_OPTIONS: AmenityOption[]"
+      }
+    },
+    {
+      "id": "node_15_029",
+      "label": "MAX_AMENITIES",
+      "type": "constant",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepAmenities.tsx",
+        "line": 9,
+        "code_snippet": "import { AMENITY_OPTIONS, MAX_AMENITIES, Amenity } from '@types'",
+        "docstring": "Maximum number of amenities that can be selected",
+        "signature": "const MAX_AMENITIES: number"
+      }
+    },
+    {
+      "id": "node_15_030",
+      "label": "Amenity",
+      "type": "type",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepAmenities.tsx",
+        "line": 9,
+        "code_snippet": "import { AMENITY_OPTIONS, MAX_AMENITIES, Amenity } from '@types'",
+        "docstring": "Type alias for amenity identifiers",
+        "signature": "type Amenity"
+      }
+    },
+    {
+      "id": "node_15_031",
+      "label": "IsometricHotel",
+      "type": "component",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepWelcome.tsx",
+        "line": 9,
+        "code_snippet": "import { IsometricHotel } from '@/components/illustrations'",
+        "docstring": "SVG illustration component for isometric hotel graphic",
+        "signature": "IsometricHotel: React.FC<{ width: number, height: number }>"
+      }
+    },
+    {
+      "id": "node_15_032",
+      "label": "PhoneInput",
+      "type": "component",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/ui/PhoneInput",
+        "code_snippet": "import { PhoneInput } from '@/components/ui/PhoneInput'",
+        "docstring": "Phone input component with country code selector",
+        "signature": "PhoneInput: React.FC<PhoneInputProps>"
+      }
+    },
+    {
+      "id": "node_15_033",
+      "label": "Input",
+      "type": "component",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/ui/input",
+        "code_snippet": "import { Input } from '@/components/ui/input'",
+        "docstring": "Reusable input component with error handling",
+        "signature": "Input: React.FC<InputProps>"
+      }
+    },
+    {
+      "id": "node_15_034",
+      "label": "haptics",
+      "type": "utility",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/utils/haptics",
+        "code_snippet": "import { haptics } from '@/utils/haptics'",
+        "docstring": "Haptic feedback utility for touch interactions",
+        "signature": "haptics: { light: () => void, medium: () => void, heavy: () => void }"
+      }
+    },
+    {
+      "id": "node_15_035",
+      "label": "router",
+      "type": "utility",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepRegister.tsx",
+        "line": 17,
+        "code_snippet": "const router = useRouter();",
+        "docstring": "Expo Router navigation instance",
+        "signature": "useRouter() => { push: (path: string) => void }"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "node_15_001",
+      "target": "node_15_002",
+      "label": "renders",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/search/RecentSearches.tsx",
+        "line": 115,
+        "context": "RecentSearches renders AnimatedSearchChip components in a ScrollView"
+      }
+    },
+    {
+      "source": "node_15_001",
+      "target": "node_15_020",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/search/RecentSearches.tsx",
+        "line": 73,
+        "context": "RecentSearchesService.get() to load recent searches"
+      }
+    },
+    {
+      "source": "node_15_001",
+      "target": "node_15_020",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/search/RecentSearches.tsx",
+        "line": 78,
+        "context": "RecentSearchesService.clear() to clear all searches"
+      }
+    },
+    {
+      "source": "node_15_001",
+      "target": "node_15_020",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/search/RecentSearches.tsx",
+        "line": 83,
+        "context": "RecentSearchesService.remove(search) to remove individual search"
+      }
+    },
+    {
+      "source": "node_15_002",
+      "target": "node_15_034",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/search/RecentSearches.tsx",
+        "line": 32,
+        "context": "haptics.light() on chip press"
+      }
+    },
+    {
+      "source": "node_15_003",
+      "target": "node_15_034",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/search/LocationSuggestionItem.tsx",
+        "line": 31,
+        "context": "haptics.light() on suggestion press"
+      }
+    },
+    {
+      "source": "node_15_004",
+      "target": "node_15_021",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/skeletons/SkeletonHeroCard.tsx",
+        "line": 11,
+        "context": "useShimmer hook for shimmer animation"
+      }
+    },
+    {
+      "source": "node_15_004",
+      "target": "node_15_022",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/skeletons/SkeletonHeroCard.tsx",
+        "line": 15,
+        "context": "shimmerColors for base and highlight colors"
+      }
+    },
+    {
+      "source": "node_15_006",
+      "target": "node_15_021",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/skeletons/SkeletonHotelCard.tsx",
+        "line": 16,
+        "context": "useShimmer hook for shimmer animation"
+      }
+    },
+    {
+      "source": "node_15_006",
+      "target": "node_15_022",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/skeletons/SkeletonHotelCard.tsx",
+        "line": 11,
+        "context": "shimmerColors for base and highlight colors"
+      }
+    },
+    {
+      "source": "node_15_008",
+      "target": "node_15_034",
+      "label": "calls",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/PreferenceCard.tsx",
+        "line": 83,
+        "context": "haptics.light() on card press"
+      }
+    },
+    {
+      "source": "node_15_010",
+      "target": "node_15_033",
+      "label": "renders",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepRegister.tsx",
+        "line": 184,
+        "context": "Input component for name field"
+      }
+    },
+    {
+      "source": "node_15_010",
+      "target": "node_15_033",
+      "label": "renders",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepRegister.tsx",
+        "line": 200,
+        "context": "Input component for email field"
+      }
+    },
+    {
+      "source": "node_15_010",
+      "target": "node_15_033",
+      "label": "renders",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepRegister.tsx",
+        "line": 231,
+        "context": "Input component for password field"
+      }
+    },
+    {
+      "source": "node_15_010",
+      "target": "node_15_032",
+      "label": "renders",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepRegister.tsx",
+        "line": 217,
+        "context": "PhoneInput component with Angola country code"
+      }
+    },
+    {
+      "source": "node_15_010",
+      "target": "node_15_023",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepRegister.tsx",
+        "line": 27,
+        "context": "useOnboarding hook for registration data management"
+      }
+    },
+    {
+      "source": "node_15_010",
+      "target": "node_15_035",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepRegister.tsx",
+        "line": 115,
+        "context": "router.push('auth') for navigation"
+      }
+    },
+    {
+      "source": "node_15_011",
+      "target": "node_15_008",
+      "label": "renders",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepAmenities.tsx",
+        "line": 68,
+        "context": "PreferenceCard for each amenity option"
+      }
+    },
+    {
+      "source": "node_15_011",
+      "target": "node_15_007",
+      "label": "renders",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepAmenities.tsx",
+        "line": 28,
+        "context": "OnboardingIllustration with type 'amenities'"
+      }
+    },
+    {
+      "source": "node_15_011",
+      "target": "node_15_023",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepAmenities.tsx",
+        "line": 14,
+        "context": "useOnboarding for amenity selection state"
+      }
+    },
+    {
+      "source": "node_15_011",
+      "target": "node_15_028",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepAmenities.tsx",
+        "line": 9,
+        "context": "AMENITY_OPTIONS constant for amenity list"
+      }
+    },
+    {
+      "source": "node_15_011",
+      "target": "node_15_029",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepAmenities.tsx",
+        "line": 18,
+        "context": "MAX_AMENITIES for selection limit"
+      }
+    },
+    {
+      "source": "node_15_012",
+      "target": "node_15_008",
+      "label": "renders",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepTravelStyle.tsx",
+        "line": 51,
+        "context": "PreferenceCard for each travel style option"
+      }
+    },
+    {
+      "source": "node_15_012",
+      "target": "node_15_007",
+      "label": "renders",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepTravelStyle.tsx",
+        "line": 25,
+        "context": "OnboardingIllustration with type 'travelStyle'"
+      }
+    },
+    {
+      "source": "node_15_012",
+      "target": "node_15_023",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepTravelStyle.tsx",
+        "line": 14,
+        "context": "useOnboarding for travel style state"
+      }
+    },
+    {
+      "source": "node_15_012",
+      "target": "node_15_024",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepTravelStyle.tsx",
+        "line": 9,
+        "context": "TRAVEL_STYLE_OPTIONS constant for travel styles"
+      }
+    },
+    {
+      "source": "node_15_014",
+      "target": "node_15_008",
+      "label": "renders",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepBudget.tsx",
+        "line": 51,
+        "context": "PreferenceCard with list variant for budget options"
+      }
+    },
+    {
+      "source": "node_15_014",
+      "target": "node_15_007",
+      "label": "renders",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepBudget.tsx",
+        "line": 24,
+        "context": "OnboardingIllustration with type 'budget'"
+      }
+    },
+    {
+      "source": "node_15_014",
+      "target": "node_15_023",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepBudget.tsx",
+        "line": 14,
+        "context": "useOnboarding for budget range state"
+      }
+    },
+    {
+      "source": "node_15_014",
+      "target": "node_15_026",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepBudget.tsx",
+        "line": 9,
+        "context": "BUDGET_OPTIONS constant for budget ranges"
+      }
+    },
+    {
+      "source": "node_15_015",
+      "target": "node_15_033",
+      "label": "renders",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/OnboardingForm.tsx",
+        "line": 14,
+        "context": "Input component for phone number"
+      }
+    },
+    {
+      "source": "node_15_016",
+      "target": "node_15_031",
+      "label": "renders",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepWelcome.tsx",
+        "line": 29,
+        "context": "IsometricHotel SVG illustration"
+      }
+    },
+    {
+      "source": "node_15_016",
+      "target": "node_15_032",
+      "label": "renders",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepWelcome.tsx",
+        "line": 60,
+        "context": "PhoneInput component with default Angola code"
+      }
+    },
+    {
+      "source": "node_15_016",
+      "target": "node_15_023",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/StepWelcome.tsx",
+        "line": 14,
+        "context": "useOnboarding for phone number state"
+      }
+    },
+    {
+      "source": "node_15_018",
+      "target": "node_15_019",
+      "label": "returns",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/hooks/useTrendingDestinations.ts",
+        "line": 19,
+        "context": "Hook returns array of TrendingDestination objects"
+      }
+    },
+    {
+      "source": "node_15_007",
+      "target": "node_15_017",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/OnboardingIllustration.tsx",
+        "line": 26,
+        "context": "colors.primary and other theme colors"
+      }
+    },
+    {
+      "source": "node_15_008",
+      "target": "node_15_017",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/PreferenceCard.tsx",
+        "line": 25,
+        "context": "colors for icon and text styling"
+      }
+    },
+    {
+      "source": "node_15_003",
+      "target": "node_15_017",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/search/LocationSuggestionItem.tsx",
+        "line": 10,
+        "context": "colors.text.secondary for icon color"
+      }
+    },
+    {
+      "source": "node_15_002",
+      "target": "node_15_017",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/search/RecentSearches.tsx",
+        "line": 59,
+        "context": "colors.text.secondary for X icon"
+      }
+    },
+    {
+      "source": "node_15_001",
+      "target": "node_15_017",
+      "label": "uses",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/search/RecentSearches.tsx",
+        "line": 99,
+        "context": "colors.text.secondary for Clock icon"
+      }
+    },
+    {
+      "source": "node_15_009",
+      "target": "node_15_017",
+      "label": "uses",
+      "confidence": 0.9,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/src/components/onboarding/WelcomeHeader.tsx",
+        "line": 11,
+        "context": "Hardcoded color '#0E64D2' matches colors.primary"
+      }
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "hyper_15_001",
+      "label": "Onboarding Flow",
+      "type": "flow",
+      "nodes": [
+        "node_15_016",
+        "node_15_012",
+        "node_15_014",
+        "node_15_011",
+        "node_15_010"
+      ],
+      "metadata": {
+        "description": "Multi-step onboarding flow collecting user preferences: Welcome/Phone, Travel Style, Budget, Amenities, and Registration"
+      }
+    },
+    {
+      "id": "hyper_15_002",
+      "label": "Skeleton Loading Components",
+      "type": "feature",
+      "nodes": [
+        "node_15_004",
+        "node_15_005",
+        "node_15_006"
+      ],
+      "metadata": {
+        "description": "Skeleton loading states for different UI components using shimmer animation"
+      }
+    },
+    {
+      "id": "hyper_15_003",
+      "label": "Search Components",
+      "type": "feature",
+      "nodes": [
+        "node_15_001",
+        "node_15_002",
+        "node_15_003"
+      ],
+      "metadata": {
+        "description": "Search UI components including recent searches, suggestions, and animated chips"
+      }
+    },
+    {
+      "id": "hyper_15_004",
+      "label": "Onboarding Shared Components",
+      "type": "feature",
+      "nodes": [
+        "node_15_007",
+        "node_15_008",
+        "node_15_009",
+        "node_15_013",
+        "node_15_015"
+      ],
+      "metadata": {
+        "description": "Reusable components used across multiple onboarding steps"
+      }
+    },
+    {
+      "id": "hyper_15_005",
+      "label": "Theme System",
+      "type": "config",
+      "nodes": [
+        "node_15_017"
+      ],
+      "metadata": {
+        "description": "Centralized color theme configuration used across all components"
+      }
+    },
+    {
+      "id": "hyper_15_006",
+      "label": "Shimmer Animation System",
+      "type": "utility",
+      "nodes": [
+        "node_15_021",
+        "node_15_022"
+      ],
+      "metadata": {
+        "description": "Shared shimmer animation utilities for skeleton loaders"
+      }
+    },
+    {
+      "id": "hyper_15_007",
+      "label": "Onboarding State Management",
+      "type": "state",
+      "nodes": [
+        "node_15_023",
+        "node_15_024",
+        "node_15_026",
+        "node_15_028",
+        "node_15_029",
+        "node_15_025",
+        "node_15_027",
+        "node_15_030"
+      ],
+      "metadata": {
+        "description": "Context and type definitions for managing onboarding state and preferences"
+      }
+    }
+  ]
+}

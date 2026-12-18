@@ -10,18 +10,19 @@ export interface UserStatisticsDTO {
 }
 
 export interface UserProfileDTO {
-  id: string;
+  id: number;
   name: string;
   email: string;
   phone: string;
   avatar: string | null;
   createdAt: string;
+  updatedAt: string;
   preferences: {
     language: string;
     currency: string;
     notifications: boolean;
   };
-  statistics: UserStatisticsDTO;
+  statistics?: UserStatisticsDTO;
 }
 
 export interface UpdateProfileRequestDTO {
@@ -35,12 +36,13 @@ export interface UpdateProfileRequestDTO {
 }
 
 export interface UpdateProfileResponseDTO {
-  id: string;
+  id: number;
   name: string;
   email: string;
   phone: string;
   avatar: string | null;
   createdAt: string;
+  updatedAt: string;
   preferences: {
     language: string;
     currency: string;
@@ -48,8 +50,12 @@ export interface UpdateProfileResponseDTO {
   };
 }
 
+export interface UploadAvatarRequestDTO {
+  avatar: string; // base64 string: "data:image/png;base64,..."
+}
+
 export interface UploadAvatarResponseDTO {
-  avatarUrl: string;
+  avatar: string; // base64 string
 }
 
 export interface DeleteAccountResponseDTO {

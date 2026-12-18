@@ -71,7 +71,7 @@ export function usePersonalization() {
         recommendedDestination,
       });
     } catch (error) {
-      console.error('Error loading personalization data:', error);
+      if (__DEV__) console.error('Error loading personalization data:', error);
     } finally {
       setIsLoading(false);
     }
@@ -100,7 +100,7 @@ export function usePersonalization() {
         recommendedDestination: getRecommendedDestination(updatedHistory, prev.favoriteLocations),
       }));
     } catch (error) {
-      console.error('Error adding search to history:', error);
+      if (__DEV__) console.error('Error adding search to history:', error);
     }
   };
 
@@ -115,7 +115,7 @@ export function usePersonalization() {
         recommendedDestination: getRecommendedDestination(prev.searchHistory, updatedFavorites),
       }));
     } catch (error) {
-      console.error('Error adding favorite location:', error);
+      if (__DEV__) console.error('Error adding favorite location:', error);
     }
   };
 
@@ -133,7 +133,7 @@ export function usePersonalization() {
         favoriteLocations: [],
       });
     } catch (error) {
-      console.error('Error clearing personalization data:', error);
+      if (__DEV__) console.error('Error clearing personalization data:', error);
     }
   };
 

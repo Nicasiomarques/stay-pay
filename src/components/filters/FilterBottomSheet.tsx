@@ -18,7 +18,7 @@ import {
 } from 'react-native';
 import * as Animatable from 'react-native-animatable';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { X, Star, ChevronDown, ChevronUp } from 'lucide-react-native';
+import { X, Star, Crown, Palmtree, Building2, PiggyBank, Sparkles, Lock } from 'lucide-react-native';
 import { haptics } from '@/utils/haptics';
 
 // Importar novos componentes de filtro
@@ -26,7 +26,7 @@ import { BookingOptionsToggles } from './BookingOptionsToggles';
 import { StarRatingFilter } from './StarRatingFilter';
 import { DistanceFilter } from './DistanceFilter';
 import { WorkFriendlyFilter } from './WorkFriendlyFilter';
-import { PensaoFilters, PensaoFilterState } from './PensaoFilters';
+import { PensaoFilters } from './PensaoFilters';
 import { FilterState, DEFAULT_FILTERS } from '@/types/filters';
 import { AnimatedChip } from './AnimatedChip';
 import { AnimatedCounterButton } from './AnimatedCounterButton';
@@ -42,14 +42,23 @@ const DESTINATION_TYPES = [
   { id: 'countryside', label: 'Campo' },
 ];
 
+const PROPERTY_TYPE_ICONS: Record<string, React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>> = {
+  luxury: Crown,
+  resort: Palmtree,
+  business: Building2,
+  budget: PiggyBank,
+  boutique: Sparkles,
+  pensao: Lock,
+};
+
 // Property types including pensão
 const PROPERTY_TYPES = [
-  { id: 'luxury', label: 'Luxo', emoji: '👑' },
-  { id: 'resort', label: 'Resort', emoji: '🏖️' },
-  { id: 'business', label: 'Negócios', emoji: '🏢' },
-  { id: 'budget', label: 'Econômico', emoji: '💰' },
-  { id: 'boutique', label: 'Boutique', emoji: '✨' },
-  { id: 'pensao', label: 'Pensão', emoji: '🔐' },
+  { id: 'luxury', label: 'Luxo', iconName: 'crown' },
+  { id: 'resort', label: 'Resort', iconName: 'palmtree' },
+  { id: 'business', label: 'Negócios', iconName: 'building-2' },
+  { id: 'budget', label: 'Econômico', iconName: 'piggy-bank' },
+  { id: 'boutique', label: 'Boutique', iconName: 'sparkles' },
+  { id: 'pensao', label: 'Pensão', iconName: 'lock' },
 ];
 
 // Rating options based on Figma
@@ -334,6 +343,8 @@ export function FilterBottomSheet({
           <View className="flex-row items-center justify-between px-5 py-4 border-b border-gray-200">
             <TouchableOpacity
               onPress={handleClose}
+              accessibilityRole="button"
+              accessibilityLabel="Fechar filtros"
               className="w-10 h-10 items-center justify-center"
               activeOpacity={0.7}
             >
@@ -364,7 +375,8 @@ export function FilterBottomSheet({
                   return (
                     <AnimatedChip
                       key={type.id}
-                      label={`${type.emoji} ${type.label}`}
+                      label={type.label}
+                      icon={PROPERTY_TYPE_ICONS[type.id]}
                       isActive={isActive}
                       onPress={() => {
                         if (isActive) {
@@ -467,8 +479,9 @@ export function FilterBottomSheet({
                       }}
                       keyboardType="numeric"
                     />
+                    {/* priceRange is stored in thousands of Kz */}
                     <Text className="text-base font-semibold text-gray-900 ml-1">
-                      Kz
+                      mil Kz
                     </Text>
                   </View>
                 </View>
@@ -492,8 +505,9 @@ export function FilterBottomSheet({
                       }}
                       keyboardType="numeric"
                     />
+                    {/* priceRange is stored in thousands of Kz */}
                     <Text className="text-base font-semibold text-gray-900 ml-1">
-                      Kz
+                      mil Kz
                     </Text>
                   </View>
                 </View>

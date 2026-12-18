@@ -14,10 +14,9 @@ export interface LocationSuggestion {
 
 export function useLocationSuggestions(query: string): LocationSuggestion[] {
   const { data: hotelsData } = useHotels();
-  const hotels = Array.isArray(hotelsData) ? hotelsData : (hotelsData?.hotels || []);
-
   // Extract unique locations with hotel counts
   const allLocations = useMemo(() => {
+    const hotels = Array.isArray(hotelsData) ? hotelsData : (hotelsData?.hotels || []);
     const locationMap = new Map<string, number>();
 
     hotels.forEach(hotel => {
@@ -32,7 +31,7 @@ export function useLocationSuggestions(query: string): LocationSuggestion[] {
       hotelCount: count,
       type: 'location' as const,
     }));
-  }, [hotels]);
+  }, [hotelsData]);
 
   // Filter locations based on query
   const suggestions = useMemo(() => {

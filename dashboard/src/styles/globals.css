@@ -1,0 +1,274 @@
+@import 'tailwindcss';
+
+@plugin 'tailwindcss-animate';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-primary: #0e64d2;
+  --color-primary-foreground: #ffffff;
+  --color-primary-light: #3b82f6;
+  --color-primary-dark: #0a4fa3;
+
+  --color-secondary: #10b981;
+  --color-secondary-foreground: #ffffff;
+  --color-secondary-light: #34d399;
+  --color-secondary-dark: #059669;
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  /* Tailwind v3 preflight parity: placeholder colour and pointer cursor on buttons. */
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility section-card {
+  @apply rounded-xl border border-gray-100 bg-white p-5 transition-shadow duration-200 hover:shadow-xs;
+}
+
+@utility section-card-compact {
+  @apply rounded-xl border border-gray-100 bg-white p-4;
+}
+
+@utility section-header {
+  @apply flex items-center gap-3 mb-4;
+}
+
+@utility section-icon {
+  @apply flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary;
+}
+
+@utility form-field {
+  @apply space-y-1.5;
+}
+
+@utility form-label {
+  @apply text-sm font-medium text-gray-700;
+}
+
+@utility form-hint {
+  @apply text-xs text-gray-400 mt-1;
+}
+
+@utility form-error {
+  @apply text-sm text-red-600 flex items-center gap-1;
+}
+
+@utility chip {
+  @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium transition-colors;
+}
+
+@utility chip-primary {
+  @apply chip bg-primary text-white;
+}
+
+@utility chip-secondary {
+  @apply chip bg-gray-100 text-gray-700 hover:bg-gray-200;
+}
+
+@utility chip-active {
+  @apply chip bg-primary text-white ring-2 ring-primary/20;
+}
+
+@utility empty-state {
+  @apply flex flex-col items-center justify-center py-12 text-center;
+}
+
+@utility empty-state-icon {
+  @apply mx-auto h-16 w-16 text-gray-200 mb-4;
+}
+
+@utility empty-state-text {
+  @apply text-sm text-gray-400 max-w-xs;
+}
+
+@utility badge-success {
+  @apply inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700;
+}
+
+@utility badge-warning {
+  @apply inline-flex items-center rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700;
+}
+
+@utility badge-danger {
+  @apply inline-flex items-center rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-medium text-red-700;
+}
+
+@utility badge-info {
+  @apply inline-flex items-center rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-700;
+}
+
+@utility preview-card {
+  @apply rounded-xl bg-linear-to-br from-primary/5 via-primary/10 to-primary/5 border border-primary/10 p-5;
+}
+
+@utility stepper-nav {
+  @apply flex items-center gap-1;
+}
+
+@utility stepper-step {
+  @apply flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200;
+}
+
+@utility stepper-step-active {
+  @apply stepper-step bg-primary/10 text-primary;
+}
+
+@utility stepper-step-completed {
+  @apply stepper-step text-emerald-600;
+}
+
+@utility stepper-step-pending {
+  @apply stepper-step text-gray-400 hover:text-gray-600;
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(209 213 219) transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: rgb(209 213 219);
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(156 163 175);
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 208 79% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 160 84% 39%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 208 79% 42%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 208 79% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 160 84% 39%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 208 79% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

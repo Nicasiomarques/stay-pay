@@ -43,6 +43,9 @@ export function AnimatedCounterButton({ type, onPress, disabled }: AnimatedCount
         onPressIn={handlePressIn}
         onPressOut={handlePressOut}
         onPress={handlePress}
+        accessibilityRole="button"
+        accessibilityLabel={type === 'increment' ? 'Aumentar' : 'Diminuir'}
+        accessibilityState={{ disabled: !!disabled }}
         disabled={disabled}
         activeOpacity={1}
       >

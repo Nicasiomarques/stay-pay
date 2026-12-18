@@ -4,25 +4,24 @@
  */
 
 import { createHttpClient, IHttpClient } from '@/lib/httpClient';
+import { apiConfig } from './api';
 import {
   createHotelGateway,
   createBookingGateway,
   createFavoriteGateway,
   createAuthGateway,
-  createPromotionGateway,
   createProfileGateway,
-  createNotificationGateway,
   createReviewGateway,
   createPaymentGateway,
+  createOffersGateway,
   HotelGateway,
   BookingGateway,
   FavoriteGateway,
   AuthGateway,
-  PromotionGateway,
   ProfileGateway,
-  NotificationGateway,
   ReviewGateway,
   PaymentGateway,
+  OffersGateway,
 } from '@/repositories';
 
 /**
@@ -36,11 +35,10 @@ class DependencyContainer {
   private _bookingGateway: BookingGateway | null = null;
   private _favoriteGateway: FavoriteGateway | null = null;
   private _authGateway: AuthGateway | null = null;
-  private _promotionGateway: PromotionGateway | null = null;
   private _profileGateway: ProfileGateway | null = null;
-  private _notificationGateway: NotificationGateway | null = null;
   private _reviewGateway: ReviewGateway | null = null;
   private _paymentGateway: PaymentGateway | null = null;
+  private _offersGateway: OffersGateway | null = null;
 
   private constructor() {}
 
@@ -59,15 +57,9 @@ class DependencyContainer {
    */
   get httpClient(): IHttpClient {
     if (!this._httpClient) {
-      // Base URL is /api to work with MirageJS namespace
-      // In React Native, MirageJS runs on the same domain
-      this._httpClient = createHttpClient('/api');
-
-      // Set demo token for development (MirageJS)
-      // In production, this would be handled by the auth flow
-      if (__DEV__) {
-        this._httpClient.setAuthToken('demo_token_123');
-      }
+      // Base URL is configured via apiConfig (from environment or default)
+      // Uses the NestJS backend API at localhost:3000/api/v1 for local development
+      this._httpClient = createHttpClient(apiConfig.baseUrl);
     }
     return this._httpClient;
   }
@@ -82,9 +74,7 @@ class DependencyContainer {
     this._bookingGateway = null;
     this._favoriteGateway = null;
     this._authGateway = null;
-    this._promotionGateway = null;
     this._profileGateway = null;
-    this._notificationGateway = null;
     this._reviewGateway = null;
     this._paymentGateway = null;
   }
@@ -130,16 +120,6 @@ class DependencyContainer {
   }
 
   /**
-   * Get or create Promotion Gateway
-   */
-  get promotionGateway(): PromotionGateway {
-    if (!this._promotionGateway) {
-      this._promotionGateway = createPromotionGateway(this.httpClient);
-    }
-    return this._promotionGateway;
-  }
-
-  /**
    * Get or create Profile Gateway
    */
   get profileGateway(): ProfileGateway {
@@ -147,16 +127,6 @@ class DependencyContainer {
       this._profileGateway = createProfileGateway(this.httpClient);
     }
     return this._profileGateway;
-  }
-
-  /**
-   * Get or create Notification Gateway
-   */
-  get notificationGateway(): NotificationGateway {
-    if (!this._notificationGateway) {
-      this._notificationGateway = createNotificationGateway(this.httpClient);
-    }
-    return this._notificationGateway;
   }
 
   /**
@@ -180,6 +150,16 @@ class DependencyContainer {
   }
 
   /**
+   * Get or create Offers Gateway
+   */
+  get offersGateway(): OffersGateway {
+    if (!this._offersGateway) {
+      this._offersGateway = createOffersGateway(this.httpClient);
+    }
+    return this._offersGateway;
+  }
+
+  /**
    * Reset all gateways (useful for testing or logout)
    */
   reset(): void {
@@ -188,11 +168,10 @@ class DependencyContainer {
     this._bookingGateway = null;
     this._favoriteGateway = null;
     this._authGateway = null;
-    this._promotionGateway = null;
     this._profileGateway = null;
-    this._notificationGateway = null;
     this._reviewGateway = null;
     this._paymentGateway = null;
+    this._offersGateway = null;
   }
 }
 
@@ -204,9 +183,8 @@ export const getHotelGateway = () => dependencies.hotelGateway;
 export const getBookingGateway = () => dependencies.bookingGateway;
 export const getFavoriteGateway = () => dependencies.favoriteGateway;
 export const getAuthGateway = () => dependencies.authGateway;
-export const getPromotionGateway = () => dependencies.promotionGateway;
 export const getProfileGateway = () => dependencies.profileGateway;
-export const getNotificationGateway = () => dependencies.notificationGateway;
 export const getReviewGateway = () => dependencies.reviewGateway;
 export const getPaymentGateway = () => dependencies.paymentGateway;
+export const getOffersGateway = () => dependencies.offersGateway;
 export const getHttpClient = () => dependencies.httpClient;

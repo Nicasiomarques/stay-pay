@@ -1,0 +1,100 @@
+{
+  "nodes": [
+    {
+      "id": "opencode_json",
+      "label": "opencode.json",
+      "file_type": "code",
+      "source_file": "opencode.json",
+      "source_location": "L1"
+    },
+    {
+      "id": "opencode_opencode_schema",
+      "label": "$schema",
+      "file_type": "code",
+      "source_file": "opencode.json",
+      "source_location": "L2"
+    },
+    {
+      "id": "opencode_opencode_plugin",
+      "label": "plugin",
+      "file_type": "code",
+      "source_file": "opencode.json",
+      "source_location": "L3"
+    },
+    {
+      "id": "plugins_graphify_js",
+      "label": "graphify.js",
+      "file_type": "code",
+      "source_file": "plugins/graphify.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "plugins_graphify_graphifyplugin",
+      "label": "GraphifyPlugin()",
+      "file_type": "code",
+      "source_file": "plugins/graphify.js",
+      "source_location": "L6"
+    }
+  ],
+  "edges": [
+    {
+      "source": "opencode_json",
+      "target": "opencode_opencode_schema",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "opencode.json",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "opencode_json",
+      "target": "opencode_opencode_plugin",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "opencode.json",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "opencode_opencode_plugin",
+      "target": "ref_opencode_plugins_graphify_js",
+      "relation": "extends",
+      "confidence": "EXTRACTED",
+      "source_file": "opencode.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "plugins_graphify_js",
+      "target": "fs",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "plugins/graphify.js",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "plugins_graphify_js",
+      "target": "path",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "plugins/graphify.js",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "plugins_graphify_js",
+      "target": "plugins_graphify_graphifyplugin",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "plugins/graphify.js",
+      "source_location": "L6",
+      "weight": 1.0
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0
+}

@@ -1,0 +1,574 @@
+{
+  "nodes": [
+    {
+      "id": "mobile-agent",
+      "label": "Mobile Agent",
+      "type": "other",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/agents/mobile-agent.md",
+        "line": 1,
+        "code_snippet": "name: mobile-agent\ndescription: Mobile Agent - Responsible for React Native frontend implementation, UI components, and mobile features",
+        "docstring": "Mobile Agent for React Native frontend implementation, UI components, and mobile features",
+        "signature": "name: mobile-agent, model: claude-opus-4-7",
+        "attributes": {
+          "responsibilities": ["UI Implementation", "State Management", "API Integration", "Navigation"],
+          "tool_access": ["Read", "Write", "Edit", "Bash", "Grep", "Glob"],
+          "write_permissions": ["app/", "src/components/", "src/contexts/", "src/hooks/", "src/repositories/", "src/types/"]
+        }
+      }
+    },
+    {
+      "id": "security-agent",
+      "label": "Security Agent",
+      "type": "other",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/agents/security-agent.md",
+        "line": 1,
+        "code_snippet": "name: security-agent\ndescription: Security Agent - Responsible for security review, vulnerability assessment, and secure coding practices",
+        "docstring": "Security Agent for security review, vulnerability assessment, and secure development practices",
+        "signature": "name: security-agent, model: claude-opus-4-7",
+        "attributes": {
+          "responsibilities": ["Security Reviews", "Vulnerability Assessment", "Security Documentation", "Compliance Validation"],
+          "compliance_standards": ["OWASP Mobile Top 10", "LGPD/GDPR", "PCI DSS"]
+        }
+      }
+    },
+    {
+      "id": "favorites-api-prd",
+      "label": "Favorites API PRD",
+      "type": "document",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/prd/favorites-api.md",
+        "line": 1,
+        "docstring": "PRD for Favorites feature allowing users to mark hotels as favorites",
+        "attributes": {
+          "endpoints": ["POST /api/favorites", "DELETE /api/favorites/:hotelId", "GET /api/favorites", "GET /api/favorites/check/:hotelId"],
+          "status": "✅ Implementado",
+          "priority": "Média"
+        }
+      }
+    },
+    {
+      "id": "reviews-api-prd",
+      "label": "Reviews API PRD",
+      "type": "document",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/prd/reviews-api.md",
+        "line": 1,
+        "docstring": "PRD for Reviews feature allowing users to create, read, update, and delete hotel reviews",
+        "attributes": {
+          "endpoints": ["GET /api/hotels/:id/reviews", "POST /api/hotels/:id/reviews", "PUT /api/reviews/:id", "DELETE /api/reviews/:id", "GET /api/hotels/:id/reviews/average", "GET /api/reviews/:id"],
+          "status": "✅ Implementado",
+          "priority": "Média"
+        }
+      }
+    },
+    {
+      "id": "hotels-api-prd",
+      "label": "Hotels API PRD",
+      "type": "document",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/prd/hotels-api.md",
+        "line": 1,
+        "docstring": "PRD for Hotels API providing hotel listing and details endpoints",
+        "attributes": {
+          "endpoints": ["GET /api/hotels", "GET /api/hotels/:id"],
+          "status": "✅ Implementado",
+          "priority": "Alta"
+        }
+      }
+    },
+    {
+      "id": "backend-integration-summary",
+      "label": "Backend Integration Summary",
+      "type": "document",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/prd/backend-integration-summary.md",
+        "line": 1,
+        "docstring": "Summary of backend integration verification showing implemented and pending endpoints",
+        "attributes": {
+          "verified_endpoints": 15,
+          "missing_endpoints": 4,
+          "frontend_updates": ["Updated DTOs", "Updated Mappers", "Updated Gateways"]
+        }
+      }
+    },
+    {
+      "id": "login-flow-prd",
+      "label": "Login Flow PRD",
+      "type": "document",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/prd/login-flow.md",
+        "line": 1,
+        "docstring": "PRD for complete login authentication and authorization flow",
+        "attributes": {
+          "user_stories": 15,
+          "status": "📝 Draft",
+          "priority": "Alta"
+        }
+      }
+    },
+    {
+      "id": "auth-api-prd",
+      "label": "Auth API PRD",
+      "type": "document",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/prd/auth-api.md",
+        "line": 1,
+        "docstring": "PRD for complete authentication system with JWT tokens, password reset, and profile management",
+        "attributes": {
+          "endpoints": ["POST /api/auth/register", "POST /api/auth/login", "POST /api/auth/logout", "POST /api/auth/refresh", "GET /api/auth/me", "POST /api/auth/forgot-password", "POST /api/auth/reset-password", "PUT /api/auth/profile", "PUT /api/auth/password"],
+          "status": "✅ Implementation Complete",
+          "priority": "Alta"
+        }
+      }
+    },
+    {
+      "id": "reviews-api-qa-report",
+      "label": "Reviews API QA Report",
+      "type": "document",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/qa/reviews-api-report.md",
+        "line": 1,
+        "docstring": "QA report showing Reviews API is approved for production with 100% test coverage",
+        "attributes": {
+          "status": "✅ APPROVED FOR PRODUCTION",
+          "test_coverage": "100%",
+          "endpoints_implemented": "6/6"
+        }
+      }
+    },
+    {
+      "id": "login-flow-qa-report",
+      "label": "Login Flow QA Report",
+      "type": "document",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/qa/login-flow-report.md",
+        "line": 1,
+        "docstring": "Test report for authentication flow token refresh implementation",
+        "attributes": {
+          "status": "READY FOR TESTING",
+          "test_cases_verified": "45+",
+          "defects_found": 0
+        }
+      }
+    },
+    {
+      "id": "skill-pipeline",
+      "label": "Pipeline Skill",
+      "type": "other",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/skills/pipeline.md",
+        "line": 1,
+        "code_snippet": "name: pipeline\ndescription: Execute the complete development pipeline from idea to deployment",
+        "docstring": "Execute complete development pipeline from idea to deployment",
+        "attributes": {
+          "workflow_steps": ["PM Agent", "Architect Agent", "Task Breakdown", "Backend + Mobile", "QA Agent", "Security Agent", "DevOps Agent"]
+        }
+      }
+    },
+    {
+      "id": "skill-architect",
+      "label": "Architect Skill",
+      "type": "other",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/skills/architect.md",
+        "line": 1,
+        "code_snippet": "name: architect\ndescription: Create technical design document from PRD",
+        "docstring": "Create technical design document from PRD",
+        "attributes": {
+          "output": "TDD complete in .claude/design/[feature]-technical-design.md",
+          "best_practices": ["Component Architecture", "State Management Strategy", "API Design", "Navigation Architecture"]
+        }
+      }
+    },
+    {
+      "id": "skill-qa",
+      "label": "QA Skill",
+      "type": "other",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/skills/qa.md",
+        "line": 1,
+        "code_snippet": "name: qa\ndescription: Test feature and create quality report",
+        "docstring": "Test feature and create quality report",
+        "attributes": {
+          "output": "Report in .claude/qa/[feature]-report.md",
+          "test_categories": ["Functional Tests", "UI/UX Tests", "Performance Tests", "Edge Cases"]
+        }
+      }
+    },
+    {
+      "id": "skill-backend",
+      "label": "Backend Skill",
+      "type": "other",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/skills/backend.md",
+        "line": 1,
+        "code_snippet": "name: backend\ndescription: Implement backend features (MirageJS models, routes, API)",
+        "docstring": "Implement backend features using MirageJS",
+        "attributes": {
+          "creates": ["MirageJS models", "API routes", "Factories", "Seeds"],
+          "location": "src/mocks/"
+        }
+      }
+    },
+    {
+      "id": "skill-dev",
+      "label": "Dev Skill",
+      "type": "other",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/skills/dev.md",
+        "line": 1,
+        "code_snippet": "name: dev\ndescription: Implement feature (backend + mobile parallel)",
+        "docstring": "Execute parallel development of backend and frontend",
+        "attributes": {
+          "workflow": "Backend Agent and Mobile Agent work in parallel",
+          "creates": ["Backend models/routes", "Frontend components/screens"]
+        }
+      }
+    },
+    {
+      "id": "skill-backend-real",
+      "label": "Backend Real Skill",
+      "type": "other",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/skills/backend-real.md",
+        "line": 1,
+        "code_snippet": "name: backend-real\ndescription: Implement backend features (NestJS, Prisma, PostgreSQL)",
+        "docstring": "Implement backend with NestJS, Prisma ORM and PostgreSQL",
+        "attributes": {
+          "stack": ["NestJS", "Prisma", "PostgreSQL", "class-validator"],
+          "creates": ["Modules", "Controllers", "Services", "Repositories", "DTOs", "Migrations"]
+        }
+      }
+    },
+    {
+      "id": "skill-tasks",
+      "label": "Tasks Skill",
+      "type": "other",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/skills/tasks.md",
+        "line": 1,
+        "code_snippet": "name: tasks\ndescription: Break down technical design into implementable tasks",
+        "docstring": "Transform technical design into implementable tasks",
+        "attributes": {
+          "output": "Task breakdown in .claude/tasks/[feature].md",
+          "creates": ["Backend task list", "Frontend task list", "Dependency graph", "Sprint plan"]
+        }
+      }
+    },
+    {
+      "id": "skill-artifacts",
+      "label": "Artifacts Skill",
+      "type": "other",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/skills/artifacts.md",
+        "line": 1,
+        "code_snippet": "name: artifacts\ndescription: View and manage agent artifacts",
+        "docstring": "View and manage artifacts created by agents",
+        "attributes": {
+          "artifact_types": ["PRD", "TDD", "Tasks", "QA Reports", "Security Reports", "Deployment Reports"]
+        }
+      }
+    },
+    {
+      "id": "skill-deploy",
+      "label": "Deploy Skill",
+      "type": "other",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/skills/deploy.md",
+        "line": 1,
+        "code_snippet": "name: deploy\ndescription: Deploy to staging and manage releases",
+        "docstring": "Manage deployment to staging and coordinate releases",
+        "attributes": {
+          "environments": ["Staging", "Production"],
+          "creates": "Deployment report in .claude/devops/[feature]-deployment.md"
+        }
+      }
+    },
+    {
+      "id": "skill-status",
+      "label": "Status Skill",
+      "type": "other",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/skills/status.md",
+        "line": 1,
+        "code_snippet": "name: status\ndescription: Check pipeline status and view artifacts",
+        "docstring": "Check current pipeline status and view created artifacts",
+        "attributes": {
+          "shows": ["Pipeline Status", "Feature Summary", "Artifacts Overview"]
+        }
+      }
+    },
+    {
+      "id": "skill-show",
+      "label": "Show Skill",
+      "type": "other",
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/skills/show.md",
+        "line": 1,
+        "code_snippet": "name: show\ndescription: Show content of a specific artifact",
+        "docstring": "Show complete content of a specific artifact",
+        "attributes": {
+          "artifact_combinations": ["prd", "design", "tasks", "qa", "security", "deployment", "all"]
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "pipeline-skill",
+      "target": "architect-skill",
+      "label": "invokes",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/skills/pipeline.md",
+        "line": 34,
+        "context": "Pipeline flow: PM Agent → Architect Agent → Task Breakdown"
+      }
+    },
+    {
+      "source": "architect-skill",
+      "target": "tasks-skill",
+      "label": "outputs_to",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/skills/architect.md",
+        "line": 86,
+        "context": "After creating TDD, use /tasks to create implementation tasks"
+      }
+    },
+    {
+      "source": "tasks-skill",
+      "target": "dev-skill",
+      "label": "triggers",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/skills/tasks.md",
+        "line": 67,
+        "context": "After creating tasks, use /dev to implement (backend + mobile)"
+      }
+    },
+    {
+      "source": "dev-skill",
+      "target": "qa-skill",
+      "label": "followed_by",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/skills/dev.md",
+        "line": 67,
+        "context": "After implementation, use /qa to test and validate"
+      }
+    },
+    {
+      "source": "qa-skill",
+      "target": "deploy-skill",
+      "label": "approved_for",
+      "confidence": 0.9,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/skills/qa.md",
+        "line": 87,
+        "context": "After QA approval, can proceed to deployment"
+      }
+    },
+    {
+      "source": "mobile-agent",
+      "target": "backend-agent",
+      "label": "works_parallel_with",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/skills/dev.md",
+        "line": 34,
+        "context": "Backend Agent and Mobile Agent work in parallel"
+      }
+    },
+    {
+      "source": "auth-api-prd",
+      "target": "login-flow-prd",
+      "label": "extends",
+      "confidence": 0.85,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/prd/auth-api.md",
+        "line": 1193,
+        "context": "Auth API implementation includes login flow functionality"
+      }
+    },
+    {
+      "source": "favorites-api-prd",
+      "target": "auth-api-prd",
+      "label": "depends_on",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/prd/favorites-api.md",
+        "line": 473,
+        "context": "AUTH-001: Sistema de Autenticação JWT (necessário para identificar usuário)"
+      }
+    },
+    {
+      "source": "reviews-api-prd",
+      "target": "auth-api-prd",
+      "label": "depends_on",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/prd/reviews-api.md",
+        "line": 475,
+        "context": "AUTH-001: Sistema de Autenticação JWT (necessário para identificar usuário)"
+      }
+    },
+    {
+      "source": "backend-integration-summary",
+      "target": "auth-api-prd",
+      "label": "verifies",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/prd/backend-integration-summary.md",
+        "line": 7,
+        "context": "Verified auth module endpoints"
+      }
+    },
+    {
+      "source": "backend-integration-summary",
+      "target": "hotels-api-prd",
+      "label": "verifies",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/prd/backend-integration-summary.md",
+        "line": 18,
+        "context": "Verified hotels module endpoints"
+      }
+    },
+    {
+      "source": "backend-integration-summary",
+      "target": "favorites-api-prd",
+      "label": "verifies",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/prd/backend-integration-summary.md",
+        "line": 25,
+        "context": "Verified favorites module endpoints"
+      }
+    },
+    {
+      "source": "backend-integration-summary",
+      "target": "reviews-api-prd",
+      "label": "verifies",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/prd/backend-integration-summary.md",
+        "line": 31,
+        "context": "Verified reviews module endpoints"
+      }
+    },
+    {
+      "source": "reviews-api-qa-report",
+      "target": "reviews-api-prd",
+      "label": "validates",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/qa/reviews-api-report.md",
+        "line": 12,
+        "context": "Reviews API implementation has been thoroughly reviewed against PRD"
+      }
+    },
+    {
+      "source": "login-flow-qa-report",
+      "target": "login-flow-prd",
+      "label": "validates",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/qa/login-flow-report.md",
+        "line": 10,
+        "context": "Authentication flow implementation review"
+      }
+    },
+    {
+      "source": "skill-backend-real",
+      "target": "skill-backend",
+      "label": "alternative_to",
+      "confidence": 0.95,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/skills/backend-real.md",
+        "line": 8,
+        "context": "Implements backend with NestJS (real) vs MirageJS (mock)"
+      }
+    },
+    {
+      "source": "skill-artifacts",
+      "target": "skill-status",
+      "label": "related_to",
+      "confidence": 0.9,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/skills/artifacts.md",
+        "line": 89,
+        "context": "Related commands: /status to view pipeline status"
+      }
+    },
+    {
+      "source": "skill-show",
+      "target": "skill-artifacts",
+      "label": "displays",
+      "confidence": 1.0,
+      "metadata": {
+        "file": "/Users/nicasiosilva/Downloads/StayGo Hotel Booking App UI/.claude/skills/show.md",
+        "line": 2,
+        "context": "Show content of artifacts listed by /artifacts"
+      }
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "development-pipeline",
+      "label": "Development Pipeline Flow",
+      "type": "flow",
+      "nodes": ["pipeline-skill", "architect-skill", "tasks-skill", "dev-skill", "qa-skill", "deploy-skill"],
+      "metadata": {
+        "description": "Complete development pipeline from idea to deployment following these steps: PM Agent creates PRD, Architect creates TDD, Task Breakdown creates tasks, Dev implements (backend+mobile parallel), QA validates, Security reviews, DevOps deploys"
+      }
+    },
+    {
+      "id": "agent-roles",
+      "label": "Specialized Agents",
+      "type": "architecture",
+      "nodes": ["mobile-agent", "security-agent"],
+      "metadata": {
+        "description": "Specialized agents for specific development concerns: Mobile Agent handles React Native frontend, Security Agent handles security reviews and vulnerability assessments"
+      }
+    },
+    {
+      "id": "api-ecosystem",
+      "label": "API Modules",
+      "type": "module",
+      "nodes": ["auth-api-prd", "hotels-api-prd", "favorites-api-prd", "reviews-api-prd"],
+      "metadata": {
+        "description": "Collection of API modules that form the backend: Auth (authentication), Hotels (listings), Favorites (user preferences), Reviews (user ratings)"
+      }
+    },
+    {
+      "id": "qa-validation",
+      "label": "Quality Assurance",
+      "type": "layer",
+      "nodes": ["qa-skill", "reviews-api-qa-report", "login-flow-qa-report"],
+      "metadata": {
+        "description": "QA processes and reports validating feature implementation against requirements"
+      }
+    },
+    {
+      "id": "backend-integration",
+      "label": "Backend Integration Verification",
+      "type": "state",
+      "nodes": ["backend-integration-summary", "auth-api-prd", "hotels-api-prd", "favorites-api-prd", "reviews-api-prd"],
+      "metadata": {
+        "description": "Verification status of backend API integration showing which endpoints are implemented and verified"
+      }
+    },
+    {
+      "id": "documentation-artifacts",
+      "label": "Documentation Artifacts",
+      "type": "concept",
+      "nodes": ["auth-api-prd", "login-flow-prd", "favorites-api-prd", "reviews-api-prd", "hotels-api-prd", "reviews-api-qa-report", "login-flow-qa-report"],
+      "metadata": {
+        "description": "All documentation artifacts created during development process including PRDs, technical designs, and QA reports"
+      }
+    }
+  ]
+}

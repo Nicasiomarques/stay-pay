@@ -1,11 +1,17 @@
 import { View, Text, ScrollView, Image } from 'react-native';
-import * as Animatable from 'react-native-animatable';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Calendar, Users, CreditCard, Clock } from 'lucide-react-native';
-import { Button, Card } from '@/components/ui';
+import { Button, Card, ScreenHeader } from '@/components/ui';
 import { useBooking } from '@/contexts';
-import { formatCurrency, formatGuestCount, formatNightCount } from '@/utils';
+import {
+  formatCurrency,
+  formatDate,
+  formatTime,
+  formatGuestCount,
+  formatNightCount,
+  estimatePriceBreakdown,
+} from '@/utils';
 import { colors } from '@theme';
 
 export default function BookingReviewScreen() {
@@ -22,8 +28,13 @@ export default function BookingReviewScreen() {
   if (!booking.hotel) {
     return (
       <SafeAreaView className="flex-1 bg-gray-50">
-        <View className="flex-1 justify-center items-center">
-          <Text className="text-base text-gray-500">Nenhum hotel selecionado</Text>
+        <ScreenHeader title="Rever reserva" />
+        <View className="flex-1 justify-center items-center p-6 gap-3">
+          <Text className="text-lg font-semibold text-gray-900">Nenhum hotel selecionado</Text>
+          <Text className="text-sm text-gray-500 text-center mb-2">
+            Escolha um hotel e as datas da estadia para rever a reserva.
+          </Text>
+          <Button onPress={() => router.replace('/(tabs)')}>Explorar hotéis</Button>
         </View>
       </SafeAreaView>
     );
@@ -44,33 +55,15 @@ export default function BookingReviewScreen() {
     subtotal = priceOption?.price || 0;
     total = calculateHourlyTotal();
   } else {
-    subtotal = nights * selectedRoom.price;
+    subtotal = nights * (selectedRoom?.price ?? 0);
     total = calculateTotal();
   }
 
-  const serviceFee = 15;
-  const tax = Math.round(subtotal * 0.08);
-
-  const formatDate = (date: Date | null) => {
-    if (!date) return '-';
-    return date.toLocaleDateString('pt-PT', {
-      day: '2-digit',
-      month: 'long',
-      year: 'numeric',
-    });
-  };
-
-  const formatTime = (date: Date | null) => {
-    if (!date) return '-';
-    return date.toLocaleTimeString('pt-PT', {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-  };
+  const { serviceFee, tax } = estimatePriceBreakdown(subtotal);
 
   const formatDateTime = (date: Date | null) => {
     if (!date) return '-';
-    return `${formatDate(date)} às ${formatTime(date)}`;
+    return `${formatDate(date, 'long')} às ${formatTime(date)}`;
   };
 
   const endTime = isPensao ? getEndTime() : null;
@@ -81,24 +74,12 @@ export default function BookingReviewScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-gray-50">
+      <ScreenHeader title="Rever reserva" subtitle="Confirme os detalhes antes de pagar" />
       <ScrollView showsVerticalScrollIndicator={false}>
-        {/* Header */}
-        <Animatable.View
-          animation="fadeInDown"
-          duration={500}
-          className="bg-white p-6 pt-8 border-b border-gray-200"
-        >
-          <Text className="text-[28px] font-bold text-gray-900 mb-2">
-            Reveja a Reserva
-          </Text>
-          <Text className="text-base text-gray-500">
-            Confirme os detalhes antes de prosseguir
-          </Text>
-        </Animatable.View>
 
         <View className="p-6 gap-4">
           {/* Hotel Card */}
-          <Animatable.View animation="fadeInUp" delay={100} duration={500}>
+          <View>
             <Card className="overflow-hidden p-0">
               <Image
                 source={{ uri: booking.hotel.image }}
@@ -117,15 +98,15 @@ export default function BookingReviewScreen() {
                   style={{ backgroundColor: colors.primary + '20' }}
                 >
                   <Text className="text-xs font-semibold text-primary">
-                    {selectedRoom.type}
+                    {selectedRoom?.type ?? (isPensao ? 'Estadia por hora' : 'Quarto')}
                   </Text>
                 </View>
               </View>
             </Card>
-          </Animatable.View>
+          </View>
 
           {/* Booking Details */}
-          <Animatable.View animation="fadeInUp" delay={200} duration={500}>
+          <View>
             <Card className="p-4">
               <Text className="text-lg font-semibold text-gray-900 mb-4">
                 Detalhes da Reserva
@@ -133,7 +114,7 @@ export default function BookingReviewScreen() {
 
               {isPensao ? (
                 /* Hourly booking - show entry/exit times */
-                <Animatable.View animation="fadeIn" delay={300} className="flex-row mb-4">
+                <View className="flex-row mb-4">
                   <View
                     className="w-10 h-10 rounded-full items-center justify-center mr-3"
                     style={{ backgroundColor: colors.primary + '20' }}
@@ -149,10 +130,10 @@ export default function BookingReviewScreen() {
                       até {formatTime(endTime)} ({booking.hourlyDuration}h)
                     </Text>
                   </View>
-                </Animatable.View>
+                </View>
               ) : (
                 /* Nightly booking - show check-in/check-out dates */
-                <Animatable.View animation="fadeIn" delay={300} className="flex-row mb-4">
+                <View className="flex-row mb-4">
                   <View
                     className="w-10 h-10 rounded-full items-center justify-center mr-3"
                     style={{ backgroundColor: colors.primary + '20' }}
@@ -162,16 +143,16 @@ export default function BookingReviewScreen() {
                   <View className="flex-1">
                     <Text className="text-xs text-gray-500 mb-1">Datas</Text>
                     <Text className="text-base font-semibold text-gray-900">
-                      {formatDate(booking.checkIn)} - {formatDate(booking.checkOut)}
+                      {formatDate(booking.checkIn, 'long')} - {formatDate(booking.checkOut, 'long')}
                     </Text>
                     <Text className="text-sm text-gray-500 mt-0.5">
                       {formatNightCount(nights)}
                     </Text>
                   </View>
-                </Animatable.View>
+                </View>
               )}
 
-              <Animatable.View animation="fadeIn" delay={400} className="flex-row mb-4">
+              <View className="flex-row mb-4">
                 <View
                   className="w-10 h-10 rounded-full items-center justify-center mr-3"
                   style={{ backgroundColor: colors.primary + '20' }}
@@ -184,9 +165,9 @@ export default function BookingReviewScreen() {
                     {formatGuestCount(booking.guests)}
                   </Text>
                 </View>
-              </Animatable.View>
+              </View>
 
-              <Animatable.View animation="fadeIn" delay={500} className="flex-row">
+              <View className="flex-row">
                 <View
                   className="w-10 h-10 rounded-full items-center justify-center mr-3"
                   style={{ backgroundColor: colors.primary + '20' }}
@@ -196,67 +177,60 @@ export default function BookingReviewScreen() {
                 <View className="flex-1">
                   <Text className="text-xs text-gray-500 mb-1">Pagamento</Text>
                   <Text className="text-base font-semibold text-gray-900">
-                    {booking.paymentMethod === 'card' ? 'Cartão' :
-                     booking.paymentMethod === 'mobile' ? 'Mobile Money' :
-                     'Na Propriedade'}
+                    {booking.paymentMethod === 'card' ? 'Cartão' : 'Mobile Money'}
                   </Text>
                 </View>
-              </Animatable.View>
+              </View>
             </Card>
-          </Animatable.View>
+          </View>
 
           {/* Price Breakdown */}
-          <Animatable.View animation="fadeInUp" delay={300} duration={500}>
+          <View>
             <Card className="p-4">
               <Text className="text-lg font-semibold text-gray-900 mb-4">
                 Resumo de Preços
               </Text>
 
-              <Animatable.View animation="fadeIn" delay={400} className="flex-row justify-between items-center mb-3">
+              <View className="flex-row justify-between items-center mb-3">
                 <Text className="text-sm text-gray-500">
                   {isPensao
                     ? `Estadia ${booking.hourlyDuration}h`
-                    : `${formatCurrency(selectedRoom.price)} × ${nights} ${nights === 1 ? 'noite' : 'noites'}`}
+                    : `${formatCurrency(selectedRoom?.price ?? 0)} × ${nights} ${nights === 1 ? 'noite' : 'noites'}`}
                 </Text>
                 <Text className="text-sm font-semibold text-gray-900">
                   {formatCurrency(subtotal)}
                 </Text>
-              </Animatable.View>
+              </View>
 
-              <Animatable.View animation="fadeIn" delay={450} className="flex-row justify-between items-center mb-3">
+              <View className="flex-row justify-between items-center mb-3">
                 <Text className="text-sm text-gray-500">Taxa de serviço</Text>
                 <Text className="text-sm font-semibold text-gray-900">
                   {formatCurrency(serviceFee)}
                 </Text>
-              </Animatable.View>
+              </View>
 
-              <Animatable.View animation="fadeIn" delay={500} className="flex-row justify-between items-center mb-3">
+              <View className="flex-row justify-between items-center mb-3">
                 <Text className="text-sm text-gray-500">Impostos (8%)</Text>
                 <Text className="text-sm font-semibold text-gray-900">
                   {formatCurrency(tax)}
                 </Text>
-              </Animatable.View>
+              </View>
 
-              <Animatable.View animation="fadeIn" delay={550} className="h-px bg-gray-200 my-3" />
+              <View className="h-px bg-gray-200 my-3" />
 
-              <Animatable.View animation="pulse" delay={600} className="flex-row justify-between items-center">
-                <Text className="text-lg font-semibold text-gray-900">Total</Text>
+              <View className="flex-row justify-between items-center">
+                <Text className="text-lg font-semibold text-gray-900">Total estimado</Text>
                 <Text className="text-xl font-bold text-primary">
                   {formatCurrency(total)}
                 </Text>
-              </Animatable.View>
+              </View>
             </Card>
-          </Animatable.View>
+          </View>
         </View>
       </ScrollView>
 
       {/* Bottom Button */}
-      <Animatable.View
-        animation="slideInUp"
-        delay={500}
-        duration={500}
-        className="p-6 bg-white border-t border-gray-200 gap-4"
-      >
+      <View className="p-6 bg-white border-t border-gray-200 gap-4">
         <View className="flex-row justify-between items-center">
           <Text className="text-base text-gray-500">Total</Text>
           <Text className="text-2xl font-bold text-primary">
@@ -264,9 +238,9 @@ export default function BookingReviewScreen() {
           </Text>
         </View>
         <Button size="lg" fullWidth onPress={handleContinue}>
-          Prosseguir para Pagamento
+          Continuar para pagamento
         </Button>
-      </Animatable.View>
+      </View>
     </SafeAreaView>
   );
 }

@@ -5,3 +5,7 @@ export * from './shadows';
 export * from './haptics';
 export * from './glassmorphism';
 export * from './shimmer';
+export * from './file';
+export * from './apiError';
+export * from './phone';
+export * from './bookingStatus';

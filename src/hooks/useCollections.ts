@@ -12,7 +12,7 @@ export interface Collection {
   description: string;
   hotelCount: number;
   image: string;
-  emoji: string;
+  iconName: string;
 }
 
 export function useCollections(): Collection[] {
@@ -23,7 +23,7 @@ export function useCollections(): Collection[] {
       description: 'Hotéis perfeitos para casais que buscam momentos inesquecíveis',
       hotelCount: 45,
       image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=600&fit=crop',
-      emoji: '💕',
+      iconName: 'heart',
     },
     {
       id: 'beach',
@@ -31,7 +31,7 @@ export function useCollections(): Collection[] {
       description: 'Relaxe em praias paradisíacas com todo conforto',
       hotelCount: 68,
       image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&h=600&fit=crop',
-      emoji: '🏖️',
+      iconName: 'waves',
     },
     {
       id: 'luxury',
@@ -39,7 +39,7 @@ export function useCollections(): Collection[] {
       description: 'Experiências exclusivas nos melhores hotéis 5 estrelas',
       hotelCount: 32,
       image: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&h=600&fit=crop',
-      emoji: '👑',
+      iconName: 'crown',
     },
     {
       id: 'adventure',
@@ -47,7 +47,7 @@ export function useCollections(): Collection[] {
       description: 'Hotéis em locais incríveis para exploradores',
       hotelCount: 54,
       image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop',
-      emoji: '⛰️',
+      iconName: 'mountain',
     },
     {
       id: 'business',
@@ -55,7 +55,7 @@ export function useCollections(): Collection[] {
       description: 'Infraestrutura completa para viagens corporativas',
       hotelCount: 89,
       image: 'https://images.unsplash.com/photo-1568495248636-6432b97bd949?w=800&h=600&fit=crop',
-      emoji: '💼',
+      iconName: 'briefcase',
     },
   ], []);
 }

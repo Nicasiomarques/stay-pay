@@ -2,8 +2,9 @@ import { createContext, useContext, useState, ReactNode, useMemo, useCallback } 
 import { Hotel } from '@types';
 import { calculateBookingTotal } from '@/utils/pricing';
 
-export type PaymentMethod = 'card' | 'mobile' | 'property';
-export type BookingStatus = 'Confirmed' | 'Completed' | 'Cancelled';
+/** UI payment choice: card (provider checkout) or mobile money (Multicaixa Express / Unitel Money) */
+export type PaymentMethod = 'card' | 'mobile';
+export type { BookingStatus } from '@/types/booking';
 export type BookingType = 'nightly' | 'hourly';
 
 export interface GuestsCount {

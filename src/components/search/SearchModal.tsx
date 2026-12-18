@@ -74,7 +74,13 @@ export function SearchModal({
         >
           {/* Header */}
           <View className="flex-row items-center justify-between px-4 py-3 border-b border-gray-200">
-            <Pressable onPress={onClose} className="p-1 w-20" hitSlop={12}>
+            <Pressable
+              onPress={onClose}
+              className="p-1 w-20"
+              hitSlop={12}
+              accessibilityRole="button"
+              accessibilityLabel="Voltar"
+            >
               <ArrowLeft size={24} color={colors.text.primary} />
             </Pressable>
             <Text className="text-lg font-semibold text-gray-900">Pesquisar</Text>

@@ -1,0 +1,733 @@
+{
+  "nodes": [
+    {
+      "id": "rooms_create-room.dto",
+      "label": "CreateRoomDto",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/rooms/dto/create-room.dto.ts",
+      "source_location": null
+    },
+    {
+      "id": "rooms_update-room.dto",
+      "label": "UpdateRoomDto",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/rooms/dto/update-room.dto.ts",
+      "source_location": null
+    },
+    {
+      "id": "reviews_reviews.controller",
+      "label": "ReviewsController",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/reviews/reviews.controller.ts",
+      "source_location": null
+    },
+    {
+      "id": "reviews_reviews.service",
+      "label": "ReviewsService",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/reviews/reviews.service.ts",
+      "source_location": null
+    },
+    {
+      "id": "reviews_reviews.module",
+      "label": "ReviewsModule",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/reviews/reviews.module.ts",
+      "source_location": null
+    },
+    {
+      "id": "reviews_create-review.dto",
+      "label": "CreateReviewDto",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/reviews/dto/create-review.dto.ts",
+      "source_location": null
+    },
+    {
+      "id": "reviews_update-review.dto",
+      "label": "UpdateReviewDto",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/reviews/dto/update-review.dto.ts",
+      "source_location": null
+    },
+    {
+      "id": "reviews_list-reviews.dto",
+      "label": "ListReviewsDto",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/reviews/dto/list-reviews.dto.ts",
+      "source_location": null
+    },
+    {
+      "id": "reviews_review-response.dto",
+      "label": "ReviewResponseDto",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/reviews/dto/review-response.dto.ts",
+      "source_location": null
+    },
+    {
+      "id": "assets_lottie_amenities",
+      "label": "Amenities Lottie Animation",
+      "file_type": "image",
+      "source_file": "assets/lottie/amenities.json",
+      "source_location": null
+    },
+    {
+      "id": "assets_lottie_hotel-building",
+      "label": "Hotel Building Lottie Animation",
+      "file_type": "image",
+      "source_file": "assets/lottie/hotel-building.json",
+      "source_location": null
+    },
+    {
+      "id": "mocks_seeds",
+      "label": "MirageJS Seed Data",
+      "file_type": "code",
+      "source_file": "src/mocks/seeds.ts",
+      "source_location": null
+    },
+    {
+      "id": "mocks_test-endpoints",
+      "label": "API Endpoint Testing Script",
+      "file_type": "code",
+      "source_file": "src/mocks/test-endpoints.ts",
+      "source_location": null
+    },
+    {
+      "id": "mocks_factories",
+      "label": "MirageJS Data Factories",
+      "file_type": "code",
+      "source_file": "src/mocks/factories.ts",
+      "source_location": null
+    },
+    {
+      "id": "mocks_types",
+      "label": "MirageJS Type Definitions",
+      "file_type": "code",
+      "source_file": "src/mocks/types.ts",
+      "source_location": null
+    },
+    {
+      "id": "mocks_index",
+      "label": "MirageJS Module Exports",
+      "file_type": "code",
+      "source_file": "src/mocks/index.ts",
+      "source_location": null
+    },
+    {
+      "id": "mocks_models",
+      "label": "MirageJS Data Models",
+      "file_type": "code",
+      "source_file": "src/mocks/models.ts",
+      "source_location": null
+    },
+    {
+      "id": "mocks_server",
+      "label": "MirageJS Server Configuration",
+      "file_type": "code",
+      "source_file": "src/mocks/server.ts",
+      "source_location": null
+    },
+    {
+      "id": "mocks_routes_notifications",
+      "label": "Notifications Mock Routes",
+      "file_type": "code",
+      "source_file": "src/mocks/routes/notifications.ts",
+      "source_location": null
+    },
+    {
+      "id": "mocks_routes_favorites",
+      "label": "Favorites Mock Routes",
+      "file_type": "code",
+      "source_file": "src/mocks/routes/favorites.ts",
+      "source_location": null
+    },
+    {
+      "id": "mocks_routes_profile",
+      "label": "Profile Mock Routes",
+      "file_type": "code",
+      "source_file": "src/mocks/routes/profile.ts",
+      "source_location": null
+    },
+    {
+      "id": "reviews_sort-by-enum",
+      "label": "SortByEnum",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/reviews/dto/list-reviews.dto.ts",
+      "source_location": null
+    },
+    {
+      "id": "reviews_rating-distribution",
+      "label": "RatingDistribution",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/reviews/dto/review-response.dto.ts",
+      "source_location": null
+    },
+    {
+      "id": "reviews_rating-average-dto",
+      "label": "RatingAverageDto",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/reviews/dto/review-response.dto.ts",
+      "source_location": null
+    },
+    {
+      "id": "reviews_user-dto",
+      "label": "UserDto",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/reviews/dto/review-response.dto.ts",
+      "source_location": null
+    },
+    {
+      "id": "reviews_review-dto",
+      "label": "ReviewDto",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/reviews/dto/review-response.dto.ts",
+      "source_location": null
+    },
+    {
+      "id": "reviews_review-detail-dto",
+      "label": "ReviewDetailDto",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/reviews/dto/review-response.dto.ts",
+      "source_location": null
+    },
+    {
+      "id": "reviews_reviews-list-response-dto",
+      "label": "ReviewsListResponseDto",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/reviews/dto/review-response.dto.ts",
+      "source_location": null
+    },
+    {
+      "id": "reviews_review-detail-response-dto",
+      "label": "ReviewDetailResponseDto",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/reviews/dto/review-response.dto.ts",
+      "source_location": null
+    },
+    {
+      "id": "reviews_reviews-meta",
+      "label": "ReviewsMeta",
+      "file_type": "code",
+      "source_file": "backend-stay-go/src/modules/reviews/dto/review-response.dto.ts",
+      "source_location": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "rooms_update-room.dto",
+      "target": "rooms_create-room.dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/rooms/dto/update-room.dto.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_reviews.controller",
+      "target": "reviews_reviews.service",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/reviews.controller.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_reviews.controller",
+      "target": "reviews_create-review.dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/reviews.controller.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_reviews.controller",
+      "target": "reviews_update-review.dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/reviews.controller.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_reviews.controller",
+      "target": "reviews_list-reviews.dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/reviews.controller.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_reviews.controller",
+      "target": "reviews_review-response.dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/reviews.controller.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_reviews.controller",
+      "target": "reviews_sort-by-enum",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/reviews.controller.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_reviews.module",
+      "target": "reviews_reviews.controller",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/reviews.module.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_reviews.module",
+      "target": "reviews_reviews.service",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/reviews.module.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_reviews.service",
+      "target": "reviews_create-review.dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/reviews.service.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_reviews.service",
+      "target": "reviews_update-review.dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/reviews.service.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_reviews.service",
+      "target": "reviews_list-reviews.dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/reviews.service.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_reviews.service",
+      "target": "reviews_review-response.dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/reviews.service.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_reviews.service",
+      "target": "reviews_sort-by-enum",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/reviews.service.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_list-reviews.dto",
+      "target": "reviews_sort-by-enum",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/dto/list-reviews.dto.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_review-response.dto",
+      "target": "reviews_user-dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/dto/review-response.dto.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_review-response.dto",
+      "target": "reviews_review-dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/dto/review-response.dto.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_review-response.dto",
+      "target": "reviews_rating-distribution",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/dto/review-response.dto.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_review-response.dto",
+      "target": "reviews_rating-average-dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/dto/review-response.dto.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_review-response.dto",
+      "target": "reviews_reviews-meta",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/dto/review-response.dto.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_review-response.dto",
+      "target": "reviews_review-detail-dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/dto/review-response.dto.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_review-response.dto",
+      "target": "reviews_reviews-list-response-dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/dto/review-response.dto.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_review-response.dto",
+      "target": "reviews_review-detail-response-dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/dto/review-response.dto.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_review-detail-dto",
+      "target": "reviews_review-dto",
+      "relation": "extends",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/dto/review-response.dto.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_reviews-list-response-dto",
+      "target": "reviews_review-dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/dto/review-response.dto.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_reviews-list-response-dto",
+      "target": "reviews_reviews-meta",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/dto/review-response.dto.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_review-detail-response-dto",
+      "target": "reviews_review-detail-dto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/dto/review-response.dto.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_rating-average-dto",
+      "target": "reviews_rating-distribution",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend-stay-go/src/modules/reviews/dto/review-response.dto.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "mocks_factories",
+      "target": "mocks_types",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/mocks/factories.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "mocks_models",
+      "target": "mocks_types",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/mocks/models.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "mocks_server",
+      "target": "mocks_models",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/mocks/server.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "mocks_server",
+      "target": "mocks_factories",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/mocks/server.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "mocks_server",
+      "target": "mocks_seeds",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/mocks/server.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "mocks_server",
+      "target": "mocks_routes_favorites",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/mocks/server.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "mocks_server",
+      "target": "mocks_routes_notifications",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/mocks/server.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "mocks_server",
+      "target": "mocks_routes_profile",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/mocks/server.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "mocks_index",
+      "target": "mocks_server",
+      "relation": "exports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/mocks/index.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "mocks_index",
+      "target": "mocks_types",
+      "relation": "exports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/mocks/index.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "mocks_routes_favorites",
+      "target": "mocks_types",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/mocks/routes/favorites.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "mocks_routes_notifications",
+      "target": "mocks_types",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/mocks/routes/notifications.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "mocks_routes_profile",
+      "target": "mocks_types",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/mocks/routes/profile.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "mocks_test-endpoints",
+      "target": "mocks_server",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/mocks/test-endpoints.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "mocks_seeds",
+      "target": "mocks_types",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/mocks/seeds.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "assets_lottie_hotel-building",
+      "label": "Hotel Building Animation",
+      "relation": "semantically_similar_to",
+      "target": "assets_lottie_amenities",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "assets/lottie/hotel-building.json",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "mocks_routes_favorites",
+      "target": "mocks_routes_profile",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/mocks/routes/favorites.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "mocks_routes_notifications",
+      "target": "mocks_routes_profile",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/mocks/routes/notifications.ts",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "reviews_reviews.service",
+      "target": "reviews_rating-average-dto",
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend-stay-go/src/modules/reviews/reviews.service.ts",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "reviews_response_dtos",
+      "label": "Reviews Response DTOs Collection",
+      "nodes": [
+        "reviews_review-response.dto",
+        "reviews_reviews-list-response-dto",
+        "reviews_review-detail-response-dto",
+        "reviews_rating-average-dto"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.95,
+      "source_file": "backend-stay-go/src/modules/reviews/dto/review-response.dto.ts"
+    },
+    {
+      "id": "miragejs_mock_system",
+      "label": "MirageJS Mock API System",
+      "nodes": [
+        "mocks_server",
+        "mocks_models",
+        "mocks_factories",
+        "mocks_seeds",
+        "mocks_types"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.9,
+      "source_file": "src/mocks/server.ts"
+    },
+    {
+      "id": "mock_auth_routes",
+      "label": "Authentication-Protected Mock Routes",
+      "nodes": [
+        "mocks_routes_favorites",
+        "mocks_routes_notifications",
+        "mocks_routes_profile"
+      ],
+      "relation": "implement",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.9,
+      "source_file": "src/mocks/routes/favorites.ts"
+    }
+  ],
+  "input_tokens": 52000,
+  "output_tokens": 2800
+}

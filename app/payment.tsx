@@ -1,297 +1,201 @@
-import { useState, useRef } from 'react';
-import { View, Text, ScrollView, Pressable } from 'react-native';
-import * as Animatable from 'react-native-animatable';
+import { useEffect, useMemo, useState } from 'react';
+import { View, Text, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { CreditCard, Smartphone, Building2, Check } from 'lucide-react-native';
-import { Button, Input, Card } from '@/components/ui';
-import { useBooking } from '@/contexts';
-import { PaymentMethod } from '@/contexts';
-import { useCreateBooking, useUserProfile } from '@/hooks/queries';
-import { formatCurrency, showToast } from '@/utils';
-import { PRICING } from '@/utils/pricing';
+import { Lock } from 'lucide-react-native';
+import { Button, Card, PhoneInput, ScreenHeader } from '@/components/ui';
+import { PaymentMethodSelector, PaymentStatusPanel, PriceBreakdown } from '@/components/payment';
+import { useBooking, PaymentMethod } from '@/contexts';
+import { useUserProfile, useIsAuthenticated } from '@/hooks/queries';
+import { usePaymentFlow } from '@/hooks/usePaymentFlow';
+import { estimatePriceBreakdown, formatNightCount, normalizeAngolanPhone, showToast } from '@/utils';
+import { haptics } from '@/utils/haptics';
 import { colors } from '@theme';
 
 export default function PaymentScreen() {
   const router = useRouter();
-  const { booking, setPaymentMethod, calculateTotal, getTotalGuests, getNights } = useBooking();
+  const { booking, setPaymentMethod, getTotalGuests, getNights, getEndTime, isPensaoBooking } =
+    useBooking();
+  const isAuthenticated = useIsAuthenticated();
+  const { data: userProfile } = useUserProfile({ enabled: isAuthenticated === true });
+  const flow = usePaymentFlow();
+
   const [selectedMethod, setSelectedMethod] = useState<PaymentMethod>(booking.paymentMethod);
-  const [cardNumber, setCardNumber] = useState('');
-  const [cardName, setCardName] = useState('');
-  const [expiryDate, setExpiryDate] = useState('');
-  const [cvv, setCvv] = useState('');
+  const [phone, setPhone] = useState('');
+  const [phoneError, setPhoneError] = useState<string | undefined>();
 
-  const checkRefs = useRef<Record<string, any>>({});
+  // Pre-fill the mobile money number with the profile phone
+  useEffect(() => {
+    // PhoneInput holds only the 9 national digits
+    const profilePhone = userProfile?.phone ? normalizeAngolanPhone(userProfile.phone) : null;
+    if (!phone && profilePhone) setPhone(profilePhone.slice(4));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userProfile?.phone]);
 
-  // Get user profile for guest details
-  const { data: userProfile } = useUserProfile();
+  const isPensao = isPensaoBooking();
+  const hotel = booking.hotel;
+  const selectedRoom = hotel?.rooms[booking.selectedRoom];
+  const apiMethod = selectedMethod === 'mobile' ? 'mobile-money' : 'card';
+  const normalizedPhone = normalizeAngolanPhone(phone);
 
-  // Create booking mutation
-  const createBookingMutation = useCreateBooking({
-    onSuccess: (data) => {
-      // Navigate to confirmation with booking ID
-      router.push(`/confirmation?bookingId=${data.booking.id}`);
-    },
-    onError: () => {
-      showToast.error('Erro ao criar reserva. Tente novamente.');
-    },
-  });
+  // Local estimate until the server returns the real price breakdown
+  const estimate = useMemo(() => {
+    if (!hotel) return null;
+    if (isPensao && booking.hourlyDuration) {
+      const option = hotel.pensaoDetails?.hourlyPrices.find(
+        (hp) => hp.duration === booking.hourlyDuration
+      );
+      return {
+        pricing: estimatePriceBreakdown(option?.price ?? 0),
+        label: `Estadia ${booking.hourlyDuration}h`,
+      };
+    }
+    const nights = getNights();
+    return {
+      pricing: estimatePriceBreakdown(nights * (selectedRoom?.price ?? 0)),
+      label: formatNightCount(nights),
+    };
+  }, [hotel, isPensao, booking.hourlyDuration, getNights, selectedRoom?.price]);
 
-  const paymentMethods = [
-    {
-      id: 'card' as PaymentMethod,
-      icon: CreditCard,
-      title: 'Cartão de Crédito/Débito',
-      subtitle: 'Visa, Mastercard, etc.',
-    },
-    {
-      id: 'mobile' as PaymentMethod,
-      icon: Smartphone,
-      title: 'Mobile Money',
-      subtitle: 'Unitel Money, Multicaixa',
-    },
-    {
-      id: 'property' as PaymentMethod,
-      icon: Building2,
-      title: 'Pagar na Propriedade',
-      subtitle: 'Pague no check-in',
-    },
-  ];
+  // Success → confirmation (replace so "back" doesn't return to the payment form)
+  useEffect(() => {
+    if (flow.step === 'succeeded' && flow.booking) {
+      haptics.success();
+      router.replace(`/confirmation?bookingId=${flow.booking.id}`);
+    }
+  }, [flow.step, flow.booking, router]);
 
-  const handlePaymentMethodSelect = (method: PaymentMethod) => {
+  const handleMethodChange = (method: PaymentMethod) => {
+    haptics.light();
     setSelectedMethod(method);
     setPaymentMethod(method);
-    // Animate checkmark
-    checkRefs.current[method]?.bounceIn?.(400);
   };
 
-  const handleConfirmPayment = () => {
-    // Validação básica
-    if (selectedMethod === 'card') {
-      if (!cardNumber || !cardName || !expiryDate || !cvv) {
-        showToast.warning('Por favor, preencha todos os campos do cartão');
-        return;
-      }
-    }
-
-    if (!booking.hotel || !booking.checkIn || !booking.checkOut) {
-      showToast.error('Dados da reserva incompletos');
+  const handlePay = () => {
+    if (!hotel) return;
+    const checkIn = isPensao ? booking.startTime : booking.checkIn;
+    if (!checkIn || (!isPensao && !booking.checkOut) || (isPensao && !booking.hourlyDuration)) {
+      showToast.warning('Escolha as datas da estadia antes de pagar');
+      router.back();
       return;
     }
+    if (apiMethod === 'mobile-money' && !normalizedPhone) {
+      setPhoneError('Número inválido: 9 dígitos, a começar por 9');
+      return;
+    }
+    setPhoneError(undefined);
+    haptics.medium();
 
-    const selectedRoom = booking.hotel.rooms[booking.selectedRoom];
-    const nights = getNights();
-    const subtotal = nights * selectedRoom.price;
-    const serviceFee = PRICING.SERVICE_FEE;
-    const tax = Math.round(subtotal * PRICING.TAX_RATE);
-    const total = calculateTotal();
-
-    // Create booking via API
-    createBookingMutation.mutate({
-      hotelId: booking.hotel.id,
-      roomId: selectedRoom.id,
-      checkIn: booking.checkIn.toISOString(),
-      checkOut: booking.checkOut.toISOString(),
-      guests: getTotalGuests(),
-      guestName: userProfile?.name || 'Hóspede',
-      guestEmail: userProfile?.email || 'guest@example.com',
-      guestPhone: userProfile?.phone || '',
-      paymentMethod: selectedMethod === 'mobile' ? 'mobile-money' : 'card',
-      cardNumber: selectedMethod === 'card' ? cardNumber : undefined,
-      cardHolder: selectedMethod === 'card' ? cardName : undefined,
-      pricing: { subtotal, serviceFee, tax, total },
+    flow.start({
+      method: apiMethod,
+      phoneNumber: normalizedPhone ?? undefined,
+      booking: {
+        hotelId: hotel.id,
+        roomId: selectedRoom?.id,
+        checkIn: checkIn.toISOString(),
+        checkOut: isPensao ? getEndTime()?.toISOString() : booking.checkOut?.toISOString(),
+        hours: isPensao ? booking.hourlyDuration ?? undefined : undefined,
+        guests: getTotalGuests(),
+        guestPhone: normalizedPhone ?? userProfile?.phone ?? undefined,
+      },
     });
   };
 
+  const handleChangeDates = () => {
+    flow.discardBooking();
+    if (isPensao && hotel) router.navigate(`/hotel/${hotel.id}`);
+    else router.navigate('/calendar');
+  };
+
+  if (!hotel || !estimate) {
+    return (
+      <SafeAreaView className="flex-1 bg-gray-50">
+        <ScreenHeader title="Pagamento" />
+        <View className="flex-1 justify-center items-center p-6 gap-4">
+          <Text className="text-base text-gray-500 text-center">
+            Não há nenhuma reserva em curso.
+          </Text>
+          <Button onPress={() => router.replace('/(tabs)')}>Explorar hotéis</Button>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  if (flow.step !== 'idle' && flow.step !== 'succeeded') {
+    return (
+      <SafeAreaView className="flex-1 bg-gray-50">
+        <PaymentStatusPanel
+          step={flow.step}
+          method={apiMethod}
+          phoneNumber={normalizedPhone}
+          errorMessage={flow.errorMessage}
+          onRetry={flow.reset}
+          onCheckAgain={flow.checkAgain}
+          onChangeDates={handleChangeDates}
+          onViewBookings={() => router.replace('/(tabs)/bookings')}
+        />
+      </SafeAreaView>
+    );
+  }
+
+  const serverPricing = flow.booking?.pricing;
+
   return (
     <SafeAreaView className="flex-1 bg-gray-50">
-      <ScrollView showsVerticalScrollIndicator={false}>
-        {/* Header */}
-        <Animatable.View
-          animation="fadeInDown"
-          duration={500}
-          className="bg-white p-6 pt-8 border-b border-gray-200"
-        >
-          <Text className="text-[28px] font-bold text-gray-900 mb-2">
-            Pagamento
-          </Text>
-          <Text className="text-base text-gray-500">
-            Escolha o método de pagamento
-          </Text>
-        </Animatable.View>
-
-        <View className="p-6 gap-4">
-          {/* Payment Methods */}
-          <View className="gap-3">
-            {paymentMethods.map((method, index) => {
-              const isSelected = selectedMethod === method.id;
-              return (
-                <Animatable.View
-                  key={method.id}
-                  animation="fadeInUp"
-                  delay={100 + index * 100}
-                  duration={500}
-                >
-                  <Pressable
-                    className={`flex-row items-center p-4 bg-white rounded-xl border-2 ${
-                      isSelected ? 'border-primary' : 'border-gray-200'
-                    }`}
-                    style={isSelected ? { backgroundColor: colors.primary + '10' } : undefined}
-                    onPress={() => handlePaymentMethodSelect(method.id)}
-                  >
-                    <View className="w-12 h-12 rounded-full bg-gray-100 items-center justify-center mr-3">
-                      <method.icon
-                        size={24}
-                        color={isSelected ? colors.primary : colors.gray600}
-                      />
-                    </View>
-                    <View className="flex-1">
-                      <Text className="text-base font-semibold text-gray-900 mb-1">
-                        {method.title}
-                      </Text>
-                      <Text className="text-sm text-gray-500">{method.subtitle}</Text>
-                    </View>
-                    {isSelected && (
-                      <Animatable.View
-                        ref={(ref) => { checkRefs.current[method.id] = ref; }}
-                        animation="bounceIn"
-                        duration={400}
-                        className="w-7 h-7 rounded-full bg-primary items-center justify-center"
-                      >
-                        <Check size={20} color={colors.white} />
-                      </Animatable.View>
-                    )}
-                  </Pressable>
-                </Animatable.View>
-              );
-            })}
-          </View>
-
-          {/* Card Details Form */}
-          {selectedMethod === 'card' && (
-            <Animatable.View animation="fadeInUp" duration={400}>
-              <Card className="p-4">
-                <Text className="text-lg font-semibold text-gray-900 mb-4">
-                  Detalhes do Cartão
-                </Text>
-
-                <Input
-                  label="Número do Cartão"
-                  placeholder="1234 5678 9012 3456"
-                  value={cardNumber}
-                  onChangeText={setCardNumber}
-                  keyboardType="number-pad"
-                  maxLength={19}
-                />
-
-                <Input
-                  label="Nome no Cartão"
-                  placeholder="JOÃO SILVA"
-                  value={cardName}
-                  onChangeText={setCardName}
-                  autoCapitalize="characters"
-                />
-
-                <View className="flex-row gap-3">
-                  <View className="flex-1">
-                    <Input
-                      label="Validade"
-                      placeholder="MM/AA"
-                      value={expiryDate}
-                      onChangeText={setExpiryDate}
-                      keyboardType="number-pad"
-                      maxLength={5}
-                      containerStyle={{ marginBottom: 0 }}
-                    />
-                  </View>
-                  <View className="flex-1">
-                    <Input
-                      label="CVV"
-                      placeholder="123"
-                      value={cvv}
-                      onChangeText={setCvv}
-                      keyboardType="number-pad"
-                      maxLength={3}
-                      secureTextEntry
-                      containerStyle={{ marginBottom: 0 }}
-                    />
-                  </View>
-                </View>
-              </Card>
-            </Animatable.View>
-          )}
-
-          {/* Mobile Money Info */}
-          {selectedMethod === 'mobile' && (
-            <Animatable.View animation="fadeInUp" duration={400}>
-              <Card className="p-4">
-                <Text className="text-base font-semibold text-gray-900 mb-2">
-                  Instruções
-                </Text>
-                <Text className="text-sm text-gray-500 leading-5">
-                  Será redirecionado para o seu serviço de Mobile Money para completar o pagamento.
-                </Text>
-              </Card>
-            </Animatable.View>
-          )}
-
-          {/* Property Payment Info */}
-          {selectedMethod === 'property' && (
-            <Animatable.View animation="fadeInUp" duration={400}>
-              <Card className="p-4">
-                <Text className="text-base font-semibold text-gray-900 mb-2">
-                  Pagamento na Propriedade
-                </Text>
-                <Text className="text-sm text-gray-500 leading-5">
-                  Você pode pagar no check-in com dinheiro ou cartão. A reserva será confirmada mas o pagamento será processado no hotel.
-                </Text>
-              </Card>
-            </Animatable.View>
-          )}
-
-          {/* Total Summary */}
-          <Animatable.View animation="fadeIn" delay={400} duration={500}>
-            <Card
-              className="p-4 border border-primary/40"
-              style={{ backgroundColor: colors.primary + '10' }}
-            >
-              <View className="flex-row justify-between items-center">
-                <Text className="text-lg font-semibold text-gray-900">
-                  Total a Pagar
-                </Text>
-                <Animatable.Text
-                  animation="pulse"
-                  iterationCount={1}
-                  className="text-2xl font-bold text-primary"
-                >
-                  {formatCurrency(calculateTotal())}
-                </Animatable.Text>
-              </View>
-            </Card>
-          </Animatable.View>
-        </View>
-      </ScrollView>
-
-      {/* Bottom Button */}
-      <Animatable.View
-        animation="slideInUp"
-        delay={500}
-        duration={500}
-        className="p-6 bg-white border-t border-gray-200"
+      <KeyboardAvoidingView
+        className="flex-1"
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
-        <Button
-          size="lg"
-          fullWidth
-          onPress={handleConfirmPayment}
-          disabled={createBookingMutation.isPending}
-        >
-          {createBookingMutation.isPending
-            ? 'A processar...'
-            : selectedMethod === 'property'
-            ? 'Confirmar Reserva'
-            : 'Pagar Agora'}
-        </Button>
-      </Animatable.View>
+        <ScreenHeader title="Pagamento" subtitle="Escolha o método de pagamento" />
+        <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+          <View className="p-6 gap-4">
+            <PaymentMethodSelector
+              value={selectedMethod}
+              onChange={handleMethodChange}
+              disabled={flow.isBusy}
+            />
+
+            {selectedMethod === 'card' ? (
+              <Card className="p-4 flex-row items-start gap-3">
+                <Lock size={20} color={colors.primary} />
+                <Text className="flex-1 text-sm text-gray-500 leading-5">
+                  Os dados do cartão são introduzidos na página segura do processador de
+                  pagamentos. A StayGo nunca vê nem guarda o número do seu cartão.
+                </Text>
+              </Card>
+            ) : (
+              <Card className="p-4">
+                <PhoneInput
+                  label="Número de telemóvel (Mobile Money)"
+                  value={phone}
+                  onChangeText={(digits) => {
+                    setPhone(digits);
+                    if (phoneError) setPhoneError(undefined);
+                  }}
+                  error={phoneError}
+                  containerStyle={{ marginBottom: 0 }}
+                  onSubmitEditing={handlePay}
+                />
+                <Text className="text-xs text-gray-500 mt-2">
+                  Vai receber um pedido de confirmação neste número.
+                </Text>
+              </Card>
+            )}
+
+            <PriceBreakdown
+              pricing={serverPricing ?? estimate.pricing}
+              subtotalLabel={estimate.label}
+              isEstimate={!serverPricing}
+            />
+          </View>
+        </ScrollView>
+
+        <View className="p-6 bg-white border-t border-gray-200">
+          <Button size="lg" fullWidth onPress={handlePay} disabled={flow.isBusy} loading={flow.isBusy}>
+            {selectedMethod === 'card' ? 'Pagar com cartão' : 'Pagar com Mobile Money'}
+          </Button>
+        </View>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

@@ -3,10 +3,10 @@ import { View, Text, Image, TouchableOpacity, StyleProp, ViewStyle } from 'react
 import * as Animatable from 'react-native-animatable';
 import { Clock } from 'lucide-react-native';
 import { haptics } from '@/utils/haptics';
-import { useRouter } from 'expo-router';
+import { useRouter, usePathname } from 'expo-router';
+import { showToast } from '@/utils/toast';
 import { StarRating, FavoriteButton } from '@/components/ui';
 import { formatCurrency } from '@/utils/formatters';
-import { useFavorites, useToggleFavorite } from '@/hooks/queries';
 import { PensaoDetails } from '@/types/hotel';
 
 interface HotelCardCompactProps {
@@ -19,12 +19,12 @@ interface HotelCardCompactProps {
   isFavorite?: boolean;
   onFavoritePress?: () => void;
   style?: StyleProp<ViewStyle>;
-  /** Use internal favorite state from API instead of props */
-  useInternalFavorite?: boolean;
   /** Hotel category - 'hotel' or 'pensao' */
   category?: 'hotel' | 'pensao';
   /** Pensão details for hourly pricing */
   pensaoDetails?: PensaoDetails;
+  /** Whether user is authenticated - required for favorite functionality */
+  isAuthenticated?: boolean | null;
 }
 
 export const HotelCardCompact = memo(function HotelCardCompact({
@@ -34,28 +34,19 @@ export const HotelCardCompact = memo(function HotelCardCompact({
   image,
   rating,
   price,
-  isFavorite: isFavoriteProp = false,
+  isFavorite = false,
   onFavoritePress,
   style,
-  useInternalFavorite = true,
   category,
   pensaoDetails,
+  isAuthenticated = false,
 }: HotelCardCompactProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const cardRef = useRef<any>(null);
 
-  // Get favorites from API
-  const { data: favorites } = useFavorites();
-  const toggleFavoriteMutation = useToggleFavorite();
-
-  // Check if hotel is in favorites list
-  const isInFavorites = favorites?.some((fav) => fav.hotelId === id) ?? false;
-  const isFavorite = useInternalFavorite ? isInFavorites : isFavoriteProp;
-
-  // Check if this is a pensão
   const isPensao = category === 'pensao';
 
-  // Get minimum hourly price for pensões
   const getMinHourlyPrice = () => {
     if (!pensaoDetails?.hourlyPrices || pensaoDetails.hourlyPrices.length === 0) {
       return { price: price, duration: 1 };
@@ -74,12 +65,14 @@ export const HotelCardCompact = memo(function HotelCardCompact({
   };
 
   const handleFavorite = () => {
-    if (onFavoritePress) {
-      onFavoritePress();
-    } else {
-      haptics.medium();
-      toggleFavoriteMutation.mutate({ hotelId: id, isFavorite });
+    if (!isAuthenticated) {
+      showToast.info('Inicie sessão para guardar favoritos');
+      router.push({ pathname: '/auth', params: { returnTo: pathname } });
+      return;
     }
+
+    haptics.medium();
+    onFavoritePress?.();
   };
 
   return (
@@ -87,6 +80,8 @@ export const HotelCardCompact = memo(function HotelCardCompact({
       <TouchableOpacity
         onPress={handlePress}
         activeOpacity={0.9}
+        accessibilityRole="button"
+        accessibilityLabel={`${name}, ${location}`}
       >
         {/* Image - Airbnb style square aspect ratio */}
         <View className="w-full aspect-square relative rounded-xl overflow-hidden">
@@ -96,7 +91,7 @@ export const HotelCardCompact = memo(function HotelCardCompact({
             resizeMode="cover"
           />
 
-          {/* Pensão Badge */}
+          {/*pensão Badge */}
           {isPensao && (
             <View className="absolute top-2 left-2 flex-row items-center bg-purple-600 px-2 py-1 rounded-full">
               <Clock size={12} color="#fff" strokeWidth={2} />
@@ -156,8 +151,6 @@ export const HotelCardCompact = memo(function HotelCardCompact({
     </Animatable.View>
   );
 }, (prevProps, nextProps) => {
-  // Custom comparison to avoid unnecessary re-renders
-  // Only re-render if props that affect rendering change
   return (
     prevProps.id === nextProps.id &&
     prevProps.name === nextProps.name &&
@@ -165,6 +158,7 @@ export const HotelCardCompact = memo(function HotelCardCompact({
     prevProps.image === nextProps.image &&
     prevProps.rating === nextProps.rating &&
     prevProps.price === nextProps.price &&
+    prevProps.isFavorite === nextProps.isFavorite &&
     prevProps.category === nextProps.category
   );
 });

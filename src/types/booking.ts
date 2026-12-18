@@ -1,11 +1,8 @@
-export type BookingStatus = 'Confirmed' | 'Completed' | 'Cancelled';
+/** Booking lifecycle status (from the API, uppercase) */
+export type BookingStatus = 'PENDING' | 'CONFIRMED' | 'COMPLETED' | 'CANCELLED';
 
-export interface Booking {
-  id: number;
-  hotel: string;
-  location: string;
-  dates: string;
-  status: BookingStatus;
-  bookingNumber: string;
-  image: string;
-}
+/** Payment status of a booking */
+export type BookingPaymentStatus = 'UNPAID' | 'PENDING' | 'PAID' | 'FAILED' | 'REFUNDED';
+
+/** Payment methods accepted by the API */
+export type BookingPaymentMethod = 'card' | 'mobile-money';

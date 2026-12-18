@@ -3,7 +3,7 @@
  * Terceira tela do onboarding - Faixa de orçamento preferida
  */
 
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
 import * as Animatable from 'react-native-animatable';
 import { useOnboarding } from '@/contexts';
 import { BUDGET_OPTIONS, BudgetRange } from '@types';

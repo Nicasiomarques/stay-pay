@@ -7,7 +7,7 @@ import {
 
 export const createFavoriteGateway = (httpClient: IHttpClient) => {
   const getUserFavorites = async (): Promise<FavoriteWithHotel[]> => {
-    const response = await httpClient.get<DTOs.UserFavoritesResponseDTO>('/users/favorites');
+    const response = await httpClient.get<DTOs.UserFavoritesResponseDTO>('/favorites');
     // Handle empty or undefined favorites
     if (!response.data.favorites || response.data.favorites.length === 0) {
       return [];
@@ -15,21 +15,22 @@ export const createFavoriteGateway = (httpClient: IHttpClient) => {
     return mapFavoritesResponseToFavoritesWithHotels(response.data.favorites);
   };
 
-  const addFavorite = async (hotelId: number): Promise<{ message: string }> => {
-    const response = await httpClient.post<DTOs.AddFavoriteResponseDTO>(
-      `/users/favorites/${hotelId}`
+  const addFavorite = async (hotelId: number): Promise<{ success: boolean }> => {
+    await httpClient.post<DTOs.AddFavoriteResponseDTO>(
+      '/favorites',
+      { hotelId }
     );
-    return { message: response.data.message };
+    return { success: true };
   };
 
-  const removeFavorite = async (hotelId: number): Promise<{ message: string }> => {
-    const response = await httpClient.delete<DTOs.RemoveFavoriteResponseDTO>(
-      `/users/favorites/${hotelId}`
+  const removeFavorite = async (hotelId: number): Promise<{ success: boolean }> => {
+    await httpClient.delete<{ message: string }>(
+      `/favorites/${hotelId}`
     );
-    return { message: response.data.message };
+    return { success: true };
   };
 
-  const toggleFavorite = async (hotelId: number, isFavorite: boolean): Promise<{ message: string }> => {
+  const toggleFavorite = async (hotelId: number, isFavorite: boolean): Promise<{ success: boolean }> => {
     if (isFavorite) {
       return removeFavorite(hotelId);
     } else {
@@ -37,11 +38,19 @@ export const createFavoriteGateway = (httpClient: IHttpClient) => {
     }
   };
 
+  const checkFavorite = async (hotelId: number): Promise<{ hotelId: number; isFavorited: boolean }> => {
+    const response = await httpClient.get<{ hotelId: number; isFavorited: boolean }>(
+      `/favorites/check/${hotelId}`
+    );
+    return response.data;
+  };
+
   return {
     getUserFavorites,
     addFavorite,
     removeFavorite,
     toggleFavorite,
+    checkFavorite,
   };
 };
 

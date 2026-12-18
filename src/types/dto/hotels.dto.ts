@@ -24,9 +24,13 @@ export interface HotelDTO {
   id: number;
   name: string;
   location: string;
+  latitude?: number;
+  longitude?: number;
   rating: number;
   reviews: number;
   price: number;
+  minPrice: number;
+  maxPrice: number;
   distance: string;
   image: string;
   description: string;
@@ -49,7 +53,7 @@ export interface HotelsListResponseDTO {
   meta?: {
     total: number;
     page: number;
-    perPage: number;
+    perPage: number; // Backend uses 'limit', but we normalize to 'perPage' here
     totalPages: number;
   };
 }
@@ -70,14 +74,28 @@ export interface DestinationsResponseDTO {
   destinations: DestinationDTO[];
 }
 
+/** GET /hotels/:hotelId/rooms/availability */
+export interface RoomAvailabilityDTO {
+  id: number;
+  type: string;
+  price: number;
+  capacity: number;
+  quantity: number;
+  remaining: number;
+  available: boolean;
+}
+
 export interface RoomAvailabilityResponseDTO {
   available: boolean;
-  rooms: RoomDTO[];
+  rooms: RoomAvailabilityDTO[];
 }
 
 // API Request types
 export interface HotelsSearchParamsDTO {
   location?: string;
+  latitude?: number;
+  longitude?: number;
+  radius?: number;
   checkIn?: string;
   checkOut?: string;
   guests?: number;
@@ -88,12 +106,12 @@ export interface HotelsSearchParamsDTO {
   categories?: string[];
   sortBy?: 'price-asc' | 'price-desc' | 'rating' | 'distance';
   page?: number;
-  perPage?: number;
+  limit?: number; // Changed from perPage to match backend API
 }
 
 export interface RoomAvailabilityParamsDTO {
   hotelId: number;
   checkIn: string;
   checkOut: string;
-  guests: number;
+  guests?: number;
 }

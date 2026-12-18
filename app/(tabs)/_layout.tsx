@@ -2,9 +2,8 @@ import { Tabs } from 'expo-router';
 import { View, Dimensions, Pressable, Text } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { Compass, Heart, Calendar, User } from 'lucide-react-native';
-import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
+import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { shadows } from '@/utils/shadows';
-import { useUnreadNotificationsCount } from '@/hooks/queries';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const TAB_BAR_WIDTH = SCREEN_WIDTH * 0.9;
@@ -23,9 +22,7 @@ const labels = {
   profile: 'Perfil',
 };
 
-function CustomTabBar({ state, navigation }: BottomTabBarProps) {
-  const { data: unreadCount = 0 } = useUnreadNotificationsCount();
-
+function CustomTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   return (
     <View
       className="absolute overflow-hidden"
@@ -43,7 +40,7 @@ function CustomTabBar({ state, navigation }: BottomTabBarProps) {
       <BlurView
         intensity={100}
         tint="dark"
-        experimentalBlurMethod="dimezisBlurView"
+        blurMethod="dimezisBlurView"
         style={{
           flex: 1,
           flexDirection: 'row',
@@ -60,24 +57,25 @@ function CustomTabBar({ state, navigation }: BottomTabBarProps) {
         const label = labels[route.name as keyof typeof labels];
 
         const onPress = () => {
-          const event = navigation.emit({
+          const event = emitter.emit({
             type: 'tabPress',
             target: route.key,
             canPreventDefault: true,
           });
 
           if (!isFocused && !event.defaultPrevented) {
-            navigation.navigate(route.name);
+            navigateToTab(route.key);
           }
         };
-
-        const showBadge = route.name === 'profile' && unreadCount > 0;
 
         return (
           <Pressable
             key={route.key}
             onPress={onPress}
-            className="flex-1 items-center justify-center py-2"
+            className="flex-1 items-center justify-center py-2 min-h-[44px]"
+            accessibilityRole="tab"
+            accessibilityState={{ selected: isFocused }}
+            accessibilityLabel={label}
           >
             <View className="relative">
               <Icon
@@ -85,15 +83,6 @@ function CustomTabBar({ state, navigation }: BottomTabBarProps) {
                 color={isFocused ? '#FFFFFF' : '#A3A3A3'}
                 strokeWidth={isFocused ? 2 : 1.5}
               />
-              {showBadge && (
-                <View
-                  className="absolute -top-1 -right-1 min-w-[16px] h-[16px] rounded-full bg-red-500 items-center justify-center px-1"
-                >
-                  <Text className="text-[10px] font-bold text-white">
-                    {unreadCount > 9 ? '9+' : unreadCount}
-                  </Text>
-                </View>
-              )}
             </View>
             <Text
               className={`text-[11px] font-medium mt-1 ${

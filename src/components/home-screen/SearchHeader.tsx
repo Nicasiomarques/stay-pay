@@ -24,8 +24,8 @@ interface SearchHeaderProps {
 
 export function SearchHeader({
   onSearchPress,
-  userName = 'Nicasio Silva',
-  location = 'Norway',
+  userName,
+  location = 'Angola',
   mode = 'hotels',
   onModeChange,
 }: SearchHeaderProps) {
@@ -43,6 +43,11 @@ export function SearchHeader({
     haptics.light();
     onSearchPress();
   };
+
+  // Determine greeting based on auth status
+  const greeting = userName
+    ? `Oie, ${userName}! Diz-nos para onde`
+    : 'Descubre o teu próximo';
 
   return (
     <View
@@ -77,9 +82,11 @@ export function SearchHeader({
           {/* Greeting Text - Animated */}
           <Animatable.View animation="fadeInUp" delay={100} duration={400} className="mb-4">
             <Text className="text-white text-2xl font-bold">
-              Oie, {userName}! Diz-nos para onde
+              {greeting}
             </Text>
-            <Text className="text-white text-2xl font-bold">queres ir</Text>
+            <Text className="text-white text-2xl font-bold">
+              {userName ? 'queres ir' : 'destino'}
+            </Text>
           </Animatable.View>
 
           {/* Mode Toggle - Hotels / Por Hora */}
@@ -93,7 +100,7 @@ export function SearchHeader({
               <BlurView
                 intensity={30}
                 tint="light"
-                experimentalBlurMethod="dimezisBlurView"
+                blurMethod="dimezisBlurView"
                 style={{
                   borderRadius: 9999,
                   borderWidth: 1,
@@ -107,6 +114,8 @@ export function SearchHeader({
                     haptics.light();
                     onModeChange('hotels');
                   }}
+                  accessibilityRole="tab"
+                  accessibilityState={{ selected: mode === 'hotels' }}
                   className={`flex-1 flex-row items-center justify-center py-2.5 px-4 rounded-full ${
                     mode === 'hotels' ? 'bg-white' : ''
                   }`}
@@ -129,6 +138,8 @@ export function SearchHeader({
                     haptics.light();
                     onModeChange('pensoes');
                   }}
+                  accessibilityRole="tab"
+                  accessibilityState={{ selected: mode === 'pensoes' }}
                   className={`flex-1 flex-row items-center justify-center py-2.5 px-4 rounded-full ${
                     mode === 'pensoes' ? 'bg-white' : ''
                   }`}
@@ -143,7 +154,7 @@ export function SearchHeader({
                       mode === 'pensoes' ? 'text-purple-600' : 'text-white'
                     }`}
                   >
-                    Por Hora
+                    Por hora
                   </Text>
                 </Pressable>
               </BlurView>
@@ -161,7 +172,7 @@ export function SearchHeader({
             <BlurView
               intensity={30}
               tint="light"
-              experimentalBlurMethod="dimezisBlurView"
+              blurMethod="dimezisBlurView"
               style={{
                 borderRadius: 9999,
                 borderWidth: 1,
@@ -174,6 +185,8 @@ export function SearchHeader({
                 onPress={handlePress}
                 activeOpacity={1}
                 className="flex-row items-center py-3.5 px-4"
+                accessibilityRole="search"
+                accessibilityLabel={mode === 'pensoes' ? 'Pesquisar pensões' : 'Pesquisar locais'}
               >
                 <Search size={20} color="#fff" strokeWidth={2} />
                 <View className="flex-1 ml-3">

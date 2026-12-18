@@ -1,0 +1,145 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "AGENTS.md",
+    ".claude/prd/*.md",
+    ".claude/design/*.md",
+    ".claude/tasks/*.md",
+    ".claude/pipelines.md"
+  ],
+  "permission": {
+    "edit": "allow",
+    "bash": {
+      "*": "ask",
+      "npm *": "allow",
+      "pnpm *": "allow",
+      "npx *": "allow",
+      "cd backend *": "allow",
+      "git status": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "git add *": "allow",
+      "ls *": "allow",
+      "cat *": "allow",
+      "curl *": "allow",
+      "docker --version": "allow",
+      "docker-compose --version": "allow",
+      "npm audit *": "allow"
+    },
+    "read": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "list": "allow",
+    "task": "allow",
+    "webfetch": "allow"
+  },
+  "command": {
+    "pipeline": {
+      "template": "Execute the full StayGo development pipeline for: $ARGUMENTS\n\nStep 1 - PM: Create a PRD document. Save to .claude/prd/\nStep 2 - Architect: Create technical design from the PRD. Save to .claude/design/\nStep 3 - Task Breakdown: Break down the TDD into implementable tasks. Save to .claude/tasks/\nStep 4 - Backend: Implement backend tasks (NestJS, Prisma)\nStep 5 - Mobile: Implement frontend tasks (React Native, Expo)\nStep 6 - QA: Validate and test the implementation\nStep 7 - Security: Review for vulnerabilities\n\nReference .claude/pipelines.md for pipeline modes and .claude/skills/ for each agent's detailed instructions.",
+      "description": "Run full development pipeline (PM -> Architect -> Tasks -> Dev -> QA -> Security)",
+      "agent": "build"
+    },
+    "pipeline-quick": {
+      "template": "Execute a quick StayGo pipeline for: $ARGUMENTS\n\nStep 1 - Architect: Create a quick technical design\nStep 2 - Dev: Implement backend + mobile in parallel\nStep 3 - QA: Validate the implementation\n\nSkip PM, Task Breakdown, and Security for speed.",
+      "description": "Quick pipeline (Architect -> Dev -> QA)",
+      "agent": "build"
+    },
+    "pipeline-backend": {
+      "template": "Execute backend-only pipeline for: $ARGUMENTS\n\nStep 1 - Architect: Design the API contract and data model\nStep 2 - Backend: Implement NestJS endpoints, Prisma schema, services\nStep 3 - QA: Run backend tests and validate\n\nUse @backend and @qa agents.",
+      "description": "Backend-only pipeline (Architect -> Backend -> QA)",
+      "agent": "build"
+    },
+    "pipeline-frontend": {
+      "template": "Execute frontend-only pipeline for: $ARGUMENTS\n\nStep 1 - Architect: Design the component hierarchy and state management\nStep 2 - Mobile: Implement React Native screens, components, hooks\nStep 3 - QA: Validate the UI implementation\n\nUse @mobile and @qa agents.",
+      "description": "Frontend-only pipeline (Architect -> Mobile -> QA)",
+      "agent": "build"
+    },
+    "pipeline-fix": {
+      "template": "Quick bug fix pipeline for: $ARGUMENTS\n\nStep 1 - Implement the fix directly\nStep 2 - @qa Write and run tests to verify the fix\n\nBe fast, direct, and focused on the fix.",
+      "description": "Bug fix pipeline (Dev -> QA)",
+      "agent": "build"
+    },
+    "pm": {
+      "template": "Create a Product Requirement Document (PRD) for: $ARGUMENTS\n\nFollow the PRD template in .claude/skills/pm/SKILL.md.\nSave the document to .claude/prd/[feature-name].md\nInclude user stories with acceptance criteria, functional requirements, non-functional requirements, and success metrics.",
+      "description": "Create PRD for a feature",
+      "agent": "build"
+    },
+    "architect": {
+      "template": "Create a Technical Design Document for: $ARGUMENTS\n\nFollow the architect skill in .claude/skills/architect/SKILL.md.\nSave the document to .claude/design/[feature-name]-technical-design.md\nInclude system architecture, API contracts, data models, component hierarchy, and implementation strategy.",
+      "description": "Create technical design document",
+      "agent": "build"
+    },
+    "tasks": {
+      "template": "Break down into implementation tasks: $ARGUMENTS\n\nFollow the task breakdown skill in .claude/skills/tasks/SKILL.md.\nSave the document to .claude/tasks/[feature-name].md\nOrganize by backend/frontend, with dependencies, acceptance criteria, and effort estimates.",
+      "description": "Create task breakdown from design doc",
+      "agent": "build"
+    },
+    "status": {
+      "template": "Check the current status of: $ARGUMENTS\n\nLook at .claude/prd/, .claude/design/, .claude/tasks/, .claude/qa/, .claude/security/, and .claude/devops/ directories.\nReport which pipeline stages have been completed and which are pending.",
+      "description": "Check pipeline status for a feature",
+      "agent": "build"
+    }
+  },
+  "agent": {
+    "pm": {
+      "description": "Product Manager Agent - Requirements gathering, PRD creation, and stakeholder communication. Use for creating Product Requirement Documents.",
+      "mode": "subagent",
+      "prompt": "{file:./.opencode/agents/pm.md}"
+    },
+    "architect": {
+      "description": "Software Architect Agent - Technical design, system architecture, and API contracts. Read-only agent for analysis and planning.",
+      "mode": "subagent",
+      "permission": {
+        "edit": "deny",
+        "bash": "deny"
+      },
+      "prompt": "{file:./.opencode/agents/architect.md}"
+    },
+    "task-breakdown": {
+      "description": "Task Breakdown Agent - Breaking down technical designs into implementable tasks with dependencies, estimates, and acceptance criteria.",
+      "mode": "subagent",
+      "prompt": "{file:./.opencode/agents/task-breakdown.md}"
+    },
+    "backend": {
+      "description": "Backend Agent - API implementation with NestJS, Prisma, PostgreSQL, and MirageJS. Use for endpoints, schemas, and server-side logic.",
+      "mode": "subagent",
+      "prompt": "{file:./.opencode/agents/backend.md}"
+    },
+    "mobile": {
+      "description": "Mobile Agent - React Native, Expo, NativeWind frontend. Use for UI components, screens, navigation, and state management.",
+      "mode": "subagent",
+      "prompt": "{file:./.opencode/agents/mobile.md}"
+    },
+    "qa": {
+      "description": "QA Agent - Quality assurance, testing, and validation. Use for writing tests, running test suites, and verifying features.",
+      "mode": "subagent",
+      "permission": {
+        "edit": "ask"
+      },
+      "prompt": "{file:./.opencode/agents/qa.md}"
+    },
+    "security": {
+      "description": "Security Agent - Security reviews, vulnerability assessments, OWASP compliance. Read-only agent for security analysis.",
+      "mode": "subagent",
+      "permission": {
+        "edit": "deny",
+        "bash": "deny"
+      },
+      "prompt": "{file:./.opencode/agents/security.md}"
+    },
+    "devops": {
+      "description": "DevOps Agent - Deployment, CI/CD, infrastructure, and release management. Use for staging/production deployments.",
+      "mode": "subagent",
+      "prompt": "{file:./.opencode/agents/devops.md}"
+    },
+    "orchestrator": {
+      "description": "Master orchestration guide for the StayGo development agent team. Reference document for pipeline coordination.",
+      "mode": "subagent",
+      "permission": {
+        "edit": "deny",
+        "bash": "deny"
+      },
+      "prompt": "{file:./.opencode/agents/orchestrator.md}"
+    }
+  }
+}

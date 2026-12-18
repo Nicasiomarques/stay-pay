@@ -77,6 +77,8 @@ export const queryKeys = {
       [...queryKeys.hotels.all, 'search', location, params] as const,
     availability: (hotelId: number, checkIn: string, checkOut: string) =>
       [...queryKeys.hotels.all, 'availability', hotelId, checkIn, checkOut] as const,
+    nearby: (latitude: number, longitude: number, radius?: number) =>
+      [...queryKeys.hotels.all, 'nearby', latitude, longitude, radius] as const,
   },
 
   // Destinations
@@ -100,6 +102,7 @@ export const queryKeys = {
   favorites: {
     all: ['favorites'] as const,
     user: () => [...queryKeys.favorites.all, 'user'] as const,
+    check: (hotelId: number) => [...queryKeys.favorites.all, 'check', hotelId] as const,
   },
 
   // Auth
@@ -108,32 +111,27 @@ export const queryKeys = {
     user: () => [...queryKeys.auth.all, 'user'] as const,
   },
 
-  // Promotions
-  promotions: {
-    all: ['promotions'] as const,
-    deals: (limit?: number) => [...queryKeys.promotions.all, 'deals', limit] as const,
-    trendingDestinations: (params?: unknown) =>
-      [...queryKeys.promotions.all, 'trending-destinations', params] as const,
-    lastMinuteDeals: (limit?: number) =>
-      [...queryKeys.promotions.all, 'last-minute-deals', limit] as const,
-  },
-
   // Profile
   profile: {
     all: ['profile'] as const,
     current: () => [...queryKeys.profile.all, 'current'] as const,
   },
 
-  // Notifications
-  notifications: {
-    all: ['notifications'] as const,
-    list: (params?: unknown) => [...queryKeys.notifications.all, 'list', params] as const,
-    unreadCount: () => [...queryKeys.notifications.all, 'unread-count'] as const,
-  },
-
   // Reviews
   reviews: {
     all: ['reviews'] as const,
     hotel: (hotelId: number, params?: unknown) => [...queryKeys.reviews.all, 'hotel', hotelId, params] as const,
+  },
+
+  // Payments
+  payments: {
+    all: ['payments'] as const,
+    detail: (paymentId: string) => ['payments', 'detail', paymentId] as const,
+  },
+
+  // Offers
+  offers: {
+    all: ['offers'] as const,
+    list: (params?: unknown) => [...queryKeys.offers.all, 'list', params] as const,
   },
 } as const;

@@ -3,29 +3,39 @@
  * These types represent the raw data structure from the API
  */
 
-import { HotelDTO } from './hotels.dto';
+export interface FavoriteHotelDTO {
+  id: number;
+  name: string;
+  location: string;
+  rating: number;
+  reviewCount: number;
+  price: number;
+  distance: string;
+  image: string;
+  description: string;
+  amenities: string[];
+  category: string;
+}
 
 export interface FavoriteDTO {
   id: number;
-  userId: string;
-  hotelId: number;
-  addedAt: string;
+  createdAt: string;
+  hotel: FavoriteHotelDTO;
 }
 
 // API Response types
 export interface UserFavoritesResponseDTO {
-  favorites: Array<{
-    id: number;
-    userId: string;
-    hotelId: number;
-    addedAt: string;
-    hotel: HotelDTO;
-  }>;
+  favorites: FavoriteDTO[];
+  meta: {
+    total: number;
+    page: number;
+    perPage: number;
+    totalPages: number;
+  };
 }
 
 export interface AddFavoriteResponseDTO {
   favorite: FavoriteDTO;
-  message: string;
 }
 
 export interface RemoveFavoriteResponseDTO {

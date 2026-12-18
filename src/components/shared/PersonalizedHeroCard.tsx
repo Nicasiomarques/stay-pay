@@ -65,7 +65,7 @@ export function PersonalizedHeroCard({
         useNativeDriver: true,
       }),
     ]).start();
-  }, []);
+  }, [fadeAnim, slideAnim]);
 
   const handleCTAPress = () => {
     haptics.medium();
@@ -92,7 +92,7 @@ export function PersonalizedHeroCard({
           icon: MapPin,
           title: `Continue sua busca`,
           subtitle: lastSearchLocation
-            ? `Vimos que você buscou por ${lastSearchLocation}`
+            ? `Vimos que pesquisou por ${lastSearchLocation}`
             : 'Retome de onde parou',
           ctaText: 'Ver Resultados',
         };
@@ -100,9 +100,9 @@ export function PersonalizedHeroCard({
         return {
           image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1200&h=600&fit=crop',
           icon: TrendingUp,
-          title: `Recomendado para você`,
+          title: `Recomendado para si`,
           subtitle: recommendedDestination
-            ? `Baseado nas suas buscas, você pode gostar de ${recommendedDestination}`
+            ? `Com base nas suas pesquisas, pode gostar de ${recommendedDestination}`
             : 'Ofertas selecionadas especialmente',
           ctaText: 'Descobrir Agora',
         };

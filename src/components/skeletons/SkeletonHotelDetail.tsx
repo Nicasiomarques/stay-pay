@@ -25,7 +25,7 @@ export function SkeletonHotelDetail() {
         }),
       ])
     ).start();
-  }, []);
+  }, [shimmerAnim]);
 
   const shimmerOpacity = shimmerAnim.interpolate({
     inputRange: [0, 1],

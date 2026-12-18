@@ -12,7 +12,7 @@ import {
 } from "@tanstack/react-query";
 import {
   BookingDetail,
-  BookingListItem,
+  BookingsPage,
   CreateBookingParams,
   mapCreateBookingParamsToDTO,
 } from "@/mappers";
@@ -21,19 +21,20 @@ import { UserBookingsParamsDTO } from "@/types/dto";
 import { queryKeys } from "@/config/queryClient";
 
 /**
- * Hook to fetch user's bookings
+ * Hook to fetch user's bookings (optionally filtered by status)
+ * Disabled by default - pass enabled: true when user is authenticated
  */
 export const useBookings = (
   params?: UserBookingsParamsDTO,
-  options?: Omit<
-    UseQueryOptions<{ bookings: BookingListItem[]; meta?: any }>,
-    "queryKey" | "queryFn"
-  >
+  options?: Omit<UseQueryOptions<BookingsPage>, "queryKey" | "queryFn">
 ) => {
+  const { enabled = false, ...restOptions } = options ?? {};
+
   return useQuery({
     queryKey: queryKeys.bookings.list(params),
     queryFn: () => getBookingGateway().getUserBookings(params),
-    ...options,
+    enabled,
+    ...restOptions,
   });
 };
 
@@ -53,7 +54,7 @@ export const useBooking = (
 };
 
 /**
- * Hook to create a new booking
+ * Hook to create a new booking (status PENDING until paid)
  */
 export const useCreateBooking = (
   options?: UseMutationOptions<
@@ -69,9 +70,9 @@ export const useCreateBooking = (
       const dto = mapCreateBookingParamsToDTO(params);
       return getBookingGateway().createBooking(dto);
     },
-    onSuccess: () => {
-      // Invalidate bookings queries to refetch
-      queryClient.invalidateQueries({ queryKey: queryKeys.bookings.all });
+    onSuccess: (data) => {
+      queryClient.setQueryData(queryKeys.bookings.detail(data.booking.id), data.booking);
+      queryClient.invalidateQueries({ queryKey: queryKeys.bookings.lists() });
     },
     ...options,
   });
@@ -84,71 +85,17 @@ export const useCancelBooking = (
   options?: UseMutationOptions<
     { booking: BookingDetail; message: string },
     Error,
-    string
+    { bookingId: string; reason?: string }
   >
 ) => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (bookingId: string) =>
-      getBookingGateway().cancelBooking(bookingId),
-    onSuccess: (data, bookingId) => {
-      // Update specific booking in cache
-      queryClient.setQueryData(
-        queryKeys.bookings.detail(bookingId),
-        data.booking
-      );
-      // Invalidate bookings list to refetch
+    mutationFn: ({ bookingId, reason }) => getBookingGateway().cancelBooking(bookingId, reason),
+    onSuccess: (data, { bookingId }) => {
+      queryClient.setQueryData(queryKeys.bookings.detail(bookingId), data.booking);
       queryClient.invalidateQueries({ queryKey: queryKeys.bookings.lists() });
     },
-    ...options,
-  });
-};
-
-/**
- * Hook to fetch upcoming bookings
- */
-export const useUpcomingBookings = (
-  options?: Omit<
-    UseQueryOptions<{ bookings: BookingListItem[]; meta?: any }>,
-    "queryKey" | "queryFn"
-  >
-) => {
-  return useQuery({
-    queryKey: queryKeys.bookings.upcoming(),
-    queryFn: () => getBookingGateway().getUserBookings({ status: "upcoming" }),
-    ...options,
-  });
-};
-
-/**
- * Hook to fetch completed bookings
- */
-export const useCompletedBookings = (
-  options?: Omit<
-    UseQueryOptions<{ bookings: BookingListItem[]; meta?: any }>,
-    "queryKey" | "queryFn"
-  >
-) => {
-  return useQuery({
-    queryKey: queryKeys.bookings.completed(),
-    queryFn: () => getBookingGateway().getUserBookings({ status: "completed" }),
-    ...options,
-  });
-};
-
-/**
- * Hook to fetch cancelled bookings
- */
-export const useCancelledBookings = (
-  options?: Omit<
-    UseQueryOptions<{ bookings: BookingListItem[]; meta?: any }>,
-    "queryKey" | "queryFn"
-  >
-) => {
-  return useQuery({
-    queryKey: queryKeys.bookings.cancelled(),
-    queryFn: () => getBookingGateway().getUserBookings({ status: "cancelled" }),
     ...options,
   });
 };

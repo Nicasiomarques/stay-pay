@@ -5,3 +5,4 @@
 
 export { SkeletonHotelCard } from './SkeletonHotelCard';
 export { SkeletonHeroCard } from './SkeletonHeroCard';
+export { SkeletonBookingCard } from './SkeletonBookingCard';

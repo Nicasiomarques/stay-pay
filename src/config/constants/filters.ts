@@ -6,12 +6,12 @@
 import { PropertyType, AmenityCategory, QuickFilter } from '@/types/filters';
 
 export const PROPERTY_TYPES: PropertyType[] = [
-  { id: 'luxury', label: 'Luxury', emoji: '👑' },
-  { id: 'resort', label: 'Resort', emoji: '🏖️' },
-  { id: 'business', label: 'Business', emoji: '🏢' },
-  { id: 'budget', label: 'Budget', emoji: '💰' },
-  { id: 'boutique', label: 'Boutique', emoji: '✨' },
-  { id: 'pensao', label: 'Pensão', emoji: '🔐' },
+  { id: 'luxury', label: 'Luxury', iconName: 'crown' },
+  { id: 'resort', label: 'Resort', iconName: 'palmtree' },
+  { id: 'business', label: 'Business', iconName: 'building-2' },
+  { id: 'budget', label: 'Budget', iconName: 'piggy-bank' },
+  { id: 'boutique', label: 'Boutique', iconName: 'sparkles' },
+  { id: 'pensao', label: 'Pensão', iconName: 'lock' },
 ];
 
 export const AMENITY_CATEGORIES: AmenityCategory[] = [

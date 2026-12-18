@@ -57,17 +57,17 @@ export const mapReviewDTOToReview = (dto: ReviewDTO): Review => {
   return {
     id: dto.id,
     hotelId: dto.hotelId,
-    userId: dto.userId,
-    bookingId: dto.bookingId,
+    userId: String(dto.user?.id ?? ''),
+    bookingId: '',
     author: {
-      name: dto.author.name,
-      avatar: dto.author.avatar,
+      name: dto.user?.name ?? 'Hóspede',
+      avatar: dto.user?.avatar ?? '',
     },
     rating: dto.rating,
-    date: dto.date,
-    comment: dto.comment,
-    helpful: dto.helpful,
-    images: dto.images,
+    date: dto.createdAt,
+    comment: dto.comment ?? '',
+    helpful: dto.helpfulCount ?? 0,
+    images: [],
   };
 };
 
@@ -81,12 +81,12 @@ export const mapReviewsDTOToReviews = (dtos: ReviewDTO[]): Review[] => {
 /**
  * Maps RatingDistributionDTO to RatingDistribution domain model
  */
-export const mapRatingDistribution = (dto: RatingDistributionDTO): RatingDistribution => {
+export const mapRatingDistribution = (dto?: RatingDistributionDTO): RatingDistribution => {
   return {
-    5: dto[5],
-    4: dto[4],
-    3: dto[3],
-    2: dto[2],
-    1: dto[1],
+    5: dto?.[5] ?? 0,
+    4: dto?.[4] ?? 0,
+    3: dto?.[3] ?? 0,
+    2: dto?.[2] ?? 0,
+    1: dto?.[1] ?? 0,
   };
 };

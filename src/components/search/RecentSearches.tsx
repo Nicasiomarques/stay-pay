@@ -55,6 +55,8 @@ function AnimatedSearchChip({ search, index, onSelect, onRemove }: AnimatedChipP
         className="absolute right-2 top-2 p-1 bg-white rounded-xl"
         onPress={() => onRemove(search)}
         hitSlop={8}
+        accessibilityRole="button"
+        accessibilityLabel={`Remover pesquisa recente ${search}`}
       >
         <X size={14} color={colors.text.secondary} />
       </Pressable>

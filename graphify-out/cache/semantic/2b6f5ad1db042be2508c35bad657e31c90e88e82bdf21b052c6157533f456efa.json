@@ -1,0 +1,1 @@
+{"nodes": [{"id": "favorites_createfavoritedto", "label": "CreateFavoriteDto", "file_type": "code", "source_file": "backend-stay-go/src/modules/favorites/dto/create-favorite.dto.ts", "source_location": "line 4", "rationale": "DTO for adding hotel to favorites (requires hotelId)"}], "edges": [], "hyperedges": []}
