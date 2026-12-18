@@ -17,8 +17,6 @@ import {
   overlappingBookingsWhere,
 } from './booking-availability';
 
-/** Max PENDING unpaid bookings (still holding rooms) per user. */
-export const MAX_ACTIVE_HOLDS_PER_USER = 3;
 import { generateConfirmationCode } from './confirmation-code';
 import { runSerializable, Tx } from './serializable';
 import {
@@ -29,10 +27,20 @@ import {
   toNumber,
 } from './booking.mapper';
 
+/** Max PENDING unpaid bookings (still holding rooms) per user. */
+export const MAX_ACTIVE_HOLDS_PER_USER = 3;
+
+/** Units a hotel can host at once for roomless bookings: sum of room quantities, at least 1. */
+export function hotelCapacity(roomQuantitySum: number | null | undefined): number {
+  return roomQuantitySum && roomQuantitySum > 0 ? roomQuantitySum : 1;
+}
+
 export const ROOM_UNAVAILABLE = 'Quarto indisponível para as datas escolhidas';
+export const HOURLY_UNAVAILABLE = 'Sem quartos disponíveis para o horário escolhido';
 const HOURLY_PAST_TOLERANCE_MS = 15 * 60 * 1000;
 
 interface ValidatedRequest {
+  hotelId: number;
   roomId: number | null;
   quote: StayQuote;
   roomQuantity: number | null;
@@ -148,7 +156,12 @@ export class BookingCreationService {
       })),
     });
 
-    return { roomId: room?.id ?? null, quote, roomQuantity: room?.quantity ?? null };
+    return {
+      hotelId: hotel.id,
+      roomId: room?.id ?? null,
+      quote,
+      roomQuantity: room?.quantity ?? null,
+    };
   }
 
   private async reserve(
@@ -172,8 +185,35 @@ export class BookingCreationService {
       if (!room || overlapping >= room.quantity) {
         throw new ConflictException(ROOM_UNAVAILABLE);
       }
+    } else {
+      await this.assertHotelCapacity(tx, validated);
     }
     return tx.booking.create({ data, include: BOOKING_INCLUDE });
+  }
+
+  /**
+   * Roomless bookings (pensão hourly stays, the only kind allowed without a room): the hotel's
+   * overlapping bookings (any room or none) must stay below its capacity = sum of its rooms'
+   * `quantity`, or 1 when it has no rooms.
+   */
+  private async assertHotelCapacity(tx: Tx, validated: ValidatedRequest) {
+    const rooms = await tx.room.aggregate({
+      where: { hotelId: validated.hotelId },
+      _sum: { quantity: true },
+    });
+    const capacity = hotelCapacity(rooms._sum.quantity);
+    const overlapping = await tx.booking.count({
+      where: {
+        hotelId: validated.hotelId,
+        ...overlappingBookingsWhere({
+          checkIn: validated.quote.checkIn,
+          checkOut: validated.quote.checkOut,
+        }),
+      },
+    });
+    if (overlapping >= capacity) {
+      throw new ConflictException(HOURLY_UNAVAILABLE);
+    }
   }
 
   /** Runs the serializable reservation, regenerating the confirmation code on a (rare) collision. */

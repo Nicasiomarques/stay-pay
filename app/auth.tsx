@@ -6,8 +6,9 @@
  * - Link para criar conta
  * - `returnTo` param: after login, go back to the screen that asked for it
  *
- * Social login and password recovery are not offered: the backend does not
- * support them yet (forgot-password is a stub), so no dead "em breve" buttons.
+ * - "Esqueceu a palavra-passe?" → /forgot-password (code by email → /reset-password)
+ *
+ * Social login is not offered: the backend does not support it, so no dead "em breve" buttons.
  */
 
 import { useState } from 'react';
@@ -107,6 +108,12 @@ export default function AuthScreen() {
     }
   };
 
+  const handleForgotPassword = () => {
+    haptics.light();
+    const trimmed = email.trim();
+    router.push(trimmed ? { pathname: '/forgot-password', params: { email: trimmed } } : '/forgot-password');
+  };
+
   const handleRegister = () => {
     haptics.light();
     router.push('/register');
@@ -197,6 +204,15 @@ export default function AuthScreen() {
                 </TouchableOpacity>
               }
             />
+
+            <TouchableOpacity
+              onPress={handleForgotPassword}
+              className="self-end min-h-[44px] justify-center -mt-2 mb-4"
+              accessibilityRole="link"
+              hitSlop={8}
+            >
+              <Text className="text-sm font-semibold text-primary">Esqueceu a palavra-passe?</Text>
+            </TouchableOpacity>
 
             {/* Botão de Login */}
             <Button

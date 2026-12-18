@@ -26,9 +26,13 @@ import { PaymentsModule } from '@modules/payments/payments.module';
       isGlobal: true,
       envFilePath: '.env',
     }),
-    // Global 100 req/min per IP; auth endpoints are stricter (see AuthController).
+    // Global 100 req/min per IP; auth endpoints are stricter (see AuthController). /auth/refresh tracks
+    // `default` per refresh token; `ipCeiling` (300/min/IP) still caps floods of random tokens from one IP.
     ThrottlerModule.forRoot({
-      throttlers: [{ name: 'default', ttl: 60_000, limit: 100 }],
+      throttlers: [
+        { name: 'default', ttl: 60_000, limit: 100 },
+        { name: 'ipCeiling', ttl: 60_000, limit: 300 },
+      ],
       skipIf: () => process.env.NODE_ENV === 'test',
     }),
     PrismaModule,

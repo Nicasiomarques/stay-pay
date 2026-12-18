@@ -1,0 +1,1 @@
+export { HotelReviewsSection } from './HotelReviewsSection';

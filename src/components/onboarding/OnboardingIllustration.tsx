@@ -3,7 +3,7 @@
  * Ilustrações compostas por ícones para cada step do onboarding
  */
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { View, Animated } from 'react-native';
 import * as Animatable from 'react-native-animatable';
 import {
@@ -32,7 +32,7 @@ interface OnboardingIllustrationProps {
 }
 
 export function OnboardingIllustration({ type }: OnboardingIllustrationProps) {
-  const floatAnim = useRef(new Animated.Value(0)).current;
+  const [floatAnim] = useState(() => new Animated.Value(0));
 
   useEffect(() => {
     // Animação de flutuação contínua

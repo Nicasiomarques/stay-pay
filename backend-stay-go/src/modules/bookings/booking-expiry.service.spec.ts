@@ -1,7 +1,7 @@
 import { Logger } from '@nestjs/common';
 import { BookingStatus } from '@generated/prisma/client';
 import { PrismaService } from '@config/prisma/prisma.service';
-import { BookingExpiryService } from './booking-expiry.service';
+import { BookingExpiryService, EXPIRED_HOLD_REASON } from './booking-expiry.service';
 import { expiredHoldsWhere } from './booking-availability';
 
 function setup(updateMany = jest.fn().mockResolvedValue({ count: 0 })) {
@@ -17,7 +17,11 @@ describe('BookingExpiryService', () => {
     await expect(service.expireStaleHolds(now)).resolves.toBe(2);
     expect(updateMany).toHaveBeenCalledWith({
       where: expiredHoldsWhere(now),
-      data: { status: BookingStatus.CANCELLED, cancelledAt: now },
+      data: {
+        status: BookingStatus.CANCELLED,
+        cancelledAt: now,
+        cancellationReason: EXPIRED_HOLD_REASON,
+      },
     });
   });
 

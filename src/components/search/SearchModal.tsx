@@ -3,7 +3,7 @@
  * Full-screen search modal with autocomplete and suggestions
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -36,11 +36,14 @@ export function SearchModal({
 }: SearchModalProps) {
   const [searchQuery, setSearchQuery] = useState(initialValue);
 
-  useEffect(() => {
-    if (visible) {
-      setSearchQuery(initialValue);
-    }
-  }, [visible, initialValue]);
+  // Reset the query to the initial value each time the modal opens (or the initial value changes
+  // while open) — adjusted during render instead of in an effect
+  const [syncedKey, setSyncedKey] = useState<string | null>(null);
+  const openKey = visible ? initialValue : null;
+  if (openKey !== syncedKey) {
+    setSyncedKey(openKey);
+    if (openKey !== null) setSearchQuery(openKey);
+  }
 
   const handleSelectLocation = async (location: string) => {
     // Save to recent searches

@@ -3,11 +3,11 @@
  * Provides reusable shimmer effect for skeleton screens
  */
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { Animated, Easing } from 'react-native';
 
 export function useShimmer() {
-  const shimmerValue = useRef(new Animated.Value(0)).current;
+  const [shimmerValue] = useState(() => new Animated.Value(0));
 
   useEffect(() => {
     const shimmerAnimation = Animated.loop(

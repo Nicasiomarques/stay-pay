@@ -21,42 +21,47 @@ const ONBOARDING_PREFERENCES_KEY = '@staygo:onboarding_preferences';
 
 type AppState = 'loading' | 'tabs' | 'onboarding';
 
+async function resolveAppState(): Promise<AppState> {
+  try {
+    // Verificar token de autenticação
+    const hasSession = await isAuthenticated();
+
+    if (!hasSession) {
+      // Usuário não autenticado → Ir direto para Home (experiência pública)
+      // Pode navegar hotéis sem login; ações protegidas pedem autenticação
+      return 'tabs';
+    }
+
+    // Verificar se o onboarding foi completado (preferências salvas)
+    const preferencesJson = await AsyncStorage.getItem(ONBOARDING_PREFERENCES_KEY);
+    const hasPreferences = preferencesJson ? JSON.parse(preferencesJson).completedAt !== null : false;
+
+    if (hasPreferences) {
+      // Usuário autenticado E com preferências → Ir para tabs (experiência completa)
+      return 'tabs';
+    } else {
+      // Autenticado mas sem preferências → Completar onboarding
+      return 'onboarding';
+    }
+  } catch (error) {
+    if (__DEV__) console.warn('Erro ao verificar estado do app:', error);
+    // Em caso de erro, ir para tabs (home pública) em vez de onboarding
+    return 'tabs';
+  }
+}
+
 export default function AppIndex() {
   const [appState, setAppState] = useState<AppState>('loading');
 
   useEffect(() => {
-    checkAppState();
+    let cancelled = false;
+    resolveAppState().then((state) => {
+      if (!cancelled) setAppState(state);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
-
-  const checkAppState = async () => {
-    try {
-      // Verificar token de autenticação
-      const hasSession = await isAuthenticated();
-
-      if (!hasSession) {
-        // Usuário não autenticado → Ir direto para Home (experiência pública)
-        // Pode navegar hotéis sem login; ações protegidas pedem autenticação
-        setAppState('tabs');
-        return;
-      }
-
-      // Verificar se o onboarding foi completado (preferências salvas)
-      const preferencesJson = await AsyncStorage.getItem(ONBOARDING_PREFERENCES_KEY);
-      const hasPreferences = preferencesJson ? JSON.parse(preferencesJson).completedAt !== null : false;
-
-      if (hasPreferences) {
-        // Usuário autenticado E com preferências → Ir para tabs (experiência completa)
-        setAppState('tabs');
-      } else {
-        // Autenticado mas sem preferências → Completar onboarding
-        setAppState('onboarding');
-      }
-    } catch (error) {
-      if (__DEV__) console.warn('Erro ao verificar estado do app:', error);
-      // Em caso de erro, ir para tabs (home pública) em vez de onboarding
-      setAppState('tabs');
-    }
-  };
 
   // Mostrar loading enquanto verifica o estado
   if (appState === 'loading') {

@@ -157,12 +157,17 @@ npm run test:e2e
 # JWT_SECRET is read from your shell or .env
 docker compose up --build
 ```
-The api container runs `prisma migrate deploy` before starting.
+A one-shot `migrate` service (Dockerfile target `migrate`, has the Prisma CLI) runs
+`prisma migrate deploy` and exits; the `api` service starts only after it completed successfully.
 
-### Build Docker Image
+### Build Docker Images
 ```bash
-docker build -f docker/Dockerfile -t staygo-api .
+docker build -f docker/Dockerfile -t staygo-api .                            # runtime (default target, ~375 MB)
+docker build -f docker/Dockerfile --target migrate -t staygo-api-migrate .  # migrations (one-shot)
+docker run --rm -e DATABASE_URL=... staygo-api-migrate                      # before starting a new api version
 ```
+The runtime image only has production dependencies and `dist/` (with the generated Prisma client);
+the `prisma` CLI is a devDependency.
 
 ### Upgrading the local Postgres volume (16 → 19)
 The `db` service now runs `postgres:19-alpine`, and Postgres 18+ images keep data in

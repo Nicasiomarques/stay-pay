@@ -61,7 +61,7 @@ export function HotelsTable({
   onView,
   onCreate,
 }: HotelsTableProps) {
-  const SortIcon = ({ column }: { column: SortBy }) => {
+  const sortIndicator = (column: SortBy) => {
     if (sortBy !== column) return null;
     return sortOrder === 'asc' ? ' ↑' : ' ↓';
   };
@@ -169,17 +169,17 @@ export function HotelsTable({
                 <tr className="border-b border-gray-200 bg-gray-50">
                   <th className="px-6 py-3 text-left">
                     <button onClick={() => handleSort('name')} className="text-xs font-medium text-gray-500 uppercase tracking-wider hover:text-gray-700 flex items-center gap-1">
-                      Nome <SortIcon column="name" />
+                      Nome {sortIndicator('name')}
                     </button>
                   </th>
                   <th className="px-6 py-3 text-left">
                     <button onClick={() => handleSort('location')} className="text-xs font-medium text-gray-500 uppercase tracking-wider hover:text-gray-700 flex items-center gap-1">
-                      Localização <SortIcon column="location" />
+                      Localização {sortIndicator('location')}
                     </button>
                   </th>
                   <th className="px-6 py-3 text-left">
                     <button onClick={() => handleSort('price')} className="text-xs font-medium text-gray-500 uppercase tracking-wider hover:text-gray-700 flex items-center gap-1">
-                      Preço <SortIcon column="price" />
+                      Preço {sortIndicator('price')}
                     </button>
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Categoria</th>

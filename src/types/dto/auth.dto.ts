@@ -50,9 +50,9 @@ export interface LogoutResponseDTO {
   message: string;
 }
 
+/** Always 200 (also for an unknown email): a 6-digit code is emailed when the account exists */
 export interface ForgotPasswordResponseDTO {
   message: string;
-  resetToken: string;
 }
 
 export interface ResetPasswordResponseDTO {
@@ -80,7 +80,11 @@ export interface ForgotPasswordRequestDTO {
   email: string;
 }
 
+/** 400/401 on a wrong or expired code (max 5 attempts per code) */
 export interface ResetPasswordRequestDTO {
-  resetToken: string;
+  email: string;
+  /** 6-digit code sent by email */
+  code: string;
+  /** Minimum 8 characters */
   newPassword: string;
 }

@@ -1,105 +1,89 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
 import Router from 'next/router';
-import tokenCookies from './tokenCookies';
 import { logger } from './logger';
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000/api/v1';
+/**
+ * Same-origin base path: Next.js rewrites /api/* to the backend's /api/v1/* (next.config.js), so the
+ * backend's HttpOnly auth cookies are first-party and never readable from JavaScript.
+ * `X-Client: dashboard` makes the backend use those cookies (and is its CSRF check).
+ */
+export const API_BASE_PATH = '/api';
+
+const DASHBOARD_HEADERS = {
+  'Content-Type': 'application/json',
+  'X-Client': 'dashboard',
+};
 
 export const api = axios.create({
-  baseURL: API_URL,
-  headers: {
-    'Content-Type': 'application/json',
-  },
+  baseURL: API_BASE_PATH,
+  withCredentials: true,
+  headers: DASHBOARD_HEADERS,
 });
 
-let isRefreshing = false;
-let failedQueue: Array<{
-  resolve: (value: unknown) => void;
-  reject: (reason?: unknown) => void;
-}> = [];
+/** Endpoints whose 401 must not trigger a refresh (they are the session endpoints themselves). */
+const NO_REFRESH_PATHS = ['/auth/login', '/auth/refresh', '/auth/logout'];
 
-function processQueue(error: unknown, token: string | null = null) {
-  failedQueue.forEach(({ resolve, reject }) => {
-    if (error) {
-      reject(error);
-    } else {
-      resolve(token);
-    }
-  });
-  failedQueue = [];
+let refreshPromise: Promise<void> | null = null;
+
+/** localStorage key with the time of the last successful refresh (shared by all tabs). */
+const LAST_REFRESH_KEY = 'staygo:last-refresh';
+
+function postRefresh(): Promise<void> {
+  return axios
+    .post(`${API_BASE_PATH}/auth/refresh`, {}, { withCredentials: true, headers: DASHBOARD_HEADERS })
+    .then(() => {
+      window.localStorage.setItem(LAST_REFRESH_KEY, String(Date.now()));
+    });
 }
 
-api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
-  if (typeof window !== 'undefined') {
-    const token = tokenCookies.getAccessToken();
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
+/**
+ * One refresh at a time, across tabs: refresh tokens are rotated with reuse detection, so two
+ * tabs presenting the same refresh cookie would log the user out everywhere. The Web Locks API
+ * serialises tabs; a tab that waited for the lock skips the refresh if another tab already
+ * rotated the cookie after this request failed.
+ */
+function refreshSession(failedAt: number): Promise<void> {
+  refreshPromise ??= (async () => {
+    if (typeof navigator !== 'undefined' && navigator.locks) {
+      await navigator.locks.request('staygo-refresh', async () => {
+        const last = Number(window.localStorage.getItem(LAST_REFRESH_KEY) ?? 0);
+        if (last > failedAt) return; // another tab refreshed meanwhile; the new cookie is set
+        await postRefresh();
+      });
+    } else {
+      await postRefresh();
     }
-  }
-  return config;
-});
+  })().finally(() => {
+    refreshPromise = null;
+  });
+  return refreshPromise;
+}
 
 api.interceptors.response.use(
   (response) => response,
   async (error: AxiosError) => {
-    const originalRequest = (error as any).config as InternalAxiosRequestConfig & { _retry?: boolean };
+    const originalRequest = error.config as (InternalAxiosRequestConfig & { _retry?: boolean }) | undefined;
 
-    // Network error (backend offline, CORS, etc.)
+    // Network error (backend offline, proxy down, etc.)
     if (!error.response) {
       logger.error('[API] Network error:', error.message);
       return Promise.reject(error);
     }
 
-    // 401 — try to refresh token
-    if (error.response.status === 401 && !originalRequest._retry) {
+    const url = originalRequest?.url ?? '';
+    const isSessionCall = NO_REFRESH_PATHS.some((path) => url.startsWith(path));
+
+    // 401 — rotate the session cookies once, then replay the request.
+    if (error.response.status === 401 && originalRequest && !originalRequest._retry && !isSessionCall) {
       originalRequest._retry = true;
-
-      if (isRefreshing) {
-        return new Promise((resolve, reject) => {
-          failedQueue.push({ resolve, reject });
-        }).then((token) => {
-          originalRequest.headers.Authorization = `Bearer ${token}`;
-          return api(originalRequest);
-        });
-      }
-
-      isRefreshing = true;
-
-      const refreshToken = tokenCookies.getRefreshToken();
       try {
-        if (refreshToken) {
-          const response = await axios.post(`${API_URL}/auth/refresh`, {
-            refreshToken,
-          });
-
-          const { token, refreshToken: newRefreshToken } = response.data;
-          tokenCookies.setTokens(token, newRefreshToken);
-          processQueue(null, token);
-
-          originalRequest.headers.Authorization = `Bearer ${token}`;
-          return api(originalRequest);
-        }
-
-        processQueue(error, null);
-        tokenCookies.removeAll();
+        await refreshSession(Date.now());
+        return api(originalRequest);
       } catch (refreshError) {
-        // Another tab may have rotated the (shared cookie) refresh token at the same time:
-        // if the cookie changed meanwhile, use the new access token instead of logging out.
-        const rotatedToken = tokenCookies.getAccessToken();
-        if (tokenCookies.getRefreshToken() !== refreshToken && rotatedToken) {
-          processQueue(null, rotatedToken);
-          originalRequest.headers.Authorization = `Bearer ${rotatedToken}`;
-          return api(originalRequest);
-        }
-
-        processQueue(refreshError, null);
-        tokenCookies.removeAll();
-
-        if (typeof window !== 'undefined') {
+        if (typeof window !== 'undefined' && window.location.pathname !== '/login') {
           void Router.replace('/login');
         }
-      } finally {
-        isRefreshing = false;
+        return Promise.reject(refreshError);
       }
     }
 

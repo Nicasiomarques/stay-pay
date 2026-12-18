@@ -1,3 +1,10 @@
+/**
+ * The browser only talks to the dashboard's own origin: /api/* is proxied to the backend, so the
+ * backend's HttpOnly, SameSite=Strict auth cookies are first-party. API_INTERNAL_URL is the backend
+ * base URL as seen from the Next.js server (read at build time for rewrites).
+ */
+const API_INTERNAL_URL = (process.env.API_INTERNAL_URL || 'http://localhost:3000').replace(/\/+$/, '');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -10,7 +17,7 @@ const nextConfig = {
     return [
       {
         source: '/api/:path*',
-        destination: 'http://localhost:3000/api/v1/:path*',
+        destination: `${API_INTERNAL_URL}/api/v1/:path*`,
       },
     ];
   },

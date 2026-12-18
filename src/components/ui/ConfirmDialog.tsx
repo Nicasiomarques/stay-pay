@@ -9,7 +9,8 @@
  *     confirmLabel="Sair" onConfirm={doIt} onCancel={() => setOpen(false)} loading={isPending} />
  */
 
-import { Modal, View, Text, Pressable, ActivityIndicator } from 'react-native';
+import type { ReactNode } from 'react';
+import { Modal, View, Text, Pressable, ActivityIndicator, KeyboardAvoidingView, Platform } from 'react-native';
 
 interface ConfirmDialogProps {
   visible: boolean;
@@ -22,6 +23,8 @@ interface ConfirmDialogProps {
   loading?: boolean;
   onConfirm: () => void;
   onCancel?: () => void;
+  /** Extra content between the message and the buttons (e.g. an optional text field) */
+  children?: ReactNode;
 }
 
 export function ConfirmDialog({
@@ -34,6 +37,7 @@ export function ConfirmDialog({
   loading = false,
   onConfirm,
   onCancel,
+  children,
 }: ConfirmDialogProps) {
   const dismiss = () => {
     if (!loading) (onCancel ?? onConfirm)();
@@ -47,7 +51,10 @@ export function ConfirmDialog({
       onRequestClose={dismiss}
       statusBarTranslucent
     >
-      <View className="flex-1 items-center justify-center px-6">
+      <KeyboardAvoidingView
+        className="flex-1 items-center justify-center px-6"
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
         <Pressable
           className="absolute inset-0 bg-black/50"
           onPress={dismiss}
@@ -65,6 +72,7 @@ export function ConfirmDialog({
             {title}
           </Text>
           {message ? <Text className="text-base text-gray-600 leading-6 mb-6">{message}</Text> : <View className="h-4" />}
+          {children ? <View className="mb-6 -mt-2">{children}</View> : null}
 
           <View className="flex-row gap-3">
             {cancelLabel !== null && (
@@ -95,7 +103,7 @@ export function ConfirmDialog({
             </Pressable>
           </View>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }

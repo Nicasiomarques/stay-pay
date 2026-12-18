@@ -50,7 +50,7 @@ export const useCreateReview = (
     mutationFn: (data: CreateReviewData) => getReviewGateway().createReview(hotelId, data),
     onSuccess: () => {
       // Invalidate reviews queries for this hotel
-      queryClient.invalidateQueries({ queryKey: queryKeys.reviews.hotel(hotelId) });
+      queryClient.invalidateQueries({ queryKey: queryKeys.reviews.hotelAll(hotelId) });
       // The booking can no longer be reviewed (canReview comes from the API)
       queryClient.invalidateQueries({ queryKey: queryKeys.bookings.all });
       // Also invalidate hotel detail to update rating
@@ -69,7 +69,9 @@ export const useCreateReview = (
 };
 
 /**
- * Hook to mark a review as helpful
+ * Hook to mark a review as helpful (idempotent per user).
+ * Patches the cached review lists of the hotel with the new count and the voted state
+ * instead of refetching (the list may not carry `votedByMe`).
  */
 export const useMarkReviewHelpful = (
   hotelId: number,
@@ -79,12 +81,26 @@ export const useMarkReviewHelpful = (
 
   return useMutation({
     mutationFn: (reviewId: number) => getReviewGateway().markReviewHelpful(reviewId),
-    onSuccess: () => {
-      // Invalidate reviews queries for this hotel
-      queryClient.invalidateQueries({ queryKey: queryKeys.reviews.hotel(hotelId) });
+    onSuccess: (result, reviewId) => {
+      queryClient.setQueriesData<HotelReviews>(
+        { queryKey: queryKeys.reviews.hotelAll(hotelId) },
+        (data) =>
+          data && {
+            ...data,
+            reviews: data.reviews.map((review) =>
+              review.id === reviewId
+                ? { ...review, helpful: result.helpfulCount, votedByMe: result.votedByMe }
+                : review
+            ),
+          }
+      );
     },
-    onError: () => {
-      showToast.error('Erro ao marcar avaliação como útil');
+    onError: (error) => {
+      showToast.error(
+        getApiErrorMessage(error, 'Erro ao marcar avaliação como útil', {
+          401: 'Inicie sessão para marcar avaliações como úteis',
+        })
+      );
     },
     ...options,
   });

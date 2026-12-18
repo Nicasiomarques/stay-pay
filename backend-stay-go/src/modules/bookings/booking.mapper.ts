@@ -27,6 +27,7 @@ export interface BookingDTO {
   canCancel: boolean;
   canReview: boolean;
   cancelledAt: string | null;
+  cancellationReason: string | null;
   createdAt: string;
 }
 
@@ -117,6 +118,7 @@ export function toBookingDTO(booking: BookingWithRelations, now: Date = new Date
     canCancel: canCancelBooking(booking, now),
     canReview: canReviewBooking(booking),
     cancelledAt: booking.cancelledAt ? booking.cancelledAt.toISOString() : null,
+    cancellationReason: booking.cancellationReason ?? null,
     createdAt: booking.createdAt.toISOString(),
   };
 }

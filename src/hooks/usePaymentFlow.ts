@@ -144,16 +144,23 @@ export function usePaymentFlow() {
   );
 
   // React to polling results
+  // (adjusted during render: each new poll result is applied once while waiting)
   const polled = statusQuery.data;
-  useEffect(() => {
-    if (step !== 'waiting' || !polled) return;
-    bookingRef.current = polled.booking;
+  const [handledPoll, setHandledPoll] = useState(polled);
+  if (step === 'waiting' && polled && polled !== handledPoll) {
+    setHandledPoll(polled);
     setBooking(polled.booking);
     if (polled.payment.status === 'SUCCEEDED') setStep('succeeded');
     else if (polled.payment.status === 'FAILED' || polled.payment.status === 'REFUNDED') {
-      fail(polled.payment.failureReason || 'Pagamento recusado');
+      setErrorMessage(polled.payment.failureReason || 'Pagamento recusado');
+      setStep('failed');
     }
-  }, [polled, step, fail]);
+  }
+
+  // Keep the ref (read by the async checkout flow) in step with the latest booking
+  useEffect(() => {
+    bookingRef.current = booking;
+  }, [booking]);
 
   // Stop waiting after ~2 minutes
   useEffect(() => {

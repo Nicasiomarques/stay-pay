@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import { Staff } from '@/types/api';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -22,10 +22,11 @@ export function StaffTable({ staff, onEdit, onDelete, onCreate, isLoading = fals
   const [sortBy, setSortBy] = useState<'name' | 'position' | 'email'>('name');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
 
-  // Reset page when search changes
-  useEffect(() => {
+  // Changing the search always goes back to the first page
+  const handleSearchChange = (value: string) => {
+    setSearch(value);
     setCurrentPage(1);
-  }, [search]);
+  };
 
   // Filter and sort staff
   const filteredStaff = useMemo(() => {
@@ -69,7 +70,7 @@ export function StaffTable({ staff, onEdit, onDelete, onCreate, isLoading = fals
     }
   };
 
-  const SortIcon = ({ column }: { column: 'name' | 'position' | 'email' }) => {
+  const sortIndicator = (column: 'name' | 'position' | 'email') => {
     if (sortBy !== column) return null;
     return sortOrder === 'asc' ? ' ↑' : ' ↓';
   };
@@ -118,7 +119,7 @@ export function StaffTable({ staff, onEdit, onDelete, onCreate, isLoading = fals
             <h3 className="text-lg font-medium text-gray-900">Nenhum resultado encontrado</h3>
             <p className="text-gray-500 mt-1">Tente ajustar os filtros de busca.</p>
             {search && (
-              <Button variant="outline" onClick={() => setSearch('')} className="mt-4">
+              <Button variant="outline" onClick={() => handleSearchChange('')} className="mt-4">
                 Limpar busca
               </Button>
             )}
@@ -136,7 +137,7 @@ export function StaffTable({ staff, onEdit, onDelete, onCreate, isLoading = fals
           <div className="flex-1 min-w-[200px] max-w-md">
             <SearchInput
               value={search}
-              onChange={setSearch}
+              onChange={handleSearchChange}
               placeholder="Pesquisar por nome, email ou cargo..."
               aria-label="Pesquisar funcionários"
             />
@@ -144,7 +145,7 @@ export function StaffTable({ staff, onEdit, onDelete, onCreate, isLoading = fals
           {search && (
             <Button 
               variant="ghost" 
-              onClick={() => setSearch('')}
+              onClick={() => handleSearchChange('')}
               className="text-muted-foreground"
             >
               Limpar
@@ -167,7 +168,7 @@ export function StaffTable({ staff, onEdit, onDelete, onCreate, isLoading = fals
                     onClick={() => handleSort('name')}
                     className="text-xs font-medium text-gray-500 uppercase tracking-wider hover:text-gray-700 flex items-center gap-1"
                   >
-                    Nome <SortIcon column="name" />
+                    Nome {sortIndicator('name')}
                   </button>
                 </th>
                 <th className="px-6 py-3 text-left">
@@ -175,7 +176,7 @@ export function StaffTable({ staff, onEdit, onDelete, onCreate, isLoading = fals
                     onClick={() => handleSort('position')}
                     className="text-xs font-medium text-gray-500 uppercase tracking-wider hover:text-gray-700 flex items-center gap-1"
                   >
-                    Cargo <SortIcon column="position" />
+                    Cargo {sortIndicator('position')}
                   </button>
                 </th>
                 <th className="px-6 py-3 text-left">
@@ -183,7 +184,7 @@ export function StaffTable({ staff, onEdit, onDelete, onCreate, isLoading = fals
                     onClick={() => handleSort('email')}
                     className="text-xs font-medium text-gray-500 uppercase tracking-wider hover:text-gray-700 flex items-center gap-1"
                   >
-                    Email <SortIcon column="email" />
+                    Email {sortIndicator('email')}
                   </button>
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">

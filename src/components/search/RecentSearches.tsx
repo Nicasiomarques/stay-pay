@@ -68,13 +68,14 @@ export function RecentSearches({ onSelectSearch }: RecentSearchesProps) {
   const [searches, setSearches] = useState<string[]>([]);
 
   useEffect(() => {
-    loadSearches();
+    let cancelled = false;
+    RecentSearchesService.get().then((recent) => {
+      if (!cancelled) setSearches(recent);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
-
-  const loadSearches = async () => {
-    const recent = await RecentSearchesService.get();
-    setSearches(recent);
-  };
 
   const handleClearAll = async () => {
     await RecentSearchesService.clear();

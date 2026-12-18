@@ -4,9 +4,10 @@ import {
   Text,
   TouchableOpacity,
   Animated,
-  ImageBackground,
   Dimensions,
+  StyleSheet,
 } from 'react-native';
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Sparkles, MapPin, TrendingUp } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
@@ -130,11 +131,12 @@ export function PersonalizedHeroCard({
         activeOpacity={0.9}
         className="w-full h-full"
       >
-        <ImageBackground
-          source={{ uri: content.image }}
-          className="w-full h-full"
-          imageStyle={{ borderRadius: 24 }}
-        >
+        <View className="w-full h-full">
+          <Image
+            source={{ uri: content.image }}
+            style={[StyleSheet.absoluteFill, { borderRadius: 24 }]}
+            contentFit="cover"
+          />
           <LinearGradient
             colors={['rgba(0,0,0,0.4)', 'rgba(0,0,0,0.7)']}
             className="flex-1 p-6 justify-between"
@@ -169,7 +171,7 @@ export function PersonalizedHeroCard({
               </TouchableOpacity>
             </View>
           </LinearGradient>
-        </ImageBackground>
+        </View>
       </TouchableOpacity>
     </Animated.View>
   );

@@ -1,4 +1,4 @@
-import { Test } from '@nestjs/testing';
+import { Test, TestingModuleBuilder } from '@nestjs/testing';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from '../../src/app.module';
 import { configureApp } from '../../src/app.setup';
@@ -8,11 +8,13 @@ export const E2E_WEBHOOK_SECRET = 'e2e-webhook-secret';
 
 /**
  * Boots the real AppModule with the same HTTP pipeline as main.ts (prefix /api, URI version v1,
- * validation, error filter, raw body). Needs DATABASE_URL pointing at a migrated + seeded DB.
+ * validation, error filter, raw body). `configure` can override providers (test doubles). Needs DATABASE_URL pointing at a migrated + seeded DB.
  */
-export async function createTestApp(): Promise<NestExpressApplication> {
+export async function createTestApp(
+  configure: (builder: TestingModuleBuilder) => TestingModuleBuilder = (b) => b,
+): Promise<NestExpressApplication> {
   process.env.PAYMENTS_WEBHOOK_SECRET = E2E_WEBHOOK_SECRET;
-  const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
+  const moduleRef = await configure(Test.createTestingModule({ imports: [AppModule] })).compile();
   const app = moduleRef.createNestApplication<NestExpressApplication>({
     rawBody: true,
     logger: false,

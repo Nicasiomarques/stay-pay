@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { View, Text, ScrollView, ActivityIndicator, TouchableOpacity } from 'react-native';
+import { View, Text, ScrollView, ActivityIndicator, TouchableOpacity, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Calendar, MapPin, Users, CreditCard, X, Star } from 'lucide-react-native';
@@ -10,6 +10,7 @@ import { useBooking, useCancelBooking } from '@/hooks/queries';
 import { formatDate, getApiErrorMessage, getPaymentMethodLabel, showToast } from '@/utils';
 import { colors } from '@theme';
 
+const CANCEL_REASON_MAX_LENGTH = 500;
 
 function InfoRow({ label, value, icon }: { label: string; value: string; icon?: React.ReactNode }) {
   return (
@@ -32,10 +33,12 @@ export default function BookingDetailScreen() {
   const cancelMutation = useCancelBooking();
 
   const [confirmCancel, setConfirmCancel] = useState(false);
+  const [cancelReason, setCancelReason] = useState('');
 
   const handleCancel = async () => {
     try {
-      const result = await cancelMutation.mutateAsync({ bookingId });
+      const result = await cancelMutation.mutateAsync({ bookingId, reason: cancelReason });
+      setCancelReason('');
       showToast.success(result.message || 'Reserva cancelada com sucesso');
     } catch (err) {
       showToast.error(getApiErrorMessage(err, 'Não foi possível cancelar a reserva'));
@@ -154,6 +157,16 @@ export default function BookingDetailScreen() {
             />
           </View>
 
+          {booking.status === 'CANCELLED' && (
+            <Card className="p-4 mb-4">
+              <Text className="text-base font-semibold text-gray-900 mb-4">Cancelamento</Text>
+              {booking.cancelledAt ? (
+                <InfoRow label="Cancelada em" value={formatDate(booking.cancelledAt, 'weekday')} />
+              ) : null}
+              <InfoRow label="Motivo" value={booking.cancellationReason || 'Sem motivo indicado'} />
+            </Card>
+          )}
+
           {booking.status === 'PENDING' && booking.paymentStatus !== 'PAID' && (
             <Text className="text-sm text-gray-500 text-center mb-4">
               Esta reserva ainda não está paga. Reservas por pagar expiram após 30 minutos.
@@ -210,7 +223,24 @@ export default function BookingDetailScreen() {
         loading={cancelMutation.isPending}
         onConfirm={handleCancel}
         onCancel={() => setConfirmCancel(false)}
-      />
+      >
+        <Text className="text-sm font-medium text-gray-700 mb-2">Motivo (opcional)</Text>
+        <TextInput
+          value={cancelReason}
+          onChangeText={setCancelReason}
+          placeholder="Diga-nos porque está a cancelar"
+          placeholderTextColor={colors.gray400}
+          multiline
+          maxLength={CANCEL_REASON_MAX_LENGTH}
+          editable={!cancelMutation.isPending}
+          className="min-h-[88px] max-h-40 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-base text-gray-900"
+          style={{ textAlignVertical: 'top' }}
+          accessibilityLabel="Motivo do cancelamento (opcional)"
+        />
+        <Text className="text-xs text-gray-400 text-right mt-1">
+          {cancelReason.length}/{CANCEL_REASON_MAX_LENGTH}
+        </Text>
+      </ConfirmDialog>
     </SafeAreaView>
   );
 }

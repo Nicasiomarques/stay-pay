@@ -8,7 +8,9 @@ import * as DTOs from '@/types/dto';
 import {
   mapReviewsDTOToReviews,
   mapRatingDistribution,
+  mapMarkHelpfulDTO,
   HotelReviews,
+  type MarkHelpfulResult,
 } from '@/mappers';
 
 export interface GetReviewsParams {
@@ -27,9 +29,7 @@ export interface CreateReviewResult {
   reviewId: number;
 }
 
-export interface MarkHelpfulResult {
-  helpfulCount: number;
-}
+export type { MarkHelpfulResult };
 
 /** App sort options → backend `sortBy` values ('helpful' has no backend sort yet: newest first) */
 const REVIEW_SORT: Record<NonNullable<GetReviewsParams['sortBy']>, DTOs.ReviewSortDTO> = {
@@ -88,7 +88,7 @@ export const createReviewGateway = (httpClient: IHttpClient) => {
       `/reviews/${reviewId}/helpful`
     );
 
-    return { helpfulCount: response.data.helpfulCount };
+    return mapMarkHelpfulDTO(response.data);
   };
 
   return {

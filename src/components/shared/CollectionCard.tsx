@@ -4,8 +4,9 @@ import {
   Text,
   TouchableOpacity,
   Animated,
-  ImageBackground,
+  StyleSheet,
 } from 'react-native';
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { Heart, Waves, Crown, Mountain, Briefcase, type LucideIcon } from 'lucide-react-native';
@@ -81,11 +82,12 @@ export function CollectionCard({
         className="w-80 h-[180px] rounded-[20px] overflow-hidden mr-4"
         style={shadowStyle}
       >
-        <ImageBackground
-          source={{ uri: image }}
-          className="w-full h-full"
-          imageStyle={{ borderRadius: 20 }}
-        >
+        <View className="w-full h-full">
+          <Image
+            source={{ uri: image }}
+            style={[StyleSheet.absoluteFill, { borderRadius: 20 }]}
+            contentFit="cover"
+          />
           <LinearGradient
             colors={['rgba(0,0,0,0.3)', 'rgba(0,0,0,0.7)']}
             className="flex-1 justify-end p-5"
@@ -110,7 +112,7 @@ export function CollectionCard({
               </Text>
             </View>
           </LinearGradient>
-        </ImageBackground>
+        </View>
       </TouchableOpacity>
     </Animated.View>
   );

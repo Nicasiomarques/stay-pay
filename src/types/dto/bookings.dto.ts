@@ -31,6 +31,8 @@ export interface BookingDTO {
   canCancel: boolean;
   canReview: boolean;
   cancelledAt: string | null;
+  /** Reason typed by the guest when cancelling (null when none / older API) */
+  cancellationReason: string | null;
   createdAt: string;
 }
 
@@ -99,6 +101,7 @@ export interface CreateBookingRequestDTO {
 }
 
 export interface CancelBookingRequestDTO {
+  /** Optional, max 500 characters */
   reason?: string;
 }
 

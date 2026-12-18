@@ -29,8 +29,8 @@ export function HotelOffersTab({ offers, onOffersChange, hotelId }: HotelOffersT
   /** Percentage (0-100) for PERCENTAGE, AOA amount for FIXED — exactly what the backend stores. */
   const [offerDiscountValue, setOfferDiscountValue] = useState(0);
   const [offerSelectedServices, setOfferSelectedServices] = useState<string[]>([]);
-  const [offerStartDate, setOfferStartDate] = useState(new Date().toISOString().split('T')[0]);
-  const [offerEndDate, setOfferEndDate] = useState(new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]);
+  const [offerStartDate, setOfferStartDate] = useState(() => new Date().toISOString().split('T')[0]);
+  const [offerEndDate, setOfferEndDate] = useState(() => new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]);
   const [offerServiceSearch, setOfferServiceSearch] = useState('');
 
   const { data: productServices = [] } = useProductServices(hotelId);

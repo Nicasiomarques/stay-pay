@@ -152,6 +152,7 @@ export interface Booking {
   paymentStatus: PaymentStatus;
   paymentMethod: PaymentMethod | null;
   cancelledAt: string | null;
+  cancellationReason: string | null;
   createdAt: string;
   updatedAt: string;
   user?: BookingUserSummary;

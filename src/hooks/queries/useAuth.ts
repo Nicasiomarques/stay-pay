@@ -128,19 +128,16 @@ export const useLogout = (
 };
 
 /**
- * Hook to request password reset
+ * Hook to request a password reset code (emailed, 6 digits).
+ * The API answers the same for unknown emails, so the toast does not confirm the account exists.
  */
 export const useForgotPassword = (
-  options?: UseMutationOptions<
-    { message: string; resetToken: string },
-    Error,
-    string
-  >
+  options?: UseMutationOptions<{ message: string }, Error, string>
 ) => {
   return useMutation({
-    mutationFn: (email: string) => getAuthGateway().forgotPassword(email),
+    mutationFn: (email: string) => getAuthGateway().forgotPassword({ email }),
     onSuccess: () => {
-      showToast.success("Email de recuperação enviado");
+      showToast.success("Se o email estiver registado, receberá um código de 6 dígitos");
     },
     onError: (error) => {
       showToast.error(getApiErrorMessage(error, "Erro ao enviar email. Tente novamente."));
@@ -149,24 +146,31 @@ export const useForgotPassword = (
   });
 };
 
+export interface ResetPasswordInput {
+  email: string;
+  code: string;
+  newPassword: string;
+}
+
 /**
- * Hook to reset password
+ * Hook to set a new password with the emailed code
  */
 export const useResetPassword = (
-  options?: UseMutationOptions<
-    { message: string },
-    Error,
-    { resetToken: string; newPassword: string }
-  >
+  options?: UseMutationOptions<{ message: string }, Error, ResetPasswordInput>
 ) => {
   return useMutation({
-    mutationFn: ({ resetToken, newPassword }) =>
-      getAuthGateway().resetPassword(resetToken, newPassword),
+    mutationFn: (input: ResetPasswordInput) => getAuthGateway().resetPassword(input),
     onSuccess: () => {
-      showToast.success("Palavra-passe alterada com sucesso");
+      showToast.success("Palavra-passe alterada. Inicie sessão com a nova palavra-passe.");
     },
     onError: (error) => {
-      showToast.error(getApiErrorMessage(error, "Erro ao alterar a palavra-passe. Tente novamente."));
+      const invalidCode = "Código inválido ou expirado. Verifique o código ou peça um novo.";
+      showToast.error(
+        getApiErrorMessage(error, "Erro ao alterar a palavra-passe. Tente novamente.", {
+          400: invalidCode,
+          401: invalidCode,
+        })
+      );
     },
     ...options,
   });

@@ -42,7 +42,8 @@ export const createBookingGateway = (httpClient: IHttpClient) => {
     booking: BookingDetail;
     message: string;
   }> => {
-    const body: DTOs.CancelBookingRequestDTO = reason ? { reason } : {};
+    const trimmed = reason?.trim();
+    const body: DTOs.CancelBookingRequestDTO = trimmed ? { reason: trimmed } : {};
     const response = await httpClient.patch<DTOs.CancelBookingResponseDTO>(
       `/bookings/${bookingId}/cancel`,
       body

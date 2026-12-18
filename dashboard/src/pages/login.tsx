@@ -63,8 +63,7 @@ export default function LoginPage() {
               <div>
                 <p className="text-sm font-medium text-amber-800">Servidor indisponível</p>
                 <p className="text-xs text-amber-600 mt-1">
-                  Não foi possível ligar ao servidor em {process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000/api/v1'}.
-                  Verifique se o servidor está a correr.
+                  Não foi possível ligar ao servidor da API. Verifique se o servidor está a correr.
                 </p>
               </div>
             </div>

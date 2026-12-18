@@ -62,7 +62,14 @@ interface FailedRequestConfig {
 type HttpErrorWithConfig = HttpError & { config?: FailedRequestConfig };
 
 /** Requests that must never trigger a token refresh on 401 */
-const AUTH_ENDPOINTS = ['/auth/login', '/auth/register', '/auth/refresh', '/auth/logout'];
+const AUTH_ENDPOINTS = [
+  '/auth/login',
+  '/auth/register',
+  '/auth/refresh',
+  '/auth/logout',
+  '/auth/forgot-password',
+  '/auth/reset-password',
+];
 
 /**
  * HTTP Client interface

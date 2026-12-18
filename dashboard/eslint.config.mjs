@@ -6,12 +6,10 @@ export default defineConfig([
   {
     rules: {
       '@next/next/no-img-element': 'off',
-      // New React Compiler rules shipped with eslint-plugin-react-hooks v7 (via
-      // eslint-config-next 16). Kept as warnings so the upgrade does not change
-      // runtime code; fix the reported spots in a follow-up.
-      'react-hooks/set-state-in-effect': 'warn',
-      'react-hooks/static-components': 'warn',
-      'react-hooks/purity': 'warn',
+      // React Compiler rules shipped with eslint-plugin-react-hooks v7 (via eslint-config-next 16).
+      'react-hooks/set-state-in-effect': 'error',
+      'react-hooks/static-components': 'error',
+      'react-hooks/purity': 'error',
     },
   },
   globalIgnores(['.next/**', 'out/**', 'build/**', 'next-env.d.ts']),

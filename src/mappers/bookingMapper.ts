@@ -47,6 +47,7 @@ export interface BookingDetail {
   canCancel: boolean;
   canReview: boolean;
   cancelledAt: string | null;
+  cancellationReason: string | null;
   createdAt: string;
 }
 
@@ -100,6 +101,7 @@ export const mapBookingDTOToBookingDetail = (dto: BookingDTO): BookingDetail => 
   canCancel: dto.canCancel,
   canReview: dto.canReview,
   cancelledAt: dto.cancelledAt,
+  cancellationReason: dto.cancellationReason ?? null,
   createdAt: dto.createdAt,
 });
 

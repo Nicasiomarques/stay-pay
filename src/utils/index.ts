@@ -9,3 +9,4 @@ export * from './file';
 export * from './apiError';
 export * from './phone';
 export * from './bookingStatus';
+export * from './passwordStrength';

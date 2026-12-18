@@ -26,6 +26,8 @@ const ADMIN_INCLUDE = {
   room: { select: { id: true, type: true, price: true, capacity: true, quantity: true } },
 } satisfies Prisma.BookingInclude;
 
+export const HOTEL_CANCELLATION_REASON = 'Cancelada pelo hotel';
+
 const VALID_TRANSITIONS: Record<BookingStatus, BookingStatus[]> = {
   PENDING: ['CONFIRMED', 'CANCELLED'],
   CONFIRMED: ['COMPLETED', 'CANCELLED'],
@@ -132,7 +134,7 @@ export class BookingsService {
     }
 
     if (dto.status === BookingStatus.CANCELLED) {
-      await this.applyCancellation(booking, 'Cancelada pelo hotel');
+      await this.applyCancellation(booking, dto.reason?.trim() || HOTEL_CANCELLATION_REASON);
     } else {
       const changed = await this.prisma.booking.updateMany({
         where: { id, status: booking.status },
@@ -151,8 +153,9 @@ export class BookingsService {
     return toAdminBookingItem(updated);
   }
 
-  /** CANCELLED + cancelledAt; refunds paid bookings through the payment provider first. */
-  private async applyCancellation(booking: BookingWithRelations, reason?: string) {
+  /** CANCELLED + cancelledAt + cancellationReason; refunds paid bookings through the payment provider first. */
+  private async applyCancellation(booking: BookingWithRelations, rawReason?: string) {
+    const reason = rawReason?.trim() || undefined;
     const refundedIds =
       booking.paymentStatus === PaymentStatus.PAID
         ? await this.settlement.refundSucceededPayments(booking.id)
@@ -164,6 +167,7 @@ export class BookingsService {
         data: {
           status: BookingStatus.CANCELLED,
           cancelledAt: new Date(),
+          cancellationReason: reason ?? null,
           ...(refundedIds.length > 0 && { paymentStatus: PaymentStatus.REFUNDED }),
           ...(booking.paymentStatus === PaymentStatus.PENDING && {
             paymentStatus: PaymentStatus.FAILED,

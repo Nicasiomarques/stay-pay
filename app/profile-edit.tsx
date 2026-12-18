@@ -4,7 +4,7 @@
  * PATCH /users/profile via useUpdateProfile (toast feedback lives in the hook).
  */
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { View, Text, ScrollView, KeyboardAvoidingView, Platform, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -29,12 +29,13 @@ export default function ProfileEditScreen() {
   const [phone, setPhone] = useState('');
   const [errors, setErrors] = useState<{ name?: string; phone?: string }>({});
 
-  // Fill the form once the profile arrives
-  useEffect(() => {
-    if (!profile) return;
+  // Fill the form whenever a (new) profile arrives — adjusted during render, not in an effect
+  const [syncedProfile, setSyncedProfile] = useState<typeof profile>(undefined);
+  if (profile && profile !== syncedProfile) {
+    setSyncedProfile(profile);
     setName(profile.name ?? '');
     setPhone(toNationalDigits(profile.phone));
-  }, [profile]);
+  }
 
   if (isAuthenticated === false) {
     return <AuthPrompt icon="profile" />;

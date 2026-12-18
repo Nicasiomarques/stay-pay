@@ -3,10 +3,11 @@ import {
   View,
   Text,
   TouchableOpacity,
-  ImageBackground,
   Dimensions,
   Pressable,
+  StyleSheet,
 } from 'react-native';
+import { Image } from 'expo-image';
 import * as Animatable from 'react-native-animatable';
 import { BlurView } from 'expo-blur';
 import { Search, MapPin, Building2, Clock } from 'lucide-react-native';
@@ -58,12 +59,14 @@ export function SearchHeader({
         borderBottomRightRadius: 24
       }}
     >
-      <ImageBackground
-        source={{
-          uri: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80',
-        }}
-        className="flex-1 w-full"
-      >
+      <View className="flex-1 w-full">
+        <Image
+          source={{
+            uri: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80',
+          }}
+          style={StyleSheet.absoluteFill}
+          contentFit="cover"
+        />
         {/* Dark Overlay */}
         <View className="absolute inset-0 bg-black/50" />
 
@@ -201,7 +204,7 @@ export function SearchHeader({
             </BlurView>
           </Animatable.View>
         </View>
-      </ImageBackground>
+      </View>
     </View>
   );
 }

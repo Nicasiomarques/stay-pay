@@ -1,15 +1,22 @@
 # syntax=docker/dockerfile:1
 # Build context: backend-stay-go/ (docker build -f docker/Dockerfile .)
+#
+# Targets:
+#   runtime (default, last stage) - the API: production deps + dist (with the generated Prisma client)
+#   migrate                       - one-shot `prisma migrate deploy` (has the Prisma CLI, which the
+#                                   runtime image deliberately does not ship)
 
-# ---- Stage 1: build (all dependencies, prisma generate, nest build) ----
-FROM node:26-alpine AS builder
+# ---- Stage 1: all dependencies (dev included: @nestjs/cli, TypeScript, prisma CLI) ----
+FROM node:26-alpine AS deps
 
 WORKDIR /app
 
 COPY package.json package-lock.json .npmrc ./
-# Full install (devDependencies are needed for @nestjs/cli and TypeScript).
 # Install scripts run only for the packages listed in package.json "allowScripts".
 RUN npm ci
+
+# ---- Stage 2: build (prisma generate + nest build) ----
+FROM deps AS builder
 
 COPY tsconfig.json tsconfig.build.json nest-cli.json prisma.config.ts ./
 COPY prisma ./prisma
@@ -18,7 +25,19 @@ COPY src ./src
 # "prebuild" runs `prisma generate` (client into src/generated/prisma, compiled into dist/).
 RUN npm run build
 
-# ---- Stage 2: runtime (production dependencies only) ----
+# ---- Stage 3: migrate (one-shot, used by docker-compose before the api starts) ----
+FROM deps AS migrate
+
+ENV NODE_ENV=production
+
+COPY --chown=node:node prisma.config.ts ./
+COPY --chown=node:node prisma ./prisma
+
+USER node
+
+CMD ["node_modules/.bin/prisma", "migrate", "deploy"]
+
+# ---- Stage 4: runtime (production dependencies only) ----
 FROM node:26-alpine AS runtime
 
 ENV NODE_ENV=production \
@@ -27,14 +46,18 @@ ENV NODE_ENV=production \
 WORKDIR /app
 
 COPY --chown=node:node package.json package-lock.json .npmrc ./
-# Production deps include the prisma CLI (for `migrate deploy`) and @prisma/adapter-pg.
-# Prisma 7 uses the pg driver adapter + a WASM query compiler: there is no native query engine;
-# only the migration schema engine (linux-musl-openssl-3.0.x) is downloaded by @prisma/engines.
-RUN npm ci --omit=dev && npm cache clean --force
+# No Prisma CLI / schema engine here: Prisma 7 runs queries through the pg driver adapter and a WASM
+# query compiler bundled in @prisma/client; migrations run from the `migrate` target.
+# --omit=optional: `prisma` and `typescript` are optional peers of @prisma/client / @nestjs/swagger, which
+# npm would otherwise still install (lockfile "devOptional"); pg-cloudflare is the only other optional dep.
+# The pruning drops source maps, the ESM runtime (the generated client is CJS) and the query compilers
+# of databases we do not use (~50 MB).
+RUN npm ci --omit=dev --omit=optional && npm cache clean --force \
+ && find node_modules -name '*.map' -delete \
+ && find node_modules/@prisma/client/runtime \( -name '*.mjs' -o -name '*sqlite*' -o -name '*mysql*' \
+      -o -name '*cockroachdb*' -o -name '*sqlserver*' \) -delete
 
 COPY --chown=node:node --from=builder /app/dist ./dist
-COPY --chown=node:node prisma.config.ts ./
-COPY --chown=node:node prisma ./prisma
 
 RUN mkdir -p logs && chown node:node logs /app
 
@@ -45,5 +68,4 @@ EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \
   CMD wget -q --spider "http://localhost:${PORT:-3000}/api/v1/health" || exit 1
 
-# Apply pending migrations, then start the API.
-CMD ["sh", "-c", "node_modules/.bin/prisma migrate deploy && exec node dist/main.js"]
+CMD ["node", "dist/main.js"]

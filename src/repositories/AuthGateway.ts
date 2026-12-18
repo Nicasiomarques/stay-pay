@@ -51,23 +51,19 @@ export const createAuthGateway = (httpClient: IHttpClient) => {
     };
   };
 
+  /** Emails a 6-digit reset code (the API answers 200 even for an unknown email) */
   const forgotPassword = async (
-    email: string
-  ): Promise<{ message: string; resetToken: string }> => {
-    const response = await httpClient.post<DTOs.ForgotPasswordResponseDTO>("/auth/forgot-password", { email });
-
-    return {
-      message: response.data.message,
-      resetToken: response.data.resetToken,
-    };
+    request: DTOs.ForgotPasswordRequestDTO
+  ): Promise<{ message: string }> => {
+    const response = await httpClient.post<DTOs.ForgotPasswordResponseDTO>("/auth/forgot-password", request);
+    return { message: response.data.message };
   };
 
-  const resetPassword = async (resetToken: string, newPassword: string): Promise<{ message: string }> => {
-    const response = await httpClient.post<DTOs.ResetPasswordResponseDTO>(
-      "/auth/reset-password",
-      { resetToken, newPassword }
-    );
-
+  /** Sets a new password with the emailed code (400/401 when the code is wrong or expired) */
+  const resetPassword = async (
+    request: DTOs.ResetPasswordRequestDTO
+  ): Promise<{ message: string }> => {
+    const response = await httpClient.post<DTOs.ResetPasswordResponseDTO>("/auth/reset-password", request);
     return { message: response.data.message };
   };
 

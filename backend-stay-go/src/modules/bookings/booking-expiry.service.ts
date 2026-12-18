@@ -12,6 +12,8 @@ const SWEEP_INTERVAL_MS = 5 * 60 * 1000;
  * - marks CONFIRMED bookings whose check-out has passed as COMPLETED (so guests can review).
  * Runs every 5 minutes (not under NODE_ENV=test) and lazily before booking lists are read.
  */
+export const EXPIRED_HOLD_REASON = 'Pagamento não concluído a tempo';
+
 @Injectable()
 export class BookingExpiryService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(BookingExpiryService.name);
@@ -40,7 +42,11 @@ export class BookingExpiryService implements OnModuleInit, OnModuleDestroy {
     try {
       const { count } = await this.prisma.booking.updateMany({
         where: expiredHoldsWhere(now),
-        data: { status: BookingStatus.CANCELLED, cancelledAt: now },
+        data: {
+          status: BookingStatus.CANCELLED,
+          cancelledAt: now,
+          cancellationReason: EXPIRED_HOLD_REASON,
+        },
       });
       if (count > 0) this.logger.log(`Cancelled ${count} unpaid booking(s) whose hold expired`);
       return count;

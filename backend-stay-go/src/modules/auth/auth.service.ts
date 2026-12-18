@@ -6,7 +6,6 @@ import { ACCESS_TOKEN_TYPE, JwtPayload } from '@config/jwt/jwt.strategy';
 import { UsersService } from '@modules/users/users.service';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
-import { RefreshDto } from './dto/refresh.dto';
 import {
   ACCESS_TOKEN_TTL_SECONDS,
   REFRESH_TOKEN_TTL_MS,
@@ -66,7 +65,7 @@ export class AuthService {
    * Rotates a refresh token. Presenting a revoked token is treated as theft:
    * every refresh token of that user is revoked (reuse detection).
    */
-  async refreshToken(dto: RefreshDto) {
+  async refreshToken(dto: { refreshToken: string }) {
     const stored = await this.prisma.refreshToken.findUnique({
       where: { tokenHash: hashToken(dto.refreshToken) },
     });
@@ -131,19 +130,6 @@ export class AuthService {
       },
       data: { revokedAt: new Date() },
     });
-  }
-
-  async forgotPassword(_email: string): Promise<{ message: string }> {
-    // Sending reset emails needs an email provider (not configured yet).
-    // Same message whether or not the email exists, to avoid user enumeration.
-    return {
-      message: 'Se o email existir, você receberá instruções para redefinir sua senha',
-    };
-  }
-
-  async resetPassword(_resetToken: string, _newPassword: string): Promise<{ message: string }> {
-    // Not implemented until reset tokens and email delivery exist.
-    throw new UnauthorizedException('Token de recuperação inválido ou expirado');
   }
 
   private async revokeAllForUser(userId: number): Promise<void> {

@@ -23,11 +23,19 @@ import {
   Bed,
 } from 'lucide-react-native';
 import { useBooking } from '@/contexts';
-import { useHotel, useFavorites, useToggleFavorite, useHotelReviews, useIsAuthenticated } from '@/hooks/queries';
+import {
+  useHotel,
+  useFavorites,
+  useToggleFavorite,
+  useHotelReviews,
+  useMarkReviewHelpful,
+  useIsAuthenticated,
+} from '@/hooks/queries';
+import { HotelReviewsSection } from '@/components/reviews';
 import { useRecentlyViewed } from '@/hooks/useRecentlyViewed';
 import { haptics } from '@/utils/haptics';
 import { shadows } from '@/utils/shadows';
-import { formatCurrency, formatDate, formatReviewCount } from '@/utils/formatters';
+import { formatCurrency, formatReviewCount } from '@/utils/formatters';
 import { showToast } from '@/utils';
 import { Button } from '@/components/ui';
 import { SkeletonHotelDetail } from '@/components/skeletons/SkeletonHotelDetail';
@@ -57,6 +65,7 @@ export default function HotelDetailScreen() {
   const { data: favorites } = useFavorites({ enabled: isAuthenticated === true && isValidId });
   const toggleFavoriteMutation = useToggleFavorite();
   const { data: reviewsData } = useHotelReviews(hotelId, { limit: 3 }, { enabled: isValidId });
+  const markHelpful = useMarkReviewHelpful(hotelId);
   const { addRecentlyViewed } = useRecentlyViewed();
 
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -114,6 +123,17 @@ export default function HotelDetailScreen() {
     haptics.medium();
     heartRef.current?.pulse?.(400);
     toggleFavoriteMutation.mutate({ hotelId, isFavorite });
+  };
+
+  const handleMarkHelpful = (reviewId: number) => {
+    if (!isAuthenticated) {
+      showToast.info('Inicie sessão para marcar avaliações como úteis');
+      router.push({ pathname: '/auth', params: { returnTo: pathname } });
+      return;
+    }
+    if (markHelpful.isPending) return;
+    haptics.light();
+    markHelpful.mutate(reviewId);
   };
 
   const handleShare = async () => {
@@ -368,53 +388,11 @@ export default function HotelDetailScreen() {
 
           {/* Reviews Section */}
           {reviewsData && reviewsData.reviews.length > 0 && (
-            <View className="mb-6">
-              <View className="flex-row items-center justify-between mb-4">
-                <Text className="text-lg font-semibold text-gray-900">Avaliações</Text>
-                <View className="flex-row items-center gap-1">
-                  <Star size={16} color="#F59E0B" fill="#F59E0B" strokeWidth={0} />
-                  <Text className="text-sm font-semibold text-gray-900">
-                    {reviewsData.averageRating.toFixed(1)}
-                  </Text>
-                  <Text className="text-sm text-gray-500">
-                    ({reviewsData.total} avaliações)
-                  </Text>
-                </View>
-              </View>
-
-              {/* Reviews List */}
-              <View className="gap-4">
-                {reviewsData.reviews.map((review) => (
-                  <View key={review.id} className="bg-gray-50 p-4 rounded-xl">
-                    <View className="flex-row items-center gap-3 mb-3">
-                      <View className="w-10 h-10 rounded-full bg-gray-200 items-center justify-center">
-                        <Text className="text-lg font-semibold text-gray-600">
-                          {review.author.name.charAt(0).toUpperCase()}
-                        </Text>
-                      </View>
-                      <View className="flex-1">
-                        <Text className="text-sm font-semibold text-gray-900">
-                          {review.author.name}
-                        </Text>
-                        <Text className="text-xs text-gray-500">
-                          {formatDate(review.date)}
-                        </Text>
-                      </View>
-                      <View className="flex-row items-center gap-1 bg-amber-100 px-2 py-1 rounded-lg">
-                        <Star size={12} color="#F59E0B" fill="#F59E0B" strokeWidth={0} />
-                        <Text className="text-xs font-semibold text-amber-700">
-                          {review.rating}
-                        </Text>
-                      </View>
-                    </View>
-                    <Text className="text-sm text-gray-600 leading-5" numberOfLines={3}>
-                      {review.comment}
-                    </Text>
-                  </View>
-                ))}
-              </View>
-              {/* No "see all" button: there is no full reviews screen yet */}
-            </View>
+            <HotelReviewsSection
+              data={reviewsData}
+              onMarkHelpful={handleMarkHelpful}
+              pendingReviewId={markHelpful.isPending ? markHelpful.variables : null}
+            />
           )}
         </View>
       </ScrollView>

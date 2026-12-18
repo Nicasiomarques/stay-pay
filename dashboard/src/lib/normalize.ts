@@ -40,6 +40,7 @@ export function normalizeBooking(raw: Raw): Booking {
     paymentStatus: raw.paymentStatus ?? 'UNPAID',
     paymentMethod: raw.paymentMethod ?? null,
     cancelledAt: raw.cancelledAt ?? null,
+    cancellationReason: raw.cancellationReason ?? null,
     createdAt: raw.createdAt,
     updatedAt: raw.updatedAt ?? raw.createdAt,
     user: raw.user ?? undefined,

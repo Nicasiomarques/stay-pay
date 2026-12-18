@@ -32,6 +32,9 @@ export function useHotelsFilters() {
     hydrated.current = true;
     const parsed = parseQueryParams(router.query);
     dispatch({ type: 'HYDRATE', payload: parsed.filters });
+    // Pages router: the query string is only available after hydration (router.isReady), so this
+    // one-time sync from the URL has to happen in an effect.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (parsed.sortBy) setSortBy(parsed.sortBy);
     if (parsed.sortOrder) setSortOrder(parsed.sortOrder);
   }, [router.isReady, router.query]);

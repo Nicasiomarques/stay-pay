@@ -3,12 +3,28 @@
  * Modern loading skeleton for hotel detail page
  */
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Animated, ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+interface SkeletonBoxProps {
+  width: number | string;
+  height: number;
+  opacity: Animated.AnimatedInterpolation<number>;
+  style?: ViewStyle;
+}
+
+function SkeletonBox({ width, height, opacity, style }: SkeletonBoxProps) {
+  return (
+    <Animated.View
+      className="bg-gray-200 rounded-lg"
+      style={[{ width, height, opacity }, style] as unknown as ViewStyle}
+    />
+  );
+}
+
 export function SkeletonHotelDetail() {
-  const shimmerAnim = useRef(new Animated.Value(0)).current;
+  const [shimmerAnim] = useState(() => new Animated.Value(0));
 
   useEffect(() => {
     Animated.loop(
@@ -32,42 +48,35 @@ export function SkeletonHotelDetail() {
     outputRange: [0.3, 0.7],
   });
 
-  const SkeletonBox = ({ width, height, style }: { width: number | string; height: number; style?: ViewStyle }) => (
-    <Animated.View
-      className="bg-gray-200 rounded-lg"
-      style={[{ width, height, opacity: shimmerOpacity }, style] as unknown as ViewStyle}
-    />
-  );
-
   return (
     <SafeAreaView className="flex-1 bg-white">
       {/* Image Carousel Skeleton */}
-      <SkeletonBox width="100%" height={300} />
+      <SkeletonBox opacity={shimmerOpacity} width="100%" height={300} />
 
       <View className="p-6">
         {/* Header Skeleton */}
         <View className="mb-6">
-          <SkeletonBox width="80%" height={32} style={{ marginBottom: 8 }} />
-          <SkeletonBox width="50%" height={20} style={{ marginBottom: 8 }} />
-          <SkeletonBox width="40%" height={20} />
+          <SkeletonBox opacity={shimmerOpacity} width="80%" height={32} style={{ marginBottom: 8 }} />
+          <SkeletonBox opacity={shimmerOpacity} width="50%" height={20} style={{ marginBottom: 8 }} />
+          <SkeletonBox opacity={shimmerOpacity} width="40%" height={20} />
         </View>
 
         {/* Description Section Skeleton */}
         <View className="mb-8">
-          <SkeletonBox width="40%" height={24} style={{ marginBottom: 16 }} />
-          <SkeletonBox width="100%" height={16} style={{ marginBottom: 8 }} />
-          <SkeletonBox width="95%" height={16} style={{ marginBottom: 8 }} />
-          <SkeletonBox width="85%" height={16} />
+          <SkeletonBox opacity={shimmerOpacity} width="40%" height={24} style={{ marginBottom: 16 }} />
+          <SkeletonBox opacity={shimmerOpacity} width="100%" height={16} style={{ marginBottom: 8 }} />
+          <SkeletonBox opacity={shimmerOpacity} width="95%" height={16} style={{ marginBottom: 8 }} />
+          <SkeletonBox opacity={shimmerOpacity} width="85%" height={16} />
         </View>
 
         {/* Amenities Section Skeleton */}
         <View className="mb-8">
-          <SkeletonBox width="35%" height={24} style={{ marginBottom: 16 }} />
+          <SkeletonBox opacity={shimmerOpacity} width="35%" height={24} style={{ marginBottom: 16 }} />
           <View className="gap-4">
             {[1, 2, 3, 4].map((item) => (
               <View key={item} className="flex-row items-center">
-                <SkeletonBox width={20} height={20} style={{ marginRight: 12 }} />
-                <SkeletonBox width="60%" height={16} />
+                <SkeletonBox opacity={shimmerOpacity} width={20} height={20} style={{ marginRight: 12 }} />
+                <SkeletonBox opacity={shimmerOpacity} width="60%" height={16} />
               </View>
             ))}
           </View>
@@ -75,15 +84,15 @@ export function SkeletonHotelDetail() {
 
         {/* Rooms Section Skeleton */}
         <View className="mb-8">
-          <SkeletonBox width="45%" height={24} style={{ marginBottom: 16 }} />
+          <SkeletonBox opacity={shimmerOpacity} width="45%" height={24} style={{ marginBottom: 16 }} />
           {[1, 2].map((item) => (
             <View key={item} className="flex-row justify-between items-center p-4 border border-gray-200 rounded-xl mb-3">
               <View className="flex-1">
-                <SkeletonBox width="60%" height={20} style={{ marginBottom: 8 }} />
-                <SkeletonBox width="40%" height={16} style={{ marginBottom: 8 }} />
-                <SkeletonBox width="35%" height={18} />
+                <SkeletonBox opacity={shimmerOpacity} width="60%" height={20} style={{ marginBottom: 8 }} />
+                <SkeletonBox opacity={shimmerOpacity} width="40%" height={16} style={{ marginBottom: 8 }} />
+                <SkeletonBox opacity={shimmerOpacity} width="35%" height={18} />
               </View>
-              <SkeletonBox width={90} height={40} style={{ borderRadius: 8 }} />
+              <SkeletonBox opacity={shimmerOpacity} width={90} height={40} style={{ borderRadius: 8 }} />
             </View>
           ))}
         </View>

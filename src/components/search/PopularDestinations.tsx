@@ -4,7 +4,8 @@
  */
 
 import React, { useRef } from 'react';
-import { View, Text, Pressable, FlatList, ImageBackground } from 'react-native';
+import { View, Text, Pressable, FlatList, StyleSheet } from 'react-native';
+import { Image } from 'expo-image';
 import * as Animatable from 'react-native-animatable';
 import { LinearGradient } from 'expo-linear-gradient';
 import { MapPin, Building2, Sparkles } from 'lucide-react-native';
@@ -91,11 +92,12 @@ function AnimatedDestinationCard({ item, onSelect, index, isLarge = false }: Ani
           onPressOut={handlePressOut}
           onPress={handlePress}
         >
-          <ImageBackground
-            source={{ uri: getDestinationImage(item.name, index) }}
-            className="flex-1"
-            imageStyle={{ borderRadius: 16 }}
-          >
+          <View className="flex-1">
+            <Image
+              source={{ uri: getDestinationImage(item.name, index) }}
+              style={[StyleSheet.absoluteFill, { borderRadius: 16 }]}
+              contentFit="cover"
+            />
             <LinearGradient
               colors={['transparent', 'rgba(0,0,0,0.7)']}
               style={{ flex: 1, justifyContent: 'space-between', padding: 16 }}
@@ -121,7 +123,7 @@ function AnimatedDestinationCard({ item, onSelect, index, isLarge = false }: Ani
                 </View>
               </View>
             </LinearGradient>
-          </ImageBackground>
+          </View>
         </Pressable>
       </Animatable.View>
     );
@@ -143,11 +145,12 @@ function AnimatedDestinationCard({ item, onSelect, index, isLarge = false }: Ani
         onPressOut={handlePressOut}
         onPress={handlePress}
       >
-        <ImageBackground
-          source={{ uri: getDestinationImage(item.name, index) }}
-          className="flex-1"
-          imageStyle={{ borderRadius: 16 }}
-        >
+        <View className="flex-1">
+          <Image
+            source={{ uri: getDestinationImage(item.name, index) }}
+            style={[StyleSheet.absoluteFill, { borderRadius: 16 }]}
+            contentFit="cover"
+          />
           <LinearGradient
             colors={['transparent', 'rgba(0,0,0,0.75)']}
             style={{ flex: 1, justifyContent: 'flex-end', padding: 12 }}
@@ -162,7 +165,7 @@ function AnimatedDestinationCard({ item, onSelect, index, isLarge = false }: Ani
               </Text>
             </View>
           </LinearGradient>
-        </ImageBackground>
+        </View>
       </Pressable>
     </Animatable.View>
   );

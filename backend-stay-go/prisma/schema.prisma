@@ -2,9 +2,9 @@
 // Learn more: https://pris.ly/d/prisma-schema
 
 generator client {
-  provider     = "prisma-client"
-  output       = "../src/generated/prisma"
-  moduleFormat = "cjs"
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "cjs"
   // Extensionless relative imports so ts-node (seed), ts-jest and tsc-built CJS all resolve them.
   importFileExtension = ""
 }
@@ -188,12 +188,14 @@ model User {
   createdAt   DateTime @default(now()) @map("created_at")
   updatedAt   DateTime @updatedAt @map("updated_at")
 
-  hotel         Hotel?         @relation("HotelAdmin", fields: [hotelId], references: [id])
-  reviews       Review[]
-  bookings      Booking[]
-  favorites     Favorite[]
-  createdStaff  Staff[]        @relation("StaffCreator")
-  refreshTokens RefreshToken[]
+  hotel               Hotel?               @relation("HotelAdmin", fields: [hotelId], references: [id])
+  reviews             Review[]
+  bookings            Booking[]
+  favorites           Favorite[]
+  createdStaff        Staff[]              @relation("StaffCreator")
+  refreshTokens       RefreshToken[]
+  passwordResetTokens PasswordResetToken[]
+  helpfulVotes        ReviewHelpfulVote[]
 
   @@index([hotelId])
   @@index([role])
@@ -217,6 +219,8 @@ model Review {
   user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   booking Booking? @relation(fields: [bookingId], references: [id], onDelete: SetNull)
 
+  helpfulVotes ReviewHelpfulVote[]
+
   // Unique constraint: one review per booking (or per hotel if no booking)
   @@unique([bookingId])
   @@unique([hotelId, userId]) // Fallback: one review per hotel if no booking
@@ -230,27 +234,28 @@ model Review {
 
 // Booking model - represents a hotel reservation
 model Booking {
-  id               Int            @id @default(autoincrement())
-  userId           Int            @map("user_id")
-  hotelId          Int            @map("hotel_id")
-  roomId           Int?           @map("room_id")
-  status           BookingStatus  @default(PENDING)
-  checkIn          DateTime       @map("check_in")
-  checkOut         DateTime       @map("check_out")
-  guests           Int            @default(1)
-  guestName        String?        @map("guest_name")
-  guestEmail       String?        @map("guest_email")
-  guestPhone       String?        @map("guest_phone")
-  confirmationCode String?        @unique @map("confirmation_code")
-  subtotal         Decimal        @default(0) @db.Decimal(10, 2)
-  serviceFee       Decimal        @default(0) @map("service_fee") @db.Decimal(10, 2)
-  tax              Decimal        @default(0) @db.Decimal(10, 2)
-  totalPrice       Decimal        @map("total_price") @db.Decimal(10, 2)
-  paymentStatus    PaymentStatus  @default(UNPAID) @map("payment_status")
-  paymentMethod    PaymentMethod? @map("payment_method")
-  cancelledAt      DateTime?      @map("cancelled_at")
-  createdAt        DateTime       @default(now()) @map("created_at")
-  updatedAt        DateTime       @updatedAt @map("updated_at")
+  id                 Int            @id @default(autoincrement())
+  userId             Int            @map("user_id")
+  hotelId            Int            @map("hotel_id")
+  roomId             Int?           @map("room_id")
+  status             BookingStatus  @default(PENDING)
+  checkIn            DateTime       @map("check_in")
+  checkOut           DateTime       @map("check_out")
+  guests             Int            @default(1)
+  guestName          String?        @map("guest_name")
+  guestEmail         String?        @map("guest_email")
+  guestPhone         String?        @map("guest_phone")
+  confirmationCode   String?        @unique @map("confirmation_code")
+  subtotal           Decimal        @default(0) @db.Decimal(10, 2)
+  serviceFee         Decimal        @default(0) @map("service_fee") @db.Decimal(10, 2)
+  tax                Decimal        @default(0) @db.Decimal(10, 2)
+  totalPrice         Decimal        @map("total_price") @db.Decimal(10, 2)
+  paymentStatus      PaymentStatus  @default(UNPAID) @map("payment_status")
+  paymentMethod      PaymentMethod? @map("payment_method")
+  cancelledAt        DateTime?      @map("cancelled_at")
+  cancellationReason String?        @map("cancellation_reason") @db.VarChar(500)
+  createdAt          DateTime       @default(now()) @map("created_at")
+  updatedAt          DateTime       @updatedAt @map("updated_at")
 
   user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   hotel    Hotel     @relation(fields: [hotelId], references: [id], onDelete: Cascade)
@@ -323,6 +328,37 @@ model RefreshToken {
 
   @@index([userId])
   @@map("refresh_tokens")
+}
+
+// ReviewHelpfulVote - one "helpful" vote per user per review
+model ReviewHelpfulVote {
+  id        Int      @id @default(autoincrement())
+  reviewId  Int      @map("review_id")
+  userId    Int      @map("user_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  review Review @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([reviewId, userId])
+  @@index([userId])
+  @@map("review_helpful_votes")
+}
+
+// PasswordResetToken - 6-digit reset codes, stored hashed, 15 min, max 5 attempts
+model PasswordResetToken {
+  id        Int       @id @default(autoincrement())
+  userId    Int       @map("user_id")
+  codeHash  String    @map("code_hash") // HMAC-SHA256 of the code (keyed with JWT_SECRET)
+  expiresAt DateTime  @map("expires_at")
+  attempts  Int       @default(0)
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_reset_tokens")
 }
 
 enum BookingStatus {

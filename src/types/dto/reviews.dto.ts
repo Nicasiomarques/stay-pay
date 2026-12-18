@@ -18,6 +18,8 @@ export interface ReviewDTO {
   createdAt: string;
   updatedAt: string;
   helpfulCount: number;
+  /** Whether the current user already marked it helpful (only when the API sends it) */
+  votedByMe?: boolean;
   user: ReviewUserDTO;
 }
 
@@ -55,7 +57,8 @@ export interface CreateReviewResponseDTO {
   review: ReviewDTO;
 }
 
-/** POST /reviews/:id/helpful */
+/** POST /reviews/:id/helpful — idempotent per user. Older API versions omit `votedByMe`. */
 export interface MarkHelpfulResponseDTO {
   helpfulCount: number;
+  votedByMe?: boolean;
 }

@@ -3,7 +3,7 @@
  * Redesigned to match Figma design with micro-interactions
  */
 
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -225,18 +225,23 @@ export function FilterBottomSheet({
   });
 
   // Animation values
-  const slideAnim = useRef(new Animated.Value(SCREEN_HEIGHT)).current;
-  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const [slideAnim] = useState(() => new Animated.Value(SCREEN_HEIGHT));
+  const [fadeAnim] = useState(() => new Animated.Value(0));
   const [showContent, setShowContent] = useState(false);
 
   // Refs for counter value animations
   const roomsValueRef = useRef<any>(null);
   const bedsValueRef = useRef<any>(null);
 
+  // Mount the content as soon as the sheet becomes visible (adjusted during render);
+  // it is unmounted again once the hide animation finishes.
+  if (visible && !showContent) {
+    setShowContent(true);
+  }
+
   // Animate on visibility change
   useEffect(() => {
     if (visible) {
-      setShowContent(true);
       Animated.parallel([
         Animated.spring(slideAnim, {
           toValue: 0,
@@ -290,23 +295,23 @@ export function FilterBottomSheet({
     onClose();
   };
 
-  const incrementCounter = useCallback((key: 'rooms' | 'beds') => {
+  const incrementCounter = (key: 'rooms' | 'beds') => {
     updateFilter(key, Math.min(filters[key] + 1, 10));
     if (key === 'rooms') {
       roomsValueRef.current?.pulse?.(200);
     } else {
       bedsValueRef.current?.pulse?.(200);
     }
-  }, [filters]);
+  };
 
-  const decrementCounter = useCallback((key: 'rooms' | 'beds') => {
+  const decrementCounter = (key: 'rooms' | 'beds') => {
     updateFilter(key, Math.max(filters[key] - 1, 1));
     if (key === 'rooms') {
       roomsValueRef.current?.pulse?.(200);
     } else {
       bedsValueRef.current?.pulse?.(200);
     }
-  }, [filters]);
+  };
 
   if (!showContent) return null;
 

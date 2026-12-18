@@ -1,5 +1,6 @@
 import React, { useState, memo } from 'react';
-import { View, Text, ImageBackground, TouchableOpacity, StyleSheet, Animated } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Animated } from 'react-native';
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { TrendingUp, MapPin } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
@@ -83,11 +84,12 @@ export const DestinationCard = memo(function DestinationCard({
         accessibilityRole="button"
         accessibilityLabel={`Pesquisar em ${name}`}
       >
-        <ImageBackground
-          source={{ uri: image }}
-          style={styles.imageBackground}
-          resizeMode="cover"
-        >
+        <View style={styles.imageBackground}>
+          <Image
+            source={{ uri: image }}
+            style={StyleSheet.absoluteFill}
+            contentFit="cover"
+          />
           {/* Trending Badge */}
           {trending && (
             <View className="absolute top-3 left-3 flex-row items-center gap-1 bg-emerald-500 px-2 py-1 rounded-full z-10">
@@ -120,7 +122,7 @@ export const DestinationCard = memo(function DestinationCard({
               </Text>
             </View>
           </LinearGradient>
-        </ImageBackground>
+        </View>
       </TouchableOpacity>
     );
   }
@@ -138,11 +140,12 @@ export const DestinationCard = memo(function DestinationCard({
         accessibilityRole="button"
         accessibilityLabel={`Pesquisar em ${name}`}
       >
-        <ImageBackground
-          source={{ uri: image }}
-          className="w-full h-full"
-          imageStyle={{ borderRadius: 20 }}
-        >
+        <View className="w-full h-full">
+          <Image
+            source={{ uri: image }}
+            style={[StyleSheet.absoluteFill, { borderRadius: 20 }]}
+            contentFit="cover"
+          />
           <LinearGradient
             colors={['transparent', 'rgba(0,0,0,0.7)']}
             className="flex-1 justify-between p-4"
@@ -189,7 +192,7 @@ export const DestinationCard = memo(function DestinationCard({
               </View>
             </View>
           </LinearGradient>
-        </ImageBackground>
+        </View>
       </TouchableOpacity>
     </Animated.View>
   );

@@ -3,7 +3,7 @@
  * Transforms review DTOs to domain models
  */
 
-import { ReviewDTO, RatingDistributionDTO } from '@/types/dto';
+import { ReviewDTO, RatingDistributionDTO, MarkHelpfulResponseDTO } from '@/types/dto';
 
 /**
  * Domain model for Review Author
@@ -26,6 +26,8 @@ export interface Review {
   date: string;
   comment: string;
   helpful: number;
+  /** Current user already marked this review helpful */
+  votedByMe: boolean;
   images: string[];
 }
 
@@ -67,9 +69,25 @@ export const mapReviewDTOToReview = (dto: ReviewDTO): Review => {
     date: dto.createdAt,
     comment: dto.comment ?? '',
     helpful: dto.helpfulCount ?? 0,
+    votedByMe: dto.votedByMe ?? false,
     images: [],
   };
 };
+
+/** Result of POST /reviews/:id/helpful */
+export interface MarkHelpfulResult {
+  helpfulCount: number;
+  votedByMe: boolean;
+}
+
+/**
+ * Maps the "helpful" response. Older API versions return only `{ helpfulCount }`:
+ * a successful call still means the current user has voted.
+ */
+export const mapMarkHelpfulDTO = (dto: MarkHelpfulResponseDTO): MarkHelpfulResult => ({
+  helpfulCount: dto.helpfulCount ?? 0,
+  votedByMe: dto.votedByMe ?? true,
+});
 
 /**
  * Maps an array of ReviewDTOs to Review domain models

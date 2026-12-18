@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useDebounce } from '@/hooks/useDebounce';
 import type { Booking } from '@/types/api';
 
@@ -22,9 +22,14 @@ export function useBookingsView(bookings: Booking[], resetKey: string) {
   const [page, setPage] = useState(1);
   const debouncedSearch = useDebounce(search, 250);
 
-  useEffect(() => {
+  // Back to the first page whenever the search or the server-side filters change
+  // (adjusted during render instead of in an effect)
+  const pageResetKey = `${resetKey}\u0000${debouncedSearch}`;
+  const [lastResetKey, setLastResetKey] = useState(pageResetKey);
+  if (pageResetKey !== lastResetKey) {
+    setLastResetKey(pageResetKey);
     setPage(1);
-  }, [debouncedSearch, resetKey]);
+  }
 
   const filtered = useMemo(() => {
     const term = debouncedSearch.trim().toLowerCase();

@@ -4,6 +4,7 @@ import { ExtractJwt, Strategy } from 'passport-jwt';
 import { UserRole } from '@generated/prisma/client';
 import { PrismaService } from '@config/prisma/prisma.service';
 import { getJwtSecret } from './jwt-secret';
+import { accessTokenFromCookie } from './auth-cookies';
 
 export const ACCESS_TOKEN_TYPE = 'access';
 
@@ -28,7 +29,11 @@ export interface AuthenticatedUser {
 export class JwtStrategy extends PassportStrategy(Strategy) {
   constructor(private readonly prisma: PrismaService) {
     super({
-      jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
+      // Bearer header (mobile, scripts) first, then the HttpOnly cookie of dashboard requests.
+      jwtFromRequest: ExtractJwt.fromExtractors([
+        ExtractJwt.fromAuthHeaderAsBearerToken(),
+        accessTokenFromCookie,
+      ]),
       ignoreExpiration: false,
       secretOrKey: getJwtSecret(),
     });

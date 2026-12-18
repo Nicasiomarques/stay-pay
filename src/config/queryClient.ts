@@ -120,6 +120,8 @@ export const queryKeys = {
   // Reviews
   reviews: {
     all: ['reviews'] as const,
+    /** Prefix of every review list of a hotel (for invalidate / setQueriesData) */
+    hotelAll: (hotelId: number) => [...queryKeys.reviews.all, 'hotel', hotelId] as const,
     hotel: (hotelId: number, params?: unknown) => [...queryKeys.reviews.all, 'hotel', hotelId, params] as const,
   },
 

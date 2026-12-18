@@ -29,22 +29,22 @@ export function useRecentlyViewed() {
 
   // Load from AsyncStorage on mount
   useEffect(() => {
+    const loadRecentlyViewed = async () => {
+      try {
+        const stored = await AsyncStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          const parsed = JSON.parse(stored) as RecentlyViewedItem[];
+          setRecentlyViewed(parsed);
+        }
+      } catch (error) {
+        if (__DEV__) console.error('Error loading recently viewed:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
     loadRecentlyViewed();
   }, []);
-
-  const loadRecentlyViewed = async () => {
-    try {
-      const stored = await AsyncStorage.getItem(STORAGE_KEY);
-      if (stored) {
-        const parsed = JSON.parse(stored) as RecentlyViewedItem[];
-        setRecentlyViewed(parsed);
-      }
-    } catch (error) {
-      if (__DEV__) console.error('Error loading recently viewed:', error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
 
   const saveToStorage = async (items: RecentlyViewedItem[]) => {
     try {

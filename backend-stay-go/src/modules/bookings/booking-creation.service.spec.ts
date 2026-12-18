@@ -1,14 +1,23 @@
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@generated/prisma/client';
 import { PrismaService } from '@config/prisma/prisma.service';
-import { BookingCreationService } from './booking-creation.service';
+import {
+  BookingCreationService,
+  HOURLY_UNAVAILABLE,
+  hotelCapacity,
+} from './booking-creation.service';
 import { CreateBookingDto } from './dto/create-booking.dto';
 
 const dec = (n: number) => new Prisma.Decimal(n);
 const future = (days: number) => new Date(Date.now() + days * 86400000).toISOString().slice(0, 10);
 
 function makePrisma(
-  overrides: { overlapping?: number; txErrors?: unknown[]; activeHolds?: number } = {},
+  overrides: {
+    overlapping?: number;
+    txErrors?: unknown[];
+    activeHolds?: number;
+    roomQuantitySum?: number | null;
+  } = {},
 ) {
   const room = {
     id: 10,
@@ -21,7 +30,12 @@ function makePrisma(
   const txErrors = [...(overrides.txErrors ?? [])];
   const created: Record<string, unknown>[] = [];
   const tx = {
-    room: { findUnique: jest.fn().mockResolvedValue({ quantity: room.quantity }) },
+    room: {
+      findUnique: jest.fn().mockResolvedValue({ quantity: room.quantity }),
+      aggregate: jest
+        .fn()
+        .mockResolvedValue({ _sum: { quantity: overrides.roomQuantitySum ?? null } }),
+    },
     booking: {
       count: jest.fn().mockResolvedValue(overrides.overlapping ?? 0),
       create: jest.fn().mockImplementation(({ data }) => {
@@ -157,5 +171,44 @@ describe('BookingCreationService', () => {
       status: 429,
     });
     expect(tx.booking.create).not.toHaveBeenCalled();
+  });
+
+  describe('pensão hourly bookings without a room', () => {
+    const hourly = () =>
+      dto({
+        roomId: undefined,
+        checkOut: undefined,
+        hours: 4,
+        checkIn: new Date(Date.now() + 3600000).toISOString(),
+      });
+
+    it('capacity is the sum of room quantities, or 1 without rooms', () => {
+      expect(hotelCapacity(null)).toBe(1);
+      expect(hotelCapacity(0)).toBe(1);
+      expect(hotelCapacity(4)).toBe(4);
+    });
+
+    it('allows the booking while overlapping hotel bookings < capacity', async () => {
+      const { prisma, tx } = makePrisma({ roomQuantitySum: 3, overlapping: 2 });
+      await expect(new BookingCreationService(prisma).create(5, hourly())).resolves.toBeDefined();
+      expect(tx.room.aggregate).toHaveBeenCalledWith(
+        expect.objectContaining({ where: { hotelId: 1 } }),
+      );
+      expect(tx.booking.count.mock.calls[0][0].where).toMatchObject({ hotelId: 1 });
+      expect(tx.booking.count.mock.calls[0][0].where).not.toHaveProperty('roomId');
+    });
+
+    it('returns 409 when the hotel is full', async () => {
+      const full = makePrisma({ roomQuantitySum: 3, overlapping: 3 });
+      await expect(new BookingCreationService(full.prisma).create(5, hourly())).rejects.toThrow(
+        HOURLY_UNAVAILABLE,
+      );
+      expect(full.tx.booking.create).not.toHaveBeenCalled();
+
+      const noRooms = makePrisma({ roomQuantitySum: null, overlapping: 1 });
+      await expect(
+        new BookingCreationService(noRooms.prisma).create(5, hourly()),
+      ).rejects.toBeInstanceOf(ConflictException);
+    });
   });
 });

@@ -1,5 +1,6 @@
 import { NestExpressApplication } from '@nestjs/platform-express';
 import helmet from 'helmet';
+import cookieParser from 'cookie-parser';
 import { ValidationPipe, VersioningType } from '@nestjs/common';
 import { HttpExceptionFilter } from '@common/filters/http-exception.filter';
 import { RequestIdInterceptor } from '@common/interceptors/request-id.interceptor';
@@ -18,6 +19,9 @@ export function configureApp(app: NestExpressApplication): NestExpressApplicatio
   // Behind a reverse proxy/load balancer the client IP comes from X-Forwarded-For; without this every
   // user would share one rate-limit bucket. TRUST_PROXY = number of proxy hops (0 = none; set 1 behind one proxy).
   app.set('trust proxy', Number(process.env.TRUST_PROXY ?? 0));
+
+  // Parses the dashboard's HttpOnly auth cookies (read only with `X-Client: dashboard`, see auth-cookies.ts).
+  app.use(cookieParser());
 
   // Security headers. API responses (e.g. images) may be read by the dashboard on another origin.
   app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
@@ -41,8 +45,10 @@ export function configureApp(app: NestExpressApplication): NestExpressApplicatio
   app.enableCors({
     origin: isWildcard ? true : allowedOrigins.length > 0 ? allowedOrigins : false,
     methods: ['GET', 'OPTIONS', 'POST', 'PUT', 'DELETE', 'PATCH'],
+    // X-Client is deliberately not allowed cross-origin: cookie auth requires it (CSRF protection), and the
+    // dashboard calls the API same-origin through its Next.js rewrite.
     allowedHeaders: ['Content-Type', 'Authorization'],
-    // Auth uses bearer tokens, not cookies: never combine a reflected wildcard origin with credentials.
+    // Never combine a reflected wildcard origin with credentials.
     credentials: !isWildcard,
   });
 

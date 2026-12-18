@@ -30,28 +30,28 @@ export function useOnboardingPreferences() {
 
   // Carregar dados ao montar
   useEffect(() => {
+    const loadPreferences = async () => {
+      try {
+        const [savedPreferences, completed, skipped] = await Promise.all([
+          AsyncStorage.getItem(STORAGE_KEYS.ONBOARDING_PREFERENCES),
+          AsyncStorage.getItem(STORAGE_KEYS.ONBOARDING_COMPLETED),
+          AsyncStorage.getItem(STORAGE_KEYS.ONBOARDING_SKIPPED),
+        ]);
+
+        if (savedPreferences) {
+          setPreferences(JSON.parse(savedPreferences));
+        }
+        setIsComplete(completed === 'true');
+        setWasSkipped(skipped === 'true');
+      } catch (error) {
+        if (__DEV__) console.error('Erro ao carregar preferências do onboarding:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
     loadPreferences();
   }, []);
-
-  const loadPreferences = async () => {
-    try {
-      const [savedPreferences, completed, skipped] = await Promise.all([
-        AsyncStorage.getItem(STORAGE_KEYS.ONBOARDING_PREFERENCES),
-        AsyncStorage.getItem(STORAGE_KEYS.ONBOARDING_COMPLETED),
-        AsyncStorage.getItem(STORAGE_KEYS.ONBOARDING_SKIPPED),
-      ]);
-
-      if (savedPreferences) {
-        setPreferences(JSON.parse(savedPreferences));
-      }
-      setIsComplete(completed === 'true');
-      setWasSkipped(skipped === 'true');
-    } catch (error) {
-      if (__DEV__) console.error('Erro ao carregar preferências do onboarding:', error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
 
   const savePreferences = useCallback(async (newPreferences: OnboardingPreferences) => {
     try {

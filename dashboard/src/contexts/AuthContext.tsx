@@ -1,7 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/router';
 import api, { isNetworkError } from '@/lib/api';
-import tokenCookies from '@/lib/tokenCookies';
 import { logger } from '@/lib/logger';
 import type { User } from '@/types/api';
 import { AxiosError } from 'axios';
@@ -27,34 +26,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [networkError, setNetworkError] = useState(false);
   const router = useRouter();
 
+  // The session lives in HttpOnly cookies (invisible to JS): ask the API who we are. A 401 is
+  // retried once by the api interceptor after refreshing the cookies.
   useEffect(() => {
     const initializeAuth = async () => {
-      const accessToken = tokenCookies.getAccessToken();
-      const refreshToken = tokenCookies.getRefreshToken();
-
-      if (!accessToken && !refreshToken) {
-        setLoading(false);
-        return;
-      }
-
-      if (!accessToken && refreshToken) {
-        try {
-          const response = await api.post('/auth/refresh', { refreshToken });
-          const { token, refreshToken: newRefreshToken } = response.data;
-          tokenCookies.setTokens(token, newRefreshToken);
-
-          const profileResponse = await api.get('/users/profile');
-          setUser(profileResponse.data);
-        } catch {
-          tokenCookies.removeAll();
-        } finally {
-          setLoading(false);
-        }
-        return;
-      }
-
       try {
-        const response = await api.get('/users/profile');
+        const response = await api.get<User>('/users/profile');
         setUser(response.data);
         setNetworkError(false);
       } catch (error) {
@@ -63,9 +40,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           logger.error('[Auth] Network error during initialization');
         } else {
           const status = (error as AxiosError)?.response?.status;
-          if (status === 401 || status === 431) {
-            tokenCookies.removeAll();
-          }
+          if (status !== 401) logger.error('[Auth] Could not load the session', error);
+          setUser(null);
         }
       } finally {
         setLoading(false);
@@ -76,26 +52,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const login = useCallback(async (email: string, password: string) => {
-    const response = await api.post('/auth/login', { email, password });
-    const { user: userData, token, refreshToken } = response.data;
-
-    tokenCookies.setTokens(token, refreshToken);
-    setUser(userData);
+    // The backend sets the HttpOnly cookies; the body has { user, expiresAt } only.
+    const response = await api.post<{ user: User }>('/auth/login', { email, password });
+    setUser(response.data.user);
     setNetworkError(false);
     router.push('/dashboard');
   }, [router]);
 
   const logout = useCallback(async () => {
-    const refreshToken = tokenCookies.getRefreshToken();
     try {
-      // Revoke the refresh token server-side; local logout proceeds even if this fails.
-      if (tokenCookies.getAccessToken()) {
-        await api.post('/auth/logout', refreshToken ? { refreshToken } : {});
-      }
+      // Revokes the refresh token and clears the cookies; local logout proceeds even if this fails.
+      await api.post('/auth/logout', {});
     } catch (error) {
       logger.error('[Auth] Logout request failed', error);
     } finally {
-      tokenCookies.removeAll();
       setUser(null);
       router.push('/login');
     }

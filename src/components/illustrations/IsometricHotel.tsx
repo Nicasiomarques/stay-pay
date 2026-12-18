@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Animated, View } from 'react-native';
 import Svg, {
   Path,
@@ -16,8 +16,8 @@ interface IsometricHotelProps {
 }
 
 export function IsometricHotel({ width = 280, height = 280 }: IsometricHotelProps) {
-  const floatAnim = useRef(new Animated.Value(0)).current;
-  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const [floatAnim] = useState(() => new Animated.Value(0));
+  const [fadeAnim] = useState(() => new Animated.Value(0));
 
   useEffect(() => {
     // Fade in animation

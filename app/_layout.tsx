@@ -30,6 +30,8 @@ export default function RootLayout() {
               <Stack.Screen name="index" />
               <Stack.Screen name="auth" />
               <Stack.Screen name="register" />
+              <Stack.Screen name="forgot-password" />
+              <Stack.Screen name="reset-password" />
               <Stack.Screen name="(tabs)" />
             </Stack>
           </BookingProvider>

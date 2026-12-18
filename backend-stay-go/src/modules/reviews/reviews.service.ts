@@ -335,8 +335,14 @@ export class ReviewsService {
     return { review: this.mapToDTO(updatedReview) };
   }
 
-  /** Increments helpfulCount. Votes are not tracked per user yet (a user can vote more than once). */
-  async markHelpful(id: number): Promise<{ helpfulCount: number }> {
+  /**
+   * One "helpful" vote per user (ReviewHelpfulVote, unique [reviewId, userId]). Voting again is
+   * idempotent: 200 with the unchanged count.
+   */
+  async markHelpful(
+    id: number,
+    userId: number,
+  ): Promise<{ helpfulCount: number; votedByMe: true }> {
     const review = await this.prisma.review.findUnique({
       where: { id },
       select: { hotelId: true },
@@ -344,13 +350,23 @@ export class ReviewsService {
     if (!review) {
       throw new NotFoundException('Avaliação não encontrada');
     }
-    const updated = await this.prisma.review.update({
-      where: { id },
-      data: { helpfulCount: { increment: 1 } },
-      select: { helpfulCount: true },
+    const { helpfulCount, counted } = await this.prisma.$transaction(async (tx) => {
+      const vote = await tx.reviewHelpfulVote.createMany({
+        data: [{ reviewId: id, userId }],
+        skipDuplicates: true,
+      });
+      const row =
+        vote.count === 0
+          ? await tx.review.findUniqueOrThrow({ where: { id }, select: { helpfulCount: true } })
+          : await tx.review.update({
+              where: { id },
+              data: { helpfulCount: { increment: 1 } },
+              select: { helpfulCount: true },
+            });
+      return { helpfulCount: row.helpfulCount, counted: vote.count > 0 };
     });
-    this.cache.delPattern(`reviews:hotel:${review.hotelId}:`);
-    return { helpfulCount: updated.helpfulCount };
+    if (counted) this.cache.delPattern(`reviews:hotel:${review.hotelId}:`);
+    return { helpfulCount, votedByMe: true };
   }
 
   async deleteReview(id: number, userId: number): Promise<void> {

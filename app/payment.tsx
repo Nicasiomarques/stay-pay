@@ -21,16 +21,13 @@ export default function PaymentScreen() {
   const flow = usePaymentFlow();
 
   const [selectedMethod, setSelectedMethod] = useState<PaymentMethod>(booking.paymentMethod);
-  const [phone, setPhone] = useState('');
+  // null until the user edits the field; until then the profile phone pre-fills it
+  const [phoneInput, setPhone] = useState<string | null>(null);
   const [phoneError, setPhoneError] = useState<string | undefined>();
 
-  // Pre-fill the mobile money number with the profile phone
-  useEffect(() => {
-    // PhoneInput holds only the 9 national digits
-    const profilePhone = userProfile?.phone ? normalizeAngolanPhone(userProfile.phone) : null;
-    if (!phone && profilePhone) setPhone(profilePhone.slice(4));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [userProfile?.phone]);
+  // Pre-fill the mobile money number with the profile phone (PhoneInput holds only the 9 national digits)
+  const profilePhone = userProfile?.phone ? normalizeAngolanPhone(userProfile.phone) : null;
+  const phone = phoneInput ?? profilePhone?.slice(4) ?? '';
 
   const isPensao = isPensaoBooking();
   const hotel = booking.hotel;

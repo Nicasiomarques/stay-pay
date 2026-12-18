@@ -1,8 +1,22 @@
 services:
+  # One-shot: applies pending migrations, then exits; the api starts only after it succeeded.
+  migrate:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: migrate
+    environment:
+      - DATABASE_URL=postgresql://postgres:password@db:5432/staygo?schema=public
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
   api:
     build:
       context: .
       dockerfile: docker/Dockerfile
+      target: runtime
     ports:
       - "3000:3000"
     environment:
@@ -14,9 +28,18 @@ services:
       - CACHE_TTL=300
       # Read from the shell or backend-stay-go/.env (never commit a real secret).
       - JWT_SECRET=${JWT_SECRET:?Set JWT_SECRET in your shell or .env}
+      # Password reset email. Without SMTP_HOST (development) the code is written to the log;
+      # NODE_ENV=production refuses to start without SMTP_HOST and MAIL_FROM.
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASS=${SMTP_PASS:-}
+      - MAIL_FROM=${MAIL_FROM:-StayGo <no-reply@staygo.ao>}
     depends_on:
       db:
         condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://localhost:3000/api/v1/health"]
       interval: 30s

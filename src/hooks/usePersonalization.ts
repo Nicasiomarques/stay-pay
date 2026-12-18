@@ -38,44 +38,44 @@ export function usePersonalization() {
 
   // Load personalization data on mount
   useEffect(() => {
+    const loadPersonalizationData = async () => {
+      try {
+        const [firstVisit, searchHistory, lastSearch, favoriteLocations] = await Promise.all([
+          AsyncStorage.getItem(STORAGE_KEYS.FIRST_VISIT),
+          AsyncStorage.getItem(STORAGE_KEYS.SEARCH_HISTORY),
+          AsyncStorage.getItem(STORAGE_KEYS.LAST_SEARCH),
+          AsyncStorage.getItem(STORAGE_KEYS.FAVORITE_LOCATIONS),
+        ]);
+
+        const isFirstVisit = firstVisit === null;
+        const parsedHistory: SearchHistoryItem[] = searchHistory ? JSON.parse(searchHistory) : [];
+        const parsedLastSearch: SearchHistoryItem | undefined = lastSearch ? JSON.parse(lastSearch) : undefined;
+        const parsedFavorites: string[] = favoriteLocations ? JSON.parse(favoriteLocations) : [];
+
+        // If first visit, mark as visited
+        if (isFirstVisit) {
+          await AsyncStorage.setItem(STORAGE_KEYS.FIRST_VISIT, 'false');
+        }
+
+        // Get recommended destination based on history
+        const recommendedDestination = getRecommendedDestination(parsedHistory, parsedFavorites);
+
+        setData({
+          isFirstVisit,
+          lastSearch: parsedLastSearch,
+          searchHistory: parsedHistory,
+          favoriteLocations: parsedFavorites,
+          recommendedDestination,
+        });
+      } catch (error) {
+        if (__DEV__) console.error('Error loading personalization data:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
     loadPersonalizationData();
   }, []);
-
-  const loadPersonalizationData = async () => {
-    try {
-      const [firstVisit, searchHistory, lastSearch, favoriteLocations] = await Promise.all([
-        AsyncStorage.getItem(STORAGE_KEYS.FIRST_VISIT),
-        AsyncStorage.getItem(STORAGE_KEYS.SEARCH_HISTORY),
-        AsyncStorage.getItem(STORAGE_KEYS.LAST_SEARCH),
-        AsyncStorage.getItem(STORAGE_KEYS.FAVORITE_LOCATIONS),
-      ]);
-
-      const isFirstVisit = firstVisit === null;
-      const parsedHistory: SearchHistoryItem[] = searchHistory ? JSON.parse(searchHistory) : [];
-      const parsedLastSearch: SearchHistoryItem | undefined = lastSearch ? JSON.parse(lastSearch) : undefined;
-      const parsedFavorites: string[] = favoriteLocations ? JSON.parse(favoriteLocations) : [];
-
-      // If first visit, mark as visited
-      if (isFirstVisit) {
-        await AsyncStorage.setItem(STORAGE_KEYS.FIRST_VISIT, 'false');
-      }
-
-      // Get recommended destination based on history
-      const recommendedDestination = getRecommendedDestination(parsedHistory, parsedFavorites);
-
-      setData({
-        isFirstVisit,
-        lastSearch: parsedLastSearch,
-        searchHistory: parsedHistory,
-        favoriteLocations: parsedFavorites,
-        recommendedDestination,
-      });
-    } catch (error) {
-      if (__DEV__) console.error('Error loading personalization data:', error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
 
   const addSearchToHistory = async (location: string, guests: number) => {
     try {

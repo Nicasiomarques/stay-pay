@@ -2,6 +2,8 @@
  * Tipos para o fluxo de onboarding com preferências do cliente
  */
 
+import { formatCurrency } from '@/utils/formatters';
+
 export type OnboardingStep = 'register' | 'welcome' | 'travelStyle' | 'budget' | 'amenities';
 
 // Dados de cadastro do usuário
@@ -71,10 +73,28 @@ export const TRAVEL_STYLE_OPTIONS: PreferenceOption<TravelStyle>[] = [
   { id: 'romantic', label: 'Romântico', description: 'Escapadas a dois', icon: 'Heart' },
 ];
 
+/** Budget thresholds per night (AOA) */
+export const BUDGET_LIMITS = { budgetMax: 50000, luxuryMin: 150000 } as const;
+
 export const BUDGET_OPTIONS: PreferenceOption<BudgetRange>[] = [
-  { id: 'budget', label: 'Económico', description: 'Até 50.000 Kz/noite', icon: 'Wallet' },
-  { id: 'moderate', label: 'Moderado', description: '50.000 - 150.000 Kz/noite', icon: 'CreditCard' },
-  { id: 'luxury', label: 'Luxo', description: 'Acima de 150.000 Kz/noite', icon: 'Crown' },
+  {
+    id: 'budget',
+    label: 'Económico',
+    description: `Até ${formatCurrency(BUDGET_LIMITS.budgetMax)}/noite`,
+    icon: 'Wallet',
+  },
+  {
+    id: 'moderate',
+    label: 'Moderado',
+    description: `${formatCurrency(BUDGET_LIMITS.budgetMax)} - ${formatCurrency(BUDGET_LIMITS.luxuryMin)}/noite`,
+    icon: 'CreditCard',
+  },
+  {
+    id: 'luxury',
+    label: 'Luxo',
+    description: `Acima de ${formatCurrency(BUDGET_LIMITS.luxuryMin)}/noite`,
+    icon: 'Crown',
+  },
 ];
 
 export const AMENITY_OPTIONS: PreferenceOption<Amenity>[] = [

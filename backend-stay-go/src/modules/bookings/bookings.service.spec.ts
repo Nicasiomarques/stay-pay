@@ -28,6 +28,7 @@ function booking(over: Record<string, unknown> = {}) {
     tax: dec(7200),
     totalPrice: dec(97215),
     cancelledAt: null,
+    cancellationReason: null,
     createdAt: new Date(),
     hotel: { id: 1, name: 'H', location: 'L', imageUrl: 'i' },
     room: { id: 10, type: 'Standard', price: dec(45000), capacity: 2 },
@@ -71,8 +72,9 @@ const owner = { id: 5, role: UserRole.USER };
 describe('BookingsService.cancel', () => {
   it('cancels a paid booking and refunds it through the provider', async () => {
     const { service, settlement, tx } = setup();
-    const res = await service.cancel(1, owner);
+    const res = await service.cancel(1, owner, '  Mudança de planos ');
     expect(settlement.refundSucceededPayments).toHaveBeenCalledWith(1);
+    expect(res.booking.cancellationReason).toBe('Mudança de planos');
     expect(settlement.markCancelled).toHaveBeenCalledWith(tx, 1, [77]);
     expect(res.booking.status).toBe('CANCELLED');
     expect(res.booking.paymentStatus).toBe('REFUNDED');
@@ -85,6 +87,7 @@ describe('BookingsService.cancel', () => {
     const res = await service.cancel(1, owner);
     expect(settlement.refundSucceededPayments).not.toHaveBeenCalled();
     expect(res.booking.paymentStatus).toBe('UNPAID');
+    expect(res.booking.cancellationReason).toBeNull();
   });
 
   it('does not cancel when the refund fails', async () => {
@@ -107,5 +110,27 @@ describe('BookingsService.cancel', () => {
     await expect(
       setup().service.cancel(1, { id: 6, role: UserRole.HOTEL_ADMIN, hotelId: 2 }),
     ).rejects.toBeInstanceOf(ForbiddenException);
+  });
+});
+
+describe('BookingsService.updateStatus (CANCELLED)', () => {
+  const superuser = { id: 1, role: UserRole.SUPERUSER };
+
+  it('stores the given reason, or a default one', async () => {
+    const withReason = setup();
+    const res = await withReason.service.updateStatus(
+      1,
+      { status: BookingStatus.CANCELLED, reason: 'Quarto em manutenção' },
+      superuser,
+    );
+    expect(res.cancellationReason).toBe('Quarto em manutenção');
+
+    const noReason = setup();
+    const res2 = await noReason.service.updateStatus(
+      1,
+      { status: BookingStatus.CANCELLED },
+      superuser,
+    );
+    expect(res2.cancellationReason).toBe('Cancelada pelo hotel');
   });
 });
