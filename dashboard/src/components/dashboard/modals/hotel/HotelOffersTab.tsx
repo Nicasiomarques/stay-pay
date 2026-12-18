@@ -95,7 +95,7 @@ export function HotelOffersTab({ offers, onOffersChange, hotelId }: HotelOffersT
               <ArrowLeft className="h-4 w-4" />Voltar à lista
             </button>
           </div>
-          <div className="rounded-xl border border-gray-100 bg-gradient-to-br from-white to-gray-50/50 p-5 space-y-5">
+          <div className="rounded-xl border border-gray-100 bg-linear-to-br from-white to-gray-50/50 p-5 space-y-5">
             <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
               <Tag className="h-4 w-4 text-rose-500" />{editingOffer ? 'Editar Pacote' : 'Novo Pacote'}
             </div>
@@ -106,10 +106,10 @@ export function HotelOffersTab({ offers, onOffersChange, hotelId }: HotelOffersT
             <div className="form-field">
               <Label className="form-label">Descrição</Label>
               <textarea value={offerDescription} onChange={(e) => setOfferDescription(e.target.value)}
-                className="flex min-h-[80px] w-full rounded-xl border border-gray-200 bg-gray-50/50 px-4 py-3 text-sm ring-offset-background placeholder:text-gray-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all resize-none"
+                className="flex min-h-[80px] w-full rounded-xl border border-gray-200 bg-gray-50/50 px-4 py-3 text-sm ring-offset-background placeholder:text-gray-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all resize-none"
                 placeholder="Descreva o que está incluído no pacote..." />
             </div>
-            <div className="rounded-lg border border-gray-100 bg-gradient-to-br from-gray-50 to-white p-4 space-y-4">
+            <div className="rounded-lg border border-gray-100 bg-linear-to-br from-gray-50 to-white p-4 space-y-4">
               <div className="flex items-center gap-2 text-sm font-medium text-gray-700"><DollarSign className="h-4 w-4 text-emerald-500" />Configuração de Preço</div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="form-field">
@@ -148,7 +148,7 @@ export function HotelOffersTab({ offers, onOffersChange, hotelId }: HotelOffersT
                 </div>
               )}
             </div>
-            <div className="rounded-lg border border-gray-100 bg-gradient-to-br from-gray-50 to-white p-4 space-y-4">
+            <div className="rounded-lg border border-gray-100 bg-linear-to-br from-gray-50 to-white p-4 space-y-4">
               <div className="flex items-center gap-2 text-sm font-medium text-gray-700"><Calendar className="h-4 w-4 text-blue-500" />Período da Oferta</div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="form-field"><Label className="form-label">Início</Label><Input type="date" value={offerStartDate} onChange={(e) => setOfferStartDate(e.target.value)} className="h-11" /></div>
@@ -156,7 +156,7 @@ export function HotelOffersTab({ offers, onOffersChange, hotelId }: HotelOffersT
               </div>
             </div>
             {productServices.length > 0 && (
-              <div className="rounded-lg border border-gray-100 bg-gradient-to-br from-gray-50 to-white p-4 space-y-4">
+              <div className="rounded-lg border border-gray-100 bg-linear-to-br from-gray-50 to-white p-4 space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 text-sm font-medium text-gray-700"><Sparkles className="h-4 w-4 text-amber-500" />Serviços Incluídos</div>
                   {offerSelectedServices.length > 0 && <span className="badge-info">{offerSelectedServices.length} selecionado{offerSelectedServices.length > 1 ? 's' : ''}</span>}
@@ -169,14 +169,14 @@ export function HotelOffersTab({ offers, onOffersChange, hotelId }: HotelOffersT
                     return (
                       <button key={service.id} type="button" onClick={() => toggleOfferService(service.name)}
                         className={cn("flex items-center gap-3 w-full p-3 rounded-xl border cursor-pointer transition-all duration-200",
-                          isSelected ? "border-primary bg-primary/5 shadow-sm shadow-primary/5" : "border-gray-100 hover:border-primary/30 hover:bg-gray-50")}>
+                          isSelected ? "border-primary bg-primary/5 shadow-xs shadow-primary/5" : "border-gray-100 hover:border-primary/30 hover:bg-gray-50")}>
                         {service.imageUrl ? (
-                          <div className="flex h-10 w-10 items-center justify-center rounded-lg overflow-hidden border flex-shrink-0"><img src={service.imageUrl} alt={service.name} className="h-full w-full object-cover" onError={(e) => { (e.target as HTMLImageElement).src = 'https://placehold.co/100?text=Erro'; }} /></div>
+                          <div className="flex h-10 w-10 items-center justify-center rounded-lg overflow-hidden border shrink-0"><img src={service.imageUrl} alt={service.name} className="h-full w-full object-cover" onError={(e) => { (e.target as HTMLImageElement).src = 'https://placehold.co/100?text=Erro'; }} /></div>
                         ) : (
-                          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 flex-shrink-0"><IconComponent className="h-5 w-5 text-primary" /></div>
+                          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 shrink-0"><IconComponent className="h-5 w-5 text-primary" /></div>
                         )}
                         <span className="flex-1 font-medium text-sm text-left">{service.name}</span>
-                        <div className={cn("flex h-5 w-5 items-center justify-center rounded-md border-2 flex-shrink-0 transition-all", isSelected ? "bg-primary border-primary" : "border-gray-300")}>
+                        <div className={cn("flex h-5 w-5 items-center justify-center rounded-md border-2 shrink-0 transition-all", isSelected ? "bg-primary border-primary" : "border-gray-300")}>
                           {isSelected && <CheckCircle2 className="h-3 w-3 text-white" />}
                         </div>
                       </button>
@@ -194,7 +194,7 @@ export function HotelOffersTab({ offers, onOffersChange, hotelId }: HotelOffersT
           </div>
         </div>
       ) : (
-        <div className="rounded-xl border border-gray-100 bg-gradient-to-br from-white to-gray-50/50 p-5">
+        <div className="rounded-xl border border-gray-100 bg-linear-to-br from-white to-gray-50/50 p-5">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2 text-sm font-medium text-gray-700"><Gift className="h-4 w-4 text-rose-500" />Pacotes e Ofertas</div>
             <Button size="sm" onClick={() => openOfferForm(null)} className="gap-2 h-9"><Plus className="h-3.5 w-3.5" />Novo Pacote</Button>
@@ -202,7 +202,7 @@ export function HotelOffersTab({ offers, onOffersChange, hotelId }: HotelOffersT
           {offers && offers.length > 0 ? (
             <div className="space-y-3">
               {offers.map((offer) => (
-                <div key={offer.id} className="rounded-xl border border-gray-100 p-4 hover:shadow-sm transition-shadow group">
+                <div key={offer.id} className="rounded-xl border border-gray-100 p-4 hover:shadow-xs transition-shadow group">
                   <div className="flex items-start justify-between">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">

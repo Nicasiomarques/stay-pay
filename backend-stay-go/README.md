@@ -4,10 +4,10 @@ Backend API for StayGo Hotel Booking App - A RESTful API built with NestJS, Pris
 
 ## Tech Stack
 
-- **Runtime**: Node.js 20 LTS
+- **Runtime**: Node.js 26 LTS (see `.nvmrc`)
 - **Framework**: NestJS
-- **ORM**: Prisma
-- **Database**: PostgreSQL 16
+- **ORM**: Prisma 7 (`prisma-client` generator + `@prisma/adapter-pg`)
+- **Database**: PostgreSQL 19
 - **Validation**: class-validator + class-transformer
 - **Caching**: node-cache (local in-memory)
 - **Documentation**: Swagger/OpenAPI
@@ -27,8 +27,8 @@ Backend API for StayGo Hotel Booking App - A RESTful API built with NestJS, Pris
 
 ## Prerequisites
 
-- Node.js 20 or higher
-- PostgreSQL 16 or higher
+- Node.js 26 or higher
+- PostgreSQL 16 or higher (Docker Compose uses 19)
 - npm or pnpm
 
 ## Installation
@@ -52,7 +52,7 @@ cp .env.example .env
 
 4. Initialize database:
 ```bash
-# Generate Prisma Client
+# Generate Prisma Client (into src/generated/prisma, gitignored)
 npx prisma generate
 
 # Run migrations
@@ -154,13 +154,22 @@ npm run test:e2e
 
 ### Using Docker Compose (Development)
 ```bash
-docker-compose -f docker/docker-compose.yml up
+# JWT_SECRET is read from your shell or .env
+docker compose up --build
 ```
+The api container runs `prisma migrate deploy` before starting.
 
 ### Build Docker Image
 ```bash
 docker build -f docker/Dockerfile -t staygo-api .
 ```
+
+### Upgrading the local Postgres volume (16 → 19)
+The `db` service now runs `postgres:19-alpine`, and Postgres 18+ images keep data in
+`/var/lib/postgresql/<major>/docker` (the volume is mounted at `/var/lib/postgresql`).
+A data directory created by Postgres 16 cannot be opened by 19: either dump and restore
+(`pg_dumpall` on the old container, then `psql -f` into the new one) or start from a new,
+empty volume (`docker compose down -v`, then migrate and seed again).
 
 ## Database
 
@@ -204,8 +213,9 @@ backend/
 │   ├── e2e/               # E2E tests
 │   └── jest-e2e.json     # E2E test configuration
 ├── docker/
-│   ├── Dockerfile          # Docker image
-│   └── docker-compose.yml # Docker Compose
+│   └── Dockerfile          # Docker image (multi-stage, node:26-alpine)
+├── docker-compose.yml      # Docker Compose (api + db)
+├── prisma.config.ts        # Prisma CLI config (datasource URL, migrations, seed)
 └── package.json
 ```
 

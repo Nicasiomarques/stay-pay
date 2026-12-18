@@ -1,6 +1,6 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { Prisma } from '@prisma/client';
+import { Prisma } from '@generated/prisma/client';
 import { PrismaService } from '@config/prisma/prisma.service';
 import { ACCESS_TOKEN_TYPE, JwtPayload } from '@config/jwt/jwt.strategy';
 import { UsersService } from '@modules/users/users.service';

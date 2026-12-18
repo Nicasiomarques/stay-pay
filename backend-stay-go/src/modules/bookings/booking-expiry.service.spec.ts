@@ -1,4 +1,4 @@
-import { BookingStatus } from '@prisma/client';
+import { BookingStatus } from '@generated/prisma/client';
 import { BookingExpiryService } from './booking-expiry.service';
 import { expiredHoldsWhere } from './booking-availability';
 

@@ -16,7 +16,7 @@ import { UpdateAdminDto } from './dto/update-admin.dto';
 import { JwtAuthGuard } from '@config/jwt/jwt-auth.guard';
 import { RolesGuard } from '@common/guards/roles.guard';
 import { Roles } from '@common/decorators/roles.decorator';
-import { UserRole } from '@prisma/client';
+import { UserRole } from '@generated/prisma/client';
 import { CurrentUser, CurrentUserData } from '@common/decorators/current-user.decorator';
 import { assertHotelAccess } from '@common/utils/hotel-access';
 

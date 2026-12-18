@@ -1,5 +1,5 @@
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
-import { Prisma } from '@prisma/client';
+import { Prisma } from '@generated/prisma/client';
 import { BookingCreationService } from './booking-creation.service';
 import { CreateBookingDto } from './dto/create-booking.dto';
 

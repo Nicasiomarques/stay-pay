@@ -21,7 +21,7 @@ export function HotelInfoTab({ register, errors, loading, hotel, categories, onC
   return (
     <div className="space-y-6">
       {hotel && (hotel.averageRating || hotel.rating) && (
-        <div className="rounded-xl bg-gradient-to-r from-amber-50 to-amber-100/50 border border-amber-200/50 p-4">
+        <div className="rounded-xl bg-linear-to-r from-amber-50 to-amber-100/50 border border-amber-200/50 p-4">
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2">
               <Star className="h-6 w-6 text-amber-500 fill-amber-500" />
@@ -33,7 +33,7 @@ export function HotelInfoTab({ register, errors, loading, hotel, categories, onC
           <p className="text-xs text-amber-600 mt-2">A classificação é calculada automaticamente a partir das avaliações dos clientes</p>
         </div>
       )}
-      <div className="rounded-xl border border-gray-100 bg-gradient-to-br from-white to-gray-50/50 p-5 space-y-5">
+      <div className="rounded-xl border border-gray-100 bg-linear-to-br from-white to-gray-50/50 p-5 space-y-5">
         <div className="flex items-center gap-2 text-sm font-medium text-gray-700"><Building2 className="h-4 w-4 text-primary" />Dados Básicos</div>
         <div className="form-field">
           <Label htmlFor="name" className="form-label">Nome do Hotel *</Label>
@@ -61,7 +61,7 @@ export function HotelInfoTab({ register, errors, loading, hotel, categories, onC
           {errors.location && <p className="form-error mt-1"><AlertCircle className="h-3 w-3" />{errors.location.message}</p>}
         </div>
       </div>
-      <div className="rounded-xl border border-gray-100 bg-gradient-to-br from-white to-gray-50/50 p-5 space-y-4">
+      <div className="rounded-xl border border-gray-100 bg-linear-to-br from-white to-gray-50/50 p-5 space-y-4">
         <div className="flex items-center gap-2 text-sm font-medium text-gray-700"><Tag className="h-4 w-4 text-violet-500" />Categorias do Hotel</div>
         <div className="flex flex-wrap gap-2">
           {CATEGORY_OPTIONS.map((cat) => {
@@ -69,7 +69,7 @@ export function HotelInfoTab({ register, errors, loading, hotel, categories, onC
             return (
               <button key={cat.id} type="button" onClick={() => { onCategoriesChange(isSelected ? categories.filter(c => c !== cat.id) : [...categories, cat.id]); onChange(); }}
                 className={cn("flex items-center gap-2 px-4 py-2.5 rounded-xl border text-sm font-medium transition-all duration-200",
-                  isSelected ? "bg-primary text-white border-primary shadow-sm shadow-primary/25" : "bg-white border-gray-200 text-gray-600 hover:border-primary/30 hover:text-primary hover:bg-primary/5")}>
+                  isSelected ? "bg-primary text-white border-primary shadow-xs shadow-primary/25" : "bg-white border-gray-200 text-gray-600 hover:border-primary/30 hover:text-primary hover:bg-primary/5")}>
                 <cat.icon className="h-4 w-4" /><span>{cat.label}</span>
               </button>
             );

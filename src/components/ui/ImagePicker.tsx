@@ -124,7 +124,7 @@ export const ImagePickerComponent: React.FC<ImagePickerProps> = ({
       }
 
       const result = await ImagePicker.launchImageLibraryAsync({
-        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+        mediaTypes: ['images'],
         allowsEditing: true,
         aspect,
         quality: 1, // Original quality - we'll compress after
@@ -152,7 +152,7 @@ export const ImagePickerComponent: React.FC<ImagePickerProps> = ({
       }
 
       const result = await ImagePicker.launchCameraAsync({
-        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+        mediaTypes: ['images'],
         allowsEditing: true,
         aspect,
         quality: 1,

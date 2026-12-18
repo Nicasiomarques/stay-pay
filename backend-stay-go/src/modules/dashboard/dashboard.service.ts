@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '@config/prisma/prisma.service';
-import { UserRole } from '@prisma/client';
+import { UserRole } from '@generated/prisma/client';
 
 @Injectable()
 export class DashboardService {

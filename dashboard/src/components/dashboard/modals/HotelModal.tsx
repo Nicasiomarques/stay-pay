@@ -167,7 +167,7 @@ export function HotelModal({ hotel, open, onClose, onSave, loading }: HotelModal
               <span className="font-medium text-primary">{Math.round(progress)}%</span>
             </div>
             <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
-              <div className="h-full bg-gradient-to-r from-primary to-primary/80 rounded-full transition-all duration-500 ease-out" style={{ width: `${progress}%` }} />
+              <div className="h-full bg-linear-to-r from-primary to-primary/80 rounded-full transition-all duration-500 ease-out" style={{ width: `${progress}%` }} />
             </div>
             <div className="flex gap-1">
               {TABS.map((tab) => {
@@ -178,7 +178,7 @@ export function HotelModal({ hotel, open, onClose, onSave, loading }: HotelModal
                   <button key={tab.id} type="button" onClick={() => setActiveTab(tab.id)}
                     className={cn(
                       "flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-all duration-200 flex-1 justify-center",
-                      isActive ? "bg-primary text-white shadow-sm shadow-primary/25"
+                      isActive ? "bg-primary text-white shadow-xs shadow-primary/25"
                         : tabValid ? "text-emerald-600 bg-emerald-50 hover:bg-emerald-100"
                           : "text-gray-400 hover:text-gray-600 hover:bg-gray-50"
                     )}>
@@ -236,7 +236,7 @@ export function HotelModal({ hotel, open, onClose, onSave, loading }: HotelModal
         {showConfirmBar ? (
           <div className="px-8 py-4 border-t border-amber-200 bg-amber-50">
             <div className="flex items-center gap-3 mb-3">
-              <AlertTriangle className="h-5 w-5 text-amber-600 flex-shrink-0" />
+              <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0" />
               <div>
                 <p className="text-sm font-semibold text-amber-800">Alterações não salvas</p>
                 <p className="text-xs text-amber-600">O que deseja fazer?</p>

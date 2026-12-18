@@ -1,5 +1,5 @@
 import { UnauthorizedException } from '@nestjs/common';
-import { PaymentMethod, PaymentTransactionStatus } from '@prisma/client';
+import { PaymentMethod, PaymentTransactionStatus } from '@generated/prisma/client';
 import {
   CreateProviderPaymentInput,
   PaymentProvider,

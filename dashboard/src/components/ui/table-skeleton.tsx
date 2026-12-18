@@ -34,7 +34,7 @@ export function TableSkeleton({
               key={colIndex} 
               className={cn(
                 "h-4 flex-1",
-                colIndex === 0 && "flex-[2]"
+                colIndex === 0 && "flex-2"
               )} 
             />
           ))}

@@ -1,5 +1,5 @@
 import { BadGatewayException, Injectable, Logger } from '@nestjs/common';
-import { BookingStatus, PaymentStatus, PaymentTransactionStatus } from '@prisma/client';
+import { BookingStatus, PaymentStatus, PaymentTransactionStatus } from '@generated/prisma/client';
 import { PrismaService } from '@config/prisma/prisma.service';
 import { Tx } from '@modules/bookings/serializable';
 import { PaymentProviderRegistry } from './providers/payment-provider.registry';

@@ -64,7 +64,7 @@ export function SelectWithSearch({
         className={cn(
           "flex h-10 w-full items-center justify-between rounded-lg border border-input bg-background px-3 py-2 text-sm",
           "ring-offset-background placeholder:text-muted-foreground",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+          "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
           "disabled:cursor-not-allowed disabled:opacity-50"
         )}
       >
@@ -94,7 +94,7 @@ export function SelectWithSearch({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Pesquisar..."
-              className="h-8 w-full rounded border bg-transparent px-7 py-1 text-sm outline-none focus:border-primary"
+              className="h-8 w-full rounded border bg-transparent px-7 py-1 text-sm outline-hidden focus:border-primary"
               autoFocus
             />
           </div>

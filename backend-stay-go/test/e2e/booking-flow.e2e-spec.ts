@@ -1,5 +1,5 @@
 import { NestExpressApplication } from '@nestjs/platform-express';
-import * as request from 'supertest';
+import request from 'supertest';
 import { signWebhookBody } from '../../src/modules/payments/providers/webhook-signature';
 import { createTestApp, E2E_WEBHOOK_SECRET, uniq } from './create-test-app';
 

@@ -4,7 +4,7 @@ StayGo — React Native Expo + NestJS backend hotel booking app.
 
 ## Stack
 
-- **Frontend**: Expo SDK 54, Expo Router, NativeWind, React Query
+- **Frontend**: Expo SDK 58, Expo Router, NativeWind, React Query
 - **Backend**: NestJS, Prisma ORM, PostgreSQL (`backend/`)
 - **Design**: Figma — https://www.figma.com/design/HhhgjHUfiMTXW1zE8e7KDH/StayGo-Hotel-Booking-App-UI
 

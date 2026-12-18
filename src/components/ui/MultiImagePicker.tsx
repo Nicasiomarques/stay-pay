@@ -96,7 +96,7 @@ export const MultiImagePicker: React.FC<MultiImagePickerProps> = ({
       }
 
       const result = await ExpoImagePicker.launchImageLibraryAsync({
-        mediaTypes: ExpoImagePicker.MediaTypeOptions.Images,
+        mediaTypes: ['images'],
         allowsMultipleSelection: true,
         quality: 1,
         selectionLimit: maxImages - images.length,
@@ -120,7 +120,7 @@ export const MultiImagePicker: React.FC<MultiImagePickerProps> = ({
       }
 
       const result = await ExpoImagePicker.launchCameraAsync({
-        mediaTypes: ExpoImagePicker.MediaTypeOptions.Images,
+        mediaTypes: ['images'],
         quality: 1,
       });
 
@@ -204,7 +204,7 @@ export const MultiImagePicker: React.FC<MultiImagePickerProps> = ({
                 </>
               )}
             </TouchableOpacity>
-          ) : null
+          ) : undefined
         }
         renderItem={({ item, index }) => (
           <View className="aspect-square rounded-xl overflow-hidden bg-gray-200 relative">

@@ -5,12 +5,11 @@
  * - Renders a plain View when the OS "reduce motion" setting is on
  */
 
-import type { ComponentProps } from 'react';
-import { View } from 'react-native';
+import { View, type ViewProps } from 'react-native';
 import * as Animatable from 'react-native-animatable';
 import { useReducedMotion } from 'react-native-reanimated';
 
-type FadeInViewProps = ComponentProps<typeof View> & {
+type FadeInViewProps = ViewProps & {
   animation?: 'fadeIn' | 'fadeInUp' | 'fadeInDown' | 'zoomIn';
   duration?: number;
   delay?: number;

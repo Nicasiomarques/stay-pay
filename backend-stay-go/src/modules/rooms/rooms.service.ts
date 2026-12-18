@@ -1,5 +1,5 @@
 import { BadRequestException, Injectable, Logger, NotFoundException } from '@nestjs/common';
-import { Room } from '@prisma/client';
+import { Room } from '@generated/prisma/client';
 import { PrismaService } from '@config/prisma/prisma.service';
 import {
   overlappingBookingsWhere,

@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
 import { PrismaService } from '@config/prisma/prisma.service';
-import { Prisma } from '@prisma/client';
+import { Prisma } from '@generated/prisma/client';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 
 /** Public user fields. Never add `password` here. */

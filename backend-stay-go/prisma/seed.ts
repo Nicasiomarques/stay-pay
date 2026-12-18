@@ -1,7 +1,11 @@
-import { PrismaClient, CategoryType, UserRole } from '@prisma/client';
+import 'dotenv/config';
+import { PrismaClient, CategoryType, UserRole } from '../src/generated/prisma/client';
+import { PrismaPg } from '@prisma/adapter-pg';
 import * as bcrypt from 'bcrypt';
 
-const prisma = new PrismaClient();
+const prisma = new PrismaClient({
+  adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
+});
 
 async function main() {
   console.log('Starting database seed...');

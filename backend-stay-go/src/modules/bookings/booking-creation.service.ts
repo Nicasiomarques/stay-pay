@@ -7,7 +7,7 @@ import {
   Logger,
   NotFoundException,
 } from '@nestjs/common';
-import { BookingStatus, PaymentStatus, Prisma } from '@prisma/client';
+import { BookingStatus, PaymentStatus, Prisma } from '@generated/prisma/client';
 import { PrismaService } from '@config/prisma/prisma.service';
 import { CreateBookingDto } from './dto/create-booking.dto';
 import { assertCheckInNotPast, parseDate, quoteStay, StayQuote } from './pricing';
@@ -189,7 +189,9 @@ export class BookingCreationService {
         const isCodeClash =
           error instanceof Prisma.PrismaClientKnownRequestError &&
           error.code === 'P2002' &&
-          String(error.meta?.target ?? '').includes('confirmation_code');
+          // Prisma 7 driver adapters report the violated index under meta.driverAdapterError
+          // instead of meta.target, so match the column name anywhere in meta.
+          JSON.stringify(error.meta ?? {}).includes('confirmation_code');
         if (isCodeClash && i < attempts - 1) continue;
         if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2034') {
           throw new ConflictException(ROOM_UNAVAILABLE);

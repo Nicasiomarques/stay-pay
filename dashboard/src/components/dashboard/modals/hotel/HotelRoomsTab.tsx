@@ -121,7 +121,7 @@ export function HotelRoomsTab({ hotelId }: HotelRoomsTabProps) {
               <ArrowLeft className="h-4 w-4" />Voltar à lista
             </button>
           </div>
-          <div className="rounded-xl border border-gray-100 bg-gradient-to-br from-white to-gray-50/50 p-5 space-y-4">
+          <div className="rounded-xl border border-gray-100 bg-linear-to-br from-white to-gray-50/50 p-5 space-y-4">
             <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
               <span className="flex h-6 w-6 items-center justify-center rounded-md bg-indigo-100 text-xs font-semibold text-indigo-600">1</span>
               Tipo de Quarto
@@ -132,7 +132,7 @@ export function HotelRoomsTab({ hotelId }: HotelRoomsTabProps) {
                 return (
                 <button key={type.value} type="button" onClick={() => handleRoomTypeSelect(type.value)}
                   className={cn("flex flex-col items-center justify-center p-3 rounded-xl border-2 transition-all duration-200",
-                    roomFormSelectedType === type.value ? "border-primary bg-primary/5 shadow-sm shadow-primary/10" : "border-gray-100 hover:border-gray-200 hover:bg-gray-50")}>
+                    roomFormSelectedType === type.value ? "border-primary bg-primary/5 shadow-xs shadow-primary/10" : "border-gray-100 hover:border-gray-200 hover:bg-gray-50")}>
                   <TypeIcon className={cn("h-6 w-6 mb-1", roomFormSelectedType === type.value ? "text-primary" : "text-gray-400")} />
                   <span className={cn("text-xs font-medium", roomFormSelectedType === type.value ? "text-primary" : "text-gray-500")}>{type.label}</span>
                 </button>
@@ -140,7 +140,7 @@ export function HotelRoomsTab({ hotelId }: HotelRoomsTabProps) {
               })}
             </div>
           </div>
-          <div className="rounded-xl border border-gray-100 bg-gradient-to-br from-white to-gray-50/50 p-5 space-y-5">
+          <div className="rounded-xl border border-gray-100 bg-linear-to-br from-white to-gray-50/50 p-5 space-y-5">
             <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
               <span className="flex h-6 w-6 items-center justify-center rounded-md bg-indigo-100 text-xs font-semibold text-indigo-600">2</span>
               Detalhes
@@ -186,7 +186,7 @@ export function HotelRoomsTab({ hotelId }: HotelRoomsTabProps) {
             <div className="preview-card">
               <p className="text-xs text-primary/60 mb-3 font-medium uppercase tracking-wider">Pré-visualização</p>
               <div className="flex items-center gap-4">
-                <div className="h-14 w-14 bg-white rounded-xl flex items-center justify-center shadow-sm border border-primary/10"><DoorOpen className="h-7 w-7 text-primary" /></div>
+                <div className="h-14 w-14 bg-white rounded-xl flex items-center justify-center shadow-xs border border-primary/10"><DoorOpen className="h-7 w-7 text-primary" /></div>
                 <div className="flex-1">
                   <p className="font-semibold text-gray-900 text-lg">{roomWatchedValues.type || 'Tipo do Quarto'}</p>
                   <p className="text-sm text-gray-500">{roomFormCapacity} hóspede{roomFormCapacity > 1 ? 's' : ''} • {formatCurrency(roomWatchedValues.price || 0)}/noite</p>
@@ -202,7 +202,7 @@ export function HotelRoomsTab({ hotelId }: HotelRoomsTabProps) {
           </div>
         </div>
       ) : (
-        <div className="rounded-xl border border-gray-100 bg-gradient-to-br from-white to-gray-50/50 p-5">
+        <div className="rounded-xl border border-gray-100 bg-linear-to-br from-white to-gray-50/50 p-5">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2 text-sm font-medium text-gray-700"><DoorOpen className="h-4 w-4 text-indigo-500" />Quartos do Hotel</div>
             <Button size="sm" onClick={() => openRoomForm()} className="gap-2 h-9"><Plus className="h-3.5 w-3.5" />Adicionar Quarto</Button>
@@ -212,7 +212,7 @@ export function HotelRoomsTab({ hotelId }: HotelRoomsTabProps) {
           ) : rooms && rooms.length > 0 ? (
             <div className="space-y-3">
               {rooms.map((room) => (
-                <div key={room.id} className="flex items-center justify-between p-4 rounded-xl border border-gray-100 hover:shadow-sm transition-all group">
+                <div key={room.id} className="flex items-center justify-between p-4 rounded-xl border border-gray-100 hover:shadow-xs transition-all group">
                   <div className="flex items-center gap-4">
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50"><DoorOpen className="h-5 w-5 text-indigo-500" /></div>
                     <div>

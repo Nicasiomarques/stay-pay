@@ -119,7 +119,7 @@ export function RoomModal({ room, open, onClose, onSave, loading }: RoomModalPro
 
         <form id="room-form" onSubmit={handleSubmit(onSubmit)}>
           <div className="px-8 py-6 space-y-6 overflow-y-auto max-h-[70vh] scrollbar-thin">
-            <div className="rounded-xl border border-gray-100 bg-gradient-to-br from-white to-gray-50/50 p-5 space-y-4">
+            <div className="rounded-xl border border-gray-100 bg-linear-to-br from-white to-gray-50/50 p-5 space-y-4">
               <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
                 <span className="flex h-6 w-6 items-center justify-center rounded-md bg-indigo-100 text-xs">1</span>
                 Tipo de Quarto
@@ -135,7 +135,7 @@ export function RoomModal({ room, open, onClose, onSave, loading }: RoomModalPro
                     className={cn(
                       "flex flex-col items-center justify-center p-3 rounded-xl border-2 transition-all duration-200",
                       selectedType === type.value
-                        ? "border-primary bg-primary/5 shadow-sm shadow-primary/10"
+                        ? "border-primary bg-primary/5 shadow-xs shadow-primary/10"
                         : "border-gray-100 hover:border-gray-200 hover:bg-gray-50"
                     )}
                   >
@@ -150,7 +150,7 @@ export function RoomModal({ room, open, onClose, onSave, loading }: RoomModalPro
               </div>
             </div>
 
-            <div className="rounded-xl border border-gray-100 bg-gradient-to-br from-white to-gray-50/50 p-5 space-y-5">
+            <div className="rounded-xl border border-gray-100 bg-linear-to-br from-white to-gray-50/50 p-5 space-y-5">
               <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
                 <span className="flex h-6 w-6 items-center justify-center rounded-md bg-indigo-100 text-xs">2</span>
                 Detalhes
@@ -273,7 +273,7 @@ export function RoomModal({ room, open, onClose, onSave, loading }: RoomModalPro
               <div className="preview-card">
                 <p className="text-xs text-primary/60 mb-3 font-medium uppercase tracking-wider">Pré-visualização</p>
                 <div className="flex items-center gap-4">
-                  <div className="h-14 w-14 bg-white rounded-xl flex items-center justify-center shadow-sm border border-primary/10">
+                  <div className="h-14 w-14 bg-white rounded-xl flex items-center justify-center shadow-xs border border-primary/10">
                     <DoorOpen className="h-7 w-7 text-primary" />
                   </div>
                   <div className="flex-1">

@@ -1,4 +1,4 @@
-import { BookingStatus, PaymentStatus } from '@prisma/client';
+import { BookingStatus, PaymentStatus } from '@generated/prisma/client';
 import {
   bookingBlocksRange,
   expiredHoldsWhere,

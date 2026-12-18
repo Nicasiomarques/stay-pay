@@ -1,12 +1,31 @@
+# Dependencies / build output (rebuilt inside the image)
 node_modules
-npm-debug.log
-.git
-.env
-.env.local
-.env.*.local
 dist
+src/generated
 coverage
+.nyc_output
+*.tsbuildinfo
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+logs
 *.log
-.DS_Store
+npm-debug.log*
+
+# Tests are not part of the image
+test
+
+# VCS, editors, tooling
+.git
+.gitignore
+.claude
 .vscode
 .idea
+.DS_Store
+docker-compose*.yml
+pnpm-lock.yaml
+README.md

@@ -35,7 +35,7 @@ export function AuthGuardScreen({
 
   return (
     <SafeAreaView className="flex-1 bg-white">
-      <StatusBar barStyle="dark-content" backgroundColor={colors.white} />
+      <StatusBar barStyle="dark-content" />
       
       <View className="flex-1 justify-center items-center px-6">
         {/* Icon */}

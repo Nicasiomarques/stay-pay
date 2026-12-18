@@ -1,4 +1,4 @@
-import { BookingStatus, PaymentStatus, Prisma } from '@prisma/client';
+import { BookingStatus, PaymentStatus, Prisma } from '@generated/prisma/client';
 
 /** PENDING bookings that are UNPAID (or whose payment FAILED) stop holding the room after this many minutes. */
 export const PENDING_HOLD_MINUTES = 30;

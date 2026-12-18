@@ -1,5 +1,5 @@
 import { BadGatewayException, BadRequestException, ForbiddenException } from '@nestjs/common';
-import { BookingStatus, PaymentStatus, Prisma, UserRole } from '@prisma/client';
+import { BookingStatus, PaymentStatus, Prisma, UserRole } from '@generated/prisma/client';
 import { BookingsService } from './bookings.service';
 
 const dec = (n: number) => new Prisma.Decimal(n);

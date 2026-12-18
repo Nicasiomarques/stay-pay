@@ -1,6 +1,6 @@
 import { IsEnum } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
-import { BookingStatus } from '@prisma/client';
+import { BookingStatus } from '@generated/prisma/client';
 
 export class UpdateBookingStatusDto {
   @ApiProperty({

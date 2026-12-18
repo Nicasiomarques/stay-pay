@@ -2,12 +2,16 @@
 // Learn more: https://pris.ly/d/prisma-schema
 
 generator client {
-  provider = "prisma-client-js"
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+  // Extensionless relative imports so ts-node (seed), ts-jest and tsc-built CJS all resolve them.
+  importFileExtension = ""
 }
 
+// The connection URL lives in prisma.config.ts (CLI) and in the PrismaPg driver adapter (runtime).
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 enum CategoryType {

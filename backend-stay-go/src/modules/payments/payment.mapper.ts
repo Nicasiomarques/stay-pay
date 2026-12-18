@@ -1,4 +1,4 @@
-import { Payment, PaymentTransactionStatus } from '@prisma/client';
+import { Payment, PaymentTransactionStatus } from '@generated/prisma/client';
 import { ApiPaymentMethod, toApiPaymentMethod, toNumber } from '@modules/bookings/booking.mapper';
 import { ProviderPaymentSnapshot } from './providers/payment-provider.interface';
 

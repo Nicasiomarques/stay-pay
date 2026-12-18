@@ -7,7 +7,12 @@ import {
   Logger,
   NotFoundException,
 } from '@nestjs/common';
-import { BookingStatus, PaymentStatus, PaymentTransactionStatus, UserRole } from '@prisma/client';
+import {
+  BookingStatus,
+  PaymentStatus,
+  PaymentTransactionStatus,
+  UserRole,
+} from '@generated/prisma/client';
 import { PrismaService } from '@config/prisma/prisma.service';
 import { assertHotelAccess, HotelScopedUser } from '@common/utils/hotel-access';
 import {

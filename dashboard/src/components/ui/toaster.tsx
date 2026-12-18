@@ -99,7 +99,7 @@ export function Toaster() {
           <button
             type="button"
             onClick={() => dismiss(id)}
-            className="-m-1 rounded p-1 text-gray-500 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            className="-m-1 rounded p-1 text-gray-500 hover:text-gray-900 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-600"
             aria-label="Fechar notificação"
           >
             <X className="h-4 w-4" aria-hidden="true" />
@@ -109,7 +109,7 @@ export function Toaster() {
     });
 
   return (
-    <div className="pointer-events-none fixed bottom-4 right-4 z-[200] flex w-[calc(100%-2rem)] max-w-sm flex-col gap-2">
+    <div className="pointer-events-none fixed bottom-4 right-4 z-200 flex w-[calc(100%-2rem)] max-w-sm flex-col gap-2">
       <div role="status" aria-live="polite" className="flex flex-col gap-2">
         {render(toasts.filter((t) => t.type !== 'error'))}
       </div>

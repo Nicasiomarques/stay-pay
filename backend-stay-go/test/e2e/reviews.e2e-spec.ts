@@ -1,5 +1,5 @@
 import { NestExpressApplication } from '@nestjs/platform-express';
-import * as request from 'supertest';
+import request from 'supertest';
 import { PrismaService } from '../../src/config/prisma/prisma.service';
 import { createTestApp, uniq } from './create-test-app';
 

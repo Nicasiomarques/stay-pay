@@ -1,7 +1,7 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
-import { UserRole } from '@prisma/client';
+import { UserRole } from '@generated/prisma/client';
 import { PrismaService } from '@config/prisma/prisma.service';
 import { getJwtSecret } from './jwt-secret';
 

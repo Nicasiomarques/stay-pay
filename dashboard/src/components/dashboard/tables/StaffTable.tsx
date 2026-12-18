@@ -202,7 +202,7 @@ export function StaffTable({ staff, onEdit, onDelete, onCreate, isLoading = fals
                 <tr key={member.id} className="hover:bg-gray-50 group">
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center">
-                      <div className="flex-shrink-0 h-10 w-10 bg-primary/10 rounded-full flex items-center justify-center">
+                      <div className="shrink-0 h-10 w-10 bg-primary/10 rounded-full flex items-center justify-center">
                         <User className="h-5 w-5 text-primary" />
                       </div>
                       <div className="ml-4">

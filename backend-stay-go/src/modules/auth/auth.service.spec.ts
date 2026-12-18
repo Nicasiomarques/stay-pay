@@ -1,6 +1,6 @@
 import { UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { UserRole } from '@prisma/client';
+import { UserRole } from '@generated/prisma/client';
 import { AuthService } from './auth.service';
 import { hashToken } from './utils/token.utils';
 

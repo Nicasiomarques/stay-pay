@@ -2,7 +2,7 @@ import { Tabs } from 'expo-router';
 import { View, Dimensions, Pressable, Text } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { Compass, Heart, Calendar, User } from 'lucide-react-native';
-import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
+import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { shadows } from '@/utils/shadows';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
@@ -22,7 +22,7 @@ const labels = {
   profile: 'Perfil',
 };
 
-function CustomTabBar({ state, navigation }: BottomTabBarProps) {
+function CustomTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   return (
     <View
       className="absolute overflow-hidden"
@@ -40,7 +40,7 @@ function CustomTabBar({ state, navigation }: BottomTabBarProps) {
       <BlurView
         intensity={100}
         tint="dark"
-        experimentalBlurMethod="dimezisBlurView"
+        blurMethod="dimezisBlurView"
         style={{
           flex: 1,
           flexDirection: 'row',
@@ -57,14 +57,14 @@ function CustomTabBar({ state, navigation }: BottomTabBarProps) {
         const label = labels[route.name as keyof typeof labels];
 
         const onPress = () => {
-          const event = navigation.emit({
+          const event = emitter.emit({
             type: 'tabPress',
             target: route.key,
             canPreventDefault: true,
           });
 
           if (!isFocused && !event.defaultPrevented) {
-            navigation.navigate(route.name);
+            navigateToTab(route.key);
           }
         };
 

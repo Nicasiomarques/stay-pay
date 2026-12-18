@@ -1,5 +1,6 @@
 import { Injectable, OnModuleInit, OnModuleDestroy, Logger } from '@nestjs/common';
-import { PrismaClient } from '@prisma/client';
+import { PrismaPg } from '@prisma/adapter-pg';
+import { PrismaClient } from '@generated/prisma/client';
 
 @Injectable()
 export class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
@@ -7,6 +8,8 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
 
   constructor() {
     super({
+      // Prisma 7: the query engine is replaced by a JS driver adapter (node-postgres).
+      adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
       log: [
         { level: 'query', emit: 'event' },
         { level: 'error', emit: 'stdout' },

@@ -146,12 +146,12 @@ export function OfferModal({ offer, open, onClose, onSave, loading, rooms = [], 
               id="offer-description"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="flex min-h-[80px] w-full rounded-xl border border-gray-200 bg-gray-50/50 px-4 py-3 text-sm ring-offset-background placeholder:text-gray-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all resize-none"
+              className="flex min-h-[80px] w-full rounded-xl border border-gray-200 bg-gray-50/50 px-4 py-3 text-sm ring-offset-background placeholder:text-gray-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary transition-all resize-none"
               placeholder="Descreva o que está incluído no pacote..."
             />
           </div>
 
-          <div className="rounded-xl border border-gray-100 bg-gradient-to-br from-gray-50 to-white p-5 space-y-4">
+          <div className="rounded-xl border border-gray-100 bg-linear-to-br from-gray-50 to-white p-5 space-y-4">
             <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
               <DollarSign className="h-4 w-4 text-emerald-500" />
               Configuração de Preço
@@ -204,7 +204,7 @@ export function OfferModal({ offer, open, onClose, onSave, loading, rooms = [], 
             )}
           </div>
 
-          <div className="rounded-xl border border-gray-100 bg-gradient-to-br from-gray-50 to-white p-5 space-y-4">
+          <div className="rounded-xl border border-gray-100 bg-linear-to-br from-gray-50 to-white p-5 space-y-4">
             <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
               <Calendar className="h-4 w-4 text-blue-500" />
               Período da Oferta
@@ -234,7 +234,7 @@ export function OfferModal({ offer, open, onClose, onSave, loading, rooms = [], 
           </div>
 
           {services.length > 0 && (
-            <div className="rounded-xl border border-gray-100 bg-gradient-to-br from-gray-50 to-white p-5 space-y-4">
+            <div className="rounded-xl border border-gray-100 bg-linear-to-br from-gray-50 to-white p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
                   <Sparkles className="h-4 w-4 text-amber-500" />
@@ -263,12 +263,12 @@ export function OfferModal({ offer, open, onClose, onSave, loading, rooms = [], 
                         className={cn(
                           "flex items-center gap-3 w-full p-3 rounded-xl border cursor-pointer transition-all duration-200",
                           isSelected
-                            ? "border-primary bg-primary/5 shadow-sm shadow-primary/5"
+                            ? "border-primary bg-primary/5 shadow-xs shadow-primary/5"
                             : "border-gray-100 hover:border-primary/30 hover:bg-gray-50"
                         )}
                       >
                         {service.imageUrl ? (
-                          <div className="flex h-10 w-10 items-center justify-center rounded-lg overflow-hidden border flex-shrink-0">
+                          <div className="flex h-10 w-10 items-center justify-center rounded-lg overflow-hidden border shrink-0">
                             <img
                               src={service.imageUrl}
                               alt={service.name}
@@ -279,13 +279,13 @@ export function OfferModal({ offer, open, onClose, onSave, loading, rooms = [], 
                             />
                           </div>
                         ) : (
-                          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 flex-shrink-0">
+                          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 shrink-0">
                             <IconComponent className="h-5 w-5 text-primary" />
                           </div>
                         )}
                         <span className="flex-1 font-medium text-sm text-left">{service.name}</span>
                         <div className={cn(
-                          "flex h-5 w-5 items-center justify-center rounded-md border-2 flex-shrink-0 transition-all",
+                          "flex h-5 w-5 items-center justify-center rounded-md border-2 shrink-0 transition-all",
                           isSelected ? "bg-primary border-primary" : "border-gray-300"
                         )}>
                           {isSelected && (
@@ -307,7 +307,7 @@ export function OfferModal({ offer, open, onClose, onSave, loading, rooms = [], 
           )}
 
           {rooms.length > 0 && (
-            <div className="rounded-xl border border-gray-100 bg-gradient-to-br from-gray-50 to-white p-5 space-y-4">
+            <div className="rounded-xl border border-gray-100 bg-linear-to-br from-gray-50 to-white p-5 space-y-4">
               <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
                 <svg className="h-4 w-4 text-violet-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
                 Quartos Incluídos
@@ -321,7 +321,7 @@ export function OfferModal({ offer, open, onClose, onSave, loading, rooms = [], 
                     className={cn(
                       "flex items-center justify-between w-full p-3 rounded-xl border cursor-pointer transition-all duration-200",
                       selectedRoomIds.includes(room.id)
-                        ? "border-primary bg-primary/5 shadow-sm shadow-primary/5"
+                        ? "border-primary bg-primary/5 shadow-xs shadow-primary/5"
                         : "border-gray-100 hover:border-primary/30 hover:bg-gray-50"
                     )}
                   >

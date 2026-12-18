@@ -1,5 +1,5 @@
 import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
-import { BookingStatus } from '@prisma/client';
+import { BookingStatus } from '@generated/prisma/client';
 import { PrismaService } from '@config/prisma/prisma.service';
 import { expiredHoldsWhere } from './booking-availability';
 

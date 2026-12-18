@@ -15,8 +15,8 @@ export function configureApp(app: NestExpressApplication): NestExpressApplicatio
   // ~4.5MB, see UploadAvatarDto) with 413. rawBody stays available with useBodyParser.
   app.useBodyParser('json', { limit: '6mb' });
 
-  // Behind Railway/other proxies the client IP comes from X-Forwarded-For; without this every
-  // user would share one rate-limit bucket. TRUST_PROXY = number of proxy hops (0 = none; set 1 on Railway).
+  // Behind a reverse proxy/load balancer the client IP comes from X-Forwarded-For; without this every
+  // user would share one rate-limit bucket. TRUST_PROXY = number of proxy hops (0 = none; set 1 behind one proxy).
   app.set('trust proxy', Number(process.env.TRUST_PROXY ?? 0));
 
   // Security headers. API responses (e.g. images) may be read by the dashboard on another origin.

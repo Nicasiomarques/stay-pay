@@ -2,8 +2,30 @@
  * File utilities for handling uploads in React Native
  */
 
-import * as ImageManipulator from 'expo-image-manipulator';
+import {
+  ImageManipulator,
+  SaveFormat,
+  type ImageResult,
+  type SaveOptions,
+} from 'expo-image-manipulator';
 import { Platform } from 'react-native';
+
+/** Resize an image and save it (contextual ImageManipulator API; replaces deprecated manipulateAsync). */
+const resizeAndSave = async (
+  uri: string,
+  size: { width: number; height?: number },
+  saveOptions: SaveOptions
+): Promise<ImageResult> => {
+  const context = ImageManipulator.manipulate(uri);
+  context.resize(size);
+  const image = await context.renderAsync();
+  try {
+    return await image.saveAsync(saveOptions);
+  } finally {
+    context.release();
+    image.release();
+  }
+};
 
 export interface FileInfo {
   uri: string;
@@ -59,14 +81,10 @@ export const compressImage = async (
   } = options;
 
   try {
-    const manipResult = await ImageManipulator.manipulateAsync(
-      uri,
-      [{ resize: height ? { width, height } : { width } }],
-      {
-        compress: quality,
-        format: format === 'jpeg' ? ImageManipulator.SaveFormat.JPEG : ImageManipulator.SaveFormat.PNG,
-      }
-    );
+    const manipResult = await resizeAndSave(uri, height ? { width, height } : { width }, {
+      compress: quality,
+      format: format === 'jpeg' ? SaveFormat.JPEG : SaveFormat.PNG,
+    });
 
     return manipResult.uri;
   } catch (error) {
@@ -143,9 +161,9 @@ export const imageUriToBase64DataUrl = async (
   options: { width?: number; quality?: number } = {}
 ): Promise<string> => {
   const { width = 400, quality = 0.7 } = options;
-  const result = await ImageManipulator.manipulateAsync(uri, [{ resize: { width } }], {
+  const result = await resizeAndSave(uri, { width }, {
     compress: quality,
-    format: ImageManipulator.SaveFormat.JPEG,
+    format: SaveFormat.JPEG,
     base64: true,
   });
   if (!result.base64) {

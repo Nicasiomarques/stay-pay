@@ -1,6 +1,6 @@
 import { IsEmail, IsString, IsOptional, IsEnum, MinLength, IsInt } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
-import { UserRole } from '@prisma/client';
+import { UserRole } from '@generated/prisma/client';
 
 export class CreateAdminDto {
   @ApiProperty({ example: 'admin@example.com' })

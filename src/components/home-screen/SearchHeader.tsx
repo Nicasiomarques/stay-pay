@@ -100,7 +100,7 @@ export function SearchHeader({
               <BlurView
                 intensity={30}
                 tint="light"
-                experimentalBlurMethod="dimezisBlurView"
+                blurMethod="dimezisBlurView"
                 style={{
                   borderRadius: 9999,
                   borderWidth: 1,
@@ -172,7 +172,7 @@ export function SearchHeader({
             <BlurView
               intensity={30}
               tint="light"
-              experimentalBlurMethod="dimezisBlurView"
+              blurMethod="dimezisBlurView"
               style={{
                 borderRadius: 9999,
                 borderWidth: 1,

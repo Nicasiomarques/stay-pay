@@ -2,7 +2,7 @@ import { Injectable, NotFoundException, ConflictException } from '@nestjs/common
 import { PrismaService } from '@config/prisma/prisma.service';
 import { CreateStaffDto } from './dto/create-staff.dto';
 import { UpdateStaffDto } from './dto/update-staff.dto';
-import { UserRole } from '@prisma/client';
+import { UserRole } from '@generated/prisma/client';
 import { CurrentUserData } from '@common/decorators/current-user.decorator';
 import { assertHotelAccess } from '@common/utils/hotel-access';
 

@@ -1,4 +1,4 @@
-import { PaymentMethod, PaymentTransactionStatus } from '@prisma/client';
+import { PaymentMethod, PaymentTransactionStatus } from '@generated/prisma/client';
 
 export interface CreateProviderPaymentInput {
   reference: string;

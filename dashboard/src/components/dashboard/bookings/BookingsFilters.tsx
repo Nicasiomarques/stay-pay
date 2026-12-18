@@ -6,7 +6,7 @@ import type { BookingStatus } from '@/types/api';
 import { BOOKING_STATUSES, BOOKING_STATUS_LABELS } from './bookingMeta';
 
 export const selectClassName =
-  'h-10 w-full rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
+  'h-10 w-full rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
 
 interface BookingsFiltersProps {
   search: string;

@@ -191,7 +191,7 @@ export function HotelsTable({
                   <tr key={hotel.id} className="hover:bg-gray-50 group cursor-pointer" onClick={() => onView(hotel)}>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center gap-3">
-                        <div className="flex-shrink-0 h-12 w-12 bg-primary/10 rounded-lg flex items-center justify-center overflow-hidden">
+                        <div className="shrink-0 h-12 w-12 bg-primary/10 rounded-lg flex items-center justify-center overflow-hidden">
                           {hotel.images && hotel.images.length > 0 ? (
                             <img src={hotel.images[0]} alt={hotel.name} className="h-full w-full object-cover" />
                           ) : (
@@ -264,21 +264,21 @@ export function HotelsTable({
                   )}
                   <div className="absolute top-2 left-2 flex gap-1">
                     {getHotelCategories(hotel).slice(0, 2).map((cat, i) => (
-                      <span key={i} className={`px-2 py-0.5 text-xs font-medium rounded-full bg-white/90 shadow-sm capitalize ${getCategoryColor(cat)}`}>{cat}</span>
+                      <span key={i} className={`px-2 py-0.5 text-xs font-medium rounded-full bg-white/90 shadow-xs capitalize ${getCategoryColor(cat)}`}>{cat}</span>
                     ))}
                     {getHotelCategories(hotel).length > 2 && (
-                      <span className="px-2 py-0.5 text-xs font-medium rounded-full bg-white/90 shadow-sm text-gray-600">+{getHotelCategories(hotel).length - 2}</span>
+                      <span className="px-2 py-0.5 text-xs font-medium rounded-full bg-white/90 shadow-xs text-gray-600">+{getHotelCategories(hotel).length - 2}</span>
                     )}
                   </div>
                   <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 group-focus-within:opacity-100 transition-opacity">
-                    <Button size="sm" variant="secondary" onClick={(e) => { e.stopPropagation(); onEdit(hotel); }} className="h-8 w-8 p-0 bg-white/90 hover:bg-white shadow-sm" aria-label={`Editar ${hotel.name}`}><Pencil className="h-4 w-4" aria-hidden="true" /></Button>
-                    <Button size="sm" variant="secondary" onClick={(e) => { e.stopPropagation(); onDelete(hotel); }} className="h-8 w-8 p-0 bg-white/90 hover:bg-white shadow-sm text-red-600" aria-label={`Remover ${hotel.name}`}><Trash2 className="h-4 w-4" aria-hidden="true" /></Button>
+                    <Button size="sm" variant="secondary" onClick={(e) => { e.stopPropagation(); onEdit(hotel); }} className="h-8 w-8 p-0 bg-white/90 hover:bg-white shadow-xs" aria-label={`Editar ${hotel.name}`}><Pencil className="h-4 w-4" aria-hidden="true" /></Button>
+                    <Button size="sm" variant="secondary" onClick={(e) => { e.stopPropagation(); onDelete(hotel); }} className="h-8 w-8 p-0 bg-white/90 hover:bg-white shadow-xs text-red-600" aria-label={`Remover ${hotel.name}`}><Trash2 className="h-4 w-4" aria-hidden="true" /></Button>
                   </div>
                 </div>
                 <div className="p-4 space-y-2">
                   <h3 className="font-semibold text-gray-900 truncate">{hotel.name}</h3>
                   <div className="flex items-center text-sm text-gray-500">
-                    <MapPin className="h-3.5 w-3.5 mr-1 text-gray-400 flex-shrink-0" />
+                    <MapPin className="h-3.5 w-3.5 mr-1 text-gray-400 shrink-0" />
                     <span className="truncate">{hotel.location}</span>
                   </div>
                   <div className="flex items-center justify-between">

@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { BookingStatus, Prisma } from '@prisma/client';
+import { BookingStatus, Prisma } from '@generated/prisma/client';
 import { PrismaService } from '@config/prisma/prisma.service';
 import { BOOKING_INCLUDE, toBookingListItemDTO } from './booking.mapper';
 import { BookingExpiryService } from './booking-expiry.service';

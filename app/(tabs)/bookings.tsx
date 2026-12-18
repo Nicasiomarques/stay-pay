@@ -90,7 +90,7 @@ export default function BookingsScreen() {
           />
         )}
         refreshControl={
-          <RefreshControl refreshing={isRefetching} onRefresh={refetch} tintColor={colors.primary} />
+          <RefreshControl refreshing={isRefetching} onRefresh={() => { void refetch(); }} tintColor={colors.primary} />
         }
         style={isPlaceholderData ? { opacity: 0.5 } : undefined}
         ListEmptyComponent={

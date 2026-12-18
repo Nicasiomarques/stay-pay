@@ -24,11 +24,11 @@ export function HotelPhotosTab({ images, thumbnailIndex, onAddImage, onRemoveIma
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-gray-100 bg-gradient-to-br from-white to-gray-50/50 p-5 space-y-4">
+      <div className="rounded-xl border border-gray-100 bg-linear-to-br from-white to-gray-50/50 p-5 space-y-4">
         <div className="flex items-center gap-2 text-sm font-medium text-gray-700"><Camera className="h-4 w-4 text-cyan-500" />Adicionar Fotos</div>
         <div className="flex gap-2">
           <Input value={newImage} onChange={(e) => setNewImage(e.target.value)} placeholder="Cole a URL da imagem..." onKeyDown={(e) => e.key === 'Enter' && handleAddImage()} className="h-11" />
-          <Button type="button" onClick={handleAddImage} size="icon" disabled={!newImage} className="h-11 w-11 flex-shrink-0" aria-label="Adicionar imagem"><Plus className="h-4 w-4" aria-hidden="true" /></Button>
+          <Button type="button" onClick={handleAddImage} size="icon" disabled={!newImage} className="h-11 w-11 shrink-0" aria-label="Adicionar imagem"><Plus className="h-4 w-4" aria-hidden="true" /></Button>
         </div>
         <p className="form-hint">A primeira foto será usada como capa. Clique na estrela para mudar.</p>
       </div>
@@ -40,14 +40,14 @@ export function HotelPhotosTab({ images, thumbnailIndex, onAddImage, onRemoveIma
                 <img src={image} alt={`Hotel ${index + 1}`} className="w-full h-full object-cover" onError={(e) => { (e.target as HTMLImageElement).src = 'https://placehold.co/400x300?text=Imagem+inválida'; }} />
               </div>
               {index === thumbnailIndex && (
-                <div className="absolute top-2 left-2 bg-amber-400 text-white text-xs font-bold px-2 py-0.5 rounded-full flex items-center gap-1 shadow-sm"><Star className="h-3 w-3 fill-white" />Capa</div>
+                <div className="absolute top-2 left-2 bg-amber-400 text-white text-xs font-bold px-2 py-0.5 rounded-full flex items-center gap-1 shadow-xs"><Star className="h-3 w-3 fill-white" />Capa</div>
               )}
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-200 rounded-xl" />
               <div className="absolute top-2 right-2 flex gap-1.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 group-focus-within:opacity-100 transition-opacity">
                 {index !== thumbnailIndex && (
-                  <button type="button" onClick={() => onSetThumbnail(index)} className="bg-amber-500 text-white rounded-lg p-2 hover:bg-amber-600 shadow-sm transition-all" title="Definir como capa"><Star className="h-3.5 w-3.5" /></button>
+                  <button type="button" onClick={() => onSetThumbnail(index)} className="bg-amber-500 text-white rounded-lg p-2 hover:bg-amber-600 shadow-xs transition-all" title="Definir como capa"><Star className="h-3.5 w-3.5" /></button>
                 )}
-                <button type="button" onClick={() => onRemoveImage(image)} className="bg-red-500 text-white rounded-lg p-2 hover:bg-red-600 shadow-sm transition-all" title="Remover" aria-label="Remover imagem"><X className="h-3.5 w-3.5" aria-hidden="true" /></button>
+                <button type="button" onClick={() => onRemoveImage(image)} className="bg-red-500 text-white rounded-lg p-2 hover:bg-red-600 shadow-xs transition-all" title="Remover" aria-label="Remover imagem"><X className="h-3.5 w-3.5" aria-hidden="true" /></button>
               </div>
             </div>
           ))}

@@ -1,5 +1,5 @@
 import { createParamDecorator, ExecutionContext } from '@nestjs/common';
-import { UserRole } from '@prisma/client';
+import { UserRole } from '@generated/prisma/client';
 
 /** Set by JwtStrategy.validate — role/hotelId are loaded from the database. */
 export interface CurrentUserData {

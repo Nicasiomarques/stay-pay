@@ -1,4 +1,4 @@
-import { BookingStatus, PaymentMethod, PaymentStatus, Prisma } from '@prisma/client';
+import { BookingStatus, PaymentMethod, PaymentStatus, Prisma } from '@generated/prisma/client';
 import { PRICING } from './pricing';
 
 export type ApiPaymentMethod = 'card' | 'mobile-money';
