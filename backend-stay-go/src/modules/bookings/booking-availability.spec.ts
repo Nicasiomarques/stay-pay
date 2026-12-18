@@ -36,11 +36,19 @@ describe('availability rules', () => {
     expect(bookingBlocksRange({ ...pending, createdAt: fresh }, range, now)).toBe(true);
     expect(bookingBlocksRange({ ...pending, createdAt: stale }, range, now)).toBe(false);
     expect(
-      bookingBlocksRange({ ...pending, createdAt: stale, paymentStatus: PaymentStatus.PENDING }, range, now),
+      bookingBlocksRange(
+        { ...pending, createdAt: stale, paymentStatus: PaymentStatus.PENDING },
+        range,
+        now,
+      ),
     ).toBe(true);
     // A failed payment does not extend the hold
     expect(
-      bookingBlocksRange({ ...pending, createdAt: stale, paymentStatus: PaymentStatus.FAILED }, range, now),
+      bookingBlocksRange(
+        { ...pending, createdAt: stale, paymentStatus: PaymentStatus.FAILED },
+        range,
+        now,
+      ),
     ).toBe(false);
   });
 

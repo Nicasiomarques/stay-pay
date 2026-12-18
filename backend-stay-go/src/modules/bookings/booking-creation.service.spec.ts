@@ -6,8 +6,17 @@ import { CreateBookingDto } from './dto/create-booking.dto';
 const dec = (n: number) => new Prisma.Decimal(n);
 const future = (days: number) => new Date(Date.now() + days * 86400000).toISOString().slice(0, 10);
 
-function makePrisma(overrides: { overlapping?: number; txErrors?: unknown[]; activeHolds?: number } = {}) {
-  const room = { id: 10, hotelId: 1, type: 'Standard', price: dec(45000), capacity: 2, quantity: 1 };
+function makePrisma(
+  overrides: { overlapping?: number; txErrors?: unknown[]; activeHolds?: number } = {},
+) {
+  const room = {
+    id: 10,
+    hotelId: 1,
+    type: 'Standard',
+    price: dec(45000),
+    capacity: 2,
+    quantity: 1,
+  };
   const txErrors = [...(overrides.txErrors ?? [])];
   const created: any[] = [];
   const tx = {
@@ -31,16 +40,28 @@ function makePrisma(overrides: { overlapping?: number; txErrors?: unknown[]; act
   };
   const prisma: any = {
     hotel: {
-      findUnique: jest.fn().mockImplementation(({ where }) =>
-        Promise.resolve(where.id === 1 ? { id: 1, pensaoHourlyPrices: [{ duration: 4, price: dec(25000) }] } : null),
-      ),
+      findUnique: jest
+        .fn()
+        .mockImplementation(({ where }) =>
+          Promise.resolve(
+            where.id === 1
+              ? { id: 1, pensaoHourlyPrices: [{ duration: 4, price: dec(25000) }] }
+              : null,
+          ),
+        ),
     },
     room: {
-      findUnique: jest.fn().mockImplementation(({ where }) =>
-        Promise.resolve(where.id === 10 ? room : where.id === 99 ? { ...room, id: 99, hotelId: 2 } : null),
-      ),
+      findUnique: jest
+        .fn()
+        .mockImplementation(({ where }) =>
+          Promise.resolve(
+            where.id === 10 ? room : where.id === 99 ? { ...room, id: 99, hotelId: 2 } : null,
+          ),
+        ),
     },
-    user: { findUnique: jest.fn().mockResolvedValue({ name: 'Ana', email: 'ana@x.ao', phone: null }) },
+    user: {
+      findUnique: jest.fn().mockResolvedValue({ name: 'Ana', email: 'ana@x.ao', phone: null }),
+    },
     booking: { count: jest.fn().mockResolvedValue(overrides.activeHolds ?? 0) },
     $transaction: jest.fn().mockImplementation((fn: any) => {
       const err = txErrors.shift();
@@ -69,7 +90,13 @@ describe('BookingCreationService', () => {
     expect(booking.paymentStatus).toBe('UNPAID');
     expect(booking.paymentMethod).toBe('mobile-money');
     expect(booking.confirmationCode).toMatch(/^SG-[A-HJ-NP-Z2-9]{6}$/);
-    expect(booking.pricing).toEqual({ subtotal: 90000, serviceFee: 15, tax: 7200, total: 97215, currency: 'AOA' });
+    expect(booking.pricing).toEqual({
+      subtotal: 90000,
+      serviceFee: 15,
+      tax: 7200,
+      total: 97215,
+      currency: 'AOA',
+    });
     expect(booking.guestDetails).toEqual({ name: 'Ana', email: 'ana@x.ao', phone: null });
     expect(prisma.$transaction.mock.calls[0][1]).toEqual({ isolationLevel: 'Serializable' });
   });
@@ -78,7 +105,9 @@ describe('BookingCreationService', () => {
     const service = new BookingCreationService(makePrisma().prisma);
     await expect(service.validate(dto({ hotelId: 2 }))).rejects.toBeInstanceOf(NotFoundException);
     await expect(service.validate(dto({ roomId: 99 }))).rejects.toBeInstanceOf(BadRequestException);
-    await expect(service.validate(dto({ roomId: undefined }))).rejects.toBeInstanceOf(BadRequestException);
+    await expect(service.validate(dto({ roomId: undefined }))).rejects.toBeInstanceOf(
+      BadRequestException,
+    );
     await expect(service.validate(dto({ guests: 3 }))).rejects.toThrow('no máximo 2');
     await expect(service.validate(dto({ checkIn: '2020-01-01' }))).rejects.toThrow('passado');
     await expect(service.validate(dto({ checkOut: future(1) }))).rejects.toThrow('check-out');
@@ -88,31 +117,44 @@ describe('BookingCreationService', () => {
   it('accepts a pensão hourly booking without room', async () => {
     const service = new BookingCreationService(makePrisma().prisma);
     const checkIn = new Date(Date.now() + 3600000).toISOString();
-    const v = await service.validate(dto({ roomId: undefined, checkOut: undefined, hours: 4, checkIn }));
+    const v = await service.validate(
+      dto({ roomId: undefined, checkOut: undefined, hours: 4, checkIn }),
+    );
     expect(v.roomId).toBeNull();
     expect(v.quote.subtotal).toBe(25000);
-    await expect(service.validate(dto({ roomId: undefined, hours: 3, checkIn }))).rejects.toThrow('horas');
+    await expect(service.validate(dto({ roomId: undefined, hours: 3, checkIn }))).rejects.toThrow(
+      'horas',
+    );
   });
 
   it('returns 409 when the room is full', async () => {
     const { prisma, tx } = makePrisma({ overlapping: 1 });
-    await expect(new BookingCreationService(prisma).create(5, dto())).rejects.toBeInstanceOf(ConflictException);
+    await expect(new BookingCreationService(prisma).create(5, dto())).rejects.toBeInstanceOf(
+      ConflictException,
+    );
     expect(tx.booking.create).not.toHaveBeenCalled();
   });
 
   it('retries once on a serialization failure, then 409', async () => {
-    const conflict = new Prisma.PrismaClientKnownRequestError('write conflict', { code: 'P2034', clientVersion: 'x' });
+    const conflict = new Prisma.PrismaClientKnownRequestError('write conflict', {
+      code: 'P2034',
+      clientVersion: 'x',
+    });
     const ok = makePrisma({ txErrors: [conflict] });
     await expect(new BookingCreationService(ok.prisma).create(5, dto())).resolves.toBeDefined();
     expect(ok.prisma.$transaction).toHaveBeenCalledTimes(2);
 
     const twice = makePrisma({ txErrors: [conflict, conflict] });
-    await expect(new BookingCreationService(twice.prisma).create(5, dto())).rejects.toBeInstanceOf(ConflictException);
+    await expect(new BookingCreationService(twice.prisma).create(5, dto())).rejects.toBeInstanceOf(
+      ConflictException,
+    );
   });
 
   it('refuses a new booking when the user already holds 3 unpaid ones (429)', async () => {
     const { prisma, tx } = makePrisma({ activeHolds: 3 });
-    await expect(new BookingCreationService(prisma).create(5, dto())).rejects.toMatchObject({ status: 429 });
+    await expect(new BookingCreationService(prisma).create(5, dto())).rejects.toMatchObject({
+      status: 429,
+    });
     expect(tx.booking.create).not.toHaveBeenCalled();
   });
 });

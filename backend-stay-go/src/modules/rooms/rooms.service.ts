@@ -1,7 +1,11 @@
 import { BadRequestException, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { Room } from '@prisma/client';
 import { PrismaService } from '@config/prisma/prisma.service';
-import { overlappingBookingsWhere, isRoomAvailable, remainingUnits } from '@modules/bookings/booking-availability';
+import {
+  overlappingBookingsWhere,
+  isRoomAvailable,
+  remainingUnits,
+} from '@modules/bookings/booking-availability';
 import { parseDate } from '@modules/bookings/pricing';
 import { CreateRoomDto } from './dto/create-room.dto';
 import { UpdateRoomDto } from './dto/update-room.dto';
@@ -15,7 +19,10 @@ export class RoomsService {
   constructor(private readonly prisma: PrismaService) {}
 
   async getRoomsByHotel(hotelId: number): Promise<RoomResponseDto[]> {
-    const rooms = await this.prisma.room.findMany({ where: { hotelId }, orderBy: { price: 'asc' } });
+    const rooms = await this.prisma.room.findMany({
+      where: { hotelId },
+      orderBy: { price: 'asc' },
+    });
     return rooms.map((r) => this.mapToDTO(r));
   }
 
@@ -23,8 +30,14 @@ export class RoomsService {
     return this.mapToDTO(await this.findInHotel(hotelId, id));
   }
 
-  async getAvailability(hotelId: number, query: AvailabilityQueryDto): Promise<RoomAvailabilityResponseDto> {
-    const hotel = await this.prisma.hotel.findUnique({ where: { id: hotelId }, select: { id: true } });
+  async getAvailability(
+    hotelId: number,
+    query: AvailabilityQueryDto,
+  ): Promise<RoomAvailabilityResponseDto> {
+    const hotel = await this.prisma.hotel.findUnique({
+      where: { id: hotelId },
+      select: { id: true },
+    });
     if (!hotel) throw new NotFoundException('Hotel não encontrado');
 
     const checkIn = parseDate(query.checkIn, 'checkIn');
@@ -34,7 +47,10 @@ export class RoomsService {
     }
     const guests = query.guests ?? 1;
 
-    const rooms = await this.prisma.room.findMany({ where: { hotelId }, orderBy: { price: 'asc' } });
+    const rooms = await this.prisma.room.findMany({
+      where: { hotelId },
+      orderBy: { price: 'asc' },
+    });
     const counts = rooms.length
       ? await this.prisma.booking.groupBy({
           by: ['roomId'],
@@ -60,7 +76,10 @@ export class RoomsService {
   }
 
   async createRoom(hotelId: number, data: CreateRoomDto): Promise<RoomResponseDto> {
-    const hotel = await this.prisma.hotel.findUnique({ where: { id: hotelId }, select: { id: true } });
+    const hotel = await this.prisma.hotel.findUnique({
+      where: { id: hotelId },
+      select: { id: true },
+    });
     if (!hotel) throw new NotFoundException('Hotel não encontrado');
     const room = await this.prisma.room.create({
       data: {

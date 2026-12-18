@@ -16,7 +16,8 @@ describe('Booking + payment flow (e2e)', () => {
   const NIGHTLY = 10000;
   // Far-future dates, unique per run, so the dedicated room is always free.
   const offsetDays = 400 + (Number(uniq().slice(-6)) % 300);
-  const day = (n: number) => new Date(Date.UTC(2027, 0, 1) + (offsetDays + n) * 86_400_000).toISOString();
+  const day = (n: number) =>
+    new Date(Date.UTC(2027, 0, 1) + (offsetDays + n) * 86_400_000).toISOString();
   const checkIn = day(0);
   const checkOut = day(2);
 
@@ -29,7 +30,10 @@ describe('Booking + payment flow (e2e)', () => {
 
   const register = async (name: string) => {
     const email = `e2e-${uniq()}@staygo.test`;
-    const res = await http.post(api('/auth/register')).send({ name, email, password: 'Passw0rd!' }).expect(201);
+    const res = await http
+      .post(api('/auth/register'))
+      .send({ name, email, password: 'Passw0rd!' })
+      .expect(201);
     return { email, res };
   };
 
@@ -40,7 +44,10 @@ describe('Booking + payment flow (e2e)', () => {
     // A dedicated single-unit room in a seeded hotel, created by the superuser.
     const su = await http
       .post(api('/auth/login'))
-      .send({ email: 'admin@staygo.ao', password: process.env.SEED_SUPERUSER_PASSWORD ?? 'Admin123!' })
+      .send({
+        email: 'admin@staygo.ao',
+        password: process.env.SEED_SUPERUSER_PASSWORD ?? 'Admin123!',
+      })
       .expect(200);
     superToken = su.body.token;
     const room = await http
@@ -54,7 +61,10 @@ describe('Booking + payment flow (e2e)', () => {
 
   afterAll(async () => {
     // Remove the test room from the seeded hotel (its bookings keep roomId = null).
-    if (roomId) await http.delete(api(`/hotels/1/rooms/${roomId}`)).set('Authorization', `Bearer ${superToken}`);
+    if (roomId)
+      await http
+        .delete(api(`/hotels/1/rooms/${roomId}`))
+        .set('Authorization', `Bearer ${superToken}`);
     await app?.close();
   });
 
@@ -62,12 +72,23 @@ describe('Booking + payment flow (e2e)', () => {
     const { email, res } = await register('E2E Ana');
     expect(res.body.user).not.toHaveProperty('password');
     expect(res.body).toEqual(
-      expect.objectContaining({ token: expect.any(String), refreshToken: expect.any(String), expiresAt: expect.any(String) }),
+      expect.objectContaining({
+        token: expect.any(String),
+        refreshToken: expect.any(String),
+        expiresAt: expect.any(String),
+      }),
     );
 
-    const login = await http.post(api('/auth/login')).send({ email, password: 'Passw0rd!' }).expect(200);
+    const login = await http
+      .post(api('/auth/login'))
+      .send({ email, password: 'Passw0rd!' })
+      .expect(200);
     expect(login.body.user).not.toHaveProperty('password');
-    userA = { token: login.body.token, refreshToken: login.body.refreshToken, id: login.body.user.id };
+    userA = {
+      token: login.body.token,
+      refreshToken: login.body.refreshToken,
+      id: login.body.user.id,
+    };
 
     await http.post(api('/auth/login')).send({ email, password: 'wrong-password' }).expect(401);
   });
@@ -78,7 +99,9 @@ describe('Booking + payment flow (e2e)', () => {
       .query({ checkIn, checkOut, guests: 2 })
       .expect(200);
     const room = res.body.rooms.find((r: { id: number }) => r.id === roomId);
-    expect(room).toEqual(expect.objectContaining({ quantity: 1, remaining: 1, available: true, price: NIGHTLY }));
+    expect(room).toEqual(
+      expect.objectContaining({ quantity: 1, remaining: 1, available: true, price: NIGHTLY }),
+    );
   });
 
   it('books with a server-side price (PENDING / UNPAID)', async () => {
@@ -86,7 +109,15 @@ describe('Booking + payment flow (e2e)', () => {
       .post(api('/bookings'))
       .set('Authorization', `Bearer ${userA.token}`)
       // Same payload the mobile app builds (src/mappers/bookingMapper.ts)
-      .send({ hotelId: 1, roomId, checkIn, checkOut, guests: 2, guestPhone: '+244923456789', paymentMethod: 'mobile-money' })
+      .send({
+        hotelId: 1,
+        roomId,
+        checkIn,
+        checkOut,
+        guests: 2,
+        guestPhone: '+244923456789',
+        paymentMethod: 'mobile-money',
+      })
       .expect(201);
     const b = res.body.booking;
     bookingId = b.id;
@@ -114,7 +145,15 @@ describe('Booking + payment flow (e2e)', () => {
     await http
       .post(api('/bookings'))
       .set('Authorization', `Bearer ${userA.token}`)
-      .send({ hotelId: 1, roomId, checkIn, checkOut, guests: 1, paymentMethod: 'card', totalPrice: 1 })
+      .send({
+        hotelId: 1,
+        roomId,
+        checkIn,
+        checkOut,
+        guests: 1,
+        paymentMethod: 'card',
+        totalPrice: 1,
+      })
       .expect(400);
   });
 
@@ -124,10 +163,20 @@ describe('Booking + payment flow (e2e)', () => {
     await http
       .post(api('/bookings'))
       .set('Authorization', `Bearer ${userB.token}`)
-      .send({ hotelId: 1, roomId, checkIn: day(1), checkOut: day(3), guests: 1, paymentMethod: 'card' })
+      .send({
+        hotelId: 1,
+        roomId,
+        checkIn: day(1),
+        checkOut: day(3),
+        guests: 1,
+        paymentMethod: 'card',
+      })
       .expect(409);
 
-    await http.get(api(`/bookings/${bookingId}`)).set('Authorization', `Bearer ${userB.token}`).expect(403);
+    await http
+      .get(api(`/bookings/${bookingId}`))
+      .set('Authorization', `Bearer ${userB.token}`)
+      .expect(403);
     await http
       .post(api('/payments'))
       .set('Authorization', `Bearer ${userB.token}`)
@@ -143,7 +192,12 @@ describe('Booking + payment flow (e2e)', () => {
       .expect(201);
     paymentId = res.body.payment.id;
     expect(res.body.payment).toEqual(
-      expect.objectContaining({ status: 'PENDING', method: 'mobile-money', provider: 'sandbox', checkoutUrl: null }),
+      expect.objectContaining({
+        status: 'PENDING',
+        method: 'mobile-money',
+        provider: 'sandbox',
+        checkoutUrl: null,
+      }),
     );
     expect(res.body.booking.paymentStatus).toBe('PENDING');
 
@@ -168,11 +222,19 @@ describe('Booking + payment flow (e2e)', () => {
       .send(payload)
       .expect(200, { received: true });
 
-    const polled = await http.get(api(`/payments/${paymentId}`)).set('Authorization', `Bearer ${userA.token}`).expect(200);
+    const polled = await http
+      .get(api(`/payments/${paymentId}`))
+      .set('Authorization', `Bearer ${userA.token}`)
+      .expect(200);
     expect(polled.body.payment.status).toBe('SUCCEEDED');
-    expect(polled.body.booking).toEqual(expect.objectContaining({ status: 'CONFIRMED', paymentStatus: 'PAID' }));
+    expect(polled.body.booking).toEqual(
+      expect.objectContaining({ status: 'CONFIRMED', paymentStatus: 'PAID' }),
+    );
 
-    await http.get(api(`/payments/${paymentId}`)).set('Authorization', `Bearer ${userB.token}`).expect(403);
+    await http
+      .get(api(`/payments/${paymentId}`))
+      .set('Authorization', `Bearer ${userB.token}`)
+      .expect(403);
   });
 
   it('cancels a paid booking and refunds it', async () => {
@@ -188,10 +250,18 @@ describe('Booking + payment flow (e2e)', () => {
       .send({ reason: 'Mudança de planos' })
       .expect(200);
     expect(res.body.booking).toEqual(
-      expect.objectContaining({ status: 'CANCELLED', paymentStatus: 'REFUNDED', canCancel: false, cancelledAt: expect.any(String) }),
+      expect.objectContaining({
+        status: 'CANCELLED',
+        paymentStatus: 'REFUNDED',
+        canCancel: false,
+        cancelledAt: expect.any(String),
+      }),
     );
 
-    const payment = await http.get(api(`/payments/${paymentId}`)).set('Authorization', `Bearer ${userA.token}`).expect(200);
+    const payment = await http
+      .get(api(`/payments/${paymentId}`))
+      .set('Authorization', `Bearer ${userA.token}`)
+      .expect(200);
     expect(payment.body.payment.status).toBe('REFUNDED');
 
     const list = await http
@@ -238,42 +308,80 @@ describe('Booking + payment flow (e2e)', () => {
       .set('Authorization', `Bearer ${userB.token}`)
       .expect(200);
     expect(after.body.payment.status).toBe('REFUNDED');
-    expect(after.body.booking).toEqual(expect.objectContaining({ status: 'CANCELLED', paymentStatus: 'REFUNDED' }));
+    expect(after.body.booking).toEqual(
+      expect.objectContaining({ status: 'CANCELLED', paymentStatus: 'REFUNDED' }),
+    );
   });
 
   it('rotates refresh tokens and revokes the whole family on reuse', async () => {
-    const first = await http.post(api('/auth/refresh')).send({ refreshToken: userA.refreshToken }).expect(200);
+    const first = await http
+      .post(api('/auth/refresh'))
+      .send({ refreshToken: userA.refreshToken })
+      .expect(200);
     expect(first.body.refreshToken).not.toBe(userA.refreshToken);
     expect(first.body.user).not.toHaveProperty('password');
 
     // Reusing the rotated token is treated as theft…
     await http.post(api('/auth/refresh')).send({ refreshToken: userA.refreshToken }).expect(401);
     // …so the token issued by the legitimate rotation is revoked too.
-    await http.post(api('/auth/refresh')).send({ refreshToken: first.body.refreshToken }).expect(401);
+    await http
+      .post(api('/auth/refresh'))
+      .send({ refreshToken: first.body.refreshToken })
+      .expect(401);
 
     // Access tokens stay valid until they expire; refresh tokens are not access tokens.
-    await http.get(api('/users/profile')).set('Authorization', `Bearer ${first.body.token}`).expect(200);
-    await http.get(api('/users/profile')).set('Authorization', `Bearer ${first.body.refreshToken}`).expect(401);
+    await http
+      .get(api('/users/profile'))
+      .set('Authorization', `Bearer ${first.body.token}`)
+      .expect(200);
+    await http
+      .get(api('/users/profile'))
+      .set('Authorization', `Bearer ${first.body.refreshToken}`)
+      .expect(401);
   });
 
   it('logs out with only the refresh token (expired access token case)', async () => {
     const { email } = await register('E2E Carla');
-    const login = await http.post(api('/auth/login')).send({ email, password: 'Passw0rd!' }).expect(200);
-    await http.post(api('/auth/logout')).send({ refreshToken: login.body.refreshToken }).expect(204);
-    await http.post(api('/auth/refresh')).send({ refreshToken: login.body.refreshToken }).expect(401);
+    const login = await http
+      .post(api('/auth/login'))
+      .send({ email, password: 'Passw0rd!' })
+      .expect(200);
+    await http
+      .post(api('/auth/logout'))
+      .send({ refreshToken: login.body.refreshToken })
+      .expect(204);
+    await http
+      .post(api('/auth/refresh'))
+      .send({ refreshToken: login.body.refreshToken })
+      .expect(401);
     await http.post(api('/auth/logout')).send({}).expect(401);
   });
 
   it('does not let a hotel admin write server-managed hotel fields', async () => {
     const admin = await http
       .post(api('/auth/login'))
-      .send({ email: 'hotel2@staygo.ao', password: process.env.SEED_HOTEL_ADMIN_PASSWORD ?? 'Hotel123!' })
+      .send({
+        email: 'hotel2@staygo.ao',
+        password: process.env.SEED_HOTEL_ADMIN_PASSWORD ?? 'Hotel123!',
+      })
       .expect(200);
     const hotelId = admin.body.user.hotelId;
     const auth = `Bearer ${admin.body.token}`;
-    await http.patch(api(`/hotels/${hotelId}`)).set('Authorization', auth).send({ rating: 5 }).expect(400);
-    await http.patch(api(`/hotels/${hotelId}`)).set('Authorization', auth).send({ reviewCount: 9999 }).expect(400);
+    await http
+      .patch(api(`/hotels/${hotelId}`))
+      .set('Authorization', auth)
+      .send({ rating: 5 })
+      .expect(400);
+    await http
+      .patch(api(`/hotels/${hotelId}`))
+      .set('Authorization', auth)
+      .send({ reviewCount: 9999 })
+      .expect(400);
     const other = hotelId === 2 ? 3 : 2;
-    await http.patch(api(`/hotels/${other}`)).set('Authorization', auth).send({ name: 'Not mine' }).expect(403);
+    await http
+      .patch(api(`/hotels/${other}`))
+      .set('Authorization', auth)
+      .send({ name: 'Not mine' })
+      .expect(403);
   });
 });

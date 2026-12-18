@@ -5,8 +5,18 @@ const d = (s: string) => new Date(s);
 
 describe('pricing', () => {
   it('calculates fee, 8% tax (rounded) and total', () => {
-    expect(calculatePricing(90000)).toEqual({ subtotal: 90000, serviceFee: 15, tax: 7200, total: 97215 });
-    expect(calculatePricing(1006)).toEqual({ subtotal: 1006, serviceFee: 15, tax: 80, total: 1101 });
+    expect(calculatePricing(90000)).toEqual({
+      subtotal: 90000,
+      serviceFee: 15,
+      tax: 7200,
+      total: 97215,
+    });
+    expect(calculatePricing(1006)).toEqual({
+      subtotal: 1006,
+      serviceFee: 15,
+      tax: 80,
+      total: 1101,
+    });
   });
 
   it('counts nights with ceil, min 1', () => {
@@ -29,8 +39,18 @@ describe('pricing', () => {
   });
 
   it('quotes a nightly stay', () => {
-    const q = quoteStay({ checkIn: d('2027-01-10'), checkOut: d('2027-01-13'), nightlyPrice: 45000 });
-    expect(q).toMatchObject({ nights: 3, hours: null, subtotal: 135000, tax: 10800, total: 145815 });
+    const q = quoteStay({
+      checkIn: d('2027-01-10'),
+      checkOut: d('2027-01-13'),
+      nightlyPrice: 45000,
+    });
+    expect(q).toMatchObject({
+      nights: 3,
+      hours: null,
+      subtotal: 135000,
+      tax: 10800,
+      total: 145815,
+    });
   });
 
   it('quotes a pensão hourly stay and derives checkOut', () => {
@@ -48,10 +68,14 @@ describe('pricing', () => {
   });
 
   it('rejects unknown hourly durations, missing checkOut and missing room', () => {
-    expect(() => quoteStay({ checkIn: d('2027-01-10'), hours: 3, hourlyPrices: [{ duration: 2, price: 1 }] })).toThrow(
+    expect(() =>
+      quoteStay({ checkIn: d('2027-01-10'), hours: 3, hourlyPrices: [{ duration: 2, price: 1 }] }),
+    ).toThrow(BadRequestException);
+    expect(() => quoteStay({ checkIn: d('2027-01-10'), nightlyPrice: 1 })).toThrow(
       BadRequestException,
     );
-    expect(() => quoteStay({ checkIn: d('2027-01-10'), nightlyPrice: 1 })).toThrow(BadRequestException);
-    expect(() => quoteStay({ checkIn: d('2027-01-10'), checkOut: d('2027-01-11') })).toThrow(BadRequestException);
+    expect(() => quoteStay({ checkIn: d('2027-01-10'), checkOut: d('2027-01-11') })).toThrow(
+      BadRequestException,
+    );
   });
 });

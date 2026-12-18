@@ -4,7 +4,6 @@ import { PrismaService } from '@config/prisma/prisma.service';
 import { CacheService } from '@config/cache/cache.service';
 import { HotelsService } from './hotels.service';
 import { ListHotelsDto } from './dto/list-hotels.dto';
-import { CategoryType } from '@prisma/client';
 
 describe('HotelsService', () => {
   let service: HotelsService;

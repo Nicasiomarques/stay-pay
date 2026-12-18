@@ -1,4 +1,4 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 
 export interface RoomDTO {
   id: string;
@@ -20,7 +20,7 @@ export interface BundleOfferDTO {
   title: string;
   description?: string;
   services: string[];
-  originalPrice: number;    // Calculated: room price + services
+  originalPrice: number; // Calculated: room price + services
   discountedPrice: number; // Calculated: original - discount
   discountPercent: number; // User defined (10-50%)
 }
@@ -65,8 +65,8 @@ export interface HotelDTO {
   amenities: string[];
   images: string[];
   rooms: RoomDTO[];
-  categories: string[];  // Múltiplas categorias
-  category: string;  // Categoria principal (para compatibilidade)
+  categories: string[]; // Múltiplas categorias
+  category: string; // Categoria principal (para compatibilidade)
   pensaoDetails?: PensaoDetailsDTO;
   bundle?: BundleOfferDTO;
   productServices?: ProductServiceDTO[];

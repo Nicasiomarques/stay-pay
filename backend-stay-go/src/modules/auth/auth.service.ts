@@ -49,7 +49,10 @@ export class AuthService {
     const found = await this.usersService.findByEmail(dto.email);
     // Always run bcrypt (against a dummy hash for unknown emails) so response time does not
     // reveal whether an email is registered.
-    const valid = await this.usersService.validatePassword(dto.password, found?.password ?? DUMMY_BCRYPT_HASH);
+    const valid = await this.usersService.validatePassword(
+      dto.password,
+      found?.password ?? DUMMY_BCRYPT_HASH,
+    );
 
     if (!found || !valid) {
       throw new UnauthorizedException('Email ou senha incorretos');

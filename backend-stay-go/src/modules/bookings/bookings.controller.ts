@@ -1,4 +1,14 @@
-import { Body, Controller, Get, Param, ParseIntPipe, Patch, Post, Query, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseIntPipe,
+  Patch,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import {
   ApiBearerAuth,
   ApiOperation,
@@ -54,7 +64,8 @@ export class BookingsController {
     @Query('hotelId') hotelId?: string,
     @Query('status') status?: BookingStatus,
   ) {
-    const validStatus = status && Object.values(BookingStatus).includes(status) ? status : undefined;
+    const validStatus =
+      status && Object.values(BookingStatus).includes(status) ? status : undefined;
     return this.bookingsService.findAll(user, optionalInt(hotelId), validStatus);
   }
 

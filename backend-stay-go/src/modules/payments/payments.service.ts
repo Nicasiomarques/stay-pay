@@ -10,7 +10,12 @@ import {
 import { BookingStatus, PaymentStatus, PaymentTransactionStatus, UserRole } from '@prisma/client';
 import { PrismaService } from '@config/prisma/prisma.service';
 import { assertHotelAccess, HotelScopedUser } from '@common/utils/hotel-access';
-import { BOOKING_INCLUDE, fromApiPaymentMethod, toBookingDTO, toNumber } from '@modules/bookings/booking.mapper';
+import {
+  BOOKING_INCLUDE,
+  fromApiPaymentMethod,
+  toBookingDTO,
+  toNumber,
+} from '@modules/bookings/booking.mapper';
 import {
   EXPIRING_PAYMENT_STATUSES,
   overlappingBookingsWhere,
@@ -41,7 +46,8 @@ export class PaymentsService {
     if (booking.userId !== user.id) {
       throw new ForbiddenException('Você não tem permissão para pagar esta reserva');
     }
-    if (booking.paymentStatus === PaymentStatus.PAID) throw new ConflictException('Esta reserva já está paga');
+    if (booking.paymentStatus === PaymentStatus.PAID)
+      throw new ConflictException('Esta reserva já está paga');
     if (booking.paymentStatus === PaymentStatus.PENDING) {
       throw new ConflictException('Já existe um pagamento em curso para esta reserva');
     }
@@ -58,7 +64,8 @@ export class PaymentsService {
 
     const provider = this.registry.active;
     const reference = generatePaymentReference();
-    const phoneNumber = dto.method === 'mobile-money' ? normalizeAngolanPhone(dto.phoneNumber!) : null;
+    const phoneNumber =
+      dto.method === 'mobile-money' ? normalizeAngolanPhone(dto.phoneNumber!) : null;
     const amount = toNumber(booking.totalPrice);
 
     let result;
@@ -72,8 +79,13 @@ export class PaymentsService {
         description: `Reserva ${booking.confirmationCode ?? booking.id}`,
       });
     } catch (error) {
-      this.logger.error(`Provider ${provider.name} failed to create ${reference}: ${(error as Error).message}`);
-      await this.prisma.booking.update({ where: { id: booking.id }, data: { paymentStatus: previousStatus } });
+      this.logger.error(
+        `Provider ${provider.name} failed to create ${reference}: ${(error as Error).message}`,
+      );
+      await this.prisma.booking.update({
+        where: { id: booking.id },
+        data: { paymentStatus: previousStatus },
+      });
       throw new BadGatewayException('Não foi possível iniciar o pagamento. Tente novamente.');
     }
 
@@ -103,7 +115,10 @@ export class PaymentsService {
   }
 
   async findOne(user: HotelScopedUser, id: number) {
-    const payment = await this.prisma.payment.findUnique({ where: { id }, include: { booking: true } });
+    const payment = await this.prisma.payment.findUnique({
+      where: { id },
+      include: { booking: true },
+    });
     if (!payment) throw new NotFoundException('Pagamento não encontrado');
     if (payment.booking.userId !== user.id) {
       if (user.role !== UserRole.SUPERUSER && user.role !== UserRole.HOTEL_ADMIN) {
@@ -127,8 +142,15 @@ export class PaymentsService {
       this.logger.warn(`Webhook for unknown payment reference ${event.reference}`);
       return { received: true };
     }
-    const applied = await this.settlement.applyResult(payment.id, event.status, event.failureReason);
-    if (!applied) this.logger.warn(`Webhook ${event.status} ignored for ${payment.reference} (${payment.status})`);
+    const applied = await this.settlement.applyResult(
+      payment.id,
+      event.status,
+      event.failureReason,
+    );
+    if (!applied)
+      this.logger.warn(
+        `Webhook ${event.status} ignored for ${payment.reference} (${payment.status})`,
+      );
     else await this.settlement.refundIfBookingCancelled(payment.id);
     return { received: true };
   }

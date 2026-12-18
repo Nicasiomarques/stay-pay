@@ -11,13 +11,23 @@ import { BookingStatus, PaymentStatus, Prisma } from '@prisma/client';
 import { PrismaService } from '@config/prisma/prisma.service';
 import { CreateBookingDto } from './dto/create-booking.dto';
 import { assertCheckInNotPast, parseDate, quoteStay, StayQuote } from './pricing';
-import { EXPIRING_PAYMENT_STATUSES, holdLimitFrom, overlappingBookingsWhere } from './booking-availability';
+import {
+  EXPIRING_PAYMENT_STATUSES,
+  holdLimitFrom,
+  overlappingBookingsWhere,
+} from './booking-availability';
 
 /** Max PENDING unpaid bookings (still holding rooms) per user. */
 export const MAX_ACTIVE_HOLDS_PER_USER = 3;
 import { generateConfirmationCode } from './confirmation-code';
 import { runSerializable, Tx } from './serializable';
-import { BOOKING_INCLUDE, BookingDTO, fromApiPaymentMethod, toBookingDTO, toNumber } from './booking.mapper';
+import {
+  BOOKING_INCLUDE,
+  BookingDTO,
+  fromApiPaymentMethod,
+  toBookingDTO,
+  toNumber,
+} from './booking.mapper';
 
 export const ROOM_UNAVAILABLE = 'Quarto indisponível para as datas escolhidas';
 const HOURLY_PAST_TOLERANCE_MS = 15 * 60 * 1000;
@@ -34,7 +44,10 @@ export class BookingCreationService {
 
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(userId: number, dto: CreateBookingDto): Promise<{ booking: BookingDTO; message: string }> {
+  async create(
+    userId: number,
+    dto: CreateBookingDto,
+  ): Promise<{ booking: BookingDTO; message: string }> {
     const validated = await this.validate(dto);
     await this.assertHoldLimit(userId);
     const user = await this.prisma.user.findUnique({
@@ -105,8 +118,13 @@ export class BookingCreationService {
       throw new BadRequestException('A hora de entrada não pode estar no passado');
     }
 
-    let room: { id: number; hotelId: number; price: Prisma.Decimal; capacity: number; quantity: number } | null =
-      null;
+    let room: {
+      id: number;
+      hotelId: number;
+      price: Prisma.Decimal;
+      capacity: number;
+      quantity: number;
+    } | null = null;
     if (dto.roomId) {
       room = await this.prisma.room.findUnique({ where: { id: dto.roomId } });
       if (!room || room.hotelId !== dto.hotelId) {
@@ -124,16 +142,26 @@ export class BookingCreationService {
       checkOut: dto.checkOut ? parseDate(dto.checkOut, 'checkOut') : undefined,
       hours: hourly ? dto.hours : undefined,
       nightlyPrice: room ? toNumber(room.price) : undefined,
-      hourlyPrices: hotel.pensaoHourlyPrices.map((p) => ({ duration: p.duration, price: toNumber(p.price) })),
+      hourlyPrices: hotel.pensaoHourlyPrices.map((p) => ({
+        duration: p.duration,
+        price: toNumber(p.price),
+      })),
     });
 
     return { roomId: room?.id ?? null, quote, roomQuantity: room?.quantity ?? null };
   }
 
-  private async reserve(tx: Tx, validated: ValidatedRequest, data: Prisma.BookingUncheckedCreateInput) {
+  private async reserve(
+    tx: Tx,
+    validated: ValidatedRequest,
+    data: Prisma.BookingUncheckedCreateInput,
+  ) {
     if (validated.roomId !== null) {
       // Re-read quantity inside the transaction so a concurrent room edit is respected.
-      const room = await tx.room.findUnique({ where: { id: validated.roomId }, select: { quantity: true } });
+      const room = await tx.room.findUnique({
+        where: { id: validated.roomId },
+        select: { quantity: true },
+      });
       const overlapping = await tx.booking.count({
         where: overlappingBookingsWhere({
           roomId: validated.roomId,
@@ -149,7 +177,10 @@ export class BookingCreationService {
   }
 
   /** Runs the serializable reservation, regenerating the confirmation code on a (rare) collision. */
-  private async insertWithUniqueCode<T>(fn: (tx: Tx, code: string) => Promise<T>, attempts = 3): Promise<T> {
+  private async insertWithUniqueCode<T>(
+    fn: (tx: Tx, code: string) => Promise<T>,
+    attempts = 3,
+  ): Promise<T> {
     for (let i = 0; ; i++) {
       const code = generateConfirmationCode();
       try {

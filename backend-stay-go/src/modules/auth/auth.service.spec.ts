@@ -120,7 +120,9 @@ describe('AuthService', () => {
     });
 
     it('rejects unknown and expired tokens', async () => {
-      await expect(service.refreshToken({ refreshToken: 'nope' })).rejects.toThrow(UnauthorizedException);
+      await expect(service.refreshToken({ refreshToken: 'nope' })).rejects.toThrow(
+        UnauthorizedException,
+      );
 
       const { refreshToken } = await service.login({ email: user.email, password: 'p' });
       rows[0].expiresAt = new Date(Date.now() - 1000);

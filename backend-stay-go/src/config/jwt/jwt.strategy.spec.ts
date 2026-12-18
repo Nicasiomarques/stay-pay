@@ -28,7 +28,9 @@ describe('JwtStrategy', () => {
 
   it('rejects tokens of users that no longer exist', async () => {
     prisma.user.findUnique.mockResolvedValue(null);
-    await expect(strategy.validate({ sub: 99, type: 'access' })).rejects.toThrow(UnauthorizedException);
+    await expect(strategy.validate({ sub: 99, type: 'access' })).rejects.toThrow(
+      UnauthorizedException,
+    );
   });
 });
 

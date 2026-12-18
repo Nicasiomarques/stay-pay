@@ -114,9 +114,7 @@ export class ReviewsController {
   })
   @ApiResponse({ status: 404, description: 'Avaliação não encontrada' })
   @ApiParam({ name: 'id', description: 'Review ID', type: Number })
-  async findOne(
-    @Param('id', ParseIntPipe) id: number,
-  ): Promise<ReviewDetailResponseDto> {
+  async findOne(@Param('id', ParseIntPipe) id: number): Promise<ReviewDetailResponseDto> {
     return this.reviewsService.getReviewById(id);
   }
 

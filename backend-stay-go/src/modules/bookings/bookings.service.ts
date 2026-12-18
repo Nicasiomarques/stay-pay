@@ -75,35 +75,60 @@ export class BookingsService {
         _sum: { totalPrice: true },
       }),
     ]);
-    return { total, pending, confirmed, completed, cancelled, totalRevenue: toNumber(revenue._sum.totalPrice) };
+    return {
+      total,
+      pending,
+      confirmed,
+      completed,
+      cancelled,
+      totalRevenue: toNumber(revenue._sum.totalPrice),
+    };
   }
 
   async findOne(id: number, user: HotelScopedUser) {
-    const booking = await this.loadAuthorized(id, user, 'Você não tem permissão para ver esta reserva');
+    const booking = await this.loadAuthorized(
+      id,
+      user,
+      'Você não tem permissão para ver esta reserva',
+    );
     return { booking: toBookingDTO(booking) };
   }
 
   async cancel(id: number, user: HotelScopedUser, reason?: string) {
-    const booking = await this.loadAuthorized(id, user, 'Você não tem permissão para cancelar esta reserva');
+    const booking = await this.loadAuthorized(
+      id,
+      user,
+      'Você não tem permissão para cancelar esta reserva',
+    );
     if (!canCancelBooking(booking)) {
       throw new BadRequestException('Esta reserva já não pode ser cancelada');
     }
     await this.applyCancellation(booking, reason);
-    const updated = await this.prisma.booking.findUniqueOrThrow({ where: { id }, include: BOOKING_INCLUDE });
+    const updated = await this.prisma.booking.findUniqueOrThrow({
+      where: { id },
+      include: BOOKING_INCLUDE,
+    });
     const refunded = updated.paymentStatus === PaymentStatus.REFUNDED;
     return {
       booking: toBookingDTO(updated),
-      message: refunded ? 'Reserva cancelada. O reembolso foi processado.' : 'Reserva cancelada com sucesso',
+      message: refunded
+        ? 'Reserva cancelada. O reembolso foi processado.'
+        : 'Reserva cancelada com sucesso',
     };
   }
 
   async updateStatus(id: number, dto: UpdateBookingStatusDto, user: HotelScopedUser) {
-    const booking = await this.prisma.booking.findUnique({ where: { id }, include: BOOKING_INCLUDE });
+    const booking = await this.prisma.booking.findUnique({
+      where: { id },
+      include: BOOKING_INCLUDE,
+    });
     if (!booking) throw new NotFoundException('Reserva não encontrada');
     assertHotelAccess(user, booking.hotelId);
 
     if (!VALID_TRANSITIONS[booking.status].includes(dto.status)) {
-      throw new BadRequestException(`Transição de estado inválida: ${booking.status} → ${dto.status}`);
+      throw new BadRequestException(
+        `Transição de estado inválida: ${booking.status} → ${dto.status}`,
+      );
     }
 
     if (dto.status === BookingStatus.CANCELLED) {
@@ -114,10 +139,15 @@ export class BookingsService {
         data: { status: dto.status },
       });
       if (changed.count === 0) {
-        throw new BadRequestException('A reserva foi alterada entretanto. Atualize e tente novamente.');
+        throw new BadRequestException(
+          'A reserva foi alterada entretanto. Atualize e tente novamente.',
+        );
       }
     }
-    const updated = await this.prisma.booking.findUniqueOrThrow({ where: { id }, include: ADMIN_INCLUDE });
+    const updated = await this.prisma.booking.findUniqueOrThrow({
+      where: { id },
+      include: ADMIN_INCLUDE,
+    });
     return toAdminBookingItem(updated);
   }
 
@@ -135,7 +165,9 @@ export class BookingsService {
           status: BookingStatus.CANCELLED,
           cancelledAt: new Date(),
           ...(refundedIds.length > 0 && { paymentStatus: PaymentStatus.REFUNDED }),
-          ...(booking.paymentStatus === PaymentStatus.PENDING && { paymentStatus: PaymentStatus.FAILED }),
+          ...(booking.paymentStatus === PaymentStatus.PENDING && {
+            paymentStatus: PaymentStatus.FAILED,
+          }),
         },
       });
       if (changed.count === 0) {
@@ -151,7 +183,10 @@ export class BookingsService {
 
   /** Owner, admin of the booking's hotel, or superuser. */
   private async loadAuthorized(id: number, user: HotelScopedUser, denied: string) {
-    const booking = await this.prisma.booking.findUnique({ where: { id }, include: BOOKING_INCLUDE });
+    const booking = await this.prisma.booking.findUnique({
+      where: { id },
+      include: BOOKING_INCLUDE,
+    });
     if (!booking) throw new NotFoundException('Reserva não encontrada');
     if (booking.userId === user.id) return booking;
     if (user.role !== UserRole.SUPERUSER && user.role !== UserRole.HOTEL_ADMIN) {

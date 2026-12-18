@@ -17,13 +17,19 @@ export class CreateBookingDto {
   @Min(1)
   hotelId: number;
 
-  @ApiPropertyOptional({ example: 3, description: 'Obrigatório excepto em reservas por horas de pensões' })
+  @ApiPropertyOptional({
+    example: 3,
+    description: 'Obrigatório excepto em reservas por horas de pensões',
+  })
   @IsOptional()
   @IsInt({ message: 'O ID do quarto deve ser um número inteiro' })
   @Min(1)
   roomId?: number;
 
-  @ApiProperty({ example: '2027-01-10', description: 'ISO 8601 (data ou data/hora para reservas por horas)' })
+  @ApiProperty({
+    example: '2027-01-10',
+    description: 'ISO 8601 (data ou data/hora para reservas por horas)',
+  })
   @IsISO8601({}, { message: 'Data de check-in inválida' })
   checkIn: string;
 
@@ -32,7 +38,10 @@ export class CreateBookingDto {
   @IsISO8601({}, { message: 'Data de check-out inválida' })
   checkOut?: string;
 
-  @ApiPropertyOptional({ example: 4, description: 'Pensão: duração em horas (deve existir um preço para ela)' })
+  @ApiPropertyOptional({
+    example: 4,
+    description: 'Pensão: duração em horas (deve existir um preço para ela)',
+  })
   @IsOptional()
   @IsInt({ message: 'A duração deve ser um número inteiro de horas' })
   @Min(1)

@@ -6,7 +6,7 @@ export class UpdateBookingStatusDto {
   @ApiProperty({
     enum: BookingStatus,
     example: BookingStatus.CONFIRMED,
-    description: 'New booking status'
+    description: 'New booking status',
   })
   @IsEnum(BookingStatus)
   status: BookingStatus;

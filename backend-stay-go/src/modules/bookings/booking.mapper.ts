@@ -53,7 +53,9 @@ export function toNumber(value: Prisma.Decimal | number | string | null | undefi
   return typeof value === 'number' ? value : Number(value.toString());
 }
 
-export function toApiPaymentMethod(method: PaymentMethod | null | undefined): ApiPaymentMethod | null {
+export function toApiPaymentMethod(
+  method: PaymentMethod | null | undefined,
+): ApiPaymentMethod | null {
   if (!method) return null;
   return method === PaymentMethod.CARD ? 'card' : 'mobile-money';
 }
@@ -62,10 +64,13 @@ export function fromApiPaymentMethod(method: ApiPaymentMethod): PaymentMethod {
   return method === 'card' ? PaymentMethod.CARD : PaymentMethod.MOBILE_MONEY;
 }
 
-type FlagSource = Pick<BookingWithRelations, 'status' | 'checkIn'> & { reviews?: Array<{ id: number }> };
+type FlagSource = Pick<BookingWithRelations, 'status' | 'checkIn'> & {
+  reviews?: Array<{ id: number }>;
+};
 
 export function canCancelBooking(booking: FlagSource, now: Date = new Date()): boolean {
-  const active = booking.status === BookingStatus.PENDING || booking.status === BookingStatus.CONFIRMED;
+  const active =
+    booking.status === BookingStatus.PENDING || booking.status === BookingStatus.CONFIRMED;
   return active && booking.checkIn.getTime() > now.getTime();
 }
 
@@ -116,7 +121,10 @@ export function toBookingDTO(booking: BookingWithRelations, now: Date = new Date
   };
 }
 
-export function toBookingListItemDTO(booking: BookingWithRelations, now: Date = new Date()): BookingListItemDTO {
+export function toBookingListItemDTO(
+  booking: BookingWithRelations,
+  now: Date = new Date(),
+): BookingListItemDTO {
   return {
     id: booking.id,
     confirmationCode: booking.confirmationCode ?? `SG-${booking.id}`,

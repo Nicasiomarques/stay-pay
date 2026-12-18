@@ -9,13 +9,7 @@ import {
   ParseIntPipe,
   UseGuards,
 } from '@nestjs/common';
-import {
-  ApiTags,
-  ApiOperation,
-  ApiResponse,
-  ApiParam,
-  ApiBearerAuth,
-} from '@nestjs/swagger';
+import { ApiTags, ApiOperation, ApiResponse, ApiParam, ApiBearerAuth } from '@nestjs/swagger';
 import { ProductServicesService } from './product-services.service';
 import { CreateProductServiceDto } from './dto/create-product-service.dto';
 import { UpdateProductServiceDto } from './dto/update-product-service.dto';

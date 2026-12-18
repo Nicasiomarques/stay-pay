@@ -61,10 +61,7 @@ export class StaffController {
     status: 200,
     description: 'List of staff members',
   })
-  async findAll(
-    @CurrentUser() user: CurrentUserData,
-    @Query('hotelId') hotelId?: string,
-  ) {
+  async findAll(@CurrentUser() user: CurrentUserData, @Query('hotelId') hotelId?: string) {
     return this.staffService.findAll(
       hotelId ? parseInt(hotelId) : undefined,
       user.role,
@@ -80,10 +77,7 @@ export class StaffController {
     status: 200,
     description: 'Staff statistics',
   })
-  async getStats(
-    @CurrentUser() user: CurrentUserData,
-    @Query('hotelId') hotelId?: string,
-  ) {
+  async getStats(@CurrentUser() user: CurrentUserData, @Query('hotelId') hotelId?: string) {
     return this.staffService.getStats(
       hotelId ? parseInt(hotelId) : undefined,
       user.role,

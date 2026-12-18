@@ -87,13 +87,15 @@ describe('BookingsService.cancel', () => {
   });
 
   it('rejects past or completed bookings and strangers', async () => {
-    await expect(setup(booking({ checkIn: new Date(Date.now() - 86400000) })).service.cancel(1, owner)).rejects.toBeInstanceOf(
-      BadRequestException,
+    await expect(
+      setup(booking({ checkIn: new Date(Date.now() - 86400000) })).service.cancel(1, owner),
+    ).rejects.toBeInstanceOf(BadRequestException);
+    await expect(
+      setup(booking({ status: 'COMPLETED' })).service.cancel(1, owner),
+    ).rejects.toBeInstanceOf(BadRequestException);
+    await expect(setup().service.cancel(1, { id: 6, role: UserRole.USER })).rejects.toBeInstanceOf(
+      ForbiddenException,
     );
-    await expect(setup(booking({ status: 'COMPLETED' })).service.cancel(1, owner)).rejects.toBeInstanceOf(
-      BadRequestException,
-    );
-    await expect(setup().service.cancel(1, { id: 6, role: UserRole.USER })).rejects.toBeInstanceOf(ForbiddenException);
     await expect(
       setup().service.cancel(1, { id: 6, role: UserRole.HOTEL_ADMIN, hotelId: 2 }),
     ).rejects.toBeInstanceOf(ForbiddenException);

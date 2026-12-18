@@ -1,8 +1,4 @@
-import {
-  Injectable,
-  NotFoundException,
-  Logger,
-} from '@nestjs/common';
+import { Injectable, NotFoundException, Logger } from '@nestjs/common';
 import { PrismaService } from '@config/prisma/prisma.service';
 import { CreateProductServiceDto } from './dto/create-product-service.dto';
 import { UpdateProductServiceDto } from './dto/update-product-service.dto';
@@ -33,7 +29,10 @@ export class ProductServicesService {
   }
 
   async create(hotelId: number, data: CreateProductServiceDto): Promise<ProductServiceResponseDto> {
-    const hotel = await this.prisma.hotel.findUnique({ where: { id: hotelId }, select: { id: true } });
+    const hotel = await this.prisma.hotel.findUnique({
+      where: { id: hotelId },
+      select: { id: true },
+    });
     if (!hotel) {
       throw new NotFoundException('Hotel não encontrado');
     }

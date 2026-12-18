@@ -24,7 +24,7 @@ export function configureApp(app: NestExpressApplication): NestExpressApplicatio
 
   // Enable CORS - Support wildcard (*) for development
   const allowedOriginsEnv = process.env.ALLOWED_ORIGINS || '';
-  
+
   // Handle wildcard for development
   const isWildcard = allowedOriginsEnv === '*';
   const allowedOrigins = isWildcard ? '*' : allowedOriginsEnv.split(',').filter(Boolean);
@@ -39,7 +39,7 @@ export function configureApp(app: NestExpressApplication): NestExpressApplicatio
   }
 
   app.enableCors({
-    origin: isWildcard ? true : (allowedOrigins.length > 0 ? allowedOrigins : false),
+    origin: isWildcard ? true : allowedOrigins.length > 0 ? allowedOrigins : false,
     methods: ['GET', 'OPTIONS', 'POST', 'PUT', 'DELETE', 'PATCH'],
     allowedHeaders: ['Content-Type', 'Authorization'],
     // Auth uses bearer tokens, not cookies: never combine a reflected wildcard origin with credentials.

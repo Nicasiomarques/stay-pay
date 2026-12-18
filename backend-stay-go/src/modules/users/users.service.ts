@@ -144,10 +144,7 @@ export class UsersService {
     return { success: true };
   }
 
-  async uploadAvatar(
-    userId: number,
-    avatarBase64: string,
-  ): Promise<{ avatar: string }> {
+  async uploadAvatar(userId: number, avatarBase64: string): Promise<{ avatar: string }> {
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
     });
@@ -172,9 +169,7 @@ export class UsersService {
       throw new ConflictException('Email já está registrado');
     }
 
-    const hashedPassword = await import('bcrypt').then(bcrypt =>
-      bcrypt.hash(dto.password, 10),
-    );
+    const hashedPassword = await import('bcrypt').then((bcrypt) => bcrypt.hash(dto.password, 10));
 
     const DEFAULT_PREFERENCES = {
       language: 'pt',
@@ -198,6 +193,6 @@ export class UsersService {
   }
 
   async validatePassword(plainPassword: string, hashedPassword: string): Promise<boolean> {
-    return import('bcrypt').then(bcrypt => bcrypt.compare(plainPassword, hashedPassword));
+    return import('bcrypt').then((bcrypt) => bcrypt.compare(plainPassword, hashedPassword));
   }
 }

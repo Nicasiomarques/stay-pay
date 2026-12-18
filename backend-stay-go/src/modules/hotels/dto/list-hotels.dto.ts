@@ -1,13 +1,4 @@
-import {
-  IsString,
-  IsNumber,
-  IsOptional,
-  Min,
-  Max,
-  IsArray,
-  IsEnum,
-  IsInt,
-} from 'class-validator';
+import { IsString, IsNumber, IsOptional, Min, Max, IsArray, IsEnum, IsInt } from 'class-validator';
 import { Type, Transform } from 'class-transformer';
 import { ApiPropertyOptional } from '@nestjs/swagger';
 

@@ -13,7 +13,13 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiExcludeEndpoint, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBearerAuth,
+  ApiExcludeEndpoint,
+  ApiOperation,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 import { Request } from 'express';
 import { JwtAuthGuard } from '@config/jwt/jwt-auth.guard';
 import { CurrentUser } from '@common/decorators/current-user.decorator';
@@ -29,9 +35,14 @@ export class PaymentsController {
   @Post()
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth('JWT-auth')
-  @ApiOperation({ summary: 'Start a payment for a booking (card → hosted checkout, mobile money → push to phone)' })
+  @ApiOperation({
+    summary: 'Start a payment for a booking (card → hosted checkout, mobile money → push to phone)',
+  })
   @ApiResponse({ status: 201, description: '{ payment, booking }' })
-  @ApiResponse({ status: 409, description: 'Booking already paid / payment in progress / not payable' })
+  @ApiResponse({
+    status: 409,
+    description: 'Booking already paid / payment in progress / not payable',
+  })
   create(@Body() dto: CreatePaymentDto, @CurrentUser() user: HotelScopedUser) {
     return this.paymentsService.create(user, dto);
   }
@@ -56,7 +67,8 @@ export class PaymentsController {
   ) {
     // main.ts creates the app with { rawBody: true }, so the exact bytes received are available
     // for JSON/urlencoded bodies. Never re-serialise req.body: that would verify different bytes.
-    if (!req.rawBody) throw new BadRequestException('Corpo do webhook em falta ou num formato não suportado');
+    if (!req.rawBody)
+      throw new BadRequestException('Corpo do webhook em falta ou num formato não suportado');
     return this.paymentsService.handleWebhook(provider, req.rawBody, signature);
   }
 }

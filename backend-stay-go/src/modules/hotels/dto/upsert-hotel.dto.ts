@@ -16,7 +16,16 @@ import {
   ValidateNested,
 } from 'class-validator';
 
-const CATEGORY_IDS = ['hotel', 'pensao', 'luxury', 'resort', 'inn', 'budget', 'boutique', 'business'] as const;
+const CATEGORY_IDS = [
+  'hotel',
+  'pensao',
+  'luxury',
+  'resort',
+  'inn',
+  'budget',
+  'boutique',
+  'business',
+] as const;
 const lower = ({ value }: { value: unknown }) =>
   Array.isArray(value) ? value.map((v) => (typeof v === 'string' ? v.toLowerCase() : v)) : value;
 

@@ -29,10 +29,7 @@ export class ReviewsService {
     private readonly cache: CacheService,
   ) {}
 
-  async getReviewsByHotel(
-    hotelId: number,
-    query: ListReviewsDto,
-  ): Promise<ReviewsListResponseDto> {
+  async getReviewsByHotel(hotelId: number, query: ListReviewsDto): Promise<ReviewsListResponseDto> {
     // Check if hotel exists
     const hotelExists = await this.prisma.hotel.findUnique({
       where: { id: hotelId },
@@ -169,9 +166,7 @@ export class ReviewsService {
       });
 
       if (!booking) {
-        throw new ForbiddenException(
-          'Você só pode avaliar após completar uma reserva neste hotel',
-        );
+        throw new ForbiddenException('Você só pode avaliar após completar uma reserva neste hotel');
       }
 
       // Check if user already reviewed this specific booking
@@ -190,10 +185,7 @@ export class ReviewsService {
         where: {
           userId,
           hotelId,
-          OR: [
-            { status: 'COMPLETED' },
-            { status: 'CONFIRMED', checkOut: { lt: now } },
-          ],
+          OR: [{ status: 'COMPLETED' }, { status: 'CONFIRMED', checkOut: { lt: now } }],
         },
         select: { id: true },
       });
@@ -340,7 +332,10 @@ export class ReviewsService {
 
   /** Increments helpfulCount. Votes are not tracked per user yet (a user can vote more than once). */
   async markHelpful(id: number): Promise<{ helpfulCount: number }> {
-    const review = await this.prisma.review.findUnique({ where: { id }, select: { hotelId: true } });
+    const review = await this.prisma.review.findUnique({
+      where: { id },
+      select: { hotelId: true },
+    });
     if (!review) {
       throw new NotFoundException('Avaliação não encontrada');
     }
@@ -386,8 +381,8 @@ export class ReviewsService {
       _count: true,
     });
 
-    const averageRating = aggregations._avg.rating 
-      ? Number(aggregations._avg.rating.toFixed(1)) 
+    const averageRating = aggregations._avg.rating
+      ? Number(aggregations._avg.rating.toFixed(1))
       : 0;
     const reviewCount = aggregations._count;
 
@@ -399,7 +394,9 @@ export class ReviewsService {
       },
     });
 
-    this.logger.debug(`Updated hotel ${hotelId} rating to ${averageRating} (${reviewCount} reviews)`);
+    this.logger.debug(
+      `Updated hotel ${hotelId} rating to ${averageRating} (${reviewCount} reviews)`,
+    );
   }
 
   private buildOrderBy(sortBy: SortByEnum): any {

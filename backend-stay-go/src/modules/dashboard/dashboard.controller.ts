@@ -1,10 +1,4 @@
-import {
-  Controller,
-  Get,
-  Query,
-  UseGuards,
-  Param,
-} from '@nestjs/common';
+import { Controller, Get, Query, UseGuards, Param } from '@nestjs/common';
 import {
   ApiTags,
   ApiOperation,
@@ -39,10 +33,7 @@ export class DashboardController {
     status: 403,
     description: 'Forbidden - cannot access other hotel',
   })
-  async getStats(
-    @Query('hotelId') hotelId?: string,
-    @CurrentUser() user?: any,
-  ) {
+  async getStats(@Query('hotelId') hotelId?: string, @CurrentUser() user?: any) {
     const hotelIdNum = hotelId ? parseInt(hotelId) : user.hotelId;
 
     if (user.role === UserRole.SUPERUSER && !hotelId) {
@@ -50,11 +41,7 @@ export class DashboardController {
       return this.dashboardService.getSuperuserStats();
     }
 
-    return this.dashboardService.getHotelStats(
-      hotelIdNum,
-      user.role,
-      user.hotelId,
-    );
+    return this.dashboardService.getHotelStats(hotelIdNum, user.role, user.hotelId);
   }
 
   @Get('revenue')
@@ -73,12 +60,7 @@ export class DashboardController {
   ) {
     const hotelIdNum = hotelId ? parseInt(hotelId) : user.hotelId;
 
-    return this.dashboardService.getRevenueData(
-      hotelIdNum,
-      period,
-      user.role,
-      user.hotelId,
-    );
+    return this.dashboardService.getRevenueData(hotelIdNum, period, user.role, user.hotelId);
   }
 
   @Get('bookings')
@@ -98,12 +80,7 @@ export class DashboardController {
     const hotelIdNum = hotelId ? parseInt(hotelId) : user.hotelId;
     const limitNum = parseInt(limit) || 20;
 
-    return this.dashboardService.getRecentBookings(
-      hotelIdNum,
-      limitNum,
-      user.role,
-      user.hotelId,
-    );
+    return this.dashboardService.getRecentBookings(hotelIdNum, limitNum, user.role, user.hotelId);
   }
 
   @Get('occupancy/:hotelId')
@@ -118,14 +95,7 @@ export class DashboardController {
     status: 404,
     description: 'Hotel not found',
   })
-  async getOccupancyRate(
-    @Param('hotelId') hotelId: string,
-    @CurrentUser() user?: any,
-  ) {
-    return this.dashboardService.getOccupancyRate(
-      parseInt(hotelId),
-      user.role,
-      user.hotelId,
-    );
+  async getOccupancyRate(@Param('hotelId') hotelId: string, @CurrentUser() user?: any) {
+    return this.dashboardService.getOccupancyRate(parseInt(hotelId), user.role, user.hotelId);
   }
 }

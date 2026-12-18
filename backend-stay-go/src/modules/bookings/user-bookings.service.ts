@@ -10,13 +10,22 @@ import { ListUserBookingsDto, UserBookingFilter } from './dto/list-user-bookings
  * completed = COMPLETED, or CONFIRMED with checkOut < now
  * cancelled = CANCELLED
  */
-export function userBookingFilterWhere(filter: UserBookingFilter, now: Date): Prisma.BookingWhereInput {
+export function userBookingFilterWhere(
+  filter: UserBookingFilter,
+  now: Date,
+): Prisma.BookingWhereInput {
   switch (filter) {
     case 'upcoming':
-      return { status: { in: [BookingStatus.PENDING, BookingStatus.CONFIRMED] }, checkOut: { gte: now } };
+      return {
+        status: { in: [BookingStatus.PENDING, BookingStatus.CONFIRMED] },
+        checkOut: { gte: now },
+      };
     case 'completed':
       return {
-        OR: [{ status: BookingStatus.COMPLETED }, { status: BookingStatus.CONFIRMED, checkOut: { lt: now } }],
+        OR: [
+          { status: BookingStatus.COMPLETED },
+          { status: BookingStatus.CONFIRMED, checkOut: { lt: now } },
+        ],
       };
     case 'cancelled':
       return { status: BookingStatus.CANCELLED };

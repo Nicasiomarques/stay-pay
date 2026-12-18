@@ -1,9 +1,4 @@
-import {
-  Injectable,
-  NotFoundException,
-  ConflictException,
-  Logger,
-} from '@nestjs/common';
+import { Injectable, NotFoundException, ConflictException, Logger } from '@nestjs/common';
 import { PrismaService } from '@config/prisma/prisma.service';
 import { CacheService } from '@config/cache/cache.service';
 import { CreateFavoriteDto } from './dto/create-favorite.dto';
@@ -109,10 +104,7 @@ export class FavoritesService {
     this.logger.log(`Favorite removed: user ${userId} -> hotel ${hotelId}`);
   }
 
-  async getFavorites(
-    userId: number,
-    query: ListFavoritesDto,
-  ): Promise<FavoritesListResponseDto> {
+  async getFavorites(userId: number, query: ListFavoritesDto): Promise<FavoritesListResponseDto> {
     const cacheKey = `favorites:user:${userId}:${JSON.stringify(query)}`;
     const cached = this.cache.get<FavoritesListResponseDto>(cacheKey);
 
@@ -199,10 +191,7 @@ export class FavoritesService {
     const { category, amenities, rooms } = favorite.hotel;
 
     // Calculate minimum price from rooms
-    const price =
-      rooms.length > 0
-        ? Number(rooms[0].price)
-        : Number(favorite.hotel.basePrice);
+    const price = rooms.length > 0 ? Number(rooms[0].price) : Number(favorite.hotel.basePrice);
 
     return {
       id: favorite.id,

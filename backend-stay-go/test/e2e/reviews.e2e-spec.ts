@@ -25,7 +25,11 @@ describe('Reviews require a stay (e2e)', () => {
     prisma = app.get(PrismaService);
     const res = await http
       .post(api('/auth/register'))
-      .send({ name: 'E2E Reviewer', email: `e2e-review-${uniq()}@staygo.test`, password: 'Passw0rd!' })
+      .send({
+        name: 'E2E Reviewer',
+        email: `e2e-review-${uniq()}@staygo.test`,
+        password: 'Passw0rd!',
+      })
       .expect(201);
     token = res.body.token;
     userId = res.body.user.id;
@@ -33,7 +37,8 @@ describe('Reviews require a stay (e2e)', () => {
 
   afterAll(async () => {
     // Deleting through the API recalculates the hotel rating.
-    if (reviewId) await http.delete(api(`/reviews/${reviewId}`)).set('Authorization', `Bearer ${token}`);
+    if (reviewId)
+      await http.delete(api(`/reviews/${reviewId}`)).set('Authorization', `Bearer ${token}`);
     if (userId) await prisma.user.delete({ where: { id: userId } }).catch(() => undefined);
     await app?.close();
   });

@@ -1,11 +1,5 @@
 import { Controller, Get, Param, Query, ParseIntPipe } from '@nestjs/common';
-import {
-  ApiTags,
-  ApiOperation,
-  ApiResponse,
-  ApiQuery,
-  ApiParam,
-} from '@nestjs/swagger';
+import { ApiTags, ApiOperation, ApiResponse, ApiQuery, ApiParam } from '@nestjs/swagger';
 import { OffersService } from './offers.service';
 import { ListOffersDto } from './dto/list-offers.dto';
 import { OffersListResponseDto, OfferResponseDto } from './dto/offer-response.dto';

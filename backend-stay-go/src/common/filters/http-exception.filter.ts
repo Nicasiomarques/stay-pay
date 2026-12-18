@@ -32,7 +32,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
       return;
     }
 
-    const requestId = request.headers['x-request-id'] as string || randomUUID();
+    const requestId = (request.headers['x-request-id'] as string) || randomUUID();
 
     let status = HttpStatus.INTERNAL_SERVER_ERROR;
     let errorCode = 'INTERNAL_SERVER_ERROR';

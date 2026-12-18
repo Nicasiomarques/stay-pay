@@ -120,7 +120,6 @@ export class DashboardService {
   async getSuperuserStats() {
     const now = new Date();
     const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-    const startOfYear = new Date(now.getFullYear(), 0, 1);
 
     const [
       totalHotels,
@@ -223,7 +222,12 @@ export class DashboardService {
     };
   }
 
-  async getRevenueData(hotelId: number | null, period: string, userRole: UserRole, userHotelId?: number) {
+  async getRevenueData(
+    hotelId: number | null,
+    period: string,
+    userRole: UserRole,
+    userHotelId?: number,
+  ) {
     // Check permissions
     if (userRole === UserRole.HOTEL_ADMIN && hotelId && hotelId !== userHotelId) {
       throw new NotFoundException('Hotel não encontrado');
@@ -231,28 +235,22 @@ export class DashboardService {
 
     const now = new Date();
     let startDate: Date;
-    let groupBy: string;
 
     switch (period) {
       case '7d':
         startDate = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
-        groupBy = 'day';
         break;
       case '30d':
         startDate = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
-        groupBy = 'day';
         break;
       case '90d':
         startDate = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000);
-        groupBy = 'week';
         break;
       case '1y':
         startDate = new Date(now.setFullYear(now.getFullYear() - 1));
-        groupBy = 'month';
         break;
       default:
         startDate = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
-        groupBy = 'day';
     }
 
     const whereClause: any = {
@@ -297,7 +295,12 @@ export class DashboardService {
     };
   }
 
-  async getRecentBookings(hotelId: number | null, limit: number, userRole: UserRole, userHotelId?: number) {
+  async getRecentBookings(
+    hotelId: number | null,
+    limit: number,
+    userRole: UserRole,
+    userHotelId?: number,
+  ) {
     // Check permissions
     if (userRole === UserRole.HOTEL_ADMIN && hotelId && hotelId !== userHotelId) {
       throw new NotFoundException('Hotel não encontrado');
@@ -369,9 +372,8 @@ export class DashboardService {
     const totalRoomNights = totalRooms * 30; // Approximate
     const bookedRoomNights = monthlyBookings.length * 2; // Average 2 nights per booking
 
-    const occupancyRate = totalRoomNights > 0
-      ? Math.round((bookedRoomNights / totalRoomNights) * 100)
-      : 0;
+    const occupancyRate =
+      totalRoomNights > 0 ? Math.round((bookedRoomNights / totalRoomNights) * 100) : 0;
 
     return {
       hotelId,

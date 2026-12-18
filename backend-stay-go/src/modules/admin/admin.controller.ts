@@ -6,18 +6,10 @@ import {
   Delete,
   Body,
   Param,
-  Query,
   UseGuards,
   ParseIntPipe,
 } from '@nestjs/common';
-import {
-  ApiTags,
-  ApiOperation,
-  ApiResponse,
-  ApiBearerAuth,
-  ApiParam,
-  ApiQuery,
-} from '@nestjs/swagger';
+import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth, ApiParam } from '@nestjs/swagger';
 import { AdminService } from './admin.service';
 import { CreateAdminDto } from './dto/create-admin.dto';
 import { UpdateAdminDto } from './dto/update-admin.dto';
@@ -118,7 +110,7 @@ export class AdminController {
   })
   async findOne(@Param('id', ParseIntPipe) id: number, @CurrentUser() user: CurrentUserData) {
     // Hotel admins only see admins of their own hotel (404 otherwise, to not leak ids).
-    const scope = user.role === UserRole.HOTEL_ADMIN ? user.hotelId ?? -1 : undefined;
+    const scope = user.role === UserRole.HOTEL_ADMIN ? (user.hotelId ?? -1) : undefined;
     return this.adminService.findOne(id, scope);
   }
 

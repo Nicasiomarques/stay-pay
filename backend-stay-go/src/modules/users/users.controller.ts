@@ -9,12 +9,7 @@ import {
   HttpCode,
   HttpStatus,
 } from '@nestjs/common';
-import {
-  ApiTags,
-  ApiOperation,
-  ApiResponse,
-  ApiBearerAuth,
-} from '@nestjs/swagger';
+import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
 import { UsersService } from './users.service';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { UploadAvatarDto } from './dto/upload-avatar.dto';
@@ -45,10 +40,7 @@ export class UsersController {
     status: 200,
     description: 'User profile updated',
   })
-  async updateProfile(
-    @CurrentUser() user: { id: number },
-    @Body() dto: UpdateProfileDto,
-  ) {
+  async updateProfile(@CurrentUser() user: { id: number }, @Body() dto: UpdateProfileDto) {
     return this.usersService.updateProfile(user.id, dto);
   }
 
@@ -70,10 +62,7 @@ export class UsersController {
     status: 200,
     description: 'Avatar uploaded successfully',
   })
-  async uploadAvatar(
-    @CurrentUser() user: { id: number },
-    @Body() dto: UploadAvatarDto,
-  ) {
+  async uploadAvatar(@CurrentUser() user: { id: number }, @Body() dto: UploadAvatarDto) {
     return this.usersService.uploadAvatar(user.id, dto.avatar);
   }
 }

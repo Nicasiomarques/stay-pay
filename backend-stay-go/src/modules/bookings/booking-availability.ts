@@ -4,7 +4,10 @@ import { BookingStatus, PaymentStatus, Prisma } from '@prisma/client';
 export const PENDING_HOLD_MINUTES = 30;
 
 /** Payment states of a PENDING booking whose hold expires (no payment is in flight). */
-export const EXPIRING_PAYMENT_STATUSES: PaymentStatus[] = [PaymentStatus.UNPAID, PaymentStatus.FAILED];
+export const EXPIRING_PAYMENT_STATUSES: PaymentStatus[] = [
+  PaymentStatus.UNPAID,
+  PaymentStatus.FAILED,
+];
 
 export function holdLimitFrom(now: Date = new Date()): Date {
   return new Date(now.getTime() - PENDING_HOLD_MINUTES * 60 * 1000);
@@ -43,7 +46,10 @@ export function overlappingBookingsWhere(params: {
       { status: BookingStatus.CONFIRMED },
       {
         status: BookingStatus.PENDING,
-        OR: [{ paymentStatus: { notIn: EXPIRING_PAYMENT_STATUSES } }, { createdAt: { gte: holdLimit } }],
+        OR: [
+          { paymentStatus: { notIn: EXPIRING_PAYMENT_STATUSES } },
+          { createdAt: { gte: holdLimit } },
+        ],
       },
     ],
   };
@@ -64,7 +70,13 @@ export function isRoomAvailable(
 
 /** In-memory twin of `overlappingBookingsWhere` (used by tests and documentation of the rule). */
 export function bookingBlocksRange(
-  existing: { status: BookingStatus; paymentStatus: PaymentStatus; checkIn: Date; checkOut: Date; createdAt: Date },
+  existing: {
+    status: BookingStatus;
+    paymentStatus: PaymentStatus;
+    checkIn: Date;
+    checkOut: Date;
+    createdAt: Date;
+  },
   range: { checkIn: Date; checkOut: Date },
   now: Date = new Date(),
 ): boolean {

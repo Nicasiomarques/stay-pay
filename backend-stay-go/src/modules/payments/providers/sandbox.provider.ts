@@ -27,9 +27,19 @@ export class SandboxPaymentProvider implements PaymentProvider {
   async createPayment(input: CreateProviderPaymentInput): Promise<ProviderPaymentResult> {
     const providerReference = `SBX-${input.reference}`;
     if (input.method === PaymentMethod.CARD) {
-      return { status: PaymentTransactionStatus.SUCCEEDED, providerReference, checkoutUrl: null, failureReason: null };
+      return {
+        status: PaymentTransactionStatus.SUCCEEDED,
+        providerReference,
+        checkoutUrl: null,
+        failureReason: null,
+      };
     }
-    return { status: PaymentTransactionStatus.PENDING, providerReference, checkoutUrl: null, failureReason: null };
+    return {
+      status: PaymentTransactionStatus.PENDING,
+      providerReference,
+      checkoutUrl: null,
+      failureReason: null,
+    };
   }
 
   async getStatus(payment: ProviderPaymentSnapshot): Promise<ProviderStatusResult> {
@@ -47,7 +57,10 @@ export class SandboxPaymentProvider implements PaymentProvider {
   }
 
   async refund(payment: ProviderPaymentSnapshot): Promise<{ status: PaymentTransactionStatus }> {
-    if (payment.status !== PaymentTransactionStatus.SUCCEEDED && payment.status !== PaymentTransactionStatus.REFUNDED) {
+    if (
+      payment.status !== PaymentTransactionStatus.SUCCEEDED &&
+      payment.status !== PaymentTransactionStatus.REFUNDED
+    ) {
       throw new Error(`Sandbox: cannot refund payment in status ${payment.status}`);
     }
     return { status: PaymentTransactionStatus.REFUNDED };

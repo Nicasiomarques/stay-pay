@@ -1,9 +1,4 @@
-import {
-  BadRequestException,
-  Injectable,
-  NotFoundException,
-  Logger,
-} from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException, Logger } from '@nestjs/common';
 import { CreateHotelDto, OfferInputDto, UpdateHotelDto } from './dto/upsert-hotel.dto';
 import { PrismaService } from '@config/prisma/prisma.service';
 import { CacheService } from '@config/cache/cache.service';
@@ -132,22 +127,18 @@ export class HotelsService {
     const toRad = (deg: number) => (deg * Math.PI) / 180;
 
     const nearby = allHotels
-      .map(hotel => {
+      .map((hotel) => {
         if (hotel.latitude == null || hotel.longitude == null) return null;
         const dLat = toRad(hotel.latitude - latitude);
         const dLng = toRad(hotel.longitude - longitude);
         const a =
           Math.sin(dLat / 2) ** 2 +
-          Math.cos(toRad(latitude)) *
-            Math.cos(toRad(hotel.latitude)) *
-            Math.sin(dLng / 2) ** 2;
+          Math.cos(toRad(latitude)) * Math.cos(toRad(hotel.latitude)) * Math.sin(dLng / 2) ** 2;
         const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
         const dist = R * c;
         return { hotel, distance: dist };
       })
-      .filter((item): item is NonNullable<typeof item> =>
-        item !== null && item.distance <= radius
-      )
+      .filter((item): item is NonNullable<typeof item> => item !== null && item.distance <= radius)
       .sort((a, b) => a.distance - b.distance);
 
     const total = nearby.length;
@@ -182,8 +173,11 @@ export class HotelsService {
         // Server-managed: recalculated from reviews by ReviewsService.
         rating: 0,
         basePrice: 0,
-        imageUrl: (images && images.length > 0) ? images[0] : 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800',
-        galleryImages: (images && images.length > 1) ? images.slice(1) : [],
+        imageUrl:
+          images && images.length > 0
+            ? images[0]
+            : 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800',
+        galleryImages: images && images.length > 1 ? images.slice(1) : [],
         category: {
           connect: { id: 1 },
         },
@@ -216,18 +210,18 @@ export class HotelsService {
     const fullHotel = await this.prisma.hotel.findUnique({
       where: { id: hotel.id },
       include: {
-         category: true,
-         hotelCategories: { include: { category: true } },
-         rooms: true,
-         amenities: { include: { amenity: true } },
-         reviews: { select: { rating: true } },
-         productServices: true,
-         offers: { where: { isActive: true } },
-       },
-     });
+        category: true,
+        hotelCategories: { include: { category: true } },
+        rooms: true,
+        amenities: { include: { amenity: true } },
+        reviews: { select: { rating: true } },
+        productServices: true,
+        offers: { where: { isActive: true } },
+      },
+    });
 
-     this.clearHotelCache(hotel.id);
-     return this.mapToDTO(fullHotel);
+    this.clearHotelCache(hotel.id);
+    return this.mapToDTO(fullHotel);
   }
 
   async updateHotel(id: number, data: UpdateHotelDto) {
@@ -242,10 +236,12 @@ export class HotelsService {
           ...(name !== undefined && { name }),
           ...(description !== undefined && { description }),
           ...(location !== undefined && { location }),
-          ...(images !== undefined && images && images.length > 0 && {
-            imageUrl: images[0],
-            galleryImages: images.slice(1),
-          }),
+          ...(images !== undefined &&
+            images &&
+            images.length > 0 && {
+              imageUrl: images[0],
+              galleryImages: images.slice(1),
+            }),
         },
       });
 
@@ -357,11 +353,7 @@ export class HotelsService {
     }
   }
 
-  private async findHotels(
-    filters: Partial<ListHotelsDto>,
-    skip: number,
-    limit: number,
-  ) {
+  private async findHotels(filters: Partial<ListHotelsDto>, skip: number, limit: number) {
     return this.prisma.hotel.findMany({
       skip,
       take: limit,
@@ -477,12 +469,16 @@ export class HotelsService {
       throw new BadRequestException('O desconto percentual de uma oferta não pode passar de 100%');
     }
     if (discountType === 'FIXED' && offer.discountValue > offer.originalPrice) {
-      throw new BadRequestException('O desconto de uma oferta não pode ser maior que o preço original');
+      throw new BadRequestException(
+        'O desconto de uma oferta não pode ser maior que o preço original',
+      );
     }
     const startDate = new Date(offer.startDate);
     const endDate = new Date(offer.endDate);
     if (endDate < startDate) {
-      throw new BadRequestException('A data de fim de uma oferta deve ser posterior à data de início');
+      throw new BadRequestException(
+        'A data de fim de uma oferta deve ser posterior à data de início',
+      );
     }
     return {
       title: offer.title,
@@ -498,13 +494,25 @@ export class HotelsService {
   }
 
   private mapToDTO(hotel: any): HotelDTO {
-    const { category, amenities, rooms, hotelCategories, reviews, productServices, offers, ...rest } = hotel;
+    const {
+      category,
+      amenities,
+      rooms,
+      hotelCategories,
+      reviews,
+      productServices,
+      offers,
+      ..._rest
+    } = hotel;
 
     // Calculate average rating from reviews
     const reviewCount = reviews?.length || 0;
-    const averageRating = reviewCount > 0
-      ? Number((reviews.reduce((sum: number, r: any) => sum + r.rating, 0) / reviewCount).toFixed(1))
-      : null;
+    const averageRating =
+      reviewCount > 0
+        ? Number(
+            (reviews.reduce((sum: number, r: any) => sum + r.rating, 0) / reviewCount).toFixed(1),
+          )
+        : null;
 
     // Convert Decimal to Number
     const rating = Number(hotel.rating);
@@ -527,9 +535,10 @@ export class HotelsService {
     const mappedAmenities = amenities.map((a: any) => a.amenity.name);
 
     // Map categories (multiple categories support)
-    const categories = hotelCategories && hotelCategories.length > 0
-      ? hotelCategories.map((hc: any) => hc.category.name.toLowerCase())
-      : [category.name.toLowerCase()];
+    const categories =
+      hotelCategories && hotelCategories.length > 0
+        ? hotelCategories.map((hc: any) => hc.category.name.toLowerCase())
+        : [category.name.toLowerCase()];
 
     // Map product services with icons
     const mappedProductServices: ProductServiceDTO[] = (productServices || []).map((ps: any) => ({
@@ -544,9 +553,10 @@ export class HotelsService {
       const discountValue = Number(o.discountValue);
       const discountType = o.discountType || 'PERCENTAGE';
       const discountPercent = discountType === 'PERCENTAGE' ? Number(discountValue) : 0;
-      const finalPrice = discountType === 'FIXED'
-        ? Number(o.originalPrice) - discountValue
-        : Number(o.originalPrice) * (1 - discountValue / 100);
+      const finalPrice =
+        discountType === 'FIXED'
+          ? Number(o.originalPrice) - discountValue
+          : Number(o.originalPrice) * (1 - discountValue / 100);
 
       return {
         id: o.id,
@@ -617,10 +627,10 @@ export class HotelsService {
       const servicePrices = (hotel.bundleServicePrices as number[]) || [];
       const servicesTotal = servicePrices.reduce((sum: number, price: number) => sum + price, 0);
       const roomPrice = minPrice;
-      
+
       // Original = room + all services
       const originalPrice = roomPrice + servicesTotal;
-      
+
       // Calculate discounted price
       const discountPercent = hotel.bundleDiscountPercent || 0;
       const discountAmount = originalPrice * (discountPercent / 100);
@@ -642,27 +652,27 @@ export class HotelsService {
   private getIconForService(serviceName: string): string {
     const iconMap: Record<string, string> = {
       'Wi-Fi': 'wifi',
-      'Estacionamento': 'car',
-      'Piscina': 'waves',
-      'Academia': 'dumbbell',
-      'Restaurante': 'utensils',
-      'Bar': 'wine',
-      'Spa': 'sparkles',
+      Estacionamento: 'car',
+      Piscina: 'waves',
+      Academia: 'dumbbell',
+      Restaurante: 'utensils',
+      Bar: 'wine',
+      Spa: 'sparkles',
       'Ar Condicionado': 'wind',
       'TV a Cabo': 'tv',
-      'Frigobar': 'fridge',
+      Frigobar: 'fridge',
       'Serviço de Quarto': 'bell',
       'Recepção 24h': 'clock',
-      'Lavanderia': 'shirt',
+      Lavanderia: 'shirt',
       'Business Center': 'briefcase',
       'Sala de Reunião': 'users',
-      'transfer': 'car',
+      transfer: 'car',
       'café da manhã': 'coffee',
-      'almoço': 'utensils',
-      'jantar': 'moon',
-      'massagem': 'hand',
-      'spa': 'sparkles',
-      'passeio': 'map',
+      almoço: 'utensils',
+      jantar: 'moon',
+      massagem: 'hand',
+      spa: 'sparkles',
+      passeio: 'map',
     };
     return iconMap[serviceName] || 'circle';
   }

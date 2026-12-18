@@ -19,7 +19,9 @@ export class CreatePaymentDto {
   @IsOptional()
   @Transform(({ value }) => (typeof value === 'string' ? value.replace(/[\s-]/g, '') : value))
   @IsString()
-  @Matches(/^(\+244)?9\d{8}$/, { message: 'Número de telefone inválido (use +2449XXXXXXXX ou 9XXXXXXXX)' })
+  @Matches(/^(\+244)?9\d{8}$/, {
+    message: 'Número de telefone inválido (use +2449XXXXXXXX ou 9XXXXXXXX)',
+  })
   phoneNumber?: string;
 }
 

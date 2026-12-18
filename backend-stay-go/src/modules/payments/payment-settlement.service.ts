@@ -31,7 +31,10 @@ export class PaymentSettlementService {
     if (status === PaymentTransactionStatus.PENDING) return false;
     const updated = await client.payment.updateMany({
       where: { id: paymentId, status: PaymentTransactionStatus.PENDING },
-      data: { status, failureReason: status === PaymentTransactionStatus.FAILED ? failureReason : null },
+      data: {
+        status,
+        failureReason: status === PaymentTransactionStatus.FAILED ? failureReason : null,
+      },
     });
     if (updated.count === 0) {
       if (status !== PaymentTransactionStatus.SUCCEEDED) return false;
@@ -47,8 +50,13 @@ export class PaymentSettlementService {
       });
       if (reopened.count === 0) return false;
       const late = await client.payment.findUniqueOrThrow({ where: { id: paymentId } });
-      this.logger.warn(`Payment ${late.reference} succeeded after its booking was cancelled; refund needed`);
-      await client.booking.update({ where: { id: late.bookingId }, data: { paymentStatus: PaymentStatus.PAID } });
+      this.logger.warn(
+        `Payment ${late.reference} succeeded after its booking was cancelled; refund needed`,
+      );
+      await client.booking.update({
+        where: { id: late.bookingId },
+        data: { paymentStatus: PaymentStatus.PAID },
+      });
       return true;
     }
 
@@ -56,12 +64,21 @@ export class PaymentSettlementService {
     if (status === PaymentTransactionStatus.SUCCEEDED) {
       const confirmed = await client.booking.updateMany({
         where: { id: payment.bookingId, status: BookingStatus.PENDING },
-        data: { paymentStatus: PaymentStatus.PAID, status: BookingStatus.CONFIRMED, paymentMethod: payment.method },
+        data: {
+          paymentStatus: PaymentStatus.PAID,
+          status: BookingStatus.CONFIRMED,
+          paymentMethod: payment.method,
+        },
       });
       if (confirmed.count === 0) {
         // Booking cancelled (or expired) meanwhile: record the money; refundIfBookingCancelled() returns it.
-        this.logger.warn(`Payment ${payment.reference} succeeded for a booking that is no longer PENDING`);
-        await client.booking.update({ where: { id: payment.bookingId }, data: { paymentStatus: PaymentStatus.PAID } });
+        this.logger.warn(
+          `Payment ${payment.reference} succeeded for a booking that is no longer PENDING`,
+        );
+        await client.booking.update({
+          where: { id: payment.bookingId },
+          data: { paymentStatus: PaymentStatus.PAID },
+        });
       }
     } else if (status === PaymentTransactionStatus.FAILED) {
       await client.booking.updateMany({
@@ -90,7 +107,10 @@ export class PaymentSettlementService {
    * Idempotent; refund failures are logged and left for manual follow-up (payment stays SUCCEEDED).
    */
   async refundIfBookingCancelled(paymentId: number): Promise<boolean> {
-    const payment = await this.prisma.payment.findUnique({ where: { id: paymentId }, include: { booking: true } });
+    const payment = await this.prisma.payment.findUnique({
+      where: { id: paymentId },
+      include: { booking: true },
+    });
     if (
       !payment ||
       payment.status !== PaymentTransactionStatus.SUCCEEDED ||
@@ -101,7 +121,9 @@ export class PaymentSettlementService {
     try {
       await this.registry.get(payment.provider).refund(toProviderSnapshot(payment));
     } catch (error) {
-      this.logger.error(`Refund of late payment ${payment.reference} failed: ${(error as Error).message}`);
+      this.logger.error(
+        `Refund of late payment ${payment.reference} failed: ${(error as Error).message}`,
+      );
       return false;
     }
     await this.prisma.$transaction([
@@ -114,7 +136,9 @@ export class PaymentSettlementService {
         data: { paymentStatus: PaymentStatus.REFUNDED },
       }),
     ]);
-    this.logger.log(`Refunded payment ${payment.reference} of cancelled booking ${payment.bookingId}`);
+    this.logger.log(
+      `Refunded payment ${payment.reference} of cancelled booking ${payment.bookingId}`,
+    );
     return true;
   }
 
@@ -131,7 +155,9 @@ export class PaymentSettlementService {
         await this.registry.get(payment.provider).refund(toProviderSnapshot(payment));
       } catch (error) {
         this.logger.error(`Refund failed for ${payment.reference}: ${(error as Error).message}`);
-        throw new BadGatewayException('Não foi possível processar o reembolso. Tente novamente mais tarde.');
+        throw new BadGatewayException(
+          'Não foi possível processar o reembolso. Tente novamente mais tarde.',
+        );
       }
     }
     return payments.map((p) => p.id);

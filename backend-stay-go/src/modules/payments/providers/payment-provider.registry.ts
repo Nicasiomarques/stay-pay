@@ -12,7 +12,10 @@ export class PaymentProviderRegistry {
   private readonly providers = new Map<string, PaymentProvider>();
   readonly activeName: string;
 
-  constructor(env: NodeJS.ProcessEnv = process.env, providers: PaymentProvider[] = [new SandboxPaymentProvider()]) {
+  constructor(
+    env: NodeJS.ProcessEnv = process.env,
+    providers: PaymentProvider[] = [new SandboxPaymentProvider()],
+  ) {
     providers.forEach((p) => this.providers.set(p.name, p));
     this.activeName = (env.PAYMENTS_PROVIDER || 'sandbox').trim();
 

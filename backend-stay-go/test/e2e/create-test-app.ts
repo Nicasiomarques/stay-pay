@@ -13,7 +13,10 @@ export const E2E_WEBHOOK_SECRET = 'e2e-webhook-secret';
 export async function createTestApp(): Promise<NestExpressApplication> {
   process.env.PAYMENTS_WEBHOOK_SECRET = E2E_WEBHOOK_SECRET;
   const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
-  const app = moduleRef.createNestApplication<NestExpressApplication>({ rawBody: true, logger: false });
+  const app = moduleRef.createNestApplication<NestExpressApplication>({
+    rawBody: true,
+    logger: false,
+  });
   configureApp(app);
   await app.init();
   return app;
