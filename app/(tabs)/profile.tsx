@@ -16,6 +16,7 @@ import { shadows } from '@/utils/shadows';
 import { imageUriToBase64DataUrl } from '@/utils/file';
 import { showToast, getApiErrorMessage } from '@/utils';
 import { useState } from 'react';
+import { PageContainer, TabPageHeader } from '@/components/layout';
 
 // Only entries that lead somewhere real. Help, privacy and settings screens don't exist yet; notifications and saved payment methods have no backend
 // (cards are paid on the provider checkout), so they are not listed.
@@ -105,11 +106,10 @@ export default function ProfileScreen() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 100 }}
       >
-        {/* Header */}
-        <View className="px-5 py-4 bg-white">
-          <Text className="text-2xl font-bold text-gray-900" accessibilityRole="header">Perfil</Text>
-        </View>
+        <TabPageHeader title="Perfil" />
 
+        {/* Readable column on wide screens; full width on phones as before */}
+        <PageContainer width="reading">
         {/* Profile Card */}
         <View
           className="bg-white mx-5 mt-4 rounded-2xl p-6 items-center"
@@ -244,6 +244,7 @@ export default function ProfileScreen() {
         <Text className="text-center text-xs text-gray-500 mt-6">
           Versão 1.0.0
         </Text>
+        </PageContainer>
       </ScrollView>
 
       <ConfirmDialog

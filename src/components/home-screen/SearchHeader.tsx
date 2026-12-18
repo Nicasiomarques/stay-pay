@@ -1,210 +1,149 @@
 import React, { useRef } from 'react';
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  Dimensions,
-  Pressable,
-  StyleSheet,
-} from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, useWindowDimensions } from 'react-native';
 import { Image } from 'expo-image';
 import * as Animatable from 'react-native-animatable';
 import { BlurView } from 'expo-blur';
-import { Search, MapPin, Building2, Clock } from 'lucide-react-native';
+import { Search, MapPin } from 'lucide-react-native';
 import { haptics } from '@/utils/haptics';
-
-const { height: SCREEN_HEIGHT } = Dimensions.get('window');
+import { useBreakpoint } from '@/hooks/useBreakpoint';
+import { PageContainer } from '@/components/layout/PageContainer';
+import { SearchModeToggle } from '@/components/search/SearchModeToggle';
+import { InlineSearchForm } from '@/components/search/InlineSearchForm';
+import type { SearchMode } from '@/utils/filters';
 
 interface SearchHeaderProps {
+  /** Phones: opens the full-screen search */
   onSearchPress: () => void;
+  /** Tablet/desktop: submits the inline search form */
+  onSubmitSearch?: (location: string) => void;
   userName?: string;
   location?: string;
-  mode?: 'hotels' | 'pensoes';
-  onModeChange?: (mode: 'hotels' | 'pensoes') => void;
+  mode?: SearchMode;
+  onModeChange?: (mode: SearchMode) => void;
 }
 
+const HERO_IMAGE = 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80';
+
+/**
+ * Home hero with the booking search. Layout uses inline styles on Animatable.View
+ * (NativeWind ignores className there, so the badge icon and text used to stack).
+ * Height is a minimum, not a fixed value, so the search bar is never clipped
+ * (at 1024×640 the old fixed 30%-of-screen height cut it off).
+ */
 export function SearchHeader({
   onSearchPress,
+  onSubmitSearch,
   userName,
   location = 'Angola',
   mode = 'hotels',
   onModeChange,
 }: SearchHeaderProps) {
   const searchBarRef = useRef<any>(null);
-
-  const handlePressIn = () => {
-    searchBarRef.current?.animate?.({ 0: { scale: 1 }, 1: { scale: 0.98 } }, 100);
-  };
-
-  const handlePressOut = () => {
-    searchBarRef.current?.animate?.({ 0: { scale: 0.98 }, 1: { scale: 1 } }, 100);
-  };
+  const { height: windowHeight } = useWindowDimensions();
+  const { isWide } = useBreakpoint();
+  const inline = isWide && !!onSubmitSearch;
 
   const handlePress = () => {
     haptics.light();
     onSearchPress();
   };
 
-  // Determine greeting based on auth status
-  const greeting = userName
-    ? `Oie, ${userName}! Diz-nos para onde`
-    : 'Descubre o teu próximo';
+  const title = userName ? `Oie, ${userName}! Diz-nos para onde queres ir` : 'Descobre o teu próximo destino';
+  const subtitle =
+    mode === 'hourly'
+      ? 'Pensões com estadia por hora, perto de ti.'
+      : 'Hotéis e alojamentos em Angola, com reserva e pagamento na app.';
 
   return (
     <View
       style={{
-        height: SCREEN_HEIGHT * 0.3,
-        overflow: 'hidden',
+        minHeight: inline ? 300 : Math.max(windowHeight * 0.3, 280),
+        overflow: inline ? 'visible' : 'hidden',
         borderBottomLeftRadius: 24,
-        borderBottomRightRadius: 24
+        borderBottomRightRadius: 24,
+        zIndex: 10,
       }}
     >
-      <View className="flex-1 w-full">
-        <Image
-          source={{
-            uri: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80',
-          }}
-          style={StyleSheet.absoluteFill}
-          contentFit="cover"
-        />
-        {/* Dark Overlay */}
-        <View className="absolute inset-0 bg-black/50" />
+      <View style={[StyleSheet.absoluteFill, { borderBottomLeftRadius: 24, borderBottomRightRadius: 24, overflow: 'hidden' }]}>
+        <Image source={{ uri: HERO_IMAGE }} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} />
+        <View className="absolute inset-0 bg-black/55" />
+      </View>
 
-        {/* Content */}
-        <View className="flex-1 px-5 pt-12 pb-4 justify-between">
-          {/* Location Badge - Animated */}
-          <Animatable.View
-            animation="fadeInDown"
-            duration={400}
-            className="flex-row items-center"
-          >
+      <PageContainer gutter={inline ? 24 : 20} style={{ flex: 1 }}>
+        <View
+          style={{
+            flex: 1,
+            paddingTop: inline ? 28 : 48,
+            paddingBottom: inline ? 32 : 16,
+            justifyContent: inline ? 'center' : 'space-between',
+            maxWidth: inline ? 760 : undefined,
+          }}
+        >
+          <Animatable.View animation="fadeInDown" duration={400} style={{ flexDirection: 'row', alignItems: 'center' }}>
             <MapPin size={16} color="#fff" strokeWidth={2} />
             <Text className="text-white text-sm font-medium ml-1">{location}</Text>
           </Animatable.View>
 
-          {/* Greeting Text - Animated */}
-          <Animatable.View animation="fadeInUp" delay={100} duration={400} className="mb-4">
-            <Text className="text-white text-2xl font-bold">
-              {greeting}
+          <Animatable.View animation="fadeInUp" delay={100} duration={400} style={{ marginTop: 8, marginBottom: 16 }}>
+            <Text
+              className={`text-white font-bold ${inline ? 'text-4xl' : 'text-2xl'}`}
+              accessibilityRole="header"
+            >
+              {title}
             </Text>
-            <Text className="text-white text-2xl font-bold">
-              {userName ? 'queres ir' : 'destino'}
-            </Text>
+            {inline ? <Text className="text-white/90 text-base mt-2">{subtitle}</Text> : null}
           </Animatable.View>
 
-          {/* Mode Toggle - Hotels / Por Hora */}
           {onModeChange && (
+            <View style={{ marginBottom: 12, maxWidth: inline ? 360 : undefined }}>
+              <SearchModeToggle mode={mode} onChange={onModeChange} variant="glass" />
+            </View>
+          )}
+
+          {inline ? (
+            <View className="bg-white rounded-2xl p-3" style={{ zIndex: 20 }}>
+              <InlineSearchForm
+                onSearch={(q) => onSubmitSearch?.(q)}
+                placeholder={mode === 'hourly' ? 'Onde procura uma pensão?' : 'Cidade, bairro ou nome do hotel'}
+              />
+            </View>
+          ) : (
             <Animatable.View
+              ref={searchBarRef}
               animation="fadeIn"
-              delay={200}
+              delay={300}
               duration={400}
-              className="mb-3"
+              style={{ borderRadius: 9999, overflow: 'hidden' }}
             >
               <BlurView
                 intensity={30}
                 tint="light"
                 blurMethod="dimezisBlurView"
-                style={{
-                  borderRadius: 9999,
-                  borderWidth: 1,
-                  borderColor: 'rgba(255, 255, 255, 0.3)',
-                  flexDirection: 'row',
-                  padding: 4,
-                }}
+                style={{ borderRadius: 9999, borderWidth: 1, borderColor: 'rgba(255, 255, 255, 0.3)' }}
               >
-                <Pressable
-                  onPress={() => {
-                    haptics.light();
-                    onModeChange('hotels');
-                  }}
-                  accessibilityRole="tab"
-                  accessibilityState={{ selected: mode === 'hotels' }}
-                  className={`flex-1 flex-row items-center justify-center py-2.5 px-4 rounded-full ${
-                    mode === 'hotels' ? 'bg-white' : ''
-                  }`}
+                <TouchableOpacity
+                  onPressIn={() => searchBarRef.current?.animate?.({ 0: { scale: 1 }, 1: { scale: 0.98 } }, 100)}
+                  onPressOut={() => searchBarRef.current?.animate?.({ 0: { scale: 0.98 }, 1: { scale: 1 } }, 100)}
+                  onPress={handlePress}
+                  activeOpacity={1}
+                  className="flex-row items-center py-3.5 px-4 min-h-[56px]"
+                  accessibilityRole="search"
+                  accessibilityLabel={mode === 'hourly' ? 'Pesquisar pensões' : 'Pesquisar alojamentos'}
                 >
-                  <Building2
-                    size={16}
-                    color={mode === 'hotels' ? '#0E64D2' : '#fff'}
-                    strokeWidth={2}
-                  />
-                  <Text
-                    className={`ml-2 text-sm font-semibold ${
-                      mode === 'hotels' ? 'text-primary' : 'text-white'
-                    }`}
-                  >
-                    Hotéis
-                  </Text>
-                </Pressable>
-                <Pressable
-                  onPress={() => {
-                    haptics.light();
-                    onModeChange('pensoes');
-                  }}
-                  accessibilityRole="tab"
-                  accessibilityState={{ selected: mode === 'pensoes' }}
-                  className={`flex-1 flex-row items-center justify-center py-2.5 px-4 rounded-full ${
-                    mode === 'pensoes' ? 'bg-white' : ''
-                  }`}
-                >
-                  <Clock
-                    size={16}
-                    color={mode === 'pensoes' ? '#8B5CF6' : '#fff'}
-                    strokeWidth={2}
-                  />
-                  <Text
-                    className={`ml-2 text-sm font-semibold ${
-                      mode === 'pensoes' ? 'text-purple-600' : 'text-white'
-                    }`}
-                  >
-                    Por hora
-                  </Text>
-                </Pressable>
+                  <Search size={20} color="#fff" strokeWidth={2} />
+                  <View className="flex-1 ml-3">
+                    <Text className="text-white text-base font-medium">
+                      {mode === 'hourly' ? 'Pesquisar pensões' : 'Pesquisar alojamentos'}
+                    </Text>
+                    {/* Search takes a destination or property name; dates and guests are chosen on the property */}
+                    <Text className="text-white/80 text-xs">Cidade, bairro ou nome</Text>
+                  </View>
+                </TouchableOpacity>
               </BlurView>
             </Animatable.View>
           )}
-
-          {/* Glass Search Bar with Blur - Animated */}
-          <Animatable.View
-            ref={searchBarRef}
-            animation="fadeIn"
-            delay={300}
-            duration={400}
-            style={{ borderRadius: 9999, overflow: 'hidden' }}
-          >
-            <BlurView
-              intensity={30}
-              tint="light"
-              blurMethod="dimezisBlurView"
-              style={{
-                borderRadius: 9999,
-                borderWidth: 1,
-                borderColor: 'rgba(255, 255, 255, 0.3)',
-              }}
-            >
-              <TouchableOpacity
-                onPressIn={handlePressIn}
-                onPressOut={handlePressOut}
-                onPress={handlePress}
-                activeOpacity={1}
-                className="flex-row items-center py-3.5 px-4"
-                accessibilityRole="search"
-                accessibilityLabel={mode === 'pensoes' ? 'Pesquisar pensões' : 'Pesquisar locais'}
-              >
-                <Search size={20} color="#fff" strokeWidth={2} />
-                <View className="flex-1 ml-3">
-                  <Text className="text-white text-base font-medium">
-                    {mode === 'pensoes' ? 'Pesquisar pensões' : 'Pesquisar locais'}
-                  </Text>
-                  <Text className="text-white/70 text-xs">
-                    {mode === 'pensoes' ? 'Duração • Localização' : 'Datas • Número de hóspedes'}
-                  </Text>
-                </View>
-              </TouchableOpacity>
-            </BlurView>
-          </Animatable.View>
         </View>
-      </View>
+      </PageContainer>
     </View>
   );
 }

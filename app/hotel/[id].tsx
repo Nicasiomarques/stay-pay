@@ -6,12 +6,14 @@ import {
   TouchableOpacity,
   Image,
   Share,
-  Dimensions,
+  useWindowDimensions,
   NativeScrollEvent,
   NativeSyntheticEvent,
 } from 'react-native';
 import * as Animatable from 'react-native-animatable';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { PageContainer } from '@/components/layout/PageContainer';
+import { useBreakpoint, CONTENT_MAX_WIDTH } from '@/hooks/useBreakpoint';
 import { useRouter, useLocalSearchParams, usePathname } from 'expo-router';
 import {
   Star,
@@ -69,7 +71,12 @@ export default function HotelDetailScreen() {
   const { addRecentlyViewed } = useRecentlyViewed();
 
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const screenWidth = Dimensions.get('window').width;
+  const { width: windowWidth } = useWindowDimensions();
+  const { isWide } = useBreakpoint();
+  // Wide screens: gallery and content share the centered page column
+  const pageWidth = isWide ? Math.min(windowWidth, CONTENT_MAX_WIDTH) - 48 : windowWidth;
+  const screenWidth = pageWidth;
+  const barWidth = Math.min(windowWidth - 32, 720);
   const [selectedDuration, setSelectedDuration] = useState<number | null>(null);
   const [selectedDate] = useState<Date>(new Date());
   const [selectedTime, setSelectedTime] = useState<number | null>(null);
@@ -222,7 +229,22 @@ export default function HotelDetailScreen() {
     <View className="flex-1 bg-white">
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* Hero Image Carousel */}
-        <Animatable.View animation="fadeIn" duration={250} useNativeDriver className="h-96 w-full relative overflow-hidden rounded-b-3xl">
+        <PageContainer gutter={isWide ? 24 : 0} style={isWide ? { paddingTop: 24 } : undefined}>
+        {/* style, not className: NativeWind ignores className on Animatable.View (the gallery had no height on web) */}
+        <Animatable.View
+          animation="fadeIn"
+          duration={250}
+          useNativeDriver
+          style={{
+            height: isWide ? 440 : 384,
+            width: '100%',
+            position: 'relative',
+            overflow: 'hidden',
+            borderBottomLeftRadius: 24,
+            borderBottomRightRadius: 24,
+            ...(isWide ? { borderTopLeftRadius: 24, borderTopRightRadius: 24 } : null),
+          }}
+        >
           <ScrollView
             horizontal
             pagingEnabled
@@ -395,14 +417,15 @@ export default function HotelDetailScreen() {
             />
           )}
         </View>
+        </PageContainer>
       </ScrollView>
 
       {/* Bottom Bar */}
       <View
-        className={`absolute bottom-6 left-4 right-4 flex-row items-center justify-between px-5 py-4 rounded-full ${
+        className={`absolute bottom-6 flex-row items-center justify-between px-5 py-4 rounded-full ${
           isPensao ? 'bg-purple-900' : 'bg-neutral-900'
         }`}
-        style={shadows.hero}
+        style={[shadows.hero, { left: (windowWidth - barWidth) / 2, width: barWidth }]}
       >
         <View className="flex-1">
           {isPensao ? (

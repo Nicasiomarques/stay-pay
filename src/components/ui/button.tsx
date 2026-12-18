@@ -1,5 +1,5 @@
-import { useRef } from 'react';
-import { TouchableOpacity, Text, ActivityIndicator, ViewStyle, TextStyle } from 'react-native';
+import { Children, useRef } from 'react';
+import { View, TouchableOpacity, Text, ActivityIndicator, ViewStyle, TextStyle } from 'react-native';
 import * as Animatable from 'react-native-animatable';
 import { colors } from '@theme';
 import { haptics } from '@/utils/haptics';
@@ -16,6 +16,8 @@ interface ButtonProps {
   textStyle?: TextStyle;
   /** NativeWind / className for container */
   className?: string;
+  /** Screen-reader label (defaults to the text content) */
+  accessibilityLabel?: string;
 }
 
 const variantClasses = {
@@ -55,6 +57,7 @@ export function Button({
   style,
   textStyle,
   className,
+  accessibilityLabel,
 }: ButtonProps) {
   const isDisabled = disabled || loading;
   const buttonRef = useRef<any>(null);
@@ -82,42 +85,58 @@ export function Button({
     }
   };
 
+  // className is applied on a plain View: NativeWind does not process className on
+  // Animatable.View (it was silently ignored, e.g. `w-full` / alignment never applied).
   const containerClassName = [fullWidth && 'w-full', className].filter(Boolean).join(' ') || undefined;
+  // Plain text (including `Pagar {total}`-style mixed strings/numbers) is wrapped in a Text
+  const isTextChild = Children.toArray(children).every(
+    (child) => typeof child === 'string' || typeof child === 'number'
+  );
+
   return (
-    <Animatable.View ref={buttonRef} className={containerClassName}>
-      <TouchableOpacity
-        className={`
-          rounded-xl items-center justify-center flex-row
-          ${variantClasses[variant]}
-          ${sizeClasses[size]}
-          ${fullWidth ? 'w-full' : ''}
-          ${isDisabled ? 'opacity-50' : ''}
-        `}
-        style={style}
-        onPressIn={handlePressIn}
-        onPressOut={handlePressOut}
-        onPress={handlePress}
-        disabled={isDisabled}
-        activeOpacity={1}
-      >
-        {loading ? (
-          <ActivityIndicator
-            color={variant === 'primary' ? colors.white : colors.primary}
-            size="small"
-          />
-        ) : (
-          <Text
-            className={`
-              font-semibold
-              ${textVariantClasses[variant]}
-              ${textSizeClasses[size]}
-            `}
-            style={textStyle}
-          >
-            {children}
-          </Text>
-        )}
-      </TouchableOpacity>
-    </Animatable.View>
+    <View className={containerClassName}>
+      <Animatable.View ref={buttonRef} style={fullWidth ? { width: '100%' } : undefined}>
+        <TouchableOpacity
+          className={`
+            rounded-xl items-center justify-center flex-row gap-2
+            ${variantClasses[variant]}
+            ${sizeClasses[size]}
+            ${fullWidth ? 'w-full' : ''}
+            ${isDisabled ? 'opacity-50' : ''}
+          `}
+          style={style}
+          onPressIn={handlePressIn}
+          onPressOut={handlePressOut}
+          onPress={handlePress}
+          disabled={isDisabled}
+          activeOpacity={1}
+          accessibilityRole="button"
+          accessibilityLabel={accessibilityLabel}
+          accessibilityState={{ disabled: isDisabled, busy: loading }}
+        >
+          {loading ? (
+            <ActivityIndicator
+              color={variant === 'primary' ? colors.white : colors.primary}
+              size="small"
+            />
+          ) : isTextChild ? (
+            <Text
+              className={`
+                font-semibold
+                ${textVariantClasses[variant]}
+                ${textSizeClasses[size]}
+              `}
+              style={textStyle}
+            >
+              {children}
+            </Text>
+          ) : (
+            // Icon + label compositions: render as a row, not nested inside a Text
+            // (a View inside Text stacks the icon above the label on web)
+            children
+          )}
+        </TouchableOpacity>
+      </Animatable.View>
+    </View>
   );
 }

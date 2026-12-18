@@ -32,11 +32,14 @@ export function AnimatedChip({ label, icon: Icon, isActive, onPress }: AnimatedC
   return (
     <Animatable.View ref={chipRef}>
       <TouchableOpacity
-        className={`flex-row items-center px-4 py-2.5 rounded-full border ${
+        // Active: brand blue (white text 5.1:1; the green #10B981 gave only 2.5:1). Min 44px target.
+        className={`flex-row items-center px-4 min-h-[44px] rounded-full border ${
           isActive
-            ? 'bg-secondary border-secondary'
+            ? 'bg-primary border-primary'
             : 'bg-gray-100 border-gray-200'
         }`}
+        accessibilityRole="button"
+        accessibilityState={{ selected: isActive }}
         onPressIn={handlePressIn}
         onPressOut={handlePressOut}
         onPress={handlePress}
@@ -49,7 +52,7 @@ export function AnimatedChip({ label, icon: Icon, isActive, onPress }: AnimatedC
         )}
         <Text
           className={`text-sm font-medium ${
-            isActive ? 'text-white' : 'text-gray-600'
+            isActive ? 'text-white' : 'text-gray-700'
           }`}
         >
           {label}

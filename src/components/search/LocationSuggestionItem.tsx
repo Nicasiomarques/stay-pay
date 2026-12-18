@@ -14,9 +14,11 @@ interface LocationSuggestionItemProps {
   name: string;
   hotelCount: number;
   onPress: () => void;
+  onFocus?: () => void;
+  onBlur?: () => void;
 }
 
-export function LocationSuggestionItem({ name, hotelCount, onPress }: LocationSuggestionItemProps) {
+export function LocationSuggestionItem({ name, hotelCount, onPress, onFocus, onBlur }: LocationSuggestionItemProps) {
   const itemRef = useRef<any>(null);
 
   const handlePressIn = () => {
@@ -39,6 +41,10 @@ export function LocationSuggestionItem({ name, hotelCount, onPress }: LocationSu
         onPressIn={handlePressIn}
         onPressOut={handlePressOut}
         onPress={handlePress}
+        onFocus={onFocus}
+        onBlur={onBlur}
+        accessibilityRole="button"
+        accessibilityLabel={`${name}, ${hotelCount} ${hotelCount === 1 ? 'alojamento' : 'alojamentos'}`}
       >
         <View className="mr-3">
           <MapPin size={20} color={colors.text.secondary} />
@@ -48,7 +54,7 @@ export function LocationSuggestionItem({ name, hotelCount, onPress }: LocationSu
             {name}
           </Text>
           <Text className="text-[13px] text-gray-500">
-            {hotelCount} {hotelCount === 1 ? 'hotel' : 'hotéis'}
+            {hotelCount} {hotelCount === 1 ? 'alojamento' : 'alojamentos'}
           </Text>
         </View>
       </Pressable>
