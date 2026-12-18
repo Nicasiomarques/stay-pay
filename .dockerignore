@@ -1,0 +1,15 @@
+# Context for docker/web.Dockerfile (Expo web). Only the app sources are needed.
+node_modules
+.expo
+dist
+web-build
+.git
+.env
+.env.*
+!.env.example
+backend-stay-go
+dashboard
+graphify-out
+docs
+*.log
+.DS_Store

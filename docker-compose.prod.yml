@@ -1,0 +1,82 @@
+# Production stack for Dokploy (Compose service, "docker-compose.prod.yml" as the compose path).
+# Every ${VAR} comes from the Dokploy Environment tab (written to .env next to this file).
+# Domains/HTTPS are added in Dokploy's Domains tab (Traefik): api -> 3000, dashboard -> 3000, web -> 80.
+# No host ports are published: the VPS already uses :3000 for Dokploy itself.
+services:
+  db:
+    image: postgres:19-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: staygo
+      POSTGRES_USER: staygo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U staygo -d staygo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # One-shot: applies pending migrations, then exits; the api starts only after it succeeded.
+  migrate:
+    build:
+      context: ./backend-stay-go
+      dockerfile: docker/Dockerfile
+      target: migrate
+    environment:
+      DATABASE_URL: postgresql://staygo:${POSTGRES_PASSWORD}@db:5432/staygo?schema=public
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    build:
+      context: ./backend-stay-go
+      dockerfile: docker/Dockerfile
+      target: runtime
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://staygo:${POSTGRES_PASSWORD}@db:5432/staygo?schema=public
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:?Set ALLOWED_ORIGINS}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      CACHE_TTL: ${CACHE_TTL:-300}
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      SMTP_HOST: ${SMTP_HOST:?Set SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      MAIL_FROM: ${MAIL_FROM:?Set MAIL_FROM}
+      PAYMENTS_PROVIDER: ${PAYMENTS_PROVIDER:-sandbox}
+      PAYMENTS_ALLOW_SANDBOX: ${PAYMENTS_ALLOW_SANDBOX:-false}
+      PAYMENTS_WEBHOOK_SECRET: ${PAYMENTS_WEBHOOK_SECRET:?Set PAYMENTS_WEBHOOK_SECRET}
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  dashboard:
+    build:
+      context: ./dashboard
+      args:
+        # Next.js server -> api over the compose network (read at build time for the /api rewrite).
+        API_INTERNAL_URL: http://api:3000
+    restart: unless-stopped
+    depends_on:
+      - api
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+      args:
+        EXPO_PUBLIC_API_URL: ${EXPO_PUBLIC_API_URL:?Set EXPO_PUBLIC_API_URL}
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
