@@ -12,7 +12,7 @@ services:
       POSTGRES_USER: staygo
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
     volumes:
-      - postgres_data:/var/lib/postgresql
+      - pgdata:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U staygo -d staygo"]
       interval: 10s
@@ -93,5 +93,5 @@ services:
     restart: unless-stopped
 
 volumes:
-  postgres_data:
+  pgdata:
   mailpit_data:
