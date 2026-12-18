@@ -32,8 +32,6 @@ import { UserRole } from '@prisma/client';
   version: '1',
   path: 'hotels',
 })
-@UseGuards(JwtAuthGuard, RolesGuard)
-@ApiBearerAuth('JWT-auth')
 export class HotelsController {
   constructor(private readonly hotelsService: HotelsService) {}
 
@@ -87,6 +85,8 @@ export class HotelsController {
   }
 
   @Post()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @ApiBearerAuth('JWT-auth')
   @Roles('SUPERUSER')
   @ApiOperation({ summary: 'Create a new hotel' })
   @ApiResponse({ status: 201, description: 'Hotel created successfully' })
@@ -97,6 +97,8 @@ export class HotelsController {
   }
 
   @Patch(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @ApiBearerAuth('JWT-auth')
   @Roles('SUPERUSER', 'HOTEL_ADMIN')
   @ApiOperation({ summary: 'Update hotel' })
   @ApiResponse({ status: 200, description: 'Hotel updated successfully' })
@@ -108,6 +110,8 @@ export class HotelsController {
   }
 
   @Patch(':id/images/thumbnail')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @ApiBearerAuth('JWT-auth')
   @Roles('SUPERUSER', 'HOTEL_ADMIN')
   @ApiOperation({ summary: 'Set thumbnail image for hotel' })
   @ApiBody({ schema: { properties: { imageIndex: { type: 'integer' } } } })
@@ -122,6 +126,8 @@ export class HotelsController {
   }
 
   @Delete(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @ApiBearerAuth('JWT-auth')
   @Roles('SUPERUSER')
   @ApiOperation({ summary: 'Delete hotel' })
   @ApiResponse({ status: 200, description: 'Hotel deleted successfully' })

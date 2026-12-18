@@ -13,10 +13,11 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent } from '@/components/ui/card';
-import { CheckCircle2, AlertCircle, Loader2, Save, DoorOpen, Minus, Plus } from 'lucide-react';
+import { CheckCircle2, AlertCircle, Loader2, Save, DoorOpen, Minus, Plus, Lightbulb } from 'lucide-react';
 import type { Room } from '@/types/api';
 import { cn } from '@/lib/utils';
+import { formatCurrency } from '@/lib/format';
+import { ROOM_TYPES } from './hotel/constants';
 
 const roomSchema = z.object({
   type: z.string().min(2, 'Tipo deve ter pelo menos 2 caracteres'),
@@ -34,19 +35,10 @@ interface RoomModalProps {
   loading?: boolean;
 }
 
-const ROOM_TYPES = [
-  { value: 'standard', label: 'Standard', icon: '🛏️', suggestedPrice: 15000 },
-  { value: 'deluxe', label: 'Deluxe', icon: '✨', suggestedPrice: 25000 },
-  { value: 'suite', label: 'Suite', icon: '🌟', suggestedPrice: 40000 },
-  { value: 'presidential', label: 'Presidential', icon: '👑', suggestedPrice: 80000 },
-  { value: 'family', label: 'Familiar', icon: '👨‍👩‍👧‍👦', suggestedPrice: 30000 },
-  { value: 'couple', label: 'Casal', icon: '💑', suggestedPrice: 20000 },
-];
-
 export function RoomModal({ room, open, onClose, onSave, loading }: RoomModalProps) {
   const [selectedType, setSelectedType] = useState<string>('');
   const [capacity, setCapacity] = useState(2);
-  
+
   const {
     register,
     handleSubmit,
@@ -68,8 +60,7 @@ export function RoomModal({ room, open, onClose, onSave, loading }: RoomModalPro
 
   useEffect(() => {
     if (room) {
-      // Find matching type or set custom
-      const matchingType = ROOM_TYPES.find(t => 
+      const matchingType = ROOM_TYPES.find(t =>
         room.type.toLowerCase().includes(t.label.toLowerCase())
       );
       setSelectedType(matchingType?.value || 'custom');
@@ -82,11 +73,7 @@ export function RoomModal({ room, open, onClose, onSave, loading }: RoomModalPro
     } else {
       setSelectedType('');
       setCapacity(2);
-      reset({
-        type: '',
-        price: 0,
-        capacity: 2,
-      });
+      reset({ type: '', price: 0, capacity: 2 });
     }
   }, [room, reset]);
 
@@ -110,53 +97,67 @@ export function RoomModal({ room, open, onClose, onSave, loading }: RoomModalPro
   };
 
   const suggestedPrice = ROOM_TYPES.find(t => t.value === selectedType)?.suggestedPrice;
-  const showPriceSuggestion = !room && selectedType && selectedType !== 'custom' && 
+  const showPriceSuggestion = !room && selectedType && selectedType !== 'custom' &&
     watchedValues.price === 0 && suggestedPrice;
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            {room ? 'Editar Quarto' : 'Novo Quarto'}
-            {loading && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />}
+          <DialogTitle className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50">
+              <DoorOpen className="h-5 w-5 text-indigo-500" />
+            </div>
+            <div>
+              <div>{room ? 'Editar Quarto' : 'Novo Quarto'}</div>
+              <DialogDescription className="mt-0.5">
+                {room ? 'Atualize as informações do quarto' : 'Preencha as informações para criar um novo quarto'}
+              </DialogDescription>
+            </div>
           </DialogTitle>
-          <DialogDescription>
-            {room
-              ? 'Atualize as informações do quarto'
-              : 'Preencha as informações para criar um novo quarto'}
-          </DialogDescription>
         </DialogHeader>
 
         <form id="room-form" onSubmit={handleSubmit(onSubmit)}>
-          <Card>
-            <CardContent className="pt-6 space-y-5">
-              {/* Room Type Selection */}
-              <div className="space-y-2">
-                <Label>Tipo de Quarto</Label>
-                <div className="grid grid-cols-3 gap-2">
-                  {ROOM_TYPES.map((type) => (
-                    <button
-                      key={type.value}
-                      type="button"
-                      onClick={() => handleTypeSelect(type.value)}
-                      className={cn(
-                        "flex flex-col items-center justify-center p-3 rounded-lg border-2 transition-all",
-                        selectedType === type.value
-                          ? "border-primary bg-primary/5"
-                          : "border-gray-200 hover:border-gray-300"
-                      )}
-                    >
-                      <span className="text-2xl mb-1">{type.icon}</span>
-                      <span className="text-xs font-medium">{type.label}</span>
-                    </button>
-                  ))}
-                </div>
+          <div className="px-8 py-6 space-y-6 overflow-y-auto max-h-[70vh] scrollbar-thin">
+            <div className="rounded-xl border border-gray-100 bg-gradient-to-br from-white to-gray-50/50 p-5 space-y-4">
+              <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
+                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-indigo-100 text-xs">1</span>
+                Tipo de Quarto
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                {ROOM_TYPES.map((type) => {
+                  const TypeIcon = type.icon;
+                  return (
+                  <button
+                    key={type.value}
+                    type="button"
+                    onClick={() => handleTypeSelect(type.value)}
+                    className={cn(
+                      "flex flex-col items-center justify-center p-3 rounded-xl border-2 transition-all duration-200",
+                      selectedType === type.value
+                        ? "border-primary bg-primary/5 shadow-sm shadow-primary/10"
+                        : "border-gray-100 hover:border-gray-200 hover:bg-gray-50"
+                    )}
+                  >
+                    <TypeIcon className={cn("h-6 w-6 mb-1", selectedType === type.value ? "text-primary" : "text-gray-400")} />
+                    <span className={cn(
+                      "text-xs font-medium",
+                      selectedType === type.value ? "text-primary" : "text-gray-500"
+                    )}>{type.label}</span>
+                  </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-gray-100 bg-gradient-to-br from-white to-gray-50/50 p-5 space-y-5">
+              <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
+                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-indigo-100 text-xs">2</span>
+                Detalhes
               </div>
 
-              {/* Custom Type Input */}
-              <div className="space-y-2">
-                <Label htmlFor="type">Nome do Tipo *</Label>
+              <div className="form-field">
+                <Label htmlFor="type" className="form-label">Nome do Tipo *</Label>
                 <div className="relative">
                   <Input
                     id="type"
@@ -164,24 +165,24 @@ export function RoomModal({ room, open, onClose, onSave, loading }: RoomModalPro
                     {...register('type')}
                     disabled={loading}
                     className={cn(
-                      errors.type && 'border-red-500 focus:border-red-500'
+                      "h-11",
+                      errors.type && 'border-red-300 focus:border-red-500 focus:ring-red-500/20'
                     )}
                   />
                   {errors.type && (
-                    <AlertCircle className="absolute right-3 top-3 h-4 w-4 text-red-500" />
+                    <AlertCircle className="absolute right-3 top-3.5 h-4 w-4 text-red-500" />
                   )}
                 </div>
                 {errors.type && (
-                  <p className="text-sm text-red-600 flex items-center gap-1">
+                  <p className="form-error mt-1">
                     <AlertCircle className="h-3 w-3" />
                     {errors.type.message}
                   </p>
                 )}
               </div>
 
-              {/* Price Input */}
-              <div className="space-y-2">
-                <Label htmlFor="price">Preço por Noite (AOA) *</Label>
+              <div className="form-field">
+                <Label htmlFor="price" className="form-label">Preço por Noite (AOA) *</Label>
                 <div className="relative">
                   <Input
                     id="price"
@@ -192,30 +193,31 @@ export function RoomModal({ room, open, onClose, onSave, loading }: RoomModalPro
                     {...register('price', { valueAsNumber: true })}
                     disabled={loading}
                     className={cn(
-                      errors.price && 'border-red-500 focus:border-red-500',
-                      !errors.price && watchedValues.price > 0 && 'border-green-500'
+                      "h-11",
+                      errors.price && 'border-red-300 focus:border-red-500 focus:ring-red-500/20',
+                      !errors.price && watchedValues.price > 0 && 'border-emerald-300 focus:border-emerald-500 focus:ring-emerald-500/20'
                     )}
                   />
                   {watchedValues.price > 0 && !errors.price && (
-                    <CheckCircle2 className="absolute right-3 top-3 h-4 w-4 text-green-500" />
+                    <CheckCircle2 className="absolute right-3 top-3.5 h-4 w-4 text-emerald-500" />
                   )}
                 </div>
                 {errors.price && (
-                  <p className="text-sm text-red-600 flex items-center gap-1">
+                  <p className="form-error mt-1">
                     <AlertCircle className="h-3 w-3" />
                     {errors.price.message}
                   </p>
                 )}
                 {showPriceSuggestion && (
-                  <p className="text-sm text-muted-foreground flex items-center gap-1">
-                    💡 Preço sugerido para este tipo: {new Intl.NumberFormat('pt-AO').format(suggestedPrice!)} AOA
+                  <p className="text-sm text-amber-600 flex items-center gap-1.5 mt-1.5 bg-amber-50 px-3 py-1.5 rounded-lg">
+                    <Lightbulb className="h-4 w-4" />
+                    Preço sugerido para este tipo: {formatCurrency(suggestedPrice!)}
                   </p>
                 )}
               </div>
 
-              {/* Capacity with Stepper */}
-              <div className="space-y-2">
-                <Label htmlFor="capacity">Capacidade (hóspedes) *</Label>
+              <div className="form-field">
+                <Label className="form-label">Capacidade (hóspedes) *</Label>
                 <div className="flex items-center gap-3">
                   <Button
                     type="button"
@@ -223,7 +225,7 @@ export function RoomModal({ room, open, onClose, onSave, loading }: RoomModalPro
                     size="icon"
                     onClick={() => handleCapacityChange(-1)}
                     disabled={loading || capacity <= 1}
-                    className="h-10 w-10"
+                    className="h-11 w-11 rounded-xl"
                   >
                     <Minus className="h-4 w-4" />
                   </Button>
@@ -241,8 +243,8 @@ export function RoomModal({ room, open, onClose, onSave, loading }: RoomModalPro
                       }}
                       disabled={loading}
                       className={cn(
-                        "text-center text-lg font-semibold w-20",
-                        errors.capacity && 'border-red-500 focus:border-red-500'
+                        "text-center text-lg font-semibold w-20 h-11",
+                        errors.capacity && 'border-red-300 focus:border-red-500 focus:ring-red-500/20'
                       )}
                     />
                   </div>
@@ -252,56 +254,51 @@ export function RoomModal({ room, open, onClose, onSave, loading }: RoomModalPro
                     size="icon"
                     onClick={() => handleCapacityChange(1)}
                     disabled={loading || capacity >= 20}
-                    className="h-10 w-10"
+                    className="h-11 w-11 rounded-xl"
                   >
                     <Plus className="h-4 w-4" />
                   </Button>
                 </div>
                 {errors.capacity && (
-                  <p className="text-sm text-red-600 flex items-center gap-1">
+                  <p className="form-error mt-1">
                     <AlertCircle className="h-3 w-3" />
                     {errors.capacity.message}
                   </p>
                 )}
-                <p className="text-xs text-muted-foreground">
-                  Min: 1 hóspede | Max: 20 hóspedes
-                </p>
+                <p className="form-hint mt-1">Min: 1 | Max: 20 hóspedes</p>
               </div>
+            </div>
 
-              {/* Preview */}
-              <div className="p-4 bg-gradient-to-r from-primary/5 to-primary/10 rounded-lg border border-primary/20">
-                <p className="text-xs text-muted-foreground mb-2">Preview</p>
-                <div className="flex items-center gap-3">
-                  <div className="h-12 w-12 bg-primary/20 rounded-lg flex items-center justify-center">
-                    <DoorOpen className="h-6 w-6 text-primary" />
+            {watchedValues.type && (
+              <div className="preview-card">
+                <p className="text-xs text-primary/60 mb-3 font-medium uppercase tracking-wider">Pré-visualização</p>
+                <div className="flex items-center gap-4">
+                  <div className="h-14 w-14 bg-white rounded-xl flex items-center justify-center shadow-sm border border-primary/10">
+                    <DoorOpen className="h-7 w-7 text-primary" />
                   </div>
-                  <div>
-                    <p className="font-semibold text-gray-900">
+                  <div className="flex-1">
+                    <p className="font-semibold text-gray-900 text-lg">
                       {watchedValues.type || 'Tipo do Quarto'}
                     </p>
-                    <p className="text-sm text-gray-600">
-                      {capacity} hóspede{capacity > 1 ? 's' : ''} • {new Intl.NumberFormat('pt-AO', { 
-                        style: 'currency', 
-                        currency: 'AOA',
-                        maximumFractionDigits: 0 
-                      }).format(watchedValues.price || 0)} /noite
+                    <p className="text-sm text-gray-500">
+                      {capacity} hóspede{capacity > 1 ? 's' : ''} • {formatCurrency(watchedValues.price || 0)}/noite
                     </p>
                   </div>
                 </div>
               </div>
-            </CardContent>
-          </Card>
+            )}
+          </div>
         </form>
 
         <DialogFooter>
-          <Button variant="outline" onClick={onClose} disabled={loading}>
+          <Button variant="outline" onClick={onClose} disabled={loading} className="h-11">
             Cancelar
           </Button>
           <Button
             form="room-form"
             type="submit"
             disabled={loading || !isValid}
-            className="gap-2"
+            className="h-11 gap-2"
           >
             {loading ? (
               <>

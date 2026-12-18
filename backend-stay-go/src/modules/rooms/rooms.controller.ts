@@ -31,8 +31,6 @@ import { UserRole } from '@prisma/client';
   version: '1',
   path: 'hotels/:hotelId/rooms',
 })
-@UseGuards(JwtAuthGuard, RolesGuard)
-@ApiBearerAuth('JWT-auth')
 export class RoomsController {
   constructor(private readonly roomsService: RoomsService) {}
 
@@ -66,6 +64,8 @@ export class RoomsController {
   }
 
   @Post()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @ApiBearerAuth('JWT-auth')
   @Roles('SUPERUSER', 'HOTEL_ADMIN')
   @ApiOperation({ summary: 'Create a new room for a hotel' })
   @ApiResponse({ status: 201, description: 'Room created successfully' })
@@ -79,6 +79,8 @@ export class RoomsController {
   }
 
   @Patch(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @ApiBearerAuth('JWT-auth')
   @Roles('SUPERUSER', 'HOTEL_ADMIN')
   @ApiOperation({ summary: 'Update room' })
   @ApiResponse({ status: 200, description: 'Room updated successfully' })
@@ -95,6 +97,8 @@ export class RoomsController {
   }
 
   @Delete(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @ApiBearerAuth('JWT-auth')
   @Roles('SUPERUSER', 'HOTEL_ADMIN')
   @ApiOperation({ summary: 'Delete room' })
   @ApiResponse({ status: 200, description: 'Room deleted successfully' })

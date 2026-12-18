@@ -177,3 +177,15 @@ export interface UpdateStaffDto {
   position?: string;
   isActive?: boolean;
 }
+
+export interface HotelFormData {
+  name?: string;
+  description?: string;
+  location?: string;
+  categories: string[];
+  image: string;
+  images: string[];
+  offers: Offer[];
+  amenities?: string[];
+  rating?: number;
+}

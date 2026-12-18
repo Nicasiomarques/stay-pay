@@ -40,7 +40,7 @@ import { PensaoBookingSection } from '@/components/hotel/PensaoBookingSection';
 
 export default function HotelDetailScreen() {
   const router = useRouter();
-  const { id } = useLocalSearchParams();
+  const { id } = useLocalSearchParams<{ id: string }>();
   const {
     setHotel,
     setSelectedRoom,
@@ -49,53 +49,63 @@ export default function HotelDetailScreen() {
     setStartTime,
   } = useBooking();
 
-  const hotelId = Number(id);
-  const { data: hotel, isLoading, error } = useHotel(hotelId);
+  const hotelId = id ? Number(id) : NaN;
+  const isValidId = !isNaN(hotelId);
 
-  // Check auth state for favorites
+  const { data: hotel, isLoading, error } = useHotel(hotelId, {
+    enabled: isValidId,
+  });
+
   const isAuthenticated = useIsAuthenticated();
-  const { data: favorites } = useFavorites({ enabled: isAuthenticated === true });
+  const { data: favorites } = useFavorites({ enabled: isAuthenticated === true && isValidId });
   const toggleFavoriteMutation = useToggleFavorite();
-  const { data: reviewsData } = useHotelReviews(hotelId, { limit: 3 });
+  const { data: reviewsData } = useHotelReviews(hotelId, { limit: 3 }, { enabled: isValidId });
   const { addRecentlyViewed } = useRecentlyViewed();
 
-  // Check if hotel is in favorites
-  const isFavorite = favorites?.some((fav) => fav.hotelId === hotelId) ?? false;
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const screenWidth = Dimensions.get('window').width;
+  const [selectedDuration, setSelectedDuration] = useState<number | null>(null);
+  const [selectedDate] = useState<Date>(new Date());
+  const [selectedTime, setSelectedTime] = useState<number | null>(null);
+  const [showFullDescription, setShowFullDescription] = useState(false);
+  const heartRef = useRef<Animatable.View & View>(null);
 
-  // Add to recently viewed when hotel data loads
+  const isFavorite = favorites?.some((fav) => fav.hotelId === hotelId) ?? false;
+  const isPensao = hotel?.category === 'pensao';
+  const hourlyPrices = hotel?.pensaoDetails?.hourlyPrices || [];
+
   useEffect(() => {
     if (hotel) {
       addRecentlyViewed(hotel);
     }
   }, [hotel, addRecentlyViewed]);
 
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const screenWidth = Dimensions.get('window').width;
-
-  // Pensão booking state
-  const [selectedDuration, setSelectedDuration] = useState<number | null>(null);
-  const [selectedDate] = useState<Date>(new Date());
-  const [selectedTime, setSelectedTime] = useState<number | null>(null);
-
-  // Check if this is a pensão
-  const isPensao = hotel?.category === 'pensao';
-  const hourlyPrices = hotel?.pensaoDetails?.hourlyPrices || [];
-
   const handleImageScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     const contentOffsetX = event.nativeEvent.contentOffset.x;
     const newIndex = Math.round(contentOffsetX / screenWidth);
+    const images = hotel?.images || [hotel?.image];
     if (newIndex !== currentImageIndex && newIndex >= 0 && newIndex < images.length) {
       setCurrentImageIndex(newIndex);
     }
   };
-  const [showFullDescription, setShowFullDescription] = useState(false);
-
-  const heartRef = useRef<Animatable.View & View>(null);
 
   const handleBack = () => {
     haptics.light();
     router.back();
   };
+
+  if (!isValidId) {
+    return (
+      <SafeAreaView className="flex-1 bg-white">
+        <View className="flex-1 justify-center items-center gap-4">
+          <Text className="text-lg font-semibold text-gray-900">ID do hotel inválido</Text>
+          <TouchableOpacity onPress={handleBack}>
+            <Text className="text-base font-semibold text-secondary">Voltar</Text>
+          </TouchableOpacity>
+        </View>
+      </SafeAreaView>
+    );
+  }
 
   const handleFavorite = () => {
     // If not authenticated, redirect to login

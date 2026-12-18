@@ -1,6 +1,7 @@
 import { cn } from '@/lib/utils';
 import { TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { formatCurrency } from '@/lib/format';
 
 interface StatCardProps {
   title: string;
@@ -13,11 +14,7 @@ interface StatCardProps {
 export function StatCard({ title, value, change, icon: Icon, trend }: StatCardProps) {
   const formatValue = (val: string | number) => {
     if (typeof val === 'number') {
-      return new Intl.NumberFormat('pt-AO', {
-        style: 'currency',
-        currency: 'AOA',
-        minimumFractionDigits: 0,
-      }).format(val);
+      return formatCurrency(val);
     }
     return val;
   };

@@ -16,7 +16,7 @@ export const getApiBaseUrl = (): string => {
   if (__DEV__) {
     // Use local IP for iOS/Android simulator compatibility
     // localhost doesn't work on iOS Simulator - need to use host machine IP
-    return 'http://192.168.100.52:3000/api/v1';
+    return 'http://10.99.248.73:3000/api/v1';
   }
 
   // Production environment - should be set via EXPO_PUBLIC_API_URL

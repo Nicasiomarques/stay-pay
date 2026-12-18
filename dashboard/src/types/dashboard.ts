@@ -1,7 +1,9 @@
+import type { LucideIcon } from 'lucide-react';
+
 export interface TabItem {
   id: string;
   label: string;
-  icon: any;
+  icon: LucideIcon;
   requiredRole?: 'SUPERUSER' | 'HOTEL_ADMIN' | 'USER';
 }
 
@@ -9,7 +11,7 @@ export interface StatCardProps {
   title: string;
   value: string | number;
   change?: number;
-  icon: any;
+  icon: LucideIcon;
   trend?: 'up' | 'down' | 'neutral';
 }
 
@@ -32,7 +34,7 @@ export interface TableColumn<T> {
   key: keyof T | string;
   label: string;
   sortable?: boolean;
-  render?: (value: any, row: T) => React.ReactNode;
+  render?: (value: unknown, row: T) => React.ReactNode;
 }
 
 export interface TablePaginationProps {

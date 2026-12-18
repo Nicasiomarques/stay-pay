@@ -27,6 +27,11 @@ export class HttpExceptionFilter implements ExceptionFilter {
     const response = ctx.getResponse<Response>();
     const request = ctx.getRequest<Request>();
 
+    if (request.url.startsWith('/_next/')) {
+      response.status(HttpStatus.NOT_FOUND).end();
+      return;
+    }
+
     const requestId = request.headers['x-request-id'] as string || randomUUID();
 
     let status = HttpStatus.INTERNAL_SERVER_ERROR;

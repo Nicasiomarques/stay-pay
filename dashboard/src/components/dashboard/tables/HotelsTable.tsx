@@ -1,99 +1,66 @@
 import { Hotel } from '@/types/api';
 import { getHotelCategories, getCategoryColor, type SortBy } from '@/types/hotel-filters';
-import { useHotelsFilters } from '@/hooks/useHotelsFilters';
-import { useHotels } from '@/hooks/useHotels';
 import { HotelsFilters } from '@/components/dashboard/filters/HotelsFilters';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { TablePagination } from '@/components/ui/table-skeleton';
 import { Pencil, Trash2, MapPin, Star, DollarSign, Image as ImageIcon, Plus, Search, Loader2 } from 'lucide-react';
+import { formatPriceRange } from '@/lib/format';
+import type { HotelFiltersState, HotelFiltersAction, ViewMode } from '@/types/hotel-filters';
 
 interface HotelsTableProps {
+  hotels: Hotel[];
+  isLoading: boolean;
+  totalResults: number;
+  totalPages: number;
+  currentPage: number;
+  filters: HotelFiltersState;
+  dispatch: React.Dispatch<HotelFiltersAction>;
+  sortBy: SortBy;
+  sortOrder: 'asc' | 'desc';
+  handleSort: (column: SortBy) => void;
+  viewMode: ViewMode;
+  setViewMode: (mode: ViewMode) => void;
+  showMoreFilters: boolean;
+  setShowMoreFilters: (show: boolean) => void;
+  hasActiveFilters: boolean;
+  activeFilterCount: number;
+  clearFilters: () => void;
+  expandedCategories: Set<number>;
+  toggleCategories: (hotelId: number) => void;
+  allAmenities: { value: string; label: string }[];
   onEdit: (hotel: Hotel) => void;
   onDelete: (hotel: Hotel) => void;
   onView: (hotel: Hotel) => void;
   onCreate?: () => void;
 }
 
-const formatCurrency = (value: number) => {
-  return new Intl.NumberFormat('pt-AO', { style: 'currency', currency: 'AOA' }).format(value);
-};
-
-const formatPriceRange = (hotel: Hotel) => {
-  const minPrice = hotel.minPrice ?? hotel.price;
-  const maxPrice = hotel.maxPrice ?? hotel.price;
-  if (maxPrice <= minPrice) return formatCurrency(minPrice);
-  return `${formatCurrency(minPrice)} — ${formatCurrency(maxPrice)}`;
-};
-
 export function HotelsTable({
+  hotels,
+  isLoading,
+  totalResults,
+  totalPages,
+  currentPage,
+  filters,
+  dispatch,
+  sortBy,
+  sortOrder,
+  handleSort,
+  viewMode,
+  setViewMode,
+  showMoreFilters,
+  setShowMoreFilters,
+  hasActiveFilters,
+  activeFilterCount,
+  clearFilters,
+  expandedCategories,
+  toggleCategories,
+  allAmenities,
   onEdit,
   onDelete,
   onView,
   onCreate,
 }: HotelsTableProps) {
-  const {
-    filters,
-    dispatch,
-    sortBy,
-    sortOrder,
-    handleSort,
-    viewMode,
-    setViewMode,
-    showMoreFilters,
-    setShowMoreFilters,
-    hasActiveFilters,
-    activeFilterCount,
-    clearFilters,
-    expandedCategories,
-    toggleCategories,
-    allAmenities,
-    queryParams,
-    needsClientFilter,
-  } = useHotelsFilters([]);
-
-  const { data: serverData, isLoading } = useHotels(queryParams);
-
-  const serverHotels = serverData?.hotels ?? [];
-  const serverMeta = serverData?.meta ?? null;
-
-  const clientFilteredHotels = needsClientFilter
-    ? (() => {
-        let result = [...serverHotels];
-        if (filters.status !== 'all') {
-          result = result.filter((h) =>
-            filters.status === 'active' ? h.isActive !== false : h.isActive === false
-          );
-        }
-        if (filters.hasOffers) {
-          result = result.filter((h) => h.offers && h.offers.length > 0);
-        }
-        if (filters.hasBundle) {
-          result = result.filter((h) => !!h.bundle);
-        }
-        if (filters.minReviews > 0) {
-          result = result.filter((h) => h.reviews >= filters.minReviews);
-        }
-        if (filters.checkIn && filters.checkOut) {
-          const checkIn = new Date(filters.checkIn);
-          const checkOut = new Date(filters.checkOut);
-          result = result.filter((h) => {
-            if (!h.offers || h.offers.length === 0) return true;
-            return h.offers.some((offer) => {
-              if (!offer.isActive) return false;
-              const offerStart = new Date(offer.startDate);
-              const offerEnd = new Date(offer.endDate);
-              return offerStart <= checkOut && offerEnd >= checkIn;
-            });
-          });
-        }
-        return result;
-      })()
-    : serverHotels;
-
-  const totalPages = serverMeta?.totalPages ?? Math.ceil(clientFilteredHotels.length / 10);
-  const totalResults = serverMeta?.total ?? clientFilteredHotels.length;
-
   const SortIcon = ({ column }: { column: SortBy }) => {
     if (sortBy !== column) return null;
     return sortOrder === 'asc' ? ' ↑' : ' ↓';
@@ -121,7 +88,7 @@ export function HotelsTable({
     );
   }
 
-  if (serverHotels.length === 0 && !hasActiveFilters) {
+  if (hotels.length === 0 && !hasActiveFilters) {
     return (
       <Card>
         <CardContent className="pt-6">
@@ -143,7 +110,7 @@ export function HotelsTable({
     );
   }
 
-  if (clientFilteredHotels.length === 0) {
+  if (hotels.length === 0) {
     return (
       <Card>
         <CardContent className="p-0">
@@ -157,7 +124,7 @@ export function HotelsTable({
             onClearFilters={clearFilters}
             viewMode={viewMode}
             onViewModeChange={setViewMode}
-            allAmenities={allAmenities.length > 0 ? allAmenities : extractAmenities(serverHotels)}
+            allAmenities={allAmenities}
           />
           <div className="flex flex-col items-center justify-center py-8 px-6">
             <Search className="h-12 w-12 text-gray-400 mb-4" />
@@ -187,11 +154,11 @@ export function HotelsTable({
           onClearFilters={clearFilters}
           viewMode={viewMode}
           onViewModeChange={setViewMode}
-          allAmenities={allAmenities.length > 0 ? allAmenities : extractAmenities(serverHotels)}
+          allAmenities={allAmenities}
         />
 
         <div className="px-4 py-2 text-sm text-muted-foreground border-b">
-          Mostrando {clientFilteredHotels.length} de {totalResults} hotéis
+          Mostrando {hotels.length} de {totalResults} hotéis
           {isLoading && <Loader2 className="h-3 w-3 ml-2 inline-block animate-spin" />}
         </div>
 
@@ -220,7 +187,7 @@ export function HotelsTable({
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
-                {clientFilteredHotels.map((hotel) => (
+                {hotels.map((hotel) => (
                   <tr key={hotel.id} className="hover:bg-gray-50 group cursor-pointer" onClick={() => onView(hotel)}>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center gap-3">
@@ -287,7 +254,7 @@ export function HotelsTable({
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 p-4">
-            {clientFilteredHotels.map((hotel) => (
+            {hotels.map((hotel) => (
               <div key={hotel.id} className="group relative bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-md transition-shadow cursor-pointer" onClick={() => onView(hotel)}>
                 <div className="relative h-44 bg-gray-100">
                   {hotel.images && hotel.images.length > 0 ? (
@@ -340,14 +307,8 @@ export function HotelsTable({
           </div>
         )}
 
-        <TablePagination currentPage={filters.page} totalPages={totalPages} onPageChange={(p) => dispatch({ type: 'SET_PAGE', payload: p })} />
+        <TablePagination currentPage={currentPage} totalPages={totalPages} onPageChange={(p) => dispatch({ type: 'SET_PAGE', payload: p })} />
       </CardContent>
     </Card>
   );
-}
-
-function extractAmenities(hotels: Hotel[]): { value: string; label: string }[] {
-  const set = new Set<string>();
-  hotels.forEach((h) => h.amenities?.forEach((a) => set.add(a)));
-  return Array.from(set).sort().map((a) => ({ value: a, label: a }));
 }

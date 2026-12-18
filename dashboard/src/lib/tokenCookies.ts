@@ -30,11 +30,13 @@ export const tokenCookies = {
 
   setAccessToken: (token: string): void => {
     if (typeof window === 'undefined') return;
+    tokenCookies.removeAccessToken();
     Cookies.set(ACCESS_TOKEN_KEY, token, getCookieOptions());
   },
 
   setRefreshToken: (token: string): void => {
     if (typeof window === 'undefined') return;
+    tokenCookies.removeRefreshToken();
     Cookies.set(REFRESH_TOKEN_KEY, token, getCookieOptions());
   },
 

@@ -2,6 +2,7 @@ import { Room } from '@/types/api';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Pencil, Trash2, Eye, Users } from 'lucide-react';
+import { formatCurrency } from '@/lib/format';
 
 interface RoomsTableProps {
   rooms: Room[];
@@ -34,10 +35,7 @@ export function RoomsTable({ rooms, onEdit, onDelete, onView }: RoomsTableProps)
                   {room.capacity} hóspedes
                 </span>
                 <span className="text-green-600 font-medium">
-                  {new Intl.NumberFormat('pt-AO', {
-                    style: 'currency',
-                    currency: 'AOA',
-                  }).format(room.price)}
+                  {formatCurrency(room.price)}
                 </span>
               </div>
             </div>

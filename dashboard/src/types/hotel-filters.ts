@@ -164,3 +164,68 @@ export function toQueryParams(filters: HotelFiltersState, sortBy: SortBy, sortOr
 export function isServerSort(sortBy: SortBy): boolean {
   return SERVER_SORT_KEYS.has(sortBy);
 }
+
+export function parseQueryParams(query: Record<string, string | string[] | undefined>): { filters: Partial<HotelFiltersState>; sortBy?: SortBy; sortOrder?: SortOrder } {
+  const filters: Partial<HotelFiltersState> = {};
+  let sortBy: SortBy | undefined;
+  let sortOrder: SortOrder | undefined;
+  if (query.search) filters.search = String(query.search);
+  if (query.categories) {
+    const cats = Array.isArray(query.categories) ? query.categories : query.categories.split(',');
+    filters.categories = cats;
+  }
+  if (query.minRating) filters.minRating = Number(query.minRating) || 0;
+  if (query.priceMin) filters.priceMin = String(query.priceMin);
+  if (query.priceMax) filters.priceMax = String(query.priceMax);
+  if (query.status && ['all', 'active', 'inactive'].includes(String(query.status))) {
+    filters.status = String(query.status) as StatusFilter;
+  }
+  if (query.hasOffers === 'true') filters.hasOffers = true;
+  if (query.hasBundle === 'true') filters.hasBundle = true;
+  if (query.amenities) {
+    const amenities = Array.isArray(query.amenities) ? query.amenities : query.amenities.split(',');
+    filters.amenities = amenities;
+  }
+  if (query.minReviews) filters.minReviews = Number(query.minReviews) || 0;
+  if (query.checkIn) filters.checkIn = String(query.checkIn);
+  if (query.checkOut) filters.checkOut = String(query.checkOut);
+  if (query.page) filters.page = Number(query.page) || 1;
+  if (query.sortBy) sortBy = String(query.sortBy) as SortBy;
+  if (query.sortOrder) sortOrder = String(query.sortOrder) as SortOrder;
+  return { filters, sortBy, sortOrder };
+}
+
+export function filtersReducer(state: HotelFiltersState, action: HotelFiltersAction): HotelFiltersState {
+  switch (action.type) {
+    case 'SET_SEARCH':
+      return { ...state, search: action.payload, page: 1 };
+    case 'SET_CATEGORIES':
+      return { ...state, categories: action.payload, page: 1 };
+    case 'SET_MIN_RATING':
+      return { ...state, minRating: action.payload, page: 1 };
+    case 'SET_PRICE_MIN':
+      return { ...state, priceMin: action.payload, page: 1 };
+    case 'SET_PRICE_MAX':
+      return { ...state, priceMax: action.payload, page: 1 };
+    case 'SET_STATUS':
+      return { ...state, status: action.payload, page: 1 };
+    case 'SET_HAS_OFFERS':
+      return { ...state, hasOffers: action.payload, page: 1 };
+    case 'SET_HAS_BUNDLE':
+      return { ...state, hasBundle: action.payload, page: 1 };
+    case 'SET_AMENITIES':
+      return { ...state, amenities: action.payload, page: 1 };
+    case 'SET_MIN_REVIEWS':
+      return { ...state, minReviews: action.payload, page: 1 };
+    case 'SET_CHECK_IN':
+      return { ...state, checkIn: action.payload, page: 1 };
+    case 'SET_CHECK_OUT':
+      return { ...state, checkOut: action.payload, page: 1 };
+    case 'SET_PAGE':
+      return { ...state, page: action.payload };
+    case 'CLEAR_ALL':
+      return { ...INITIAL_HOTEL_FILTERS };
+    default:
+      return state;
+  }
+}

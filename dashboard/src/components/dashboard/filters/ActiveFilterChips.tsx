@@ -1,5 +1,6 @@
 import { X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { formatCurrency, formatDate } from '@/lib/format';
 import type { HotelFiltersState } from '@/types/hotel-filters';
 import { HOTEL_CATEGORIES, RATING_OPTIONS, REVIEWS_OPTIONS, STATUS_OPTIONS } from '@/types/hotel-filters';
 
@@ -17,14 +18,6 @@ interface ActiveFilterChipsProps {
   onRemoveDates: () => void;
   onClearAll: () => void;
 }
-
-const formatCurrency = (value: number) =>
-  new Intl.NumberFormat('pt-AO', { style: 'currency', currency: 'AOA' }).format(value);
-
-const formatDate = (dateStr: string) => {
-  const d = new Date(dateStr + 'T00:00:00');
-  return d.toLocaleDateString('pt-AO', { day: '2-digit', month: 'short', year: 'numeric' });
-};
 
 export function ActiveFilterChips({
   filters,
