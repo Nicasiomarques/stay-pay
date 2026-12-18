@@ -80,6 +80,8 @@ export const DestinationCard = memo(function DestinationCard({
         onPress={handlePress}
         activeOpacity={0.9}
         className="w-[160px] h-[200px] rounded-2xl overflow-hidden mr-3"
+        accessibilityRole="button"
+        accessibilityLabel={`Pesquisar em ${name}`}
       >
         <ImageBackground
           source={{ uri: image }}
@@ -133,6 +135,8 @@ export const DestinationCard = memo(function DestinationCard({
         activeOpacity={1}
         className="w-[280px] h-[200px] rounded-[20px] overflow-hidden mr-4"
         style={shadows.card}
+        accessibilityRole="button"
+        accessibilityLabel={`Pesquisar em ${name}`}
       >
         <ImageBackground
           source={{ uri: image }}

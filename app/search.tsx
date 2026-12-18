@@ -16,7 +16,8 @@ import { FilterState, DEFAULT_FILTERS } from '@/types/filters';
 import { useFilteredHotels } from '@/hooks/useFilteredHotels';
 import { HotelCardLarge } from '@/components/home';
 import { haptics } from '@/utils/haptics';
-import { Loading } from '@/components/ui';
+import { getApiErrorMessage } from '@/utils';
+import { Button, Loading } from '@/components/ui';
 
 export default function SearchScreen() {
   const router = useRouter();
@@ -36,18 +37,21 @@ export default function SearchScreen() {
     return new Set(favorites.map(fav => fav.hotelId));
   }, [favorites]);
 
-  const { data, isLoading, error } = booking.searchLocation
-    ? useSearchHotels(booking.searchLocation)
-    : useHotels();
+  // Both hooks are always called (rules of hooks); only one is enabled
+  const hasLocation = !!booking.searchLocation;
+  const searchQuery = useSearchHotels(booking.searchLocation);
+  const listQuery = useHotels(undefined, { enabled: !hasLocation });
+  const { isLoading, error, refetch, isRefetching } = hasLocation ? searchQuery : listQuery;
 
-  const allHotels = Array.isArray(data) ? data : (data?.hotels || []);
+  const allHotels = (hasLocation ? searchQuery.data : listQuery.data?.hotels) ?? [];
 
   // Apply filters to hotels list
   const hotels = useFilteredHotels(allHotels, activeFilters || DEFAULT_FILTERS);
 
   const handleBack = () => {
     haptics.light();
-    router.back();
+    if (router.canGoBack()) router.back();
+    else router.replace('/(tabs)');
   };
 
   const handleFilterPress = () => {
@@ -75,7 +79,7 @@ export default function SearchScreen() {
         <Loading
           message="A procurar hotéis..."
           fullScreen
-          color="#10B981"
+          color="#0E64D2"
         />
       </SafeAreaView>
     );
@@ -86,9 +90,15 @@ export default function SearchScreen() {
       <SafeAreaView className="flex-1 bg-gray-100" edges={['top']}>
         <View className="flex-1 justify-center items-center gap-4">
           <Text className="text-lg font-semibold text-gray-900">Erro ao carregar hotéis</Text>
-          <TouchableOpacity onPress={handleBack}>
-            <Text className="text-base font-semibold text-secondary">Voltar</Text>
-          </TouchableOpacity>
+          <Text className="text-sm text-gray-500 text-center px-8">
+            {getApiErrorMessage(error, 'Tente novamente dentro de instantes.')}
+          </Text>
+          <Button onPress={() => refetch()} loading={isRefetching}>
+            Tentar novamente
+          </Button>
+          <Button variant="outline" onPress={handleBack}>
+            Voltar
+          </Button>
         </View>
       </SafeAreaView>
     );
@@ -99,16 +109,18 @@ export default function SearchScreen() {
       {/* Header */}
       <View className="flex-row items-center px-5 py-4 bg-white border-b border-gray-200">
         <TouchableOpacity
-          className="w-10 h-10 items-center justify-center mr-3"
+          className="w-11 h-11 items-center justify-center mr-2 -ml-2"
           onPress={handleBack}
           activeOpacity={0.7}
+          accessibilityRole="button"
+          accessibilityLabel="Voltar"
         >
           <ArrowLeft size={24} color="#171717" strokeWidth={2} />
         </TouchableOpacity>
 
         <View className="flex-1">
           <Text className="text-lg font-semibold text-gray-900 mb-1">
-            {booking.searchLocation || 'Todos os Alojamentos'}
+            {booking.searchLocation || 'Todos os alojamentos'}
           </Text>
           <View className="flex-row items-center gap-1">
             <MapPin size={14} color="#737373" strokeWidth={2} />
@@ -122,10 +134,12 @@ export default function SearchScreen() {
           className="w-11 h-11 items-center justify-center bg-gray-100 rounded-xl ml-3"
           onPress={handleFilterPress}
           activeOpacity={0.7}
+          accessibilityRole="button"
+          accessibilityLabel={activeFilterCount > 0 ? `Filtros, ${activeFilterCount} ativos` : 'Filtros'}
         >
           <SlidersHorizontal size={20} color="#171717" strokeWidth={2} />
           {activeFilterCount > 0 && (
-            <View className="absolute top-1.5 right-1.5 min-w-[18px] h-[18px] rounded-full bg-secondary items-center justify-center px-1">
+            <View className="absolute top-1.5 right-1.5 min-w-[18px] h-[18px] rounded-full bg-primary items-center justify-center px-1">
               <Text className="text-[11px] font-semibold text-white">
                 {activeFilterCount}
               </Text>
@@ -161,9 +175,14 @@ export default function SearchScreen() {
             <Text className="text-lg font-semibold text-gray-900 mb-2">
               Nenhum hotel encontrado
             </Text>
-            <Text className="text-sm text-gray-500">
+            <Text className="text-sm text-gray-500 mb-6">
               Tente ajustar a sua pesquisa ou filtros
             </Text>
+            {activeFilterCount > 0 && (
+              <Button variant="outline" onPress={() => setActiveFilters(null)}>
+                Limpar filtros
+              </Button>
+            )}
           </View>
         }
       />

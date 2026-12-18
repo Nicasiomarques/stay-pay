@@ -1,152 +1,181 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
+import { Prisma } from '@prisma/client';
+import { PrismaService } from '@config/prisma/prisma.service';
+import { ACCESS_TOKEN_TYPE, JwtPayload } from '@config/jwt/jwt.strategy';
 import { UsersService } from '@modules/users/users.service';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 import { RefreshDto } from './dto/refresh.dto';
-import { JwtPayload } from '@config/jwt/jwt.strategy';
+import {
+  ACCESS_TOKEN_TTL_SECONDS,
+  REFRESH_TOKEN_TTL_MS,
+  generateRefreshToken,
+  hashToken,
+} from './utils/token.utils';
+
+const INVALID_REFRESH = 'Refresh token inválido ou expirado';
+/** bcrypt hash (cost 10) of a random string nobody knows; used to equalise login timing. */
+const DUMMY_BCRYPT_HASH = '$2b$10$1b8PZ4PamiJSk4mZygMz1uUYIUiVap72JbW8vdFDa9Os/j05m2ZmG';
+
+interface TokenSubject {
+  id: number;
+  role: JwtPayload['role'];
+  hotelId: number | null;
+}
+
+export interface AuthTokens {
+  token: string;
+  refreshToken: string;
+  expiresAt: string;
+}
+
+type Db = PrismaService | Prisma.TransactionClient;
 
 @Injectable()
 export class AuthService {
   constructor(
     private readonly usersService: UsersService,
     private readonly jwtService: JwtService,
+    private readonly prisma: PrismaService,
   ) {}
 
   async register(dto: RegisterDto) {
     const user = await this.usersService.create(dto);
-
-    const tokens = await this.generateTokens(user.id, user.email, user.name, user.role, user.hotelId || undefined);
-
-    return {
-      user,
-      ...tokens,
-    };
+    return { user, ...(await this.issueTokens(user)) };
   }
 
   async login(dto: LoginDto) {
-    const user = await this.usersService.findByEmail(dto.email);
+    const found = await this.usersService.findByEmail(dto.email);
+    // Always run bcrypt (against a dummy hash for unknown emails) so response time does not
+    // reveal whether an email is registered.
+    const valid = await this.usersService.validatePassword(dto.password, found?.password ?? DUMMY_BCRYPT_HASH);
 
-    if (!user) {
+    if (!found || !valid) {
       throw new UnauthorizedException('Email ou senha incorretos');
     }
 
-    const isPasswordValid = await this.usersService.validatePassword(
-      dto.password,
-      user.password,
-    );
-
-    if (!isPasswordValid) {
-      throw new UnauthorizedException('Email ou senha incorretos');
-    }
-
-    const tokens = await this.generateTokens(user.id, user.email, user.name, user.role, user.hotelId || undefined);
-
-    // Return user without password
-    const { password: _, ...userWithoutPassword } = user;
-
-    return {
-      user: userWithoutPassword,
-      ...tokens,
-    };
+    const user = await this.usersService.findById(found.id);
+    return { user, ...(await this.issueTokens(user)) };
   }
 
+  /**
+   * Rotates a refresh token. Presenting a revoked token is treated as theft:
+   * every refresh token of that user is revoked (reuse detection).
+   */
   async refreshToken(dto: RefreshDto) {
-    try {
-      // Verify refresh token
-      const payload = this.jwtService.verify<JwtPayload>(dto.refreshToken);
+    const stored = await this.prisma.refreshToken.findUnique({
+      where: { tokenHash: hashToken(dto.refreshToken) },
+    });
 
-      // Get user
-      const user = await this.usersService.findById(payload.sub);
-
-      // Generate new tokens
-      const tokens = await this.generateTokens(user.id, user.email, user.name, user.role, user.hotelId || undefined);
-
-      return {
-        user,
-        ...tokens,
-      };
-    } catch (error) {
-      throw new UnauthorizedException('Refresh token inválido ou expirado');
+    if (!stored) {
+      throw new UnauthorizedException(INVALID_REFRESH);
     }
+    if (stored.revokedAt) {
+      await this.revokeAllForUser(stored.userId);
+      throw new UnauthorizedException(INVALID_REFRESH);
+    }
+    if (stored.expiresAt.getTime() <= Date.now()) {
+      throw new UnauthorizedException(INVALID_REFRESH);
+    }
+
+    const user = await this.usersService.findById(stored.userId).catch(() => null);
+    if (!user) {
+      throw new UnauthorizedException(INVALID_REFRESH);
+    }
+
+    const refreshToken = await this.prisma.$transaction(async (tx) => {
+      // Conditional update: only one concurrent request can win the rotation.
+      const { count } = await tx.refreshToken.updateMany({
+        where: { id: stored.id, revokedAt: null },
+        data: { revokedAt: new Date() },
+      });
+      if (count === 0) return null;
+
+      const next = await this.createRefreshToken(tx, user.id);
+      await tx.refreshToken.update({
+        where: { id: stored.id },
+        data: { replacedById: next.id },
+      });
+      return next.token;
+    });
+
+    if (!refreshToken) {
+      await this.revokeAllForUser(stored.userId);
+      throw new UnauthorizedException(INVALID_REFRESH);
+    }
+
+    return { user, ...this.signAccessToken(user), refreshToken };
   }
 
   async getUserProfile(userId: number) {
     return this.usersService.findById(userId);
   }
 
-  async logout(userId: number): Promise<{ success: boolean }> {
-    // In a production app, you would invalidate the refresh token in a database
-    // For now, we'll just return success - the frontend will clear the token
-    return { success: true };
+  /**
+   * Revokes the given refresh token (possession of it is enough, so this works after the access
+   * token expired), or every token of the authenticated user when omitted.
+   */
+  async logout(userId: number | null, refreshToken?: string): Promise<void> {
+    if (!refreshToken && userId === null) {
+      throw new UnauthorizedException('Sessão inválida');
+    }
+    await this.prisma.refreshToken.updateMany({
+      where: {
+        revokedAt: null,
+        ...(userId !== null && { userId }),
+        ...(refreshToken && { tokenHash: hashToken(refreshToken) }),
+      },
+      data: { revokedAt: new Date() },
+    });
   }
 
-  async forgotPassword(email: string): Promise<{ message: string }> {
-    // Always return the same message for security (don't reveal if email exists)
-    const user = await this.usersService.findByEmail(email);
-
-    // In production, you would:
-    // 1. Generate a reset token
-    // 2. Save it to the database with expiration
-    // 3. Send an email with the reset link
-
-    // For MVP, we'll just return success
-    // TODO: Implement actual email sending with reset token
-
+  async forgotPassword(_email: string): Promise<{ message: string }> {
+    // Sending reset emails needs an email provider (not configured yet).
+    // Same message whether or not the email exists, to avoid user enumeration.
     return {
       message: 'Se o email existir, você receberá instruções para redefinir sua senha',
     };
   }
 
-  async resetPassword(resetToken: string, newPassword: string): Promise<{ message: string }> {
-    // TODO: Implement actual password reset with token validation
-    // For now, this is a placeholder
-
-    // In production, you would:
-    // 1. Verify the reset token from the database
-    // 2. Check if it's not expired
-    // 3. Check if it hasn't been used already
-    // 4. Update the user's password
-    // 5. Mark the token as used
-    // 6. Invalidate all refresh tokens for the user
-
+  async resetPassword(_resetToken: string, _newPassword: string): Promise<{ message: string }> {
+    // Not implemented until reset tokens and email delivery exist.
     throw new UnauthorizedException('Token de recuperação inválido ou expirado');
   }
 
-  private async generateTokens(
-    userId: number,
-    email: string,
-    name: string,
-    role: string = 'USER',
-    hotelId?: number,
-  ): Promise<{ token: string; refreshToken: string; expiresAt: string }> {
+  private async revokeAllForUser(userId: number): Promise<void> {
+    await this.prisma.refreshToken.updateMany({
+      where: { userId, revokedAt: null },
+      data: { revokedAt: new Date() },
+    });
+  }
+
+  private async issueTokens(user: TokenSubject): Promise<AuthTokens> {
+    const refresh = await this.createRefreshToken(this.prisma, user.id);
+    return { ...this.signAccessToken(user), refreshToken: refresh.token };
+  }
+
+  private signAccessToken(user: TokenSubject): Omit<AuthTokens, 'refreshToken'> {
     const payload: JwtPayload = {
-      sub: userId,
-      email,
-      name,
-      role: role as any,
-      hotelId,
+      sub: user.id,
+      type: ACCESS_TOKEN_TYPE,
+      role: user.role,
+      hotelId: user.hotelId,
     };
+    const token = this.jwtService.sign(payload, { expiresIn: ACCESS_TOKEN_TTL_SECONDS });
+    const expiresAt = new Date(Date.now() + ACCESS_TOKEN_TTL_SECONDS * 1000).toISOString();
+    return { token, expiresAt };
+  }
 
-    // Access token - expires in 15 minutes
-    const token = this.jwtService.sign(payload, {
-      expiresIn: '15m',
+  private async createRefreshToken(db: Db, userId: number) {
+    const token = generateRefreshToken();
+    const row = await db.refreshToken.create({
+      data: {
+        userId,
+        tokenHash: hashToken(token),
+        expiresAt: new Date(Date.now() + REFRESH_TOKEN_TTL_MS),
+      },
     });
-
-    // Refresh token - expires in 7 days
-    const refreshToken = this.jwtService.sign(payload, {
-      expiresIn: '7d',
-    });
-
-    // Calculate expiration time
-    const expiresAt = new Date();
-    expiresAt.setMinutes(expiresAt.getMinutes() + 15);
-    const expiresAtIso = expiresAt.toISOString();
-
-    return {
-      token,
-      refreshToken,
-      expiresAt: expiresAtIso,
-    };
+    return { id: row.id, token };
   }
 }

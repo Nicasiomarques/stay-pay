@@ -23,6 +23,8 @@ import { ProductServiceResponseDto } from './dto/product-service-response.dto';
 import { JwtAuthGuard } from '@config/jwt/jwt-auth.guard';
 import { RolesGuard } from '@common/guards/roles.guard';
 import { Roles } from '@common/decorators/roles.decorator';
+import { CurrentUser, CurrentUserData } from '@common/decorators/current-user.decorator';
+import { assertHotelAccess } from '@common/utils/hotel-access';
 
 @ApiTags('Product Services')
 @Controller({
@@ -55,7 +57,9 @@ export class ProductServicesController {
   async create(
     @Param('hotelId', ParseIntPipe) hotelId: number,
     @Body() data: CreateProductServiceDto,
+    @CurrentUser() user: CurrentUserData,
   ) {
+    assertHotelAccess(user, hotelId);
     return this.productServicesService.create(hotelId, data);
   }
 
@@ -70,8 +74,10 @@ export class ProductServicesController {
     @Param('hotelId', ParseIntPipe) hotelId: number,
     @Param('id', ParseIntPipe) id: number,
     @Body() data: UpdateProductServiceDto,
+    @CurrentUser() user: CurrentUserData,
   ) {
-    return this.productServicesService.update(id, data);
+    assertHotelAccess(user, hotelId);
+    return this.productServicesService.update(hotelId, id, data);
   }
 
   @Delete(':id')
@@ -84,7 +90,9 @@ export class ProductServicesController {
   async delete(
     @Param('hotelId', ParseIntPipe) hotelId: number,
     @Param('id', ParseIntPipe) id: number,
+    @CurrentUser() user: CurrentUserData,
   ) {
-    return this.productServicesService.delete(id);
+    assertHotelAccess(user, hotelId);
+    return this.productServicesService.delete(hotelId, id);
   }
 }

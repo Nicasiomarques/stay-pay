@@ -1,43 +1,45 @@
 /**
  * Data Transfer Objects (DTOs) for Booking API responses
- * These types represent the raw data structure from the API
+ * Mirrors docs/contracts/api-v1-contract.md (Booking DTO section).
  */
 
+export type BookingStatusDTO = 'PENDING' | 'CONFIRMED' | 'COMPLETED' | 'CANCELLED';
+export type BookingPaymentStatusDTO = 'UNPAID' | 'PENDING' | 'PAID' | 'FAILED' | 'REFUNDED';
+export type BookingPaymentMethodDTO = 'card' | 'mobile-money';
+
+export interface BookingPricingDTO {
+  subtotal: number;
+  serviceFee: number;
+  tax: number;
+  total: number;
+  currency: 'AOA';
+}
+
 export interface BookingDTO {
-  id: string;
-  userId: string;
-  hotelId: number;
-  roomId: string;
+  id: number;
+  confirmationCode: string;
+  status: BookingStatusDTO;
+  paymentStatus: BookingPaymentStatusDTO;
+  paymentMethod: BookingPaymentMethodDTO | null;
+  hotel: { id: number; name: string; location: string; imageUrl: string };
+  room: { id: number; type: string; price: number; capacity: number } | null;
   checkIn: string;
   checkOut: string;
   guests: number;
-  guestDetails: {
-    name: string;
-    email: string;
-    phone: string;
-  };
-  paymentMethod: 'card' | 'mobile-money';
-  paymentDetails?: {
-    cardNumber?: string;
-    cardHolder?: string;
-  };
-  pricing: {
-    subtotal: number;
-    serviceFee: number;
-    tax: number;
-    total: number;
-  };
-  status: 'Confirmed' | 'Cancelled' | 'Completed';
-  confirmationCode: string;
-  qrCode: string;
+  guestDetails: { name: string; email: string; phone: string | null };
+  pricing: BookingPricingDTO;
+  canCancel: boolean;
+  canReview: boolean;
+  cancelledAt: string | null;
   createdAt: string;
 }
 
-/**
- * Enriched booking DTO for list views (includes hotel data)
- */
+/** Item of GET /users/bookings */
 export interface BookingListDTO {
-  id: string;
+  id: number;
+  confirmationCode: string;
+  status: BookingStatusDTO;
+  paymentStatus: BookingPaymentStatusDTO;
   hotelId: number;
   hotel: string;
   location: string;
@@ -45,9 +47,19 @@ export interface BookingListDTO {
   checkIn: string;
   checkOut: string;
   guests: number;
-  status: 'Confirmed' | 'Cancelled' | 'Completed';
   total: number;
+  canCancel: boolean;
+  canReview: boolean;
   createdAt: string;
+}
+
+export interface UserBookingsMetaDTO {
+  total: number;
+  upcoming: number;
+  completed: number;
+  cancelled: number;
+  page: number;
+  perPage: number;
 }
 
 // API Response types
@@ -57,12 +69,7 @@ export interface BookingDetailResponseDTO {
 
 export interface UserBookingsResponseDTO {
   bookings: BookingListDTO[];
-  meta?: {
-    total: number;
-    upcoming: number;
-    completed: number;
-    cancelled: number;
-  };
+  meta: UserBookingsMetaDTO;
 }
 
 export interface CreateBookingResponseDTO {
@@ -76,28 +83,23 @@ export interface CancelBookingResponseDTO {
 }
 
 // API Request types
+
+/** POST /bookings — the server computes every price; no card data is ever sent */
 export interface CreateBookingRequestDTO {
   hotelId: number;
-  roomId: string;
+  roomId?: number;
   checkIn: string;
-  checkOut: string;
+  checkOut?: string;
+  hours?: number;
   guests: number;
-  guestDetails: {
-    name: string;
-    email: string;
-    phone: string;
-  };
-  paymentMethod: 'card' | 'mobile-money';
-  paymentDetails?: {
-    cardNumber?: string;
-    cardHolder?: string;
-  };
-  pricing: {
-    subtotal: number;
-    serviceFee: number;
-    tax: number;
-    total: number;
-  };
+  guestName?: string;
+  guestEmail?: string;
+  guestPhone?: string;
+  paymentMethod: BookingPaymentMethodDTO;
+}
+
+export interface CancelBookingRequestDTO {
+  reason?: string;
 }
 
 export interface UserBookingsParamsDTO {

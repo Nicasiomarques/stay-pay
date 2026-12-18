@@ -16,7 +16,7 @@ export function RoomsTable({ rooms, onEdit, onDelete, onView }: RoomsTableProps)
     return (
       <Card>
         <CardContent className="py-12 text-center">
-          <p className="text-gray-500">Nenhum quarto cadastrado.</p>
+          <p className="text-gray-500">Ainda não há quartos registados.</p>
         </CardContent>
       </Card>
     );
@@ -45,22 +45,25 @@ export function RoomsTable({ rooms, onEdit, onDelete, onView }: RoomsTableProps)
                 variant="ghost"
                 size="icon"
                 onClick={() => onView(room)}
+                aria-label={`Ver quarto ${room.type}`}
               >
-                <Eye className="h-4 w-4" />
+                <Eye className="h-4 w-4" aria-hidden="true" />
               </Button>
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={() => onEdit(room)}
+                aria-label={`Editar quarto ${room.type}`}
               >
-                <Pencil className="h-4 w-4" />
+                <Pencil className="h-4 w-4" aria-hidden="true" />
               </Button>
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={() => onDelete(room)}
+                aria-label={`Remover quarto ${room.type}`}
               >
-                <Trash2 className="h-4 w-4 text-red-500" />
+                <Trash2 className="h-4 w-4 text-red-600" aria-hidden="true" />
               </Button>
             </div>
           </CardContent>

@@ -5,7 +5,6 @@
  * - Formulário flutuante com cantos arredondados
  * - Inputs estilo Airbnb com sombras suaves
  * - Botão robusto com shadow
- * - Divider "ou" com login social
  * - Link claro para login
  * - ScrollView para telas menores
  * - PhoneInput com bandeira de Angola
@@ -13,18 +12,18 @@
 
 import { useState, useCallback } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Platform, StyleSheet, Dimensions } from 'react-native';
-import * as Animatable from 'react-native-animatable';
 import { useRouter } from 'expo-router';
 import { Mail, Lock, User, Eye, EyeOff, Building2 } from 'lucide-react-native';
 import { Input } from '@/components/ui/input';
 import { PhoneInput } from '@/components/ui/PhoneInput';
 import { useOnboarding } from '@/contexts';
+import { isValidAngolanPhone } from '@/utils/phone';
 
 const { height: SCREEN_HEIGHT } = Dimensions.get('window');
 
 export function StepRegister() {
   const router = useRouter();
-  const { registrationData, setRegistrationData, setPhoneNumber } = useOnboarding();
+  const { registrationData, setRegistrationData, setPhoneNumber, nextStep } = useOnboarding();
 
   const [showPassword, setShowPassword] = useState(false);
   const [phoneValue, setPhoneValue] = useState('');
@@ -42,7 +41,7 @@ export function StepRegister() {
 
     // Validar nome
     if (!registrationData.name.trim()) {
-      newErrors.name = 'Precisamos saber seu nome';
+      newErrors.name = 'Indique o seu nome';
       isValid = false;
     } else if (registrationData.name.trim().length < 2) {
       newErrors.name = 'Nome muito curto';
@@ -51,25 +50,28 @@ export function StepRegister() {
 
     // Validar email
     if (!registrationData.email.trim()) {
-      newErrors.email = 'Email é obrigatório';
+      newErrors.email = 'Indique o seu email';
       isValid = false;
     } else if (!/\S+@\S+\.\S+/.test(registrationData.email)) {
-      newErrors.email = 'Parece que esse email não é válido';
+      newErrors.email = 'Este email não parece válido';
       isValid = false;
     }
 
     // Validar telefone
     if (!phoneValue.trim()) {
-      newErrors.phone = 'Telefone é obrigatório';
+      newErrors.phone = 'Indique o seu número de telemóvel';
+      isValid = false;
+    } else if (!isValidAngolanPhone(phoneValue)) {
+      newErrors.phone = 'Número inválido: 9 dígitos, a começar por 9';
       isValid = false;
     }
 
     // Validar senha
     if (!registrationData.password) {
-      newErrors.password = 'Senha é obrigatória';
+      newErrors.password = 'Indique uma palavra-passe';
       isValid = false;
-    } else if (registrationData.password.length < 6) {
-      newErrors.password = 'Senha precisa de pelo menos 6 caracteres';
+    } else if (registrationData.password.length < 8) {
+      newErrors.password = 'A palavra-passe deve ter pelo menos 8 caracteres';
       isValid = false;
     }
 
@@ -82,8 +84,8 @@ export function StepRegister() {
     return (
       registrationData.name.trim().length >= 2 &&
       /\S+@\S+\.\S+/.test(registrationData.email) &&
-      phoneValue.trim() &&
-      registrationData.password.length >= 6
+      isValidAngolanPhone(phoneValue) &&
+      registrationData.password.length >= 8
     );
   }, [registrationData, phoneValue]);
 
@@ -112,22 +114,12 @@ export function StepRegister() {
   // Handler do botão Continuar
   const handleContinue = () => {
     if (validateForm()) {
-      router.push('auth');
+      nextStep();
     }
   };
 
   const handleLoginPress = () => {
-    router.push('auth');
-  };
-
-  const handleGooglePress = () => {
-    // TODO: Implementar login com Google
-    console.log('Login com Google');
-  };
-
-  const handleApplePress = () => {
-    // TODO: Implementar login com Apple
-    console.log('Login com Apple');
+    router.push('/auth');
   };
 
   // Verificar se a tela é pequena para ajustar layout
@@ -141,18 +133,14 @@ export function StepRegister() {
         keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
       >
         {/* === BANNER HERO === */}
-        <Animatable.View
-          animation="fadeInDown"
-          duration={600}
-          style={[styles.banner, isSmallScreen && styles.bannerSmall]}
-        >
+        <View style={[styles.banner, isSmallScreen && styles.bannerSmall]}>
           <View style={styles.bannerIconContainer}>
             <Building2 size={56} color="#FFFFFF" strokeWidth={1.5} />
           </View>
           <Text className="text-white/90 text-lg font-medium mt-2">
             Encontre o hotel perfeito
           </Text>
-        </Animatable.View>
+        </View>
 
         {/* === FORMULÁRIO FLUTUANTE COM SCROLL === */}
         <ScrollView
@@ -168,17 +156,17 @@ export function StepRegister() {
           {/* Card do formulário */}
           <View style={styles.formCard}>
             {/* === TÍTULO === */}
-            <Animatable.View animation="fadeInUp" delay={100} duration={400}>
+            <View>
               <Text style={styles.title}>
                 Bem-vindo ao StayGo
               </Text>
               <Text style={styles.subtitle}>
                 Encontre e reserve hotéis incríveis
               </Text>
-            </Animatable.View>
+            </View>
 
             {/* === CAMPOS DO FORMULÁRIO === */}
-            <Animatable.View animation="fadeInUp" delay={200} duration={400}>
+            <View>
               {/* Nome completo */}
               <View style={styles.inputWrapper}>
                 <Input
@@ -217,19 +205,16 @@ export function StepRegister() {
                 <PhoneInput
                   value={phoneValue}
                   onChangeText={handlePhoneChange}
-                  placeholder="912 345 678"
-                  defaultCode="AO"
-                  containerStyle={styles.inputContainer}
+                  label=""
+                  error={errors.phone}
+                  containerStyle={{ marginBottom: 0 }}
                 />
-                {errors.phone && (
-                  <Text style={styles.errorText}>{errors.phone}</Text>
-                )}
               </View>
 
               {/* Senha */}
               <View style={[styles.inputWrapper, styles.passwordWrapper]}>
                 <Input
-                  placeholder="Crie uma senha"
+                  placeholder="Crie uma palavra-passe"
                   value={registrationData.password}
                   onChangeText={handlePasswordChange}
                   secureTextEntry={!showPassword}
@@ -241,6 +226,8 @@ export function StepRegister() {
                     <TouchableOpacity
                       onPress={() => setShowPassword(!showPassword)}
                       style={styles.eyeButton}
+                      accessibilityRole="button"
+                      accessibilityLabel={showPassword ? 'Ocultar palavra-passe' : 'Mostrar palavra-passe'}
                     >
                       {showPassword ? (
                         <EyeOff size={20} color="#6B7280" strokeWidth={2} />
@@ -253,19 +240,14 @@ export function StepRegister() {
                 />
                 {!errors.password && (
                   <Text style={styles.helperText}>
-                    Mínimo 6 caracteres
+                    Mínimo 8 caracteres
                   </Text>
                 )}
               </View>
-            </Animatable.View>
+            </View>
 
             {/* === BOTÃO CRIAR CONTA === */}
-            <Animatable.View
-              animation="fadeInUp"
-              delay={300}
-              duration={400}
-              style={styles.buttonWrapper}
-            >
+            <View style={styles.buttonWrapper}>
               <TouchableOpacity
                 onPress={handleContinue}
                 disabled={!canContinue()}
@@ -279,69 +261,22 @@ export function StepRegister() {
                   styles.createButtonText,
                   canContinue() ? styles.createButtonTextActive : styles.createButtonTextDisabled,
                 ]}>
-                  Criar conta
+                  Continuar
                 </Text>
               </TouchableOpacity>
-            </Animatable.View>
-
-            {/* === DIVIDER === */}
-            <Animatable.View animation="fadeInUp" delay={350} duration={400}>
-              <View style={styles.divider}>
-                <View style={styles.dividerLine} />
-                <Text style={styles.dividerText}>ou</Text>
-                <View style={styles.dividerLine} />
-              </View>
-            </Animatable.View>
-
-            {/* === BOTÕES SOCIAIS === */}
-            <Animatable.View animation="fadeInUp" delay={400} duration={400}>
-              <View style={styles.socialButtons}>
-                {/* Google */}
-                <TouchableOpacity
-                  onPress={handleGooglePress}
-                  activeOpacity={0.7}
-                  style={styles.socialButton}
-                >
-                  <View style={styles.socialButtonContent}>
-                    <View style={styles.googleIcon}>
-                      <Text style={styles.googleIconText}>G</Text>
-                    </View>
-                    <Text style={styles.socialButtonText}>Google</Text>
-                  </View>
-                </TouchableOpacity>
-
-                {/* Apple */}
-                <TouchableOpacity
-                  onPress={handleApplePress}
-                  activeOpacity={0.7}
-                  style={styles.socialButton}
-                >
-                  <View style={styles.socialButtonContent}>
-                    <View style={styles.appleIcon}>
-                      <Text style={styles.appleIconText}></Text>
-                    </View>
-                    <Text style={styles.socialButtonText}>Apple</Text>
-                  </View>
-                </TouchableOpacity>
-              </View>
-            </Animatable.View>
+            </View>
 
             {/* === LINK PARA LOGIN === */}
-            <Animatable.View
-              animation="fadeIn"
-              delay={450}
-              duration={400}
-              style={styles.loginLink}
-            >
+            <View style={styles.loginLink}>
               <Text style={styles.loginLinkText}>
                 Já tem conta?{' '}
               </Text>
-              <TouchableOpacity onPress={handleLoginPress}>
+              <TouchableOpacity onPress={handleLoginPress} accessibilityRole="link" hitSlop={12}>
                 <Text style={styles.loginLinkHighlight}>
-                  Entre
+                  Iniciar sessão
                 </Text>
               </TouchableOpacity>
-            </Animatable.View>
+            </View>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -424,18 +359,6 @@ const styles = StyleSheet.create({
     shadowRadius: 2,
     elevation: 1,
   },
-  input: {
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    fontSize: 16,
-    color: '#1F2937',
-  },
-  errorText: {
-    fontSize: 12,
-    color: '#EF4444',
-    marginTop: 4,
-    marginLeft: 4,
-  },
   helperText: {
     fontSize: 12,
     color: '#9CA3AF',
@@ -443,7 +366,11 @@ const styles = StyleSheet.create({
     marginLeft: 4,
   },
   eyeButton: {
-    padding: 4,
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: -12,
   },
   buttonWrapper: {
     marginBottom: 24,
@@ -476,79 +403,6 @@ const styles = StyleSheet.create({
   },
   createButtonTextDisabled: {
     color: '#9CA3AF',
-  },
-  divider: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginVertical: 20,
-  },
-  dividerLine: {
-    flex: 1,
-    height: 1,
-    backgroundColor: '#E5E7EB',
-  },
-  dividerText: {
-    marginHorizontal: 16,
-    color: '#9CA3AF',
-    fontSize: 14,
-    fontWeight: '500',
-  },
-  socialButtons: {
-    flexDirection: 'row',
-    gap: 12,
-    marginBottom: 24,
-  },
-  socialButton: {
-    flex: 1,
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
-    borderRadius: 28,
-    paddingVertical: 14,
-    alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 1,
-  },
-  socialButtonContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  googleIcon: {
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  googleIconText: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: '#3B82F6',
-  },
-  appleIcon: {
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-    backgroundColor: '#000000',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  appleIconText: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: '#FFFFFF',
-  },
-  socialButtonText: {
-    color: '#374151',
-    fontSize: 14,
-    fontWeight: '500',
   },
   loginLink: {
     flexDirection: 'row',

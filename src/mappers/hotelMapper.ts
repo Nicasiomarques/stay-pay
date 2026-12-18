@@ -4,14 +4,30 @@
  */
 
 import { Hotel, Room, PensaoDetails } from '@/types';
-import { HotelDTO, RoomDTO, DestinationDTO, PensaoDetailsDTO } from '@/types/dto';
+import {
+  HotelDTO,
+  RoomDTO,
+  DestinationDTO,
+  PensaoDetailsDTO,
+  RoomAvailabilityResponseDTO,
+} from '@/types/dto';
+
+/**
+ * Hotel endpoints return composite room ids ("<hotelId>-<roomId>"); bookings and availability use
+ * the plain database id. Normalise to the plain id so `Number(room.id)` is the roomId to book.
+ */
+export const toRoomId = (id: string | number): string => {
+  const raw = String(id);
+  const last = raw.includes('-') ? raw.slice(raw.lastIndexOf('-') + 1) : raw;
+  return last;
+};
 
 /**
  * Maps a RoomDTO from API to domain Room model
  */
 export const mapRoomDTOToRoom = (roomDTO: RoomDTO): Room => {
   return {
-    id: roomDTO.id,
+    id: toRoomId(roomDTO.id),
     type: roomDTO.type,
     price: roomDTO.price,
     capacity: roomDTO.capacity,
@@ -91,4 +107,37 @@ export const mapDestinationDTOsToDestinations = (
   destinationDTOs: DestinationDTO[]
 ): Destination[] => {
   return destinationDTOs.map(mapDestinationDTOToDestination);
+};
+
+/**
+ * Room availability for a date range (GET /hotels/:hotelId/rooms/availability)
+ */
+export interface RoomAvailability {
+  available: boolean;
+  rooms: (Room & { quantity: number; remaining: number; available: boolean })[];
+}
+
+export const mapRoomAvailabilityDTO = (dto: RoomAvailabilityResponseDTO): RoomAvailability => ({
+  available: dto.available,
+  rooms: dto.rooms.map((room) => ({ ...room, id: String(room.id) })),
+});
+
+/**
+ * Derives destinations from real hotels: groups by city (last part of the
+ * location, e.g. "Talatona, Luanda" → "Luanda") and sorts by number of hotels.
+ */
+export const mapHotelsToDestinations = (hotels: Hotel[], limit = 8): Destination[] => {
+  const groups = new Map<string, Hotel[]>();
+  hotels.forEach((hotel) => {
+    const city = hotel.location?.split(',').pop()?.trim();
+    if (!city) return;
+    groups.set(city, [...(groups.get(city) ?? []), hotel]);
+  });
+  return Array.from(groups.entries())
+    .map(([name, cityHotels]) => {
+      const best = [...cityHotels].sort((a, b) => b.rating - a.rating)[0];
+      return { name, hotelCount: cityHotels.length, image: best?.image ?? '' };
+    })
+    .sort((a, b) => b.hotelCount - a.hotelCount || a.name.localeCompare(b.name))
+    .slice(0, limit);
 };

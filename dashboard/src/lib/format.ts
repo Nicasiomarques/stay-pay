@@ -32,3 +32,24 @@ export function formatDateTime(date: Date | string): string {
     minute: '2-digit',
   }).format(new Date(date));
 }
+/**
+ * Prisma `Decimal` columns are serialised as strings in JSON. Convert any money/number-ish
+ * value to a finite number (0 when missing or invalid).
+ */
+export function toNumber(value: unknown): number {
+  if (typeof value === 'number') return Number.isFinite(value) ? value : 0;
+  if (typeof value === 'string') {
+    const parsed = parseFloat(value);
+    return Number.isFinite(parsed) ? parsed : 0;
+  }
+  return 0;
+}
+
+export function formatNumber(value: number): string {
+  return new Intl.NumberFormat('pt-PT').format(value);
+}
+
+/** Compact currency for chart axes, e.g. "12,5 mil Kz". */
+export function formatCompactCurrency(value: number): string {
+  return `${new Intl.NumberFormat('pt-PT', { notation: 'compact', maximumFractionDigits: 1 }).format(value)} Kz`;
+}

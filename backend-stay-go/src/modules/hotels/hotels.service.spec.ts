@@ -325,10 +325,14 @@ describe('HotelsService', () => {
         where: { id: 1 },
         include: {
           category: true,
+          hotelCategories: { include: { category: true } },
           rooms: true,
           amenities: { include: { amenity: true } },
           pensaoHourlyPrices: true,
           pensaoPrivacyFeatures: true,
+          reviews: true,
+          productServices: true,
+          offers: true,
         },
       });
       expect(cacheService.set).toHaveBeenCalled();

@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
-import { ThrottlerModule } from '@nestjs/throttler';
+import { APP_GUARD } from '@nestjs/core';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { ConfigModule } from '@nestjs/config';
 import { PrismaModule } from '@config/prisma/prisma.module';
 import { CacheModule } from '@config/cache/cache.module';
@@ -17,6 +18,7 @@ import { StaffModule } from '@modules/staff/staff.module';
 import { BookingsModule } from '@modules/bookings/bookings.module';
 import { RoomsModule } from '@modules/rooms/rooms.module';
 import { ProductServicesModule } from '@modules/product-services/product-services.module';
+import { PaymentsModule } from '@modules/payments/payments.module';
 
 @Module({
   imports: [
@@ -24,13 +26,11 @@ import { ProductServicesModule } from '@modules/product-services/product-service
       isGlobal: true,
       envFilePath: '.env',
     }),
-    ThrottlerModule.forRoot([
-      {
-        ttl: 60000, // 60 seconds
-        limit: 100, // 100 requests per minute
-        skipIf: () => process.env.NODE_ENV === 'development', // Skip only in development
-      },
-    ]),
+    // Global 100 req/min per IP; auth endpoints are stricter (see AuthController).
+    ThrottlerModule.forRoot({
+      throttlers: [{ name: 'default', ttl: 60_000, limit: 100 }],
+      skipIf: () => process.env.NODE_ENV === 'test',
+    }),
     PrismaModule,
     CacheModule,
     JwtModule,
@@ -47,6 +47,8 @@ import { ProductServicesModule } from '@modules/product-services/product-service
     BookingsModule,
     RoomsModule,
     ProductServicesModule,
+    PaymentsModule,
   ],
+  providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
 export class AppModule {}

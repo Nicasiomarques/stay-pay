@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, useEffect, ReactNode, useMemo, useCallback } from 'react';
 import * as Location from 'expo-location';
-import { Alert, Linking } from 'react-native';
+import { Linking, Platform } from 'react-native';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 
 interface UserLocation {
   latitude: number;
@@ -21,6 +22,9 @@ export function LocationProvider({ children }: { children: ReactNode }) {
   const [userLocation, setUserLocation] = useState<UserLocation | null>(null);
   const [permissionStatus, setPermissionStatus] = useState<Location.PermissionStatus | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [settingsPromptOpen, setSettingsPromptOpen] = useState(false);
+  // Browsers have no app settings screen to open: there the dialog is informational only.
+  const canOpenSettings = Platform.OS !== 'web';
 
   const getCurrentLocation = useCallback(async () => {
     setIsLoading(true);
@@ -46,14 +50,7 @@ export function LocationProvider({ children }: { children: ReactNode }) {
     if (status === 'granted') {
       await getCurrentLocation();
     } else if (status === 'denied') {
-      Alert.alert(
-        'Localização necessária',
-        'Para ver hotéis nas proximidades, precisamos de acesso à sua localização. Ative nas definições.',
-        [
-          { text: 'Agora não', style: 'cancel' },
-          { text: 'Abrir Definições', onPress: () => Linking.openSettings() },
-        ]
-      );
+      setSettingsPromptOpen(true);
     }
   }, [getCurrentLocation]);
 
@@ -90,6 +87,22 @@ export function LocationProvider({ children }: { children: ReactNode }) {
   return (
     <LocationCtx.Provider value={value}>
       {children}
+      <ConfirmDialog
+        visible={settingsPromptOpen}
+        title="Localização necessária"
+        message={
+          canOpenSettings
+            ? 'Para ver hotéis nas proximidades, precisamos de acesso à sua localização. Ative-o nas definições.'
+            : 'Para ver hotéis nas proximidades, permita o acesso à localização nas definições do navegador.'
+        }
+        confirmLabel={canOpenSettings ? 'Abrir definições' : 'Entendi'}
+        cancelLabel={canOpenSettings ? 'Agora não' : null}
+        onConfirm={() => {
+          setSettingsPromptOpen(false);
+          if (canOpenSettings) void Linking.openSettings();
+        }}
+        onCancel={() => setSettingsPromptOpen(false)}
+      />
     </LocationCtx.Provider>
   );
 }

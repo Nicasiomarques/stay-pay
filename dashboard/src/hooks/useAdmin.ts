@@ -1,14 +1,15 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/api';
-import type { User, CreateAdminDto, UpdateAdminDto } from '@/types/api';
+import type { AdminUser, CreateAdminDto, UpdateAdminDto } from '@/types/api';
 
-export const useAdmins = () => {
+export const useAdmins = (enabled = true) => {
   return useQuery({
     queryKey: ['admins'],
     queryFn: async () => {
-      const response = await api.get<User[]>('/admin/admins');
+      const response = await api.get<AdminUser[]>('/admin/admins');
       return response.data;
     },
+    enabled,
   });
 };
 
@@ -17,7 +18,7 @@ export const useCreateAdmin = () => {
 
   return useMutation({
     mutationFn: async (data: CreateAdminDto) => {
-      const response = await api.post<User>('/admin/admins', data);
+      const response = await api.post<AdminUser>('/admin/admins', data);
       return response.data;
     },
     onSuccess: () => {
@@ -31,7 +32,7 @@ export const useUpdateAdmin = () => {
 
   return useMutation({
     mutationFn: async ({ id, data }: { id: number; data: UpdateAdminDto }) => {
-      const response = await api.patch<User>(`/admin/admins/${id}`, data);
+      const response = await api.patch<AdminUser>(`/admin/admins/${id}`, data);
       return response.data;
     },
     onSuccess: () => {

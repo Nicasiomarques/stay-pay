@@ -9,56 +9,15 @@
  * Note: This uses the native fetch API which works in React Native
  */
 
-// Token utility functions (FE-004)
-
-/**
- * Check if a token is expired based on its expiration date
- * @param expiresAt - ISO 8601 date string representing token expiration
- * @returns true if token is expired or invalid, false otherwise
- */
-export function isTokenExpired(expiresAt: string | null | undefined): boolean {
-  if (!expiresAt) {
-    return true;
-  }
-
-  try {
-    const expirationTime = new Date(expiresAt).getTime();
-    const currentTime = Date.now();
-    return currentTime >= expirationTime;
-  } catch (error) {
-    console.error('Error parsing token expiration date:', error);
-    return true;
-  }
-}
-
-/**
- * Get milliseconds until token expiration
- * @param expiresAt - ISO 8601 date string representing token expiration
- * @returns milliseconds until expiration, or 0 if already expired or invalid
- */
-export function getTimeUntilExpiration(expiresAt: string | null | undefined): number {
-  if (!expiresAt) {
-    return 0;
-  }
-
-  try {
-    const expirationTime = new Date(expiresAt).getTime();
-    const currentTime = Date.now();
-    const timeUntil = expirationTime - currentTime;
-    return Math.max(0, timeUntil);
-  } catch (error) {
-    console.error('Error calculating time until expiration:', error);
-    return 0;
-  }
-}
-
 // Type for query parameters
 export type QueryParams = Record<string, string | number | boolean | string[] | undefined>;
 
 export interface RequestConfig extends RequestInit {
   params?: QueryParams;
   timeout?: number;
-  skipAuthRedirect?: boolean; // If true, don't redirect to login on 401
+  skipAuthRedirect?: boolean; // If true, don't redirect to login when the session cannot be refreshed
+  /** Internal: set on the retry after a token refresh, to avoid refresh loops */
+  _retried?: boolean;
 }
 
 export interface HttpResponse<T = unknown> {
@@ -82,7 +41,28 @@ export type ResponseInterceptor = <T>(
   response: HttpResponse<T>
 ) => HttpResponse<T> | Promise<HttpResponse<T>>;
 
-export type ErrorInterceptor = (error: HttpError) => Promise<never>;
+/**
+ * Error interceptors may recover from an error by resolving with a response
+ * (e.g. retry after refreshing the token) or re-throw (the same or another error).
+ */
+export type ErrorInterceptor = (error: HttpError) => Promise<HttpResponse<unknown>>;
+
+/** Request details attached to an HttpError so it can be retried */
+interface FailedRequestConfig {
+  url: string;
+  method: string;
+  body?: BodyInit | null;
+  headers?: HeadersInit;
+  params?: QueryParams;
+  timeout?: number;
+  skipAuthRedirect?: boolean;
+  _retried?: boolean;
+}
+
+type HttpErrorWithConfig = HttpError & { config?: FailedRequestConfig };
+
+/** Requests that must never trigger a token refresh on 401 */
+const AUTH_ENDPOINTS = ['/auth/login', '/auth/register', '/auth/refresh', '/auth/logout'];
 
 /**
  * HTTP Client interface
@@ -113,254 +93,112 @@ export class FetchHttpClient implements IHttpClient {
   private responseInterceptors: ResponseInterceptor[] = [];
   private errorInterceptors: ErrorInterceptor[] = [];
 
-  // Token refresh state management (FE-001)
-  private isRefreshing: boolean = false;
-  private refreshSubscribers: Array<(token: string) => void> = [];
+  /** Single-flight refresh: concurrent 401s wait for the same refresh */
+  private refreshPromise: Promise<string> | null = null;
 
   constructor(baseURL?: string) {
     if (baseURL) {
       this.baseURL = baseURL;
     }
 
-    // Register 401 error interceptor for automatic token refresh (FE-003)
-    this.addErrorInterceptor(async (error) => {
-      // Only handle 401 errors
-      if (error.status !== 401) {
-        throw error;
+    // 401 → refresh the access token once (rotating the refresh token) and retry
+    this.addErrorInterceptor((error) => this.handleUnauthorized(error as HttpErrorWithConfig));
+  }
+
+  private async handleUnauthorized(error: HttpErrorWithConfig): Promise<HttpResponse<unknown>> {
+    const config = error.config;
+    if (error.status !== 401 || !config) throw error;
+    if (config._retried) throw error;
+    if (AUTH_ENDPOINTS.some((route) => config.url.includes(route))) throw error;
+
+    const { tokenStorage } = await import('./tokenStorage');
+    await tokenStorage.ensureLoaded();
+
+    // Not logged in at all: nothing to refresh, let the caller handle the 401
+    if (!tokenStorage.getRefreshToken()) throw error;
+
+    let newToken: string;
+    try {
+      newToken = await this.refreshAccessToken();
+    } catch (refreshError) {
+      const status = (refreshError as HttpError)?.status;
+      // Network problem: keep the session, surface the network error
+      if (status === 0 || status === undefined || status >= 500 || status === 429) {
+        throw refreshError;
       }
+      // Refresh token invalid / revoked / reused → session is over
+      await this.endSession(!config.skipAuthRedirect);
+      const sessionError = new Error('Sessão expirada') as HttpError;
+      sessionError.status = 401;
+      sessionError.statusText = 'Session Expired';
+      throw sessionError;
+    }
 
-      // Get the original request URL from error if available
-      const originalUrl = (error as any).config?.url || '';
+    this.authToken = newToken;
+    return this.retryRequest(config);
+  }
 
-      // IMPORTANT: Public routes should NOT send auth tokens (see buildHeaders)
-      // If we get a 401 on a public route, it means the backend is misconfigured
-      // or the route actually requires auth - in either case, don't redirect
-      const publicRoutes = [
-        '/hotels',
-        '/offers',
-        '/destinations',
-        '/auth/login',
-        '/auth/register',
-      ];
-      
-      // Routes that are optional (used by hooks that handle 401 gracefully)
-      // When these return 401, we clear auth but don't redirect
-      const optionalRoutes = [
-        '/users/profile',
-        '/auth/me',
-        '/favorites',
-        '/bookings',
-        '/reviews',
-      ];
-      
-      // Check if this is a public route
-      const isPublicRoute = publicRoutes.some(route => originalUrl.includes(route));
-      const isOptionalRoute = optionalRoutes.some(route => originalUrl.includes(route));
-      
-      // For public routes, don't attempt refresh or redirect - just throw the error
-      // Public routes should never receive 401 since we don't send tokens for them
-      if (isPublicRoute) {
-        if (__DEV__) {
-          console.warn(`Received 401 on public route: ${originalUrl}. This should not happen.`);
+  /** Calls POST /auth/refresh once for all concurrent callers and saves the rotated tokens */
+  private refreshAccessToken(): Promise<string> {
+    if (!this.refreshPromise) {
+      this.refreshPromise = (async () => {
+        const { tokenStorage } = await import('./tokenStorage');
+        const refreshToken = tokenStorage.getRefreshToken();
+        if (!refreshToken) {
+          const err = new Error('No refresh token') as HttpError;
+          err.status = 401;
+          throw err;
         }
-        throw error;
-      }
-      
-      // For optional routes (favorites, profile, etc.), clear auth silently but don't redirect
-      // These are used by components that handle unauthenticated state gracefully
-      // (e.g., Home screen shows favorite button even for unauthenticated users)
-      if (isOptionalRoute) {
-        // Don't clear tokens or cache - just throw the error silently
-        // The hooks with enabled: false won't even make these requests,
-        // but if they do, we don't want to cascade into clearing everything
-        throw error;
-      }
+        const response = await this.post<{ token: string; refreshToken: string; expiresAt: string }>(
+          '/auth/refresh',
+          { refreshToken }
+        );
+        // Refresh tokens are rotated on every refresh: always store the new one
+        await tokenStorage.save(response.data);
+        return response.data.token;
+      })().finally(() => {
+        this.refreshPromise = null;
+      });
+    }
+    return this.refreshPromise;
+  }
 
-      // Skip refresh for the refresh endpoint itself to prevent infinite loop
-      // Check both with and without base URL
-      if (originalUrl.includes('/auth/refresh')) {
-        throw error;
-      }
-
-      // Check if this request was already retried
-      if ((error as any)._retry) {
-        throw error;
-      }
-
-      // Check if request config has skipAuthRedirect flag
-      // This is set by hooks that want to handle 401 errors silently
-      const skipRedirect = (error as any).config?.skipAuthRedirect;
-      if (skipRedirect) {
-        // Clear auth silently but don't redirect
-        const AsyncStorage = (await import('@react-native-async-storage/async-storage')).default;
-        const AUTH_TOKEN_KEY = '@staygo:auth_token';
-        const REFRESH_TOKEN_KEY = '@staygo:refresh_token';
-        await AsyncStorage.multiRemove([AUTH_TOKEN_KEY, REFRESH_TOKEN_KEY, '@staygo:token_expires_at']);
-        this.authToken = null;
-        throw error;
-      }
-
-      // Mark this error as retried to prevent infinite loops
-      (error as any)._retry = true;
-
-      // Dynamic imports to avoid circular dependencies
-      const AsyncStorage = (await import('@react-native-async-storage/async-storage')).default;
-      const AUTH_TOKEN_KEY = '@staygo:auth_token';
-      const REFRESH_TOKEN_KEY = '@staygo:refresh_token';
-
-      // Check if we have a refresh token first
-      const storedRefreshToken = await AsyncStorage.getItem(REFRESH_TOKEN_KEY);
-      
-      // If no refresh token, logout and redirect
-      if (!storedRefreshToken) {
-        // For optional routes (profile, etc), just clear auth without redirect
-        if (isOptionalRoute) {
-          await AsyncStorage.multiRemove([AUTH_TOKEN_KEY, REFRESH_TOKEN_KEY, '@staygo:token_expires_at']);
-          this.authToken = null;
-          const { queryClient } = await import('@/config/queryClient');
-          queryClient.clear();
-          throw error;
-        }
-        
-        const router = (await import('expo-router')).router;
-        const { showToast } = await import('@/utils');
-        const { queryClient } = await import('@/config/queryClient');
-        
-        await this.forceLogout(AsyncStorage, router, queryClient, showToast, AUTH_TOKEN_KEY, REFRESH_TOKEN_KEY);
-        
-        const sessionError = new Error('Sessão expirada') as HttpError;
-        sessionError.status = 401;
-        sessionError.statusText = 'Session Expired';
-        throw sessionError;
-      }
-
-      const { getAuthGateway } = await import('@/config/dependencies');
-      const { showToast } = await import('@/utils');
-      const router = (await import('expo-router')).router;
+  /** Clears the local session and (optionally) sends the user to the login screen */
+  private async endSession(redirect: boolean): Promise<void> {
+    try {
+      const { tokenStorage } = await import('./tokenStorage');
       const { queryClient } = await import('@/config/queryClient');
-
-      // If already refreshing, queue this request
-      if (this.isRefreshing) {
-        return new Promise((resolve, reject) => {
-          this.addRefreshSubscriber((token: string) => {
-            // Retry original request with new token
-            this.authToken = token;
-            resolve(this.retryRequest(error as HttpError));
-          });
-        });
+      this.authToken = null;
+      await tokenStorage.clear();
+      queryClient.clear();
+      if (redirect) {
+        const { showToast } = await import('@/utils/toast');
+        const { router } = await import('expo-router');
+        showToast.error('Sessão expirada. Faça login novamente');
+        router.replace('/auth');
       }
-
-      // Start refresh process
-      this.isRefreshing = true;
-
-      try {
-        // Call refresh token endpoint (we already verified storedRefreshToken exists above)
-        const authGateway = getAuthGateway();
-        const refreshResponse = await authGateway.refreshToken(storedRefreshToken);
-
-        // Update auth token in HTTP client
-        this.authToken = refreshResponse.token;
-
-        // Store new tokens in AsyncStorage
-        await AsyncStorage.setItem(AUTH_TOKEN_KEY, refreshResponse.token);
-        await AsyncStorage.setItem(REFRESH_TOKEN_KEY, refreshResponse.refreshToken);
-
-        // Notify all subscribers that refresh completed
-        this.onRefreshed(refreshResponse.token);
-
-        // Retry the original request with new token
-        return this.retryRequest(error as HttpError);
-      } catch (refreshError) {
-        const errorStatus = (refreshError as any)?.status;
-        const errorData = (refreshError as any)?.data;
-        
-        // Only log in development and for unexpected errors
-        if (__DEV__) {
-          console.log('Token refresh failed (expected when session expires):', {
-            status: errorStatus,
-            message: errorData?.error?.message || 'Session expired',
-          });
-        }
-
-        // For optional routes, clear auth silently without redirect
-        if (isOptionalRoute) {
-          await AsyncStorage.multiRemove([AUTH_TOKEN_KEY, REFRESH_TOKEN_KEY, '@staygo:token_expires_at']);
-          this.authToken = null;
-          queryClient.clear();
-          throw error;
-        }
-
-        // Refresh failed - force logout
-        await this.forceLogout(AsyncStorage, router, queryClient, showToast, AUTH_TOKEN_KEY, REFRESH_TOKEN_KEY);
-
-        // Create a user-friendly error that's not logged as a crash
-        const sessionError = new Error('Sessão expirada') as HttpError;
-        sessionError.status = 401;
-        sessionError.statusText = 'Session Expired';
-        throw sessionError;
-      } finally {
-        // Reset refresh state
-        this.isRefreshing = false;
-      }
-    });
+    } catch (error) {
+      if (__DEV__) console.warn('Error ending session:', error);
+    }
   }
 
   /**
    * Retry a failed request with the updated auth token
    */
-  private async retryRequest(originalError: HttpError): Promise<HttpResponse> {
-    // Extract original request details from the error
-    const originalConfig = (originalError as any).config;
-
-    if (!originalConfig) {
-      throw originalError;
-    }
-
-    // Extract the relative URL by removing the base URL
-    let relativeUrl = originalConfig.url;
+  private retryRequest(config: FailedRequestConfig): Promise<HttpResponse<unknown>> {
+    let relativeUrl = config.url;
     if (relativeUrl.startsWith(this.baseURL)) {
       relativeUrl = relativeUrl.substring(this.baseURL.length);
     }
-
-    // Retry the request with updated token
+    // Params are already encoded in config.url
     return this.request(relativeUrl, {
-      method: originalConfig.method || 'GET',
-      body: originalConfig.body,
-      headers: originalConfig.headers,
-      params: originalConfig.params,
-      timeout: originalConfig.timeout,
+      method: config.method,
+      body: config.body,
+      headers: config.headers,
+      timeout: config.timeout,
+      skipAuthRedirect: config.skipAuthRedirect,
+      _retried: true,
     });
-  }
-
-  /**
-   * Force logout by clearing tokens and redirecting to login
-   */
-  private async forceLogout(
-    AsyncStorage: any,
-    router: any,
-    queryClient: any,
-    showToast: any,
-    authTokenKey: string,
-    refreshTokenKey: string
-  ): Promise<void> {
-    try {
-      // Clear tokens from AsyncStorage
-      await AsyncStorage.multiRemove([authTokenKey, refreshTokenKey]);
-
-      // Clear auth token from HTTP client
-      this.authToken = null;
-
-      // Clear React Query cache
-      queryClient.clear();
-
-      // Show toast message
-      showToast.error('Sessão expirada. Faça login novamente');
-
-      // Redirect to login screen
-      router.replace('/auth');
-    } catch (error) {
-      console.error('Error during forced logout:', error);
-    }
   }
 
   setBaseURL(baseURL: string): void {
@@ -381,25 +219,6 @@ export class FetchHttpClient implements IHttpClient {
 
   addErrorInterceptor(interceptor: ErrorInterceptor): void {
     this.errorInterceptors.push(interceptor);
-  }
-
-  // Subscriber management methods (FE-002)
-
-  /**
-   * Add a subscriber callback to be notified when token refresh completes
-   * Used to queue concurrent requests that arrive while refreshing
-   */
-  private addRefreshSubscriber(callback: (token: string) => void): void {
-    this.refreshSubscribers.push(callback);
-  }
-
-  /**
-   * Notify all subscribers that token refresh completed with the new token
-   * Clears the subscriber array after notifying
-   */
-  private onRefreshed(token: string): void {
-    this.refreshSubscribers.forEach(callback => callback(token));
-    this.refreshSubscribers = [];
   }
 
   async get<T = unknown>(url: string, config?: RequestConfig): Promise<HttpResponse<T>> {
@@ -436,13 +255,14 @@ export class FetchHttpClient implements IHttpClient {
       const fullURL = this.buildURL(url, finalConfig.params);
 
       // Build headers (pass body to detect FormData and url to check if public route)
-      const headers = this.buildHeaders(finalConfig.headers, finalConfig.body, fullURL);
+      const headers = this.buildHeaders(finalConfig.headers, finalConfig.body, fullURL, finalConfig.method || 'GET');
 
       // Make request with timeout support
+      const { params, timeout, skipAuthRedirect, _retried, ...fetchInit } = finalConfig;
       const response = await this.fetchWithTimeout(fullURL, {
-        ...finalConfig,
+        ...fetchInit,
         headers,
-      }, finalConfig.timeout);
+      }, timeout);
 
       // Parse response
       let data: T;
@@ -460,14 +280,16 @@ export class FetchHttpClient implements IHttpClient {
         error.status = response.status;
         error.statusText = response.statusText;
         error.data = data;
-        // Store original request config for retry (FE-003)
-        (error as any).config = {
+        // Store original request config for retry after a token refresh
+        (error as HttpErrorWithConfig).config = {
           url: fullURL,
           method: finalConfig.method || 'GET',
           body: finalConfig.body,
           headers: finalConfig.headers,
           params: finalConfig.params,
           timeout: finalConfig.timeout,
+          skipAuthRedirect: finalConfig.skipAuthRedirect,
+          _retried: finalConfig._retried,
         };
         throw error;
       }
@@ -487,14 +309,18 @@ export class FetchHttpClient implements IHttpClient {
 
       return httpResponse;
     } catch (error) {
-      // Apply error interceptors
-      const httpError = this.normalizeError(error);
+      // Apply error interceptors: the first one that resolves recovers the request
+      let currentError = this.normalizeError(error);
 
       for (const interceptor of this.errorInterceptors) {
-        await interceptor(httpError);
+        try {
+          return (await interceptor(currentError)) as HttpResponse<T>;
+        } catch (interceptorError) {
+          currentError = this.normalizeError(interceptorError);
+        }
       }
 
-      throw httpError;
+      throw currentError;
     }
   }
 
@@ -519,21 +345,18 @@ export class FetchHttpClient implements IHttpClient {
     return queryString ? `${fullURL}?${queryString}` : fullURL;
   }
 
-  // List of public routes that should not include auth token
-  private publicRoutes = [
-    '/hotels',
-    '/offers',
-    '/destinations',
-    '/auth/login',
-    '/auth/register',
-    '/auth/refresh',
-  ];
+  // Public read-only routes: GET requests to these never carry the auth token,
+  // so an expired token can't break browsing. Writes (e.g. POST /hotels/:id/reviews)
+  // always send it.
+  private publicReadRoutes = ['/hotels', '/offers', '/destinations'];
+  private anonymousRoutes = ['/auth/login', '/auth/register', '/auth/refresh'];
 
-  private isPublicRoute(url: string): boolean {
-    return this.publicRoutes.some(route => url.includes(route));
+  private isPublicRoute(url: string, method: string): boolean {
+    if (this.anonymousRoutes.some(route => url.includes(route))) return true;
+    return method === 'GET' && this.publicReadRoutes.some(route => url.includes(route));
   }
 
-  private buildHeaders(customHeaders?: HeadersInit, body?: unknown, url?: string): Headers {
+  private buildHeaders(customHeaders?: HeadersInit, body?: unknown, url?: string, method = 'GET'): Headers {
     const headers = new Headers(customHeaders);
 
     // Set default content type if not provided
@@ -542,9 +365,7 @@ export class FetchHttpClient implements IHttpClient {
       headers.set('Content-Type', 'application/json');
     }
 
-    // Add auth token if available AND route is not public
-    // Public routes should not send auth tokens to avoid 401 errors
-    if (this.authToken && url && !this.isPublicRoute(url)) {
+    if (this.authToken && url && !this.isPublicRoute(url, method)) {
       headers.set('Authorization', `Bearer ${this.authToken}`);
     }
 

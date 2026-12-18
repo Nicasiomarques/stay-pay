@@ -3,7 +3,8 @@ import { View, Text, Image, TouchableOpacity, StyleProp, ViewStyle } from 'react
 import * as Animatable from 'react-native-animatable';
 import { Clock } from 'lucide-react-native';
 import { haptics } from '@/utils/haptics';
-import { useRouter } from 'expo-router';
+import { useRouter, usePathname } from 'expo-router';
+import { showToast } from '@/utils/toast';
 import { StarRating, FavoriteButton } from '@/components/ui';
 import { formatCurrency } from '@/utils/formatters';
 import { PensaoDetails } from '@/types/hotel';
@@ -41,6 +42,7 @@ export const HotelCardCompact = memo(function HotelCardCompact({
   isAuthenticated = false,
 }: HotelCardCompactProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const cardRef = useRef<any>(null);
 
   const isPensao = category === 'pensao';
@@ -64,9 +66,8 @@ export const HotelCardCompact = memo(function HotelCardCompact({
 
   const handleFavorite = () => {
     if (!isAuthenticated) {
-      const { showToast } = require('@/utils');
-      showToast.info('Faça login para salvar favoritos');
-      router.push('/auth');
+      showToast.info('Inicie sessão para guardar favoritos');
+      router.push({ pathname: '/auth', params: { returnTo: pathname } });
       return;
     }
 
@@ -79,6 +80,8 @@ export const HotelCardCompact = memo(function HotelCardCompact({
       <TouchableOpacity
         onPress={handlePress}
         activeOpacity={0.9}
+        accessibilityRole="button"
+        accessibilityLabel={`${name}, ${location}`}
       >
         {/* Image - Airbnb style square aspect ratio */}
         <View className="w-full aspect-square relative rounded-xl overflow-hidden">

@@ -56,7 +56,7 @@ export default function DashboardPage() {
       case 'admins':
         return user?.role !== 'SUPERUSER' ? <AccessDenied /> : <AdminsTab />;
       case 'settings':
-        return user?.role !== 'SUPERUSER' ? <AccessDenied /> : <SettingsTab />;
+        return <SettingsTab />;
       default:
         return <OverviewTab />;
     }

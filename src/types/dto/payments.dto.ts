@@ -1,60 +1,38 @@
 /**
- * Data Transfer Objects (DTOs) for Payments API responses
- * These types represent the raw data structure from the API
+ * Data Transfer Objects (DTOs) for the Payments API
+ * Mirrors docs/contracts/api-v1-contract.md (Payment endpoints).
+ * No card number, CVV or expiry is ever sent: cards are paid on the provider checkout.
  */
 
+import { BookingDTO } from './bookings.dto';
+
 export type PaymentMethodType = 'card' | 'mobile-money';
-export type PaymentStatus = 'success' | 'pending' | 'failed';
+export type PaymentStatus = 'PENDING' | 'SUCCEEDED' | 'FAILED' | 'REFUNDED';
 
-export interface ProcessPaymentRequestDTO {
-  bookingId: string;
-  paymentMethod: PaymentMethodType;
-  amount: number;
-  currency: string;
-  paymentDetails: {
-    cardNumber?: string;
-    cardHolder?: string;
-    expiryDate?: string;
-    cvv?: string;
-  };
-}
-
-export interface ProcessPaymentResponseDTO {
-  transactionId: string;
-  status: PaymentStatus;
-  bookingId: string;
-  amount: number;
-  currency: string;
-  timestamp: string;
-}
-
-export interface MobileMoneyRequestDTO {
-  bookingId: string;
-  phoneNumber: string;
-  amount: number;
+export interface PaymentDTO {
+  id: number;
+  bookingId: number;
+  reference: string;
+  method: PaymentMethodType;
   provider: string;
-}
-
-export interface MobileMoneyResponseDTO {
-  transactionId: string;
-  status: PaymentStatus;
-  message: string;
-}
-
-export interface PaymentStatusResponseDTO {
-  transactionId: string;
-  status: PaymentStatus;
-  bookingId: string;
-}
-
-export interface RefundRequestDTO {
-  bookingId: string;
   amount: number;
-  reason?: string;
+  currency: 'AOA';
+  status: PaymentStatus;
+  checkoutUrl: string | null;
+  failureReason: string | null;
+  createdAt: string;
 }
 
-export interface RefundResponseDTO {
-  refundId: string;
-  status: string;
-  estimatedTime: string;
+/** POST /payments */
+export interface CreatePaymentRequestDTO {
+  bookingId: number;
+  method: PaymentMethodType;
+  /** Required for mobile money: +2449XXXXXXXX or 9XXXXXXXX */
+  phoneNumber?: string;
+}
+
+/** Response of POST /payments and GET /payments/:id */
+export interface PaymentResponseDTO {
+  payment: PaymentDTO;
+  booking: BookingDTO;
 }

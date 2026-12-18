@@ -6,7 +6,7 @@
  */
 
 import React, { useState } from 'react';
-import { View, Text, Pressable, Switch, ScrollView } from 'react-native';
+import { View, Text, Pressable, ScrollView } from 'react-native';
 import {
   Clock,
   Check,
@@ -213,7 +213,7 @@ function RoomThemeSelector({
         Ambiente do Quarto
       </Text>
       <Text className="text-xs text-gray-500 mb-4">
-        Escolha o estilo que combina com você
+        Escolha o estilo que mais combina consigo
       </Text>
       <View className="flex-row flex-wrap gap-2">
         {ROOM_THEME_OPTIONS.map((option) => {

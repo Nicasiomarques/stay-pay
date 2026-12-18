@@ -47,7 +47,7 @@ export function useOnboardingPreferences() {
       setIsComplete(completed === 'true');
       setWasSkipped(skipped === 'true');
     } catch (error) {
-      console.error('Erro ao carregar preferências do onboarding:', error);
+      if (__DEV__) console.error('Erro ao carregar preferências do onboarding:', error);
     } finally {
       setIsLoading(false);
     }
@@ -61,7 +61,7 @@ export function useOnboardingPreferences() {
       );
       setPreferences(newPreferences);
     } catch (error) {
-      console.error('Erro ao salvar preferências do onboarding:', error);
+      if (__DEV__) console.error('Erro ao salvar preferências do onboarding:', error);
     }
   }, []);
 
@@ -83,7 +83,7 @@ export function useOnboardingPreferences() {
       setPreferences(completedPreferences);
       setIsComplete(true);
     } catch (error) {
-      console.error('Erro ao marcar onboarding como completo:', error);
+      if (__DEV__) console.error('Erro ao marcar onboarding como completo:', error);
     }
   }, [preferences]);
 
@@ -97,7 +97,7 @@ export function useOnboardingPreferences() {
       setWasSkipped(true);
       setIsComplete(true);
     } catch (error) {
-      console.error('Erro ao marcar onboarding como ignorado:', error);
+      if (__DEV__) console.error('Erro ao marcar onboarding como ignorado:', error);
     }
   }, []);
 
@@ -113,7 +113,7 @@ export function useOnboardingPreferences() {
       setIsComplete(false);
       setWasSkipped(false);
     } catch (error) {
-      console.error('Erro ao resetar preferências do onboarding:', error);
+      if (__DEV__) console.error('Erro ao resetar preferências do onboarding:', error);
     }
   }, []);
 

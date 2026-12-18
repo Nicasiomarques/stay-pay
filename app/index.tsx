@@ -15,8 +15,8 @@ import { useEffect, useState } from 'react';
 import { View, ActivityIndicator } from 'react-native';
 import { Redirect } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { isAuthenticated } from '@/hooks/queries';
 
-const AUTH_TOKEN_KEY = '@staygo:auth_token';
 const ONBOARDING_PREFERENCES_KEY = '@staygo:onboarding_preferences';
 
 type AppState = 'loading' | 'tabs' | 'onboarding';
@@ -31,9 +31,9 @@ export default function AppIndex() {
   const checkAppState = async () => {
     try {
       // Verificar token de autenticação
-      const token = await AsyncStorage.getItem(AUTH_TOKEN_KEY);
-      
-      if (!token) {
+      const hasSession = await isAuthenticated();
+
+      if (!hasSession) {
         // Usuário não autenticado → Ir direto para Home (experiência pública)
         // Pode navegar hotéis sem login; ações protegidas pedem autenticação
         setAppState('tabs');
@@ -52,7 +52,7 @@ export default function AppIndex() {
         setAppState('onboarding');
       }
     } catch (error) {
-      console.error('Erro ao verificar estado do app:', error);
+      if (__DEV__) console.warn('Erro ao verificar estado do app:', error);
       // Em caso de erro, ir para tabs (home pública) em vez de onboarding
       setAppState('tabs');
     }

@@ -38,4 +38,4 @@ lerna-debug.log*
 .env.*.local
 
 # Prisma
-prisma/migrations/*/migration.sql
+# Prisma migrations MUST be committed (do not ignore migration.sql)

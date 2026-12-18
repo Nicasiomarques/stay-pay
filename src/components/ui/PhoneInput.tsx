@@ -1,176 +1,116 @@
-import React, { useState, useRef } from 'react';
-import { View, TextInput, TouchableOpacity, Text, StyleSheet } from 'react-native';
-import PhoneNumberInput from 'react-native-phone-number-input';
+/**
+ * PhoneInput
+ * Angolan mobile number input: fixed +244 prefix, 9 digits starting with 9,
+ * displayed as "9XX XXX XXX". Emits only the raw digits (e.g. "923456789").
+ * Use `isValidAngolanPhone` / `normalizeAngolanPhone` from '@/utils/phone' to validate.
+ */
+
+import { View, Text, TextInput, StyleSheet, ViewStyle } from 'react-native';
 import { colors } from '@theme';
+
+const MAX_DIGITS = 9;
+
+/** "923456789" -> "923 456 789" (partial input is formatted progressively) */
+export const formatAngolanPhone = (digits: string): string =>
+  digits
+    .replace(/\D/g, '')
+    .slice(0, MAX_DIGITS)
+    .replace(/^(\d{3})(\d{1,3})?(\d{1,3})?$/, (_, a, b, c) => [a, b, c].filter(Boolean).join(' '));
+
+/** Strip formatting and any +244 / 00244 prefix the user may have pasted */
+const toDigits = (text: string): string => {
+  let digits = text.replace(/\D/g, '');
+  if (digits.length > MAX_DIGITS && digits.startsWith('00244')) digits = digits.slice(5);
+  else if (digits.length > MAX_DIGITS && digits.startsWith('244')) digits = digits.slice(3);
+  return digits.slice(0, MAX_DIGITS);
+};
 
 interface PhoneInputProps {
   value: string;
-  onChangeText: (text: string) => void;
-  onChangeFormattedText?: (text: string) => void;
+  onChangeText: (digits: string) => void;
+  label?: string;
   placeholder?: string;
-  defaultCode?: string;
-  containerStyle?: object;
+  error?: string;
+  editable?: boolean;
+  containerStyle?: ViewStyle;
+  onSubmitEditing?: () => void;
 }
-
-// Bandeira do Brasil e Portugal para Angola +244
-const flagEmojis: Record<string, string> = {
-  AO: '🇦🇴',
-  PT: '🇵🇹',
-  BR: '🇧🇷',
-  US: '🇺🇸',
-  GB: '🇬🇧',
-  ZA: '🇿🇦',
-  NA: '🇳🇦',
-  SZ: '🇸🇿',
-};
 
 export function PhoneInput({
   value,
   onChangeText,
-  onChangeFormattedText,
-  placeholder = '912 345 678',
-  defaultCode = 'AO',
+  label = 'Telemóvel',
+  placeholder = '9XX XXX XXX',
+  error,
+  editable = true,
   containerStyle,
+  onSubmitEditing,
 }: PhoneInputProps) {
-  const phoneInput = useRef<PhoneNumberInput>(null);
-  const [formattedValue, setFormattedValue] = useState('');
-  const [selectedCountry, setSelectedCountry] = useState(defaultCode);
-
-  const handleCountryChange = (country: any) => {
-    if (country && country.cca2) {
-      setSelectedCountry(country.cca2);
-    }
-  };
-
-  // Determinar o código do país baseado na seleção
-  const getCountryCode = () => {
-    const countryCodeMap: Record<string, string> = {
-      AO: '+244',
-      PT: '+351',
-      BR: '+55',
-      US: '+1',
-      GB: '+44',
-      ZA: '+27',
-      NA: '+264',
-      SZ: '+268',
-    };
-    return countryCodeMap[selectedCountry] || '+244';
-  };
-
   return (
     <View style={[styles.container, containerStyle]}>
-      {/* Bandeira e código do país */}
-      <View style={styles.flagSection}>
-        <TouchableOpacity
-          style={styles.flagButton}
-          onPress={() => {
-            // O componente PhoneNumberInput abre o seletor automaticamente ao tocar no input
-          }}
-        >
-          <Text style={styles.flagEmoji}>{flagEmojis[selectedCountry] || '🇦🇴'}</Text>
-          <Text style={styles.countryCodeText}>{getCountryCode()}</Text>
-        </TouchableOpacity>
-        <View style={styles.divider} />
-      </View>
+      {label ? (
+        <Text style={styles.label}>
+          {label}
+        </Text>
+      ) : null}
 
-      {/* Input do telefone */}
-      <View style={styles.inputSection}>
-        <PhoneNumberInput
-          ref={phoneInput}
-          defaultValue={value}
-          defaultCode={defaultCode as any}
-          layout="second"
-          onChangeText={(text) => {
-            onChangeText(text);
-          }}
-          onChangeFormattedText={(text) => {
-            setFormattedValue(text);
-            onChangeFormattedText?.(text);
-          }}
-          onChangeCountry={handleCountryChange}
-          containerStyle={styles.phoneInputContainer}
-          textContainerStyle={styles.phoneTextContainer}
-          textInputStyle={styles.phoneTextInput}
-          codeTextStyle={styles.phoneCodeText}
-          flagButtonStyle={styles.flagButtonStyle}
-          countryPickerButtonStyle={styles.countryPickerButton}
+      <View style={[styles.field, error ? styles.fieldError : styles.fieldNormal, !editable && styles.fieldDisabled]}>
+        <View style={styles.prefix} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+          <Text style={styles.prefixText}>🇦🇴 +244</Text>
+        </View>
+        <TextInput
+          style={styles.input}
+          value={formatAngolanPhone(value)}
+          onChangeText={(text) => onChangeText(toDigits(text))}
           placeholder={placeholder}
-          withShadow={false}
-          textInputProps={{
-            placeholderTextColor: colors.gray400,
-          }}
+          placeholderTextColor={colors.gray400}
+          keyboardType="phone-pad"
+          inputMode="tel"
+          textContentType="telephoneNumber"
+          autoComplete="tel"
+          maxLength={MAX_DIGITS + 2}
+          editable={editable}
+          returnKeyType="done"
+          onSubmitEditing={onSubmitEditing}
+          accessibilityLabel={`${label || 'Telemóvel'}, indicativo +244`}
+          accessibilityHint="Número angolano com 9 dígitos, começa por 9"
+          accessibilityState={{ disabled: !editable }}
+          aria-invalid={!!error}
         />
       </View>
+
+      {error ? (
+        <Text style={styles.errorText} accessibilityRole="alert" accessibilityLiveRegion="polite">
+          {error}
+        </Text>
+      ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  container: { marginBottom: 16 },
+  label: { fontSize: 14, fontWeight: '600', color: '#171717', marginBottom: 8 },
+  field: {
     flexDirection: 'row',
     alignItems: 'center',
     height: 56,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
     backgroundColor: '#F9FAFB',
     overflow: 'hidden',
   },
-  flagSection: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingLeft: 12,
+  fieldNormal: { borderColor: '#E5E5E5' },
+  fieldError: { borderColor: '#EF4444' },
+  fieldDisabled: { opacity: 0.6 },
+  prefix: {
     height: '100%',
+    justifyContent: 'center',
+    paddingHorizontal: 14,
+    borderRightWidth: 1,
+    borderRightColor: '#E5E5E5',
   },
-  flagButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 8,
-    paddingRight: 8,
-  },
-  flagEmoji: {
-    fontSize: 22,
-    marginRight: 4,
-  },
-  countryCodeText: {
-    fontSize: 16,
-    color: '#1F2937',
-    fontWeight: '600',
-  },
-  divider: {
-    width: 1,
-    height: 28,
-    backgroundColor: '#E5E7EB',
-    marginRight: 8,
-  },
-  inputSection: {
-    flex: 1,
-    height: '100%',
-  },
-  phoneInputContainer: {
-    width: '100%',
-    height: '100%',
-    backgroundColor: 'transparent',
-  },
-  phoneTextContainer: {
-    backgroundColor: 'transparent',
-    paddingHorizontal: 8,
-  },
-  phoneTextInput: {
-    fontSize: 16,
-    color: '#1F2937',
-    padding: 0,
-  },
-  phoneCodeText: {
-    fontSize: 16,
-    color: '#1F2937',
-    fontWeight: '500',
-  },
-  flagButtonStyle: {
-    marginLeft: 0,
-    marginRight: 0,
-  },
-  countryPickerButton: {
-    paddingHorizontal: 0,
-  },
+  prefixText: { fontSize: 16, fontWeight: '600', color: '#262626' },
+  input: { flex: 1, height: '100%', paddingHorizontal: 12, fontSize: 16, color: '#171717' },
+  errorText: { fontSize: 12, color: '#DC2626', marginTop: 4, marginLeft: 4 },
 });

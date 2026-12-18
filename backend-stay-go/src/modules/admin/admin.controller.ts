@@ -8,6 +8,7 @@ import {
   Param,
   Query,
   UseGuards,
+  ParseIntPipe,
 } from '@nestjs/common';
 import {
   ApiTags,
@@ -24,7 +25,8 @@ import { JwtAuthGuard } from '@config/jwt/jwt-auth.guard';
 import { RolesGuard } from '@common/guards/roles.guard';
 import { Roles } from '@common/decorators/roles.decorator';
 import { UserRole } from '@prisma/client';
-import { CurrentUser } from '@common/decorators/current-user.decorator';
+import { CurrentUser, CurrentUserData } from '@common/decorators/current-user.decorator';
+import { assertHotelAccess } from '@common/utils/hotel-access';
 
 @ApiTags('admin')
 @Controller('admin')
@@ -94,12 +96,12 @@ export class AdminController {
     status: 403,
     description: 'Forbidden - cannot access other hotel',
   })
-  async findByHotel(@Param('hotelId') hotelId: string, @CurrentUser() user: any) {
-    // Hotel admins can only see admins from their own hotel
-    if (user.role === UserRole.HOTEL_ADMIN && user.hotelId !== parseInt(hotelId)) {
-      return []; // Or return 403, depending on preference
-    }
-    return this.adminService.findByHotel(parseInt(hotelId));
+  async findByHotel(
+    @Param('hotelId', ParseIntPipe) hotelId: number,
+    @CurrentUser() user: CurrentUserData,
+  ) {
+    assertHotelAccess(user, hotelId);
+    return this.adminService.findByHotel(hotelId);
   }
 
   @Get('admins/:id')
@@ -114,8 +116,10 @@ export class AdminController {
     status: 404,
     description: 'Admin not found',
   })
-  async findOne(@Param('id') id: string) {
-    return this.adminService.findOne(parseInt(id));
+  async findOne(@Param('id', ParseIntPipe) id: number, @CurrentUser() user: CurrentUserData) {
+    // Hotel admins only see admins of their own hotel (404 otherwise, to not leak ids).
+    const scope = user.role === UserRole.HOTEL_ADMIN ? user.hotelId ?? -1 : undefined;
+    return this.adminService.findOne(id, scope);
   }
 
   @Patch('admins/:id')

@@ -21,7 +21,7 @@ export default function HomePage() {
       <div className="text-center">
         <div className="mb-4 text-6xl">🏨</div>
         <h1 className="text-2xl font-bold text-gray-900">StayGo</h1>
-        <p className="text-gray-500 mt-2">Carregando...</p>
+        <p className="text-gray-500 mt-2">A carregar...</p>
       </div>
     </div>
   );

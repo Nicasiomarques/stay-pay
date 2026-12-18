@@ -9,15 +9,8 @@ import { BookingProvider, OnboardingProvider, LocationProvider } from '@/context
 import { queryClient } from '@/config/queryClient';
 import { initializeAuth } from '@/hooks/queries';
 
-// NOTE: MirageJS disabled - using real NestJS backend at http://192.168.100.40:3000/api/v1
-// To re-enable MirageJS for local testing, uncomment the following lines:
-// import { makeServer } from '@/mocks';
-// if (__DEV__) {
-//   makeServer({ environment: 'development' });
-// }
-
 export default function RootLayout() {
-  // Initialize auth from AsyncStorage on app start
+  // Load the session from SecureStore (migrating legacy AsyncStorage tokens once)
   useEffect(() => {
     initializeAuth();
   }, []);

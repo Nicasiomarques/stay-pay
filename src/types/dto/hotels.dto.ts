@@ -74,9 +74,20 @@ export interface DestinationsResponseDTO {
   destinations: DestinationDTO[];
 }
 
+/** GET /hotels/:hotelId/rooms/availability */
+export interface RoomAvailabilityDTO {
+  id: number;
+  type: string;
+  price: number;
+  capacity: number;
+  quantity: number;
+  remaining: number;
+  available: boolean;
+}
+
 export interface RoomAvailabilityResponseDTO {
   available: boolean;
-  rooms: RoomDTO[];
+  rooms: RoomAvailabilityDTO[];
 }
 
 // API Request types
@@ -102,5 +113,5 @@ export interface RoomAvailabilityParamsDTO {
   hotelId: number;
   checkIn: string;
   checkOut: string;
-  guests: number;
+  guests?: number;
 }

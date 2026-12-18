@@ -72,7 +72,10 @@ function CustomTabBar({ state, navigation }: BottomTabBarProps) {
           <Pressable
             key={route.key}
             onPress={onPress}
-            className="flex-1 items-center justify-center py-2"
+            className="flex-1 items-center justify-center py-2 min-h-[44px]"
+            accessibilityRole="tab"
+            accessibilityState={{ selected: isFocused }}
+            accessibilityLabel={label}
           >
             <View className="relative">
               <Icon

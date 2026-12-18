@@ -10,7 +10,7 @@ import {
 import { useProductServices } from '@/hooks/useProductServices';
 import { cn } from '@/lib/utils';
 import { formatCurrency } from '@/lib/format';
-import { getServiceIcon } from './constants';
+import { getServiceIcon, DISCOUNT_TYPES, discountAmount, type DiscountType } from './constants';
 import type { Offer } from '@/types/api';
 
 interface HotelOffersTabProps {
@@ -25,7 +25,9 @@ export function HotelOffersTab({ offers, onOffersChange, hotelId }: HotelOffersT
   const [offerTitle, setOfferTitle] = useState('');
   const [offerDescription, setOfferDescription] = useState('');
   const [offerOriginalPrice, setOfferOriginalPrice] = useState(0);
-  const [offerDiscountPercent, setOfferDiscountPercent] = useState(0);
+  const [offerDiscountType, setOfferDiscountType] = useState<DiscountType>('PERCENTAGE');
+  /** Percentage (0-100) for PERCENTAGE, AOA amount for FIXED — exactly what the backend stores. */
+  const [offerDiscountValue, setOfferDiscountValue] = useState(0);
   const [offerSelectedServices, setOfferSelectedServices] = useState<string[]>([]);
   const [offerStartDate, setOfferStartDate] = useState(new Date().toISOString().split('T')[0]);
   const [offerEndDate, setOfferEndDate] = useState(new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]);
@@ -33,8 +35,11 @@ export function HotelOffersTab({ offers, onOffersChange, hotelId }: HotelOffersT
 
   const { data: productServices = [] } = useProductServices(hotelId);
 
-  const offerFinalPrice = offerOriginalPrice - (offerOriginalPrice * (offerDiscountPercent / 100));
-  const offerSavings = offerOriginalPrice * (offerDiscountPercent / 100);
+  const offerSavings = discountAmount(offerOriginalPrice, offerDiscountType, offerDiscountValue);
+  const offerFinalPrice = offerOriginalPrice - offerSavings;
+  const discountInvalid = offerDiscountValue < 0
+    || (offerDiscountType === 'PERCENTAGE' && offerDiscountValue > 100)
+    || (offerDiscountType === 'FIXED' && offerDiscountValue > offerOriginalPrice);
 
   const openOfferForm = (offer: Offer | null) => {
     setEditingOffer(offer);
@@ -43,13 +48,15 @@ export function HotelOffersTab({ offers, onOffersChange, hotelId }: HotelOffersT
       setOfferTitle(offer.title);
       setOfferDescription(offer.description || '');
       setOfferOriginalPrice(offer.originalPrice);
-      setOfferDiscountPercent(offer.discountPercent);
+      const type = offer.discountType ?? 'PERCENTAGE';
+      setOfferDiscountType(type);
+      setOfferDiscountValue(Number(type === 'PERCENTAGE' ? offer.discountPercent ?? offer.discountValue : offer.discountValue) || 0);
       setOfferSelectedServices(offer.services?.map(s => typeof s === 'string' ? s : s.name) || []);
       setOfferStartDate(offer.startDate);
       setOfferEndDate(offer.endDate);
     } else {
       setOfferTitle(''); setOfferDescription('');
-      setOfferOriginalPrice(0); setOfferDiscountPercent(0);
+      setOfferOriginalPrice(0); setOfferDiscountType('PERCENTAGE'); setOfferDiscountValue(0);
       setOfferSelectedServices([]); setOfferServiceSearch('');
       setOfferStartDate(new Date().toISOString().split('T')[0]);
       setOfferEndDate(new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]);
@@ -59,13 +66,13 @@ export function HotelOffersTab({ offers, onOffersChange, hotelId }: HotelOffersT
   const closeOfferForm = () => { setIsOfferFormOpen(false); setEditingOffer(null); };
 
   const saveOffer = () => {
-    if (!offerTitle || offerOriginalPrice <= 0) return;
-    const discountAmount = offerOriginalPrice * (offerDiscountPercent / 100);
-    const finalPrice = offerOriginalPrice - discountAmount;
+    if (!offerTitle || offerOriginalPrice <= 0 || discountInvalid) return;
     const offerData: Offer = {
       id: editingOffer?.id || Date.now(), title: offerTitle, description: offerDescription,
-      originalPrice: offerOriginalPrice, discountValue: discountAmount, discountType: 'PERCENTAGE',
-      discountPercent: offerDiscountPercent, finalPrice, startDate: offerStartDate, endDate: offerEndDate,
+      originalPrice: offerOriginalPrice, discountType: offerDiscountType, discountValue: offerDiscountValue,
+      // Display-only (the server recomputes both): % for PERCENTAGE offers, 0 for FIXED, as the API returns.
+      discountPercent: offerDiscountType === 'PERCENTAGE' ? offerDiscountValue : 0,
+      finalPrice: Math.round(offerFinalPrice), startDate: offerStartDate, endDate: offerEndDate,
       isActive: true, services: offerSelectedServices.map(name => ({ name, price: 0 })),
     };
     if (editingOffer) { onOffersChange(offers.map(o => o.id === editingOffer.id ? offerData : o)); }
@@ -110,11 +117,31 @@ export function HotelOffersTab({ offers, onOffersChange, hotelId }: HotelOffersT
                   <Input type="number" value={offerOriginalPrice} onChange={(e) => setOfferOriginalPrice(Number(e.target.value))} placeholder="0" className="h-11" />
                 </div>
                 <div className="form-field">
-                  <Label className="form-label flex items-center gap-1"><Percent className="h-3 w-3" />Desconto</Label>
-                  <Input type="number" min="0" max="100" value={offerDiscountPercent} onChange={(e) => setOfferDiscountPercent(Number(e.target.value))} placeholder="0" className="h-11" />
+                  <Label htmlFor="offer-discount" className="form-label flex items-center gap-1">
+                    {offerDiscountType === 'PERCENTAGE' ? <Percent className="h-3 w-3" /> : <DollarSign className="h-3 w-3" />}
+                    {offerDiscountType === 'PERCENTAGE' ? 'Desconto (%)' : 'Desconto (AOA)'}
+                  </Label>
+                  <Input id="offer-discount" type="number" min="0" max={offerDiscountType === 'PERCENTAGE' ? 100 : offerOriginalPrice || undefined}
+                    value={offerDiscountValue} onChange={(e) => setOfferDiscountValue(Number(e.target.value))} placeholder="0" className="h-11"
+                    aria-invalid={discountInvalid} />
                 </div>
               </div>
-              {offerOriginalPrice > 0 && offerDiscountPercent > 0 && (
+              <div role="radiogroup" aria-label="Tipo de desconto" className="flex gap-2">
+                {DISCOUNT_TYPES.map(({ value, label }) => (
+                  <button key={value} type="button" role="radio" aria-checked={offerDiscountType === value}
+                    onClick={() => { setOfferDiscountType(value); setOfferDiscountValue(0); }}
+                    className={cn('flex-1 h-9 rounded-lg border text-sm font-medium transition-colors',
+                      offerDiscountType === value ? 'border-primary bg-primary/5 text-primary' : 'border-gray-200 text-gray-600 hover:border-primary/30')}>
+                    {label}
+                  </button>
+                ))}
+              </div>
+              {discountInvalid && (
+                <p className="text-xs text-red-600" role="alert">
+                  {offerDiscountType === 'PERCENTAGE' ? 'A percentagem deve estar entre 0 e 100.' : 'O desconto não pode exceder o preço original.'}
+                </p>
+              )}
+              {offerOriginalPrice > 0 && offerDiscountValue > 0 && !discountInvalid && (
                 <div className="rounded-lg bg-emerald-50 border border-emerald-100 p-4">
                   <div className="flex items-center justify-between"><span className="text-sm font-medium text-emerald-700">Preço Final</span><span className="text-2xl font-bold text-emerald-800">{formatCurrency(offerFinalPrice)}</span></div>
                   <div className="flex items-center justify-between mt-1"><span className="text-xs text-emerald-600">Economia do cliente</span><span className="text-sm font-semibold text-emerald-700">{formatCurrency(offerSavings)}</span></div>
@@ -134,7 +161,7 @@ export function HotelOffersTab({ offers, onOffersChange, hotelId }: HotelOffersT
                   <div className="flex items-center gap-2 text-sm font-medium text-gray-700"><Sparkles className="h-4 w-4 text-amber-500" />Serviços Incluídos</div>
                   {offerSelectedServices.length > 0 && <span className="badge-info">{offerSelectedServices.length} selecionado{offerSelectedServices.length > 1 ? 's' : ''}</span>}
                 </div>
-                <SearchInput value={offerServiceSearch} onChange={setOfferServiceSearch} placeholder="Buscar serviços..." />
+                <SearchInput value={offerServiceSearch} onChange={setOfferServiceSearch} placeholder="Pesquisar serviços..." />
                 <div className="space-y-2 max-h-[200px] overflow-y-auto pr-1 scrollbar-thin">
                   {productServices.filter((s) => s.name.toLowerCase().includes(offerServiceSearch.toLowerCase())).map((service) => {
                     const IconComponent = getServiceIcon(service);
@@ -161,7 +188,7 @@ export function HotelOffersTab({ offers, onOffersChange, hotelId }: HotelOffersT
           </div>
           <div className="flex gap-3">
             <Button type="button" variant="outline" onClick={closeOfferForm} className="h-11 flex-1">Cancelar</Button>
-            <Button type="button" onClick={saveOffer} disabled={!offerTitle || offerOriginalPrice <= 0} className="h-11 flex-1 gap-2">
+            <Button type="button" onClick={saveOffer} disabled={!offerTitle || offerOriginalPrice <= 0 || discountInvalid} className="h-11 flex-1 gap-2">
               <Save className="h-4 w-4" />{editingOffer ? 'Atualizar Pacote' : 'Criar Pacote'}
             </Button>
           </div>
@@ -186,7 +213,9 @@ export function HotelOffersTab({ offers, onOffersChange, hotelId }: HotelOffersT
                       <div className="flex items-center gap-3 mt-3">
                         <span className="text-sm text-gray-400 line-through">{formatCurrency(offer.originalPrice)}</span>
                         <span className="text-lg font-bold text-primary">{formatCurrency(offer.finalPrice)}</span>
-                        <span className="badge-danger">-{offer.discountPercent}%</span>
+                        <span className="badge-danger">
+                          {offer.discountType === 'FIXED' ? `-${formatCurrency(offer.discountValue)}` : `-${offer.discountPercent}%`}
+                        </span>
                       </div>
                       {offer.services && offer.services.length > 0 && (
                         <div className="flex flex-wrap gap-1.5 mt-3">
@@ -197,9 +226,9 @@ export function HotelOffersTab({ offers, onOffersChange, hotelId }: HotelOffersT
                       )}
                       <div className="text-xs text-gray-400 mt-2">{new Date(offer.startDate).toLocaleDateString('pt-AO')} — {new Date(offer.endDate).toLocaleDateString('pt-AO')}</div>
                     </div>
-                    <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity ml-3">
-                      <button type="button" onClick={() => openOfferForm(offer)} className="p-2 rounded-lg hover:bg-gray-100 text-gray-400 hover:text-primary transition-colors"><Pencil className="h-4 w-4" /></button>
-                      <button type="button" onClick={() => onOffersChange(offers.filter(o => o.id !== offer.id))} className="p-2 rounded-lg hover:bg-red-50 text-gray-400 hover:text-red-500 transition-colors"><Trash2 className="h-4 w-4" /></button>
+                    <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 group-focus-within:opacity-100 transition-opacity ml-3">
+                      <button type="button" onClick={() => openOfferForm(offer)} className="p-2 rounded-lg hover:bg-gray-100 text-gray-500 hover:text-primary transition-colors" aria-label={`Editar oferta ${offer.title}`}><Pencil className="h-4 w-4" aria-hidden="true" /></button>
+                      <button type="button" onClick={() => onOffersChange(offers.filter(o => o.id !== offer.id))} className="p-2 rounded-lg hover:bg-red-50 text-gray-500 hover:text-red-600 transition-colors" aria-label={`Remover oferta ${offer.title}`}><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
                     </div>
                   </div>
                 </div>

@@ -6,7 +6,7 @@
 
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
-import { MapPin, Navigation } from 'lucide-react-native';
+import { MapPin } from 'lucide-react-native';
 import { DISTANCE_OPTIONS } from '@/config/constants/filters';
 import { haptics } from '@/utils/haptics';
 

@@ -14,14 +14,21 @@ import {
   ApiResponse,
   ApiBearerAuth,
 } from '@nestjs/swagger';
+import { Throttle } from '@nestjs/throttler';
 import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 import { RefreshDto } from './dto/refresh.dto';
 import { ForgotPasswordDto } from './dto/forgot-password.dto';
 import { ResetPasswordDto } from './dto/reset-password.dto';
+import { LogoutDto } from './dto/logout.dto';
 import { JwtAuthGuard } from '@config/jwt/jwt-auth.guard';
+import { OptionalJwtAuthGuard } from '@config/jwt/optional-jwt-auth.guard';
 import { CurrentUser } from '@common/decorators/current-user.decorator';
+
+/** Stricter limit for credential endpoints: 5 requests/min per IP. */
+// 10/min/IP: Angolan mobile carriers put many users behind shared IPs (CGNAT), 5 was too tight.
+const AUTH_THROTTLE = { default: { limit: 10, ttl: 60_000 } };
 
 @ApiTags('auth')
 @Controller('auth')
@@ -29,6 +36,7 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @Post('register')
+  @Throttle(AUTH_THROTTLE)
   @ApiOperation({ summary: 'Register a new user' })
   @ApiResponse({
     status: 201,
@@ -43,6 +51,7 @@ export class AuthController {
   }
 
   @Post('login')
+  @Throttle(AUTH_THROTTLE)
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Login with email and password' })
   @ApiResponse({
@@ -58,6 +67,7 @@ export class AuthController {
   }
 
   @Post('refresh')
+  @Throttle(AUTH_THROTTLE)
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Refresh access token' })
   @ApiResponse({
@@ -66,7 +76,7 @@ export class AuthController {
   })
   @ApiResponse({
     status: 401,
-    description: 'Invalid refresh token',
+    description: 'Invalid, expired or reused refresh token (reuse revokes all sessions)',
   })
   async refresh(@Body() dto: RefreshDto) {
     return this.authService.refreshToken(dto);
@@ -89,23 +99,29 @@ export class AuthController {
   }
 
   @Post('logout')
-  @UseGuards(JwtAuthGuard)
+  @Throttle(AUTH_THROTTLE)
+  @UseGuards(OptionalJwtAuthGuard)
   @ApiBearerAuth()
   @HttpCode(HttpStatus.NO_CONTENT)
-  @ApiOperation({ summary: 'Logout user' })
+  @ApiOperation({
+    summary:
+      'Logout: revoke the given refresh token (no access token needed, so an expired session can still ' +
+      'log out), or every token of the user when omitted (access token required)',
+  })
   @ApiResponse({
     status: 204,
     description: 'User successfully logged out',
   })
   @ApiResponse({
     status: 401,
-    description: 'Unauthorized',
+    description: 'No refresh token and no valid access token',
   })
-  async logout(@CurrentUser() user: { id: number }) {
-    return this.authService.logout(user.id);
+  async logout(@CurrentUser() user: { id: number } | null, @Body() dto: LogoutDto): Promise<void> {
+    await this.authService.logout(user?.id ?? null, dto.refreshToken);
   }
 
   @Post('forgot-password')
+  @Throttle(AUTH_THROTTLE)
   @ApiOperation({ summary: 'Request password reset' })
   @ApiResponse({
     status: 200,

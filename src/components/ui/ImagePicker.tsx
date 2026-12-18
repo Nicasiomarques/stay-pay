@@ -10,14 +10,16 @@ import {
   TouchableOpacity,
   Image,
   Modal,
-  Alert,
   ActivityIndicator,
   Pressable,
+  Platform,
 } from 'react-native';
 import { Camera, Image as ImageIcon, X, Trash2 } from 'lucide-react-native';
 import * as ImagePicker from 'expo-image-picker';
 import * as Animatable from 'react-native-animatable';
 import { haptics } from '@/utils/haptics';
+import { showToast } from '@/utils/toast';
+import { ConfirmDialog } from './ConfirmDialog';
 import { compressImage, generateUniqueFilename, uriToFile, FileInfo } from '@/utils/file';
 
 interface ImagePickerProps {
@@ -101,8 +103,8 @@ export const ImagePickerComponent: React.FC<ImagePickerProps> = ({
 
       onImageSelected(finalUri, fileInfo);
     } catch (error) {
-      console.error('Error processing image:', error);
-      Alert.alert('Erro', 'Não foi possível processar a imagem');
+      if (__DEV__) console.error('Error processing image:', error);
+      showToast.error('Não foi possível processar a imagem');
     } finally {
       setIsProcessing(false);
       setIsModalVisible(false);
@@ -117,14 +119,7 @@ export const ImagePickerComponent: React.FC<ImagePickerProps> = ({
       // Request permission
       const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
       if (status !== 'granted') {
-        Alert.alert(
-          'Permissão necessária',
-          'Precisamos de acesso à galeria para selecionar imagens.',
-          [
-            { text: 'Cancelar', style: 'cancel' },
-            { text: 'Abrir Configurações', onPress: () => {/* Open settings */} }
-          ]
-        );
+        showToast.warning('Permita o acesso à galeria nas definições do dispositivo');
         return;
       }
 
@@ -139,8 +134,8 @@ export const ImagePickerComponent: React.FC<ImagePickerProps> = ({
         await processImage(result.assets[0].uri);
       }
     } catch (error) {
-      console.error('Error picking from gallery:', error);
-      Alert.alert('Erro', 'Não foi possível selecionar a imagem');
+      if (__DEV__) console.error('Error picking from gallery:', error);
+      showToast.error('Não foi possível selecionar a imagem');
     }
   }, [aspect, processImage]);
 
@@ -152,14 +147,7 @@ export const ImagePickerComponent: React.FC<ImagePickerProps> = ({
       // Request permission
       const { status } = await ImagePicker.requestCameraPermissionsAsync();
       if (status !== 'granted') {
-        Alert.alert(
-          'Permissão necessária',
-          'Precisamos de acesso à câmera para tirar fotos.',
-          [
-            { text: 'Cancelar', style: 'cancel' },
-            { text: 'Abrir Configurações', onPress: () => {/* Open settings */} }
-          ]
-        );
+        showToast.warning('Permita o acesso à câmara nas definições do dispositivo');
         return;
       }
 
@@ -174,45 +162,36 @@ export const ImagePickerComponent: React.FC<ImagePickerProps> = ({
         await processImage(result.assets[0].uri);
       }
     } catch (error) {
-      console.error('Error taking photo:', error);
-      Alert.alert('Erro', 'Não foi possível tirar a foto');
+      if (__DEV__) console.error('Error taking photo:', error);
+      showToast.error('Não foi possível tirar a foto');
     }
   }, [aspect, processImage]);
 
   /**
    * Remove selected image
    */
+  const [confirmRemove, setConfirmRemove] = useState(false);
   const handleRemove = useCallback((): void => {
     haptics.medium();
-    Alert.alert(
-      'Remover imagem',
-      'Tem certeza que deseja remover esta imagem?',
-      [
-        { text: 'Cancelar', style: 'cancel' },
-        { 
-          text: 'Remover', 
-          style: 'destructive',
-          onPress: () => {
-            onImageRemoved?.();
-            setIsModalVisible(false);
-          }
-        }
-      ]
-    );
-  }, [onImageRemoved]);
+    setIsModalVisible(false);
+    setConfirmRemove(true);
+  }, []);
 
   /**
    * Handle main press (open modal or gallery)
    */
   const handlePress = useCallback((): void => {
-    if (currentImage && allowRemove) {
-      // If has image and can remove, show modal with options
+    const cameraAvailable = allowCamera && Platform.OS !== 'web';
+    if ((currentImage && allowRemove) || (cameraAvailable && allowGallery)) {
+      // Several options (camera / gallery / remove): let the user choose
       setIsModalVisible(true);
+    } else if (cameraAvailable) {
+      takePhoto();
     } else if (allowGallery) {
       // Otherwise go directly to gallery
       pickFromGallery();
     }
-  }, [currentImage, allowRemove, allowGallery, pickFromGallery]);
+  }, [currentImage, allowRemove, allowCamera, allowGallery, pickFromGallery, takePhoto]);
 
   return (
     <View className={containerClassName}>
@@ -221,6 +200,9 @@ export const ImagePickerComponent: React.FC<ImagePickerProps> = ({
         onPress={handlePress}
         disabled={isLoading || isProcessing}
         activeOpacity={0.8}
+        accessibilityRole="button"
+        accessibilityLabel={currentImage ? 'Alterar foto de perfil' : placeholder}
+        accessibilityState={{ busy: isLoading || isProcessing }}
         style={{ width: size, height: size }}
         className="rounded-full overflow-hidden bg-gray-200 border-2 border-gray-100"
       >
@@ -284,7 +266,9 @@ export const ImagePickerComponent: React.FC<ImagePickerProps> = ({
               </Text>
               <TouchableOpacity
                 onPress={() => setIsModalVisible(false)}
-                className="w-8 h-8 rounded-full bg-gray-100 items-center justify-center"
+                className="w-11 h-11 rounded-full bg-gray-100 items-center justify-center"
+                accessibilityRole="button"
+                accessibilityLabel="Fechar"
               >
                 <X size={18} color="#6B7280" />
               </TouchableOpacity>
@@ -307,7 +291,7 @@ export const ImagePickerComponent: React.FC<ImagePickerProps> = ({
                 </TouchableOpacity>
               )}
 
-              {allowCamera && (
+              {allowCamera && Platform.OS !== 'web' && (
                 <TouchableOpacity
                   onPress={takePhoto}
                   className="flex-row items-center p-4 bg-gray-50 rounded-xl active:bg-gray-100"
@@ -332,7 +316,7 @@ export const ImagePickerComponent: React.FC<ImagePickerProps> = ({
                   </View>
                   <View className="flex-1">
                     <Text className="font-medium text-red-600">Remover</Text>
-                    <Text className="text-sm text-red-400">Excluir foto atual</Text>
+                    <Text className="text-sm text-red-400">Apagar a foto atual</Text>
                   </View>
                 </TouchableOpacity>
               )}
@@ -348,6 +332,19 @@ export const ImagePickerComponent: React.FC<ImagePickerProps> = ({
           </Animatable.View>
         </Pressable>
       </Modal>
+
+      <ConfirmDialog
+        visible={confirmRemove}
+        title="Remover foto"
+        message="Tem a certeza de que pretende remover esta foto?"
+        confirmLabel="Remover"
+        destructive
+        onConfirm={() => {
+          setConfirmRemove(false);
+          onImageRemoved?.();
+        }}
+        onCancel={() => setConfirmRemove(false)}
+      />
     </View>
   );
 };

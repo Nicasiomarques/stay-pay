@@ -105,13 +105,14 @@ export class AdminService {
     });
   }
 
-  async findOne(id: number) {
+  /** `hotelId` restricts the lookup to hotel admins of that hotel. */
+  async findOne(id: number, hotelId?: number) {
     const admin = await this.prisma.user.findFirst({
       where: {
         id,
-        role: {
-          in: [UserRole.HOTEL_ADMIN, UserRole.SUPERUSER],
-        },
+        ...(hotelId !== undefined
+          ? { role: UserRole.HOTEL_ADMIN, hotelId }
+          : { role: { in: [UserRole.HOTEL_ADMIN, UserRole.SUPERUSER] } }),
       },
       select: {
         id: true,

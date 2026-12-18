@@ -33,6 +33,10 @@ export class ProductServicesService {
   }
 
   async create(hotelId: number, data: CreateProductServiceDto): Promise<ProductServiceResponseDto> {
+    const hotel = await this.prisma.hotel.findUnique({ where: { id: hotelId }, select: { id: true } });
+    if (!hotel) {
+      throw new NotFoundException('Hotel não encontrado');
+    }
     const service = await this.prisma.productService.create({
       data: {
         hotelId,
@@ -44,11 +48,12 @@ export class ProductServicesService {
     return this.mapToDTO(service);
   }
 
-  async update(id: number, data: UpdateProductServiceDto): Promise<ProductServiceResponseDto> {
-    const existing = await this.prisma.productService.findUnique({ where: { id } });
-    if (!existing) {
-      throw new NotFoundException('Produto/Serviço não encontrado');
-    }
+  async update(
+    hotelId: number,
+    id: number,
+    data: UpdateProductServiceDto,
+  ): Promise<ProductServiceResponseDto> {
+    await this.findInHotel(hotelId, id);
     const service = await this.prisma.productService.update({
       where: { id },
       data: {
@@ -60,13 +65,19 @@ export class ProductServicesService {
     return this.mapToDTO(service);
   }
 
-  async delete(id: number): Promise<void> {
-    const existing = await this.prisma.productService.findUnique({ where: { id } });
+  async delete(hotelId: number, id: number): Promise<void> {
+    await this.findInHotel(hotelId, id);
+    await this.prisma.productService.delete({ where: { id } });
+    this.logger.log(`Product service deleted: ${id}`);
+  }
+
+  /** 404 unless the product/service exists and belongs to the hotel in the path. */
+  private async findInHotel(hotelId: number, id: number) {
+    const existing = await this.prisma.productService.findFirst({ where: { id, hotelId } });
     if (!existing) {
       throw new NotFoundException('Produto/Serviço não encontrado');
     }
-    await this.prisma.productService.delete({ where: { id } });
-    this.logger.log(`Product service deleted: ${id}`);
+    return existing;
   }
 
   private mapToDTO(service: any): ProductServiceResponseDto {

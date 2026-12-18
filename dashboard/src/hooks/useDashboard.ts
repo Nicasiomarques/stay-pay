@@ -1,38 +1,46 @@
 import { useQuery } from '@tanstack/react-query';
 import api from '@/lib/api';
-import type { DashboardStats, RevenueData } from '@/types/api';
+import { normalizeBookingList, normalizeDashboardStats, normalizeRevenue } from '@/lib/normalize';
+import type { OccupancyResponse, RevenuePeriod } from '@/types/api';
+import { toNumber } from '@/lib/format';
 
 export const useDashboardStats = (hotelId?: number) => {
   return useQuery({
-    queryKey: ['dashboard', 'stats', hotelId],
+    queryKey: ['dashboard', 'stats', hotelId ?? null],
     queryFn: async () => {
       const params = hotelId ? `?hotelId=${hotelId}` : '';
-      const response = await api.get<DashboardStats>(`/dashboard/stats${params}`);
-      return response.data;
+      const response = await api.get(`/dashboard/stats${params}`);
+      return normalizeDashboardStats(response.data);
     },
   });
 };
 
-export const useRevenueData = (hotelId: number | undefined, period: string = '7d') => {
+/** Revenue over time. Without `hotelId` a SUPERUSER gets every hotel combined. */
+export const useRevenueData = (hotelId: number | undefined, period: RevenuePeriod = '30d') => {
   return useQuery({
-    queryKey: ['dashboard', 'revenue', hotelId, period],
+    queryKey: ['dashboard', 'revenue', hotelId ?? null, period],
     queryFn: async () => {
-      const params = hotelId ? `?hotelId=${hotelId}&period=${period}` : `?period=${period}`;
-      const response = await api.get<RevenueData[]>(`/dashboard/revenue${params}`);
-      return response.data;
+      const params = new URLSearchParams({ period });
+      if (hotelId) params.append('hotelId', hotelId.toString());
+      const response = await api.get(`/dashboard/revenue?${params.toString()}`);
+      return normalizeRevenue(response.data, period);
     },
-    enabled: !!hotelId,
   });
 };
 
-export const useOccupancyData = (hotelId: number, period: string = '7d') => {
+/** Current-month occupancy for one hotel (the endpoint requires a hotel). */
+export const useOccupancyData = (hotelId: number | undefined) => {
   return useQuery({
-    queryKey: ['dashboard', 'occupancy', hotelId, period],
-    queryFn: async () => {
-      const response = await api.get<{ date: string; rate: number }[]>(
-        `/dashboard/occupancy/${hotelId}?period=${period}`
-      );
-      return response.data;
+    queryKey: ['dashboard', 'occupancy', hotelId ?? null],
+    queryFn: async (): Promise<OccupancyResponse> => {
+      const response = await api.get(`/dashboard/occupancy/${hotelId}`);
+      const raw = response.data ?? {};
+      return {
+        hotelId: toNumber(raw.hotelId) || (hotelId as number),
+        occupancyRate: toNumber(raw.occupancyRate),
+        totalRooms: toNumber(raw.totalRooms),
+        currentMonth: { totalBookings: toNumber(raw.currentMonth?.totalBookings) },
+      };
     },
     enabled: !!hotelId,
   });
@@ -40,11 +48,11 @@ export const useOccupancyData = (hotelId: number, period: string = '7d') => {
 
 export const useRecentBookings = (hotelId?: number, limit: number = 10) => {
   return useQuery({
-    queryKey: ['dashboard', 'bookings', hotelId, limit],
+    queryKey: ['dashboard', 'bookings', hotelId ?? null, limit],
     queryFn: async () => {
       const params = hotelId ? `?hotelId=${hotelId}&limit=${limit}` : `?limit=${limit}`;
       const response = await api.get(`/dashboard/bookings${params}`);
-      return response.data;
+      return normalizeBookingList(response.data);
     },
   });
 };

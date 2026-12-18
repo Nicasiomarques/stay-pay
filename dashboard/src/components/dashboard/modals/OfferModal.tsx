@@ -247,7 +247,7 @@ export function OfferModal({ offer, open, onClose, onSave, loading, rooms = [], 
               <SearchInput
                 value={serviceSearch}
                 onChange={setServiceSearch}
-                placeholder="Buscar serviços..."
+                placeholder="Pesquisar serviços..."
               />
               <div className="space-y-2 max-h-[200px] overflow-y-auto pr-1 scrollbar-thin">
                 {services

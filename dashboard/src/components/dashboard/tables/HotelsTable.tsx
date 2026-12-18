@@ -158,7 +158,7 @@ export function HotelsTable({
         />
 
         <div className="px-4 py-2 text-sm text-muted-foreground border-b">
-          Mostrando {hotels.length} de {totalResults} hotéis
+          A mostrar {hotels.length} de {totalResults} hotéis
           {isLoading && <Loader2 className="h-3 w-3 ml-2 inline-block animate-spin" />}
         </div>
 
@@ -242,9 +242,9 @@ export function HotelsTable({
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-right">
-                      <div className="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <Button size="sm" variant="ghost" onClick={(e) => { e.stopPropagation(); onEdit(hotel); }} className="hover:bg-primary/10"><Pencil className="h-4 w-4" /></Button>
-                        <Button size="sm" variant="ghost" onClick={(e) => { e.stopPropagation(); onDelete(hotel); }} className="text-red-600 hover:text-red-700 hover:bg-red-50"><Trash2 className="h-4 w-4" /></Button>
+                      <div className="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 group-focus-within:opacity-100 transition-opacity">
+                        <Button size="sm" variant="ghost" onClick={(e) => { e.stopPropagation(); onEdit(hotel); }} className="hover:bg-primary/10" aria-label={`Editar ${hotel.name}`}><Pencil className="h-4 w-4" aria-hidden="true" /></Button>
+                        <Button size="sm" variant="ghost" onClick={(e) => { e.stopPropagation(); onDelete(hotel); }} className="text-red-600 hover:text-red-700 hover:bg-red-50" aria-label={`Remover ${hotel.name}`}><Trash2 className="h-4 w-4" aria-hidden="true" /></Button>
                       </div>
                     </td>
                   </tr>
@@ -270,9 +270,9 @@ export function HotelsTable({
                       <span className="px-2 py-0.5 text-xs font-medium rounded-full bg-white/90 shadow-sm text-gray-600">+{getHotelCategories(hotel).length - 2}</span>
                     )}
                   </div>
-                  <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <Button size="sm" variant="secondary" onClick={(e) => { e.stopPropagation(); onEdit(hotel); }} className="h-8 w-8 p-0 bg-white/90 hover:bg-white shadow-sm"><Pencil className="h-4 w-4" /></Button>
-                    <Button size="sm" variant="secondary" onClick={(e) => { e.stopPropagation(); onDelete(hotel); }} className="h-8 w-8 p-0 bg-white/90 hover:bg-white shadow-sm text-red-600"><Trash2 className="h-4 w-4" /></Button>
+                  <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 group-focus-within:opacity-100 transition-opacity">
+                    <Button size="sm" variant="secondary" onClick={(e) => { e.stopPropagation(); onEdit(hotel); }} className="h-8 w-8 p-0 bg-white/90 hover:bg-white shadow-sm" aria-label={`Editar ${hotel.name}`}><Pencil className="h-4 w-4" aria-hidden="true" /></Button>
+                    <Button size="sm" variant="secondary" onClick={(e) => { e.stopPropagation(); onDelete(hotel); }} className="h-8 w-8 p-0 bg-white/90 hover:bg-white shadow-sm text-red-600" aria-label={`Remover ${hotel.name}`}><Trash2 className="h-4 w-4" aria-hidden="true" /></Button>
                   </div>
                 </div>
                 <div className="p-4 space-y-2">

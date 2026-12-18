@@ -158,7 +158,7 @@ export function HotelModal({ hotel, open, onClose, onSave, loading }: HotelModal
             {loading && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground ml-3" />}
           </DialogTitle>
           <DialogDescription className="mt-1 ml-[52px]">
-            {hotel ? 'Gerencie todas as informações do hotel' : 'Preencha as informações para criar um novo hotel'}
+            {hotel ? 'Gira todas as informações do hotel' : 'Preencha as informações para criar um novo hotel'}
           </DialogDescription>
 
           <div className="space-y-3 mt-4">

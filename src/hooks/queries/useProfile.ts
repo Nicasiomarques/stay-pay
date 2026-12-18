@@ -10,20 +10,15 @@ import {
   UseQueryOptions,
   UseMutationOptions,
 } from '@tanstack/react-query';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getProfileGateway, dependencies } from '@/config/dependencies';
+import { getProfileGateway } from '@/config/dependencies';
 import { queryKeys } from '@/config/queryClient';
 import { UserProfile } from '@/mappers';
 import { UpdateProfileData } from '@/repositories/ProfileGateway';
-import { showToast } from '@/utils';
+import { showToast, getApiErrorMessage } from '@/utils';
 
 interface UseUserProfileOptions extends Omit<UseQueryOptions<UserProfile>, 'queryKey' | 'queryFn'> {
   enabled?: boolean;
 }
-
-const AUTH_TOKEN_KEY = '@staygo:auth_token';
-const REFRESH_TOKEN_KEY = '@staygo:refresh_token';
-const TOKEN_EXPIRES_KEY = '@staygo:token_expires_at';
 
 /**
  * Hook to fetch current user's profile
@@ -33,9 +28,7 @@ const TOKEN_EXPIRES_KEY = '@staygo:token_expires_at';
 export const useUserProfile = (
   options?: UseUserProfileOptions
 ) => {
-  const isEnabled = options?.enabled ?? false;
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { enabled: _enabled, ...restOptions } = options ?? {};
+  const { enabled: isEnabled = false, ...restOptions } = options ?? {};
   
   return useQuery({
     queryKey: queryKeys.profile.current(),
@@ -65,36 +58,32 @@ export const useUpdateProfile = (
       queryClient.setQueryData(queryKeys.profile.current(), updatedProfile);
       showToast.success('Perfil atualizado com sucesso');
     },
-    onError: () => {
-      showToast.error('Erro ao atualizar perfil');
+    onError: (error) => {
+      showToast.error(getApiErrorMessage(error, 'Erro ao atualizar perfil'));
     },
     ...options,
   });
 };
 
 /**
- * Hook to upload avatar
+ * Hook to upload avatar (base64 data URL)
  */
 export const useUploadAvatar = (
-  options?: UseMutationOptions<{
-    url: string;
-    filename: string;
-  }, Error, File | FormData>
+  options?: UseMutationOptions<{ avatar: string }, Error, string>
 ) => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (file: File | FormData) => getProfileGateway().uploadAvatar(file),
-    onSuccess: (uploadResponse) => {
-      // Update cached profile with new avatar
+    mutationFn: (avatarDataUrl: string) => getProfileGateway().uploadAvatar(avatarDataUrl),
+    onSuccess: (result) => {
       queryClient.setQueryData<UserProfile | undefined>(
         queryKeys.profile.current(),
-        (oldData) => oldData ? { ...oldData, avatar: uploadResponse.url } : undefined
+        (oldData) => (oldData ? { ...oldData, avatar: result.avatar } : undefined)
       );
       showToast.success('Foto atualizada com sucesso');
     },
-    onError: () => {
-      showToast.error('Erro ao atualizar foto');
+    onError: (error) => {
+      showToast.error(getApiErrorMessage(error, 'Erro ao atualizar foto'));
     },
     ...options,
   });

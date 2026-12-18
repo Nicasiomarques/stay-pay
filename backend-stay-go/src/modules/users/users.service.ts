@@ -1,6 +1,28 @@
 import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
 import { PrismaService } from '@config/prisma/prisma.service';
+import { Prisma } from '@prisma/client';
 import { UpdateProfileDto } from './dto/update-profile.dto';
+
+/** Public user fields. Never add `password` here. */
+export const SAFE_USER_SELECT = {
+  id: true,
+  email: true,
+  name: true,
+  phone: true,
+  avatar: true,
+  role: true,
+  hotelId: true,
+  preferences: true,
+  createdAt: true,
+  updatedAt: true,
+} satisfies Prisma.UserSelect;
+
+export interface CreateUserInput {
+  name: string;
+  email: string;
+  password: string;
+  avatar?: string;
+}
 
 @Injectable()
 export class UsersService {
@@ -15,18 +37,7 @@ export class UsersService {
   async findById(id: number) {
     const user = await this.prisma.user.findUnique({
       where: { id },
-      select: {
-        id: true,
-        email: true,
-        name: true,
-        phone: true,
-        avatar: true,
-        role: true,
-        hotelId: true,
-        preferences: true,
-        createdAt: true,
-        updatedAt: true,
-      },
+      select: SAFE_USER_SELECT,
     });
 
     if (!user) {
@@ -39,18 +50,7 @@ export class UsersService {
   async findByIdWithStats(id: number) {
     const user = await this.prisma.user.findUnique({
       where: { id },
-      select: {
-        id: true,
-        email: true,
-        name: true,
-        phone: true,
-        avatar: true,
-        role: true,
-        hotelId: true,
-        preferences: true,
-        createdAt: true,
-        updatedAt: true,
-      },
+      select: SAFE_USER_SELECT,
     });
 
     if (!user) {
@@ -121,16 +121,7 @@ export class UsersService {
     const updatedUser = await this.prisma.user.update({
       where: { id },
       data: updateData,
-      select: {
-        id: true,
-        email: true,
-        name: true,
-        phone: true,
-        avatar: true,
-        preferences: true,
-        createdAt: true,
-        updatedAt: true,
-      },
+      select: SAFE_USER_SELECT,
     });
 
     return updatedUser;
@@ -174,7 +165,7 @@ export class UsersService {
     return { avatar: avatarBase64 };
   }
 
-  async create(dto: any) {
+  async create(dto: CreateUserInput) {
     // Check if user already exists
     const existingUser = await this.findByEmail(dto.email);
     if (existingUser) {
@@ -197,22 +188,10 @@ export class UsersService {
         email: dto.email,
         password: hashedPassword,
         avatar: dto.avatar,
-        role: dto.role || 'USER',
-        hotelId: dto.hotelId,
+        role: 'USER',
         preferences: DEFAULT_PREFERENCES,
       },
-      select: {
-        id: true,
-        email: true,
-        name: true,
-        phone: true,
-        avatar: true,
-        role: true,
-        hotelId: true,
-        preferences: true,
-        createdAt: true,
-        updatedAt: true,
-      },
+      select: SAFE_USER_SELECT,
     });
 
     return user;

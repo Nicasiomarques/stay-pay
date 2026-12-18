@@ -1,6 +1,6 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useMutation, useQueryClient, keepPreviousData } from '@tanstack/react-query';
 import api from '@/lib/api';
-import type { Hotel, HotelListResponse, HotelDetailResponse } from '@/types/api';
+import type { Hotel, HotelListResponse, HotelDetailResponse, Offer } from '@/types/api';
 import type { HotelFiltersQuery } from '@/types/hotel-filters';
 
 interface HotelsResult {
@@ -38,6 +38,7 @@ export const useHotels = (filters?: HotelFiltersQuery) => {
         meta: response.data.meta,
       };
     },
+    placeholderData: keepPreviousData,
   });
 };
 
@@ -52,30 +53,64 @@ export const useHotel = (id: number, disabled = false) => {
   });
 };
 
-interface CreateHotelDto {
-  name: string;
-  description: string;
-  location: string;
-  amenities: string[];
-  images: string[];
-  rating: number;
+/** Offer as the backend accepts it (`OfferInputDto`): server computes ids and final prices. */
+interface OfferInput {
+  title: string;
+  description?: string;
+  originalPrice: number;
+  discountType: 'PERCENTAGE' | 'FIXED';
+  /** Percentage (0-100) for PERCENTAGE offers, AOA amount for FIXED offers. */
+  discountValue: number;
+  startDate: string;
+  endDate: string;
+  isActive: boolean;
+  services: { name: string; price: number }[];
 }
 
-interface UpdateHotelDto {
+/** What the hotel form may write. rating/reviewCount are server-managed (from reviews). */
+interface HotelWriteInput {
   name?: string;
   description?: string;
   location?: string;
-  amenities?: string[];
   images?: string[];
-  rating?: number;
+  categories?: string[];
+  offers?: Offer[];
 }
+
+const toOfferInput = (offer: Offer): OfferInput => {
+  const discountType = offer.discountType ?? 'PERCENTAGE';
+  return {
+    title: offer.title,
+    ...(offer.description ? { description: offer.description } : {}),
+    originalPrice: Number(offer.originalPrice) || 0,
+    discountType,
+    // discountValue already is the % (PERCENTAGE) or the AOA amount (FIXED), as the API returns it.
+    discountValue: Number(offer.discountValue) || 0,
+    startDate: offer.startDate,
+    endDate: offer.endDate,
+    isActive: offer.isActive ?? true,
+    services: (offer.services ?? []).map((s) =>
+      typeof s === 'string' ? { name: s, price: 0 } : { name: s.name, price: Number(s.price) || 0 },
+    ),
+  };
+};
+
+/** Whitelists the fields the backend DTO accepts (it rejects unknown fields with 400). */
+const toHotelPayload = (data: HotelWriteInput) => ({
+  ...(data.name !== undefined && { name: data.name }),
+  ...(data.description !== undefined && { description: data.description }),
+  ...(data.location !== undefined && { location: data.location }),
+  ...(data.images !== undefined && { images: data.images.filter(Boolean) }),
+  ...(data.categories !== undefined && { categories: data.categories }),
+  ...(data.offers !== undefined && { offers: data.offers.map(toOfferInput) }),
+});
 
 export const useCreateHotel = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (data: CreateHotelDto) => {
-      const response = await api.post<Hotel>('/hotels', data);
+    mutationFn: async (data: HotelWriteInput) => {
+      const response = await api.post<Hotel>('/hotels', toHotelPayload(data));
       return response.data;
     },
     onSuccess: () => {
@@ -88,8 +123,8 @@ export const useUpdateHotel = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({ id, data }: { id: number; data: UpdateHotelDto }) => {
-      const response = await api.patch<Hotel>(`/hotels/${id}`, data);
+    mutationFn: async ({ id, data }: { id: number; data: HotelWriteInput }) => {
+      const response = await api.patch<Hotel>(`/hotels/${id}`, toHotelPayload(data));
       return response.data;
     },
     onSuccess: (_, variables) => {

@@ -72,6 +72,9 @@ function FavoriteButton({
       activeOpacity={0.8}
       hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
       style={[containerStyle, style]}
+      accessibilityRole="button"
+      accessibilityLabel={isFavorite ? 'Remover dos favoritos' : 'Guardar nos favoritos'}
+      accessibilityState={{ selected: isFavorite }}
     >
       <Animatable.View ref={heartRef}>
         <Heart

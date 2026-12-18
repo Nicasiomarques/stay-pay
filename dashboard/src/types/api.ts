@@ -105,21 +105,67 @@ export interface Room {
   capacity: number;
 }
 
+export type BookingStatus = 'PENDING' | 'CONFIRMED' | 'CANCELLED' | 'COMPLETED';
+export type PaymentStatus = 'UNPAID' | 'PENDING' | 'PAID' | 'FAILED' | 'REFUNDED';
+/** The API contract uses lowercase values; raw Prisma rows may still use the enum names. */
+export type PaymentMethod = 'card' | 'mobile-money' | 'CARD' | 'MOBILE_MONEY';
+
+export interface BookingHotelSummary {
+  id: number;
+  name: string;
+  location?: string;
+  imageUrl?: string;
+}
+
+export interface BookingRoomSummary {
+  id: number;
+  type: string;
+  price: number;
+  capacity: number;
+}
+
+export interface BookingUserSummary {
+  id: number;
+  name: string;
+  email: string;
+  phone?: string | null;
+}
+
+/** Booking as returned by GET /bookings (money fields already converted to numbers by the hooks). */
 export interface Booking {
   id: number;
   userId: number;
   hotelId: number;
-  roomId: number;
+  roomId: number | null;
+  confirmationCode: string | null;
   checkIn: string;
   checkOut: string;
   guests: number;
+  guestName: string | null;
+  guestEmail: string | null;
+  guestPhone: string | null;
+  subtotal: number;
+  serviceFee: number;
+  tax: number;
   totalPrice: number;
-  status: 'PENDING' | 'CONFIRMED' | 'CANCELLED' | 'COMPLETED';
+  status: BookingStatus;
+  paymentStatus: PaymentStatus;
+  paymentMethod: PaymentMethod | null;
+  cancelledAt: string | null;
   createdAt: string;
   updatedAt: string;
-  user?: User;
-  hotel?: Hotel;
-  room?: Room;
+  user?: BookingUserSummary;
+  hotel?: BookingHotelSummary;
+  room?: BookingRoomSummary | null;
+}
+
+export interface BookingStats {
+  total: number;
+  pending: number;
+  confirmed: number;
+  completed: number;
+  cancelled: number;
+  totalRevenue: number;
 }
 
 export interface Staff {
@@ -134,14 +180,19 @@ export interface Staff {
   updatedAt: string;
 }
 
+/** Normalised view of GET /dashboard/stats (the backend returns different shapes per role). */
 export interface DashboardStats {
   totalRevenue: number;
+  monthlyRevenue: number;
   totalBookings: number;
-  occupancyRate: number;
-  activeGuests: number;
   pendingBookings: number;
+  confirmedBookings: number;
+  completedBookings: number;
   cancelledBookings: number;
-  averageRating: number;
+  activeBookings: number;
+  averageRating: number | null;
+  totalHotels: number | null;
+  totalRooms: number | null;
 }
 
 export interface RevenueData {
@@ -150,16 +201,56 @@ export interface RevenueData {
   bookings: number;
 }
 
+export type RevenuePeriod = '7d' | '30d' | '90d' | '1y';
+
+export interface RevenueResponse {
+  period: RevenuePeriod;
+  data: RevenueData[];
+  totalRevenue: number;
+  totalBookings: number;
+}
+
+export interface OccupancyResponse {
+  hotelId: number;
+  occupancyRate: number;
+  totalRooms: number;
+  currentMonth: { totalBookings: number };
+}
+
+export type AdminRole = Extract<UserRole, 'HOTEL_ADMIN' | 'SUPERUSER'>;
+
+/** User row returned by /admin/admins. */
+export interface AdminUser {
+  id: number;
+  email: string;
+  name: string;
+  phone: string | null;
+  role: AdminRole;
+  hotelId: number | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface CreateAdminDto {
   email: string;
   password: string;
   name: string;
-  hotelId: number;
+  phone?: string;
+  role: AdminRole;
+  hotelId?: number;
 }
 
 export interface UpdateAdminDto {
+  email?: string;
   name?: string;
+  phone?: string;
+  role?: AdminRole;
   hotelId?: number;
+}
+
+export interface UpdateProfileDto {
+  name?: string;
+  phone?: string;
 }
 
 export interface CreateStaffDto {
@@ -186,6 +277,4 @@ export interface HotelFormData {
   image: string;
   images: string[];
   offers: Offer[];
-  amenities?: string[];
-  rating?: number;
 }

@@ -1,8 +1,10 @@
 import {
+  BadRequestException,
   Injectable,
   NotFoundException,
   Logger,
 } from '@nestjs/common';
+import { CreateHotelDto, OfferInputDto, UpdateHotelDto } from './dto/upsert-hotel.dto';
 import { PrismaService } from '@config/prisma/prisma.service';
 import { CacheService } from '@config/cache/cache.service';
 import { ListHotelsDto } from './dto/list-hotels.dto';
@@ -10,7 +12,6 @@ import {
   HotelDTO,
   HotelResponseDto,
   HotelDetailResponseDto,
-  MetaResponse,
   PensaoDetailsDTO,
   RoomDTO,
   BundleOfferDTO,
@@ -169,27 +170,17 @@ export class HotelsService {
     return response;
   }
 
-  async createHotel(data: any) {
-    const {
-      name,
-      description,
-      location,
-      rating,
-      priceRange,
-      amenities = [],
-      images = [],
-      policies = [],
-      categories,
-      productServices,
-      offers,
-    } = data;
+  async createHotel(data: CreateHotelDto) {
+    const { name, description, location, images = [], categories, offers } = data;
+    const offerRows = (offers ?? []).map((offer) => this.toOfferData(offer));
 
     const hotel = await this.prisma.hotel.create({
       data: {
         name,
         description,
         location,
-        rating: Number(rating),
+        // Server-managed: recalculated from reviews by ReviewsService.
+        rating: 0,
         basePrice: 0,
         imageUrl: (images && images.length > 0) ? images[0] : 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800',
         galleryImages: (images && images.length > 1) ? images.slice(1) : [],
@@ -211,42 +202,13 @@ export class HotelsService {
       }
     }
 
-    // Create product services
-    if (productServices && Array.isArray(productServices) && productServices.length > 0) {
-      await this.prisma.productService.createMany({
-        data: productServices.map((ps: any) => ({
-          hotelId: hotel.id,
-          name: ps.name,
-          imageUrl: ps.imageUrl || null,
-        })),
-      });
-    }
-
     // Create offers
-    if (offers && Array.isArray(offers) && offers.length > 0) {
-      for (const offer of offers) {
-        const created = await this.prisma.offer.create({
-          data: {
-            hotelId: hotel.id,
-            title: offer.title,
-            description: offer.description || null,
-            originalPrice: Number(offer.originalPrice),
-            discountType: offer.discountType || 'PERCENTAGE',
-            discountValue: Number(offer.discountValue || 0),
-            startDate: new Date(offer.startDate),
-            endDate: new Date(offer.endDate),
-            isActive: offer.isActive ?? true,
-          },
+    for (const { services, ...offerData } of offerRows) {
+      const created = await this.prisma.offer.create({ data: { hotelId: hotel.id, ...offerData } });
+      if (services.length > 0) {
+        await this.prisma.offerService.createMany({
+          data: services.map((sv) => ({ offerId: created.id, ...sv })),
         });
-        if (offer.services && offer.services.length > 0) {
-          await this.prisma.offerService.createMany({
-            data: offer.services.map((s: any) => ({
-              offerId: created.id,
-              name: typeof s === 'string' ? s : s.name,
-              price: typeof s === 'string' ? 0 : Number(s.price || 0),
-            })),
-          });
-        }
       }
     }
 
@@ -268,20 +230,9 @@ export class HotelsService {
      return this.mapToDTO(fullHotel);
   }
 
-  async updateHotel(id: number, data: any) {
-    const {
-      name,
-      description,
-      location,
-      rating,
-      priceRange,
-      amenities,
-      images,
-      policies,
-      categories,
-      productServices,
-      offers,
-    } = data;
+  async updateHotel(id: number, data: UpdateHotelDto) {
+    const { name, description, location, images, categories, offers } = data;
+    const offerRows = offers?.map((offer) => this.toOfferData(offer));
 
     await this.prisma.$transaction(async (tx) => {
       // Update basic fields
@@ -291,7 +242,6 @@ export class HotelsService {
           ...(name !== undefined && { name }),
           ...(description !== undefined && { description }),
           ...(location !== undefined && { location }),
-          ...(rating !== undefined && { rating: Number(rating) }),
           ...(images !== undefined && images && images.length > 0 && {
             imageUrl: images[0],
             galleryImages: images.slice(1),
@@ -312,45 +262,15 @@ export class HotelsService {
         }
       }
 
-      // Update product services
-      if (productServices && Array.isArray(productServices)) {
-        await tx.productService.deleteMany({ where: { hotelId: id } });
-        if (productServices.length > 0) {
-          await tx.productService.createMany({
-            data: productServices.map((ps: any) => ({
-              hotelId: id,
-              name: ps.name,
-              imageUrl: ps.imageUrl || null,
-            })),
-          });
-        }
-      }
-
       // Update offers
-      if (offers && Array.isArray(offers)) {
+      if (offerRows) {
         // Delete existing offers (cascades to offer_services)
         await tx.offer.deleteMany({ where: { hotelId: id } });
-        for (const offer of offers) {
-          const created = await tx.offer.create({
-            data: {
-              hotelId: id,
-              title: offer.title,
-              description: offer.description || null,
-              originalPrice: Number(offer.originalPrice),
-              discountType: offer.discountType || 'PERCENTAGE',
-              discountValue: Number(offer.discountValue || 0),
-              startDate: new Date(offer.startDate),
-              endDate: new Date(offer.endDate),
-              isActive: offer.isActive ?? true,
-            },
-          });
-          if (offer.services && offer.services.length > 0) {
+        for (const { services, ...offerData } of offerRows) {
+          const created = await tx.offer.create({ data: { hotelId: id, ...offerData } });
+          if (services.length > 0) {
             await tx.offerService.createMany({
-              data: offer.services.map((s: any) => ({
-                offerId: created.id,
-                name: typeof s === 'string' ? s : s.name,
-                price: typeof s === 'string' ? 0 : Number(s.price || 0),
-              })),
+              data: services.map((sv) => ({ offerId: created.id, ...sv })),
             });
           }
         }
@@ -548,6 +468,33 @@ export class HotelsService {
 
   private mapToDTOs(hotels: any[]): HotelDTO[] {
     return hotels.map((h) => this.mapToDTO(h));
+  }
+
+  /** Validates an offer written by the dashboard and turns it into Prisma data. */
+  private toOfferData(offer: OfferInputDto) {
+    const discountType = offer.discountType ?? 'PERCENTAGE';
+    if (discountType === 'PERCENTAGE' && offer.discountValue > 100) {
+      throw new BadRequestException('O desconto percentual de uma oferta não pode passar de 100%');
+    }
+    if (discountType === 'FIXED' && offer.discountValue > offer.originalPrice) {
+      throw new BadRequestException('O desconto de uma oferta não pode ser maior que o preço original');
+    }
+    const startDate = new Date(offer.startDate);
+    const endDate = new Date(offer.endDate);
+    if (endDate < startDate) {
+      throw new BadRequestException('A data de fim de uma oferta deve ser posterior à data de início');
+    }
+    return {
+      title: offer.title,
+      description: offer.description || null,
+      originalPrice: offer.originalPrice,
+      discountType,
+      discountValue: offer.discountValue,
+      startDate,
+      endDate,
+      isActive: offer.isActive ?? true,
+      services: (offer.services ?? []).map((sv) => ({ name: sv.name, price: sv.price ?? 0 })),
+    };
   }
 
   private mapToDTO(hotel: any): HotelDTO {

@@ -114,6 +114,8 @@ export function SearchHeader({
                     haptics.light();
                     onModeChange('hotels');
                   }}
+                  accessibilityRole="tab"
+                  accessibilityState={{ selected: mode === 'hotels' }}
                   className={`flex-1 flex-row items-center justify-center py-2.5 px-4 rounded-full ${
                     mode === 'hotels' ? 'bg-white' : ''
                   }`}
@@ -136,6 +138,8 @@ export function SearchHeader({
                     haptics.light();
                     onModeChange('pensoes');
                   }}
+                  accessibilityRole="tab"
+                  accessibilityState={{ selected: mode === 'pensoes' }}
                   className={`flex-1 flex-row items-center justify-center py-2.5 px-4 rounded-full ${
                     mode === 'pensoes' ? 'bg-white' : ''
                   }`}
@@ -150,7 +154,7 @@ export function SearchHeader({
                       mode === 'pensoes' ? 'text-purple-600' : 'text-white'
                     }`}
                   >
-                    Por Hora
+                    Por hora
                   </Text>
                 </Pressable>
               </BlurView>
@@ -181,6 +185,8 @@ export function SearchHeader({
                 onPress={handlePress}
                 activeOpacity={1}
                 className="flex-row items-center py-3.5 px-4"
+                accessibilityRole="search"
+                accessibilityLabel={mode === 'pensoes' ? 'Pesquisar pensões' : 'Pesquisar locais'}
               >
                 <Search size={20} color="#fff" strokeWidth={2} />
                 <View className="flex-1 ml-3">

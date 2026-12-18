@@ -7,6 +7,7 @@ import { useQuery, UseQueryOptions } from '@tanstack/react-query';
 import { getHotelGateway } from '@/config/dependencies';
 import { queryKeys } from '@/config/queryClient';
 import { Hotel } from '@/types';
+import { RoomAvailability } from '@/mappers';
 import { HotelsSearchParamsDTO } from '@/types/dto';
 
 /**
@@ -105,7 +106,7 @@ export const useRoomAvailability = (
   checkIn: string,
   checkOut: string,
   guests: number,
-  options?: Omit<UseQueryOptions<{ available: boolean; rooms: any[] }>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<RoomAvailability>, 'queryKey' | 'queryFn'>
 ) => {
   return useQuery({
     queryKey: queryKeys.hotels.availability(hotelId, checkIn, checkOut),

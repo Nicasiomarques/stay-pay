@@ -70,7 +70,7 @@ export const compressImage = async (
 
     return manipResult.uri;
   } catch (error) {
-    console.error('Error compressing image:', error);
+    if (__DEV__) console.warn('Error compressing image:', error);
     throw new Error('Falha ao comprimir imagem');
   }
 };
@@ -135,18 +135,21 @@ export const generateUniqueFilename = (
 };
 
 /**
- * Create FormData from file info
- * @param fileInfo - File information
- * @returns FormData ready for upload
+ * Converts an image to a JPEG data URL ("data:image/jpeg;base64,...").
+ * Used for the avatar upload (POST /users/avatar expects a base64 data URL, max ~3 MB).
  */
-export const createFormDataFromFileInfo = (fileInfo: FileInfo): FormData => {
-  const formData = new FormData();
-  
-  formData.append('file', {
-    uri: Platform.OS === 'ios' ? fileInfo.uri.replace('file://', '') : fileInfo.uri,
-    type: fileInfo.type,
-    name: fileInfo.name,
-  } as any);
-
-  return formData;
+export const imageUriToBase64DataUrl = async (
+  uri: string,
+  options: { width?: number; quality?: number } = {}
+): Promise<string> => {
+  const { width = 400, quality = 0.7 } = options;
+  const result = await ImageManipulator.manipulateAsync(uri, [{ resize: { width } }], {
+    compress: quality,
+    format: ImageManipulator.SaveFormat.JPEG,
+    base64: true,
+  });
+  if (!result.base64) {
+    throw new Error('Falha ao processar imagem');
+  }
+  return `data:image/jpeg;base64,${result.base64}`;
 };

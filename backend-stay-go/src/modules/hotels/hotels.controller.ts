@@ -11,6 +11,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ApiBody } from '@nestjs/swagger';
+import { CreateHotelDto, UpdateHotelDto } from './dto/upsert-hotel.dto';
 import {
   ApiTags,
   ApiOperation,
@@ -25,7 +26,8 @@ import { HotelResponseDto } from './dto/hotel-response.dto';
 import { JwtAuthGuard } from '@config/jwt/jwt-auth.guard';
 import { RolesGuard } from '@common/guards/roles.guard';
 import { Roles } from '@common/decorators/roles.decorator';
-import { UserRole } from '@prisma/client';
+import { CurrentUser, CurrentUserData } from '@common/decorators/current-user.decorator';
+import { assertHotelAccess } from '@common/utils/hotel-access';
 
 @ApiTags('Hotels')
 @Controller({
@@ -92,7 +94,7 @@ export class HotelsController {
   @ApiResponse({ status: 201, description: 'Hotel created successfully' })
   @ApiResponse({ status: 400, description: 'Validation error' })
   @ApiResponse({ status: 403, description: 'Forbidden - only superuser can create hotels' })
-  async create(@Body() data: any) {
+  async create(@Body() data: CreateHotelDto) {
     return this.hotelsService.createHotel(data);
   }
 
@@ -103,9 +105,15 @@ export class HotelsController {
   @ApiOperation({ summary: 'Update hotel' })
   @ApiResponse({ status: 200, description: 'Hotel updated successfully' })
   @ApiResponse({ status: 400, description: 'Validation error' })
+  @ApiResponse({ status: 403, description: 'Not the admin of this hotel' })
   @ApiResponse({ status: 404, description: 'Hotel not found' })
   @ApiParam({ name: 'id', description: 'Hotel ID', type: Number })
-  async update(@Param('id', ParseIntPipe) id: number, @Body() data: any) {
+  async update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() data: UpdateHotelDto,
+    @CurrentUser() user: CurrentUserData,
+  ) {
+    assertHotelAccess(user, id);
     return this.hotelsService.updateHotel(id, data);
   }
 
@@ -121,7 +129,9 @@ export class HotelsController {
   async setThumbnail(
     @Param('id', ParseIntPipe) id: number,
     @Body('imageIndex', ParseIntPipe) imageIndex: number,
+    @CurrentUser() user: CurrentUserData,
   ) {
+    assertHotelAccess(user, id);
     return this.hotelsService.setThumbnail(id, imageIndex);
   }
 

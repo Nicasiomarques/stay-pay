@@ -18,7 +18,7 @@ import {
 } from 'react-native';
 import * as Animatable from 'react-native-animatable';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { X, Star, ChevronDown, ChevronUp, Crown, Palmtree, Building2, PiggyBank, Sparkles, Lock } from 'lucide-react-native';
+import { X, Star, Crown, Palmtree, Building2, PiggyBank, Sparkles, Lock } from 'lucide-react-native';
 import { haptics } from '@/utils/haptics';
 
 // Importar novos componentes de filtro
@@ -26,7 +26,7 @@ import { BookingOptionsToggles } from './BookingOptionsToggles';
 import { StarRatingFilter } from './StarRatingFilter';
 import { DistanceFilter } from './DistanceFilter';
 import { WorkFriendlyFilter } from './WorkFriendlyFilter';
-import { PensaoFilters, PensaoFilterState } from './PensaoFilters';
+import { PensaoFilters } from './PensaoFilters';
 import { FilterState, DEFAULT_FILTERS } from '@/types/filters';
 import { AnimatedChip } from './AnimatedChip';
 import { AnimatedCounterButton } from './AnimatedCounterButton';
@@ -343,6 +343,8 @@ export function FilterBottomSheet({
           <View className="flex-row items-center justify-between px-5 py-4 border-b border-gray-200">
             <TouchableOpacity
               onPress={handleClose}
+              accessibilityRole="button"
+              accessibilityLabel="Fechar filtros"
               className="w-10 h-10 items-center justify-center"
               activeOpacity={0.7}
             >
@@ -477,8 +479,9 @@ export function FilterBottomSheet({
                       }}
                       keyboardType="numeric"
                     />
+                    {/* priceRange is stored in thousands of Kz */}
                     <Text className="text-base font-semibold text-gray-900 ml-1">
-                      Kz
+                      mil Kz
                     </Text>
                   </View>
                 </View>
@@ -502,8 +505,9 @@ export function FilterBottomSheet({
                       }}
                       keyboardType="numeric"
                     />
+                    {/* priceRange is stored in thousands of Kz */}
                     <Text className="text-base font-semibold text-gray-900 ml-1">
-                      Kz
+                      mil Kz
                     </Text>
                   </View>
                 </View>

@@ -49,7 +49,7 @@ export function StickySearchBar({
         useNativeDriver: true,
       }),
     ]).start();
-  }, [isVisible]);
+  }, [isVisible, opacity, translateY]);
 
   const handleSearchPress = () => {
     haptics.light();

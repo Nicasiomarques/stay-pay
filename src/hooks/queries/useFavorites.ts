@@ -19,9 +19,7 @@ export const useFavorites = (
     enabled?: boolean;
   }
 ) => {
-  const isEnabled = options?.enabled ?? false;
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { enabled: _enabled, ...restOptions } = options ?? {};
+  const { enabled: isEnabled = false, ...restOptions } = options ?? {};
   
   return useQuery({
     queryKey: queryKeys.favorites.user(),
@@ -50,7 +48,7 @@ export const useCheckFavorite = (
  * Hook to add a hotel to favorites (mutation)
  */
 export const useAddFavorite = (
-  options?: Omit<UseMutationOptions<{ message: string }, Error, number>, 'mutationFn'>
+  options?: Omit<UseMutationOptions<{ success: boolean }, Error, number>, 'mutationFn'>
 ) => {
   const queryClient = useQueryClient();
 
@@ -72,7 +70,7 @@ export const useAddFavorite = (
  * Hook to remove a hotel from favorites (mutation)
  */
 export const useRemoveFavorite = (
-  options?: Omit<UseMutationOptions<{ message: string }, Error, number>, 'mutationFn'>
+  options?: Omit<UseMutationOptions<{ success: boolean }, Error, number>, 'mutationFn'>
 ) => {
   const queryClient = useQueryClient();
 
@@ -96,7 +94,7 @@ export const useRemoveFavorite = (
 export const useToggleFavorite = (
   options?: Omit<
     UseMutationOptions<
-      { message: string },
+      { success: boolean },
       Error,
       { hotelId: number; isFavorite: boolean },
       { previousFavorites: FavoriteWithHotel[] | undefined }
@@ -107,7 +105,7 @@ export const useToggleFavorite = (
   const queryClient = useQueryClient();
 
   return useMutation<
-    { message: string },
+    { success: boolean },
     Error,
     { hotelId: number; isFavorite: boolean },
     { previousFavorites: FavoriteWithHotel[] | undefined }

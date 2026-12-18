@@ -6,7 +6,6 @@
 import { IHttpClient } from '@/lib/httpClient';
 import * as DTOs from '@/types/dto';
 import { UserProfile, mapUserProfileDTOToUserProfile } from '@/mappers';
-import { UploadResponse } from '@/types/dto/upload.dto';
 
 export interface UpdateProfileData {
   name?: string;
@@ -36,41 +35,16 @@ export const createProfileGateway = (httpClient: IHttpClient) => {
   };
 
   /**
-   * Upload profile avatar using FormData
-   * @param file - Image file or FormData to upload
-   * @returns UploadResponse with the avatar URL
+   * Upload profile avatar — POST /users/avatar { avatar: "data:image/...;base64,..." }
+   * @returns the stored avatar (data URL)
    */
-  const uploadAvatar = async (file: File | FormData): Promise<UploadResponse> => {
-    const formData = file instanceof FormData 
-      ? file 
-      : createAvatarFormData(file);
-
-    const response = await httpClient.post<UploadResponse>(
-      '/users/profile/avatar',
-      formData,
-      {
-        headers: {
-          // Não definir Content-Type - deixar o fetch definir automaticamente com boundary
-        },
-        timeout: 60000, // 1 minuto para upload de avatar
-      }
+  const uploadAvatar = async (avatarDataUrl: string): Promise<{ avatar: string }> => {
+    const response = await httpClient.post<{ avatar: string }>(
+      '/users/avatar',
+      { avatar: avatarDataUrl },
+      { timeout: 60000 }
     );
     return response.data;
-  };
-
-  /**
-   * Helper to create FormData from File
-   */
-  const createAvatarFormData = (file: File): FormData => {
-    const formData = new FormData();
-    
-    formData.append('avatar', {
-      uri: (file as any).uri || file.name,
-      type: (file as any).type || 'image/jpeg',
-      name: file.name || 'avatar.jpg',
-    } as any);
-
-    return formData;
   };
 
   /**

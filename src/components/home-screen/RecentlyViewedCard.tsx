@@ -33,6 +33,8 @@ export const RecentlyViewedCard = React.memo(function RecentlyViewedCard({
       activeOpacity={0.9}
       className="flex-row items-center bg-white rounded-xl p-3 mr-3"
       style={{ width: 240 }}
+      accessibilityRole="button"
+      accessibilityLabel={name}
     >
       {/* Image */}
       <Image

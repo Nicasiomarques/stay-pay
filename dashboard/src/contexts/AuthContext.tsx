@@ -14,7 +14,9 @@ interface AuthContextType {
   isHotelAdmin: boolean;
   networkError: boolean;
   login: (email: string, password: string) => Promise<void>;
-  logout: () => void;
+  logout: () => Promise<void>;
+  /** Replace the cached user after a profile update. */
+  updateUser: (patch: Partial<User>) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -83,11 +85,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     router.push('/dashboard');
   }, [router]);
 
-  const logout = useCallback(() => {
-    tokenCookies.removeAll();
-    setUser(null);
-    router.push('/login');
+  const logout = useCallback(async () => {
+    const refreshToken = tokenCookies.getRefreshToken();
+    try {
+      // Revoke the refresh token server-side; local logout proceeds even if this fails.
+      if (tokenCookies.getAccessToken()) {
+        await api.post('/auth/logout', refreshToken ? { refreshToken } : {});
+      }
+    } catch (error) {
+      logger.error('[Auth] Logout request failed', error);
+    } finally {
+      tokenCookies.removeAll();
+      setUser(null);
+      router.push('/login');
+    }
   }, [router]);
+
+  const updateUser = useCallback((patch: Partial<User>) => {
+    setUser((current) => (current ? { ...current, ...patch } : current));
+  }, []);
 
   const value: AuthContextType = {
     user,
@@ -98,6 +114,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     networkError,
     login,
     logout,
+    updateUser,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

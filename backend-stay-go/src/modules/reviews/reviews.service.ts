@@ -183,7 +183,28 @@ export class ReviewsService {
         throw new ConflictException('Você já avaliou esta reserva');
       }
     } else {
-      // Fallback: check if user already reviewed this hotel (for backwards compatibility)
+      // Without a bookingId the user must still have stayed at the hotel:
+      // a COMPLETED booking, or a CONFIRMED one whose check-out already passed.
+      const now = new Date();
+      const stay = await this.prisma.booking.findFirst({
+        where: {
+          userId,
+          hotelId,
+          OR: [
+            { status: 'COMPLETED' },
+            { status: 'CONFIRMED', checkOut: { lt: now } },
+          ],
+        },
+        select: { id: true },
+      });
+
+      if (!stay) {
+        throw new ForbiddenException(
+          'Só pode avaliar um hotel depois de concluir uma estadia nele',
+        );
+      }
+
+      // One review per hotel when no specific booking is given
       const existingReview = await this.prisma.review.findUnique({
         where: {
           hotelId_userId: {
@@ -317,6 +338,21 @@ export class ReviewsService {
     return { review: this.mapToDTO(updatedReview) };
   }
 
+  /** Increments helpfulCount. Votes are not tracked per user yet (a user can vote more than once). */
+  async markHelpful(id: number): Promise<{ helpfulCount: number }> {
+    const review = await this.prisma.review.findUnique({ where: { id }, select: { hotelId: true } });
+    if (!review) {
+      throw new NotFoundException('Avaliação não encontrada');
+    }
+    const updated = await this.prisma.review.update({
+      where: { id },
+      data: { helpfulCount: { increment: 1 } },
+      select: { helpfulCount: true },
+    });
+    this.cache.delPattern(`reviews:hotel:${review.hotelId}:`);
+    return { helpfulCount: updated.helpfulCount };
+  }
+
   async deleteReview(id: number, userId: number): Promise<void> {
     const review = await this.prisma.review.findUnique({
       where: { id },
@@ -388,6 +424,7 @@ export class ReviewsService {
       createdAt: review.createdAt.toISOString(),
       updatedAt: review.updatedAt.toISOString(),
       hotelId: review.hotelId,
+      helpfulCount: review.helpfulCount ?? 0,
       user: {
         id: review.user.id,
         name: review.user.name,

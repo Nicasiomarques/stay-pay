@@ -40,7 +40,7 @@ export function useRecentlyViewed() {
         setRecentlyViewed(parsed);
       }
     } catch (error) {
-      console.error('Error loading recently viewed:', error);
+      if (__DEV__) console.error('Error loading recently viewed:', error);
     } finally {
       setIsLoading(false);
     }
@@ -50,7 +50,7 @@ export function useRecentlyViewed() {
     try {
       await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(items));
     } catch (error) {
-      console.error('Error saving recently viewed:', error);
+      if (__DEV__) console.error('Error saving recently viewed:', error);
     }
   };
 
@@ -102,7 +102,7 @@ export function useRecentlyViewed() {
       await AsyncStorage.removeItem(STORAGE_KEY);
       setRecentlyViewed([]);
     } catch (error) {
-      console.error('Error clearing recently viewed:', error);
+      if (__DEV__) console.error('Error clearing recently viewed:', error);
     }
   }, []);
 

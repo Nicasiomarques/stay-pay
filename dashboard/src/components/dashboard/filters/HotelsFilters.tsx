@@ -59,7 +59,7 @@ export function HotelsFilters({
             <SearchInput
               value={filters.search}
               onChange={(v) => dispatch({ type: 'SET_SEARCH', payload: v })}
-              placeholder="Buscar por nome ou localização..."
+              placeholder="Pesquisar por nome ou localização..."
             />
           </div>
           <div className="w-56">

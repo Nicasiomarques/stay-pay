@@ -3,7 +3,7 @@
  * Orquestrador do fluxo de onboarding multi-step
  */
 
-import { useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -13,7 +13,6 @@ import {
   ScrollView,
   ActivityIndicator,
 } from 'react-native';
-import * as Animatable from 'react-native-animatable';
 import { useRouter } from 'expo-router';
 import { ArrowRight, ArrowLeft } from 'lucide-react-native';
 import { useOnboarding } from '@/contexts';
@@ -25,8 +24,10 @@ import {
   StepBudget,
   StepAmenities,
 } from '@/components/onboarding';
-import { useRegister } from '@/hooks/queries';
+import { useRegister, useUpdateProfile } from '@/hooks/queries';
+import { useAuthCheck } from '@/components/ui';
 import { haptics } from '@/utils/haptics';
+import { isValidAngolanPhone, normalizeAngolanPhone } from '@/utils/phone';
 
 export default function OnboardingScreen() {
   const router = useRouter();
@@ -35,9 +36,10 @@ export default function OnboardingScreen() {
   const {
     state,
     registrationData,
+    goToStep,
     nextStep,
     previousStep,
-    canGoBack,
+    canGoBack: contextCanGoBack,
     currentStepIndex,
     totalSteps,
     completeOnboarding,
@@ -55,7 +57,15 @@ export default function OnboardingScreen() {
     },
   });
 
-  const buttonRef = useRef<Animatable.View & View>(null);
+  // Users reach onboarding right after login/registration, so the "register" step
+  // must be skipped for them (it would try to create the account a second time).
+  const isAuthenticated = useAuthCheck();
+  const updateProfile = useUpdateProfile({ onError: () => {} });
+  useEffect(() => {
+    if (isAuthenticated && state.currentStep === 'register') goToStep('welcome');
+  }, [isAuthenticated, state.currentStep, goToStep]);
+  const stepOffset = isAuthenticated ? 1 : 0;
+  const canGoBack = contextCanGoBack && currentStepIndex > stepOffset;
 
   // Verifica se pode avançar com base no step atual
   const canContinue = () => {
@@ -64,10 +74,10 @@ export default function OnboardingScreen() {
         return (
           registrationData.name.trim().length >= 2 &&
           /\S+@\S+\.\S+/.test(registrationData.email) &&
-          registrationData.password.length >= 6
+          registrationData.password.length >= 8
         );
       case 'welcome':
-        return state.preferences.phoneNumber.length > 0;
+        return isValidAngolanPhone(state.preferences.phoneNumber);
       case 'travelStyle':
         return state.preferences.travelStyle !== null;
       case 'budget':
@@ -80,27 +90,31 @@ export default function OnboardingScreen() {
   };
 
   const handleContinue = async () => {
-    if (!canContinue()) return;
+    if (!canContinue() || isLoading) return;
 
     haptics.medium();
 
     // Se é o último step (amenities), enviar dados de registro + preferências
     if (currentStepIndex === totalSteps - 1) {
       setIsLoading(true);
+      if (isAuthenticated) {
+        // Account already exists: save the phone (best effort) and the preferences
+        const phone = normalizeAngolanPhone(state.preferences.phoneNumber);
+        if (phone) await updateProfile.mutateAsync({ phone }).catch(() => undefined);
+        await completeOnboarding();
+        router.replace('/(tabs)');
+        return;
+      }
       try {
-        // Chamar o registro com os dados do usuário (incluindo telefone das preferências)
         await registerMutation.mutateAsync({
           name: registrationData.name,
           email: registrationData.email,
           password: registrationData.password,
-          phone: state.preferences.phoneNumber,
+          phone: normalizeAngolanPhone(state.preferences.phoneNumber) ?? undefined,
         });
-      } catch (error) {
-        // Se falhar, ainda assim completar o onboarding (mock mode)
-        if (__DEV__) {
-          await completeOnboarding();
-          router.replace('/(tabs)');
-        }
+      } catch {
+        // Erro já mostrado pelo hook useRegister (toast com a mensagem real)
+        setIsLoading(false);
       }
     } else {
       nextStep();
@@ -146,7 +160,6 @@ export default function OnboardingScreen() {
     return 'Continuar';
   };
 
-  const isLastStep = currentStepIndex === totalSteps - 1;
   const showContinueEnabled = canContinue() && !isLoading;
 
   return (
@@ -161,27 +174,18 @@ export default function OnboardingScreen() {
       >
         <View className="flex-1 px-6 pt-[60px] pb-10 justify-between">
           {/* Conteúdo do Step */}
-          <Animatable.View
-            key={state.currentStep}
-            animation="fadeIn"
-            duration={300}
-          >
-            {renderCurrentStep()}
-          </Animatable.View>
+          <View key={state.currentStep}>{renderCurrentStep()}</View>
 
           {/* Navegação inferior */}
-          <Animatable.View
-            animation="fadeInUp"
-            delay={800}
-            duration={600}
-            className="flex-row items-center justify-between w-full mt-6"
-          >
+          <View className="flex-row items-center justify-between w-full mt-6">
             {/* Botão Voltar / Pular */}
             {canGoBack ? (
               <TouchableOpacity
                 onPress={handleBack}
                 activeOpacity={0.7}
-                className="flex-row items-center py-4"
+                className="flex-row items-center min-h-[44px] pr-3"
+                accessibilityRole="button"
+                accessibilityLabel="Passo anterior"
               >
                 <ArrowLeft size={18} color="#737373" strokeWidth={2} />
                 <Text className="text-base font-medium text-gray-500 ml-1">
@@ -192,31 +196,31 @@ export default function OnboardingScreen() {
               <TouchableOpacity
                 onPress={handleSkip}
                 activeOpacity={0.7}
-                className="py-4"
+                className="min-h-[44px] justify-center pr-3"
+                accessibilityRole="button"
+                accessibilityLabel="Saltar personalização"
               >
                 <Text className="text-base font-medium text-gray-500">
-                  Pular
+                  Saltar
                 </Text>
               </TouchableOpacity>
             )}
 
             {/* Indicador de Progresso */}
             <StepIndicator
-              currentStep={currentStepIndex}
-              totalSteps={totalSteps}
+              currentStep={currentStepIndex - stepOffset}
+              totalSteps={totalSteps - stepOffset}
             />
 
             {/* Botão Continuar */}
-            <Animatable.View
-              ref={buttonRef}
-              animation="bounceIn"
-              delay={1000}
-              duration={800}
-            >
+            <View>
               <TouchableOpacity
                 onPress={handleContinue}
                 disabled={!showContinueEnabled}
                 activeOpacity={0.8}
+                accessibilityRole="button"
+                accessibilityLabel={getButtonText()}
+                accessibilityState={{ disabled: !showContinueEnabled, busy: isLoading }}
                 className={`w-14 h-14 rounded-full items-center justify-center ${
                   showContinueEnabled ? 'bg-secondary' : 'bg-gray-300'
                 }`}
@@ -244,8 +248,8 @@ export default function OnboardingScreen() {
                   <ArrowRight size={24} color="#FFFFFF" strokeWidth={2.5} />
                 )}
               </TouchableOpacity>
-            </Animatable.View>
-          </Animatable.View>
+            </View>
+          </View>
         </View>
       </ScrollView>
     </KeyboardAvoidingView>

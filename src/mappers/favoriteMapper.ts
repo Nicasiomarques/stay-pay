@@ -21,16 +21,20 @@ export interface FavoriteWithHotel {
  */
 const mapFavoriteHotelDTOToHotel = (hotelDto: FavoriteHotelDTO): Hotel => {
   return {
-    id: String(hotelDto.id),
+    id: hotelDto.id,
     name: hotelDto.name,
     location: hotelDto.location,
     rating: hotelDto.rating,
     reviews: hotelDto.reviewCount,
     price: hotelDto.price,
+    minPrice: hotelDto.price,
+    maxPrice: hotelDto.price,
     distance: hotelDto.distance,
     image: hotelDto.image,
     description: hotelDto.description,
-    amenities: hotelDto.amenities,
+    amenities: hotelDto.amenities ?? [],
+    images: hotelDto.image ? [hotelDto.image] : [],
+    rooms: [],
     category: hotelDto.category,
   };
 };

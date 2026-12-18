@@ -1,111 +1,41 @@
 /**
  * PaymentGateway
- * Handles all payment-related API calls
+ * Payments API (see docs/contracts/api-v1-contract.md).
+ * Card data never goes through our backend: card payments use the provider checkout (`checkoutUrl`).
  */
 
 import { IHttpClient } from '@/lib/httpClient';
 import * as DTOs from '@/types/dto';
-import {
-  mapPaymentResponseToPaymentResult,
-  mapMobileMoneyResponseToResult,
-  mapPaymentStatusResponseToResult,
-  mapRefundResponseToResult,
-  PaymentResult,
-  MobileMoneyResult,
-  PaymentStatusResult,
-  RefundResult,
-} from '@/mappers';
+import { mapPaymentResponseDTO, PaymentWithBooking } from '@/mappers';
 
-export interface ProcessCardPaymentData {
-  bookingId: string;
-  amount: number;
-  currency: string;
-  cardNumber: string;
-  cardHolder: string;
-  expiryDate: string;
-  cvv: string;
-}
-
-export interface ProcessMobileMoneyData {
-  bookingId: string;
-  phoneNumber: string;
-  amount: number;
-  provider: string;
-}
-
-export interface RefundData {
-  bookingId: string;
-  amount: number;
-  reason?: string;
+export interface CreatePaymentData {
+  bookingId: string | number;
+  method: DTOs.PaymentMethodType;
+  /** Required for mobile money (+2449XXXXXXXX) */
+  phoneNumber?: string;
 }
 
 export const createPaymentGateway = (httpClient: IHttpClient) => {
-  const processCardPayment = async (data: ProcessCardPaymentData): Promise<PaymentResult> => {
-    const requestBody: DTOs.ProcessPaymentRequestDTO = {
-      bookingId: data.bookingId,
-      paymentMethod: 'card',
-      amount: data.amount,
-      currency: data.currency,
-      paymentDetails: {
-        cardNumber: data.cardNumber,
-        cardHolder: data.cardHolder,
-        expiryDate: data.expiryDate,
-        cvv: data.cvv,
-      },
+  const createPayment = async (data: CreatePaymentData): Promise<PaymentWithBooking> => {
+    const body: DTOs.CreatePaymentRequestDTO = {
+      bookingId: Number(data.bookingId),
+      method: data.method,
+      ...(data.method === 'mobile-money' && data.phoneNumber
+        ? { phoneNumber: data.phoneNumber }
+        : {}),
     };
-
-    const response = await httpClient.post<DTOs.ProcessPaymentResponseDTO>(
-      '/payments/process',
-      requestBody
-    );
-
-    return mapPaymentResponseToPaymentResult(response.data);
+    const response = await httpClient.post<DTOs.PaymentResponseDTO>('/payments', body);
+    return mapPaymentResponseDTO(response.data);
   };
 
-  const processMobileMoneyPayment = async (data: ProcessMobileMoneyData): Promise<MobileMoneyResult> => {
-    const requestBody: DTOs.MobileMoneyRequestDTO = {
-      bookingId: data.bookingId,
-      phoneNumber: data.phoneNumber,
-      amount: data.amount,
-      provider: data.provider,
-    };
-
-    const response = await httpClient.post<DTOs.MobileMoneyResponseDTO>(
-      '/payments/mobile-money',
-      requestBody
-    );
-
-    return mapMobileMoneyResponseToResult(response.data);
-  };
-
-  const checkPaymentStatus = async (transactionId: string): Promise<PaymentStatusResult> => {
-    const response = await httpClient.get<DTOs.PaymentStatusResponseDTO>(
-      `/payments/${transactionId}/status`
-    );
-
-    return mapPaymentStatusResponseToResult(response.data);
-  };
-
-  const requestRefund = async (data: RefundData): Promise<RefundResult> => {
-    const requestBody: DTOs.RefundRequestDTO = {
-      bookingId: data.bookingId,
-      amount: data.amount,
-      reason: data.reason,
-    };
-
-    const response = await httpClient.post<DTOs.RefundResponseDTO>(
-      '/payments/refund',
-      requestBody
-    );
-
-    return mapRefundResponseToResult(response.data);
+  const getPayment = async (paymentId: string): Promise<PaymentWithBooking> => {
+    const response = await httpClient.get<DTOs.PaymentResponseDTO>(`/payments/${paymentId}`);
+    return mapPaymentResponseDTO(response.data);
   };
 
   return {
-    processCardPayment,
-    processMobileMoneyPayment,
-    checkPaymentStatus,
-    requestRefund,
+    createPayment,
+    getPayment,
   };
 };
 

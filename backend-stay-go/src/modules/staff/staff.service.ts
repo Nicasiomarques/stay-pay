@@ -3,12 +3,16 @@ import { PrismaService } from '@config/prisma/prisma.service';
 import { CreateStaffDto } from './dto/create-staff.dto';
 import { UpdateStaffDto } from './dto/update-staff.dto';
 import { UserRole } from '@prisma/client';
+import { CurrentUserData } from '@common/decorators/current-user.decorator';
+import { assertHotelAccess } from '@common/utils/hotel-access';
 
 @Injectable()
 export class StaffService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(dto: CreateStaffDto, createdById: number) {
+  async create(dto: CreateStaffDto, user: CurrentUserData) {
+    assertHotelAccess(user, dto.hotelId);
+
     // Check if email already exists
     const existingStaff = await this.prisma.staff.findUnique({
       where: { email: dto.email },
@@ -36,7 +40,7 @@ export class StaffService {
         position: dto.position,
         isActive: dto.isActive ?? true,
         hotelId: dto.hotelId,
-        createdById,
+        createdById: user.id,
       },
       include: {
         hotel: {
@@ -51,7 +55,7 @@ export class StaffService {
     return staff;
   }
 
-  async findAll(hotelId?: number, userRole?: UserRole, userHotelId?: number) {
+  async findAll(hotelId?: number, userRole?: UserRole, userHotelId?: number | null) {
     const whereClause: any = {};
 
     if (hotelId) {
@@ -88,7 +92,7 @@ export class StaffService {
     });
   }
 
-  async findOne(id: number, userRole?: UserRole, userHotelId?: number) {
+  async findOne(id: number, user: CurrentUserData) {
     const staff = await this.prisma.staff.findUnique({
       where: { id },
       include: {
@@ -112,17 +116,14 @@ export class StaffService {
       throw new NotFoundException('Staff não encontrado');
     }
 
-    // Check permissions
-    if (userRole === UserRole.HOTEL_ADMIN && staff.hotelId !== userHotelId) {
-      throw new NotFoundException('Staff não encontrado');
-    }
+    assertHotelAccess(user, staff.hotelId);
 
     return staff;
   }
 
-  async update(id: number, dto: UpdateStaffDto, userRole?: UserRole, userHotelId?: number) {
+  async update(id: number, dto: UpdateStaffDto, user: CurrentUserData) {
     // First check if staff exists and user has permission
-    const staff = await this.findOne(id, userRole, userHotelId);
+    const staff = await this.findOne(id, user);
 
     // Check if email is being changed and if it already exists
     if (dto.email && dto.email !== staff.email) {
@@ -165,9 +166,9 @@ export class StaffService {
     return updatedStaff;
   }
 
-  async remove(id: number, userRole?: UserRole, userHotelId?: number) {
+  async remove(id: number, user: CurrentUserData) {
     // First check if staff exists and user has permission
-    await this.findOne(id, userRole, userHotelId);
+    await this.findOne(id, user);
 
     await this.prisma.staff.delete({
       where: { id },
@@ -176,7 +177,7 @@ export class StaffService {
     return { success: true, message: 'Staff removido com sucesso' };
   }
 
-  async getStats(hotelId?: number, userRole?: UserRole, userHotelId?: number) {
+  async getStats(hotelId?: number, userRole?: UserRole, userHotelId?: number | null) {
     const whereClause: any = {};
 
     if (hotelId) {

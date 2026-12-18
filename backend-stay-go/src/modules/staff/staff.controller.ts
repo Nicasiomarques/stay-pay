@@ -8,6 +8,7 @@ import {
   Param,
   Query,
   UseGuards,
+  ParseIntPipe,
 } from '@nestjs/common';
 import {
   ApiTags,
@@ -22,9 +23,8 @@ import { CreateStaffDto } from './dto/create-staff.dto';
 import { UpdateStaffDto } from './dto/update-staff.dto';
 import { JwtAuthGuard } from '@config/jwt/jwt-auth.guard';
 import { RolesGuard } from '@common/guards/roles.guard';
-import { HotelAdminGuard } from '@common/guards/hotel-admin.guard';
 import { Roles } from '@common/decorators/roles.decorator';
-import { CurrentUser } from '@common/decorators/current-user.decorator';
+import { CurrentUser, CurrentUserData } from '@common/decorators/current-user.decorator';
 import { UserRole } from '@prisma/client';
 
 @ApiTags('staff')
@@ -49,8 +49,8 @@ export class StaffController {
     status: 409,
     description: 'Email already exists',
   })
-  async create(@Body() dto: CreateStaffDto, @CurrentUser() user: any) {
-    return this.staffService.create(dto, user.id);
+  async create(@Body() dto: CreateStaffDto, @CurrentUser() user: CurrentUserData) {
+    return this.staffService.create(dto, user);
   }
 
   @Get()
@@ -62,8 +62,8 @@ export class StaffController {
     description: 'List of staff members',
   })
   async findAll(
+    @CurrentUser() user: CurrentUserData,
     @Query('hotelId') hotelId?: string,
-    @CurrentUser() user?: any,
   ) {
     return this.staffService.findAll(
       hotelId ? parseInt(hotelId) : undefined,
@@ -81,8 +81,8 @@ export class StaffController {
     description: 'Staff statistics',
   })
   async getStats(
+    @CurrentUser() user: CurrentUserData,
     @Query('hotelId') hotelId?: string,
-    @CurrentUser() user?: any,
   ) {
     return this.staffService.getStats(
       hotelId ? parseInt(hotelId) : undefined,
@@ -103,8 +103,8 @@ export class StaffController {
     status: 404,
     description: 'Staff not found',
   })
-  async findOne(@Param('id') id: string, @CurrentUser() user: any) {
-    return this.staffService.findOne(parseInt(id), user.role, user.hotelId);
+  async findOne(@Param('id', ParseIntPipe) id: number, @CurrentUser() user: CurrentUserData) {
+    return this.staffService.findOne(id, user);
   }
 
   @Patch(':id')
@@ -120,11 +120,11 @@ export class StaffController {
     description: 'Staff not found',
   })
   async update(
-    @Param('id') id: string,
+    @Param('id', ParseIntPipe) id: number,
     @Body() dto: UpdateStaffDto,
-    @CurrentUser() user: any,
+    @CurrentUser() user: CurrentUserData,
   ) {
-    return this.staffService.update(parseInt(id), dto, user.role, user.hotelId);
+    return this.staffService.update(id, dto, user);
   }
 
   @Delete(':id')
@@ -139,7 +139,7 @@ export class StaffController {
     status: 404,
     description: 'Staff not found',
   })
-  async remove(@Param('id') id: string, @CurrentUser() user: any) {
-    return this.staffService.remove(parseInt(id), user.role, user.hotelId);
+  async remove(@Param('id', ParseIntPipe) id: number, @CurrentUser() user: CurrentUserData) {
+    return this.staffService.remove(id, user);
   }
 }

@@ -2,11 +2,12 @@
  * AuthScreen
  * Tela de autenticação (login) do app StayGo
  * 
- * Funcionalidades:
- * - Login com email e senha
- * - Opções de login social (Google, Apple)
- * - Link para recuperação de senha
- * - Link para registro de nova conta
+ * - Login com email e palavra-passe
+ * - Link para criar conta
+ * - `returnTo` param: after login, go back to the screen that asked for it
+ *
+ * Social login and password recovery are not offered: the backend does not
+ * support them yet (forgot-password is a stub), so no dead "em breve" buttons.
  */
 
 import { useState } from 'react';
@@ -17,19 +18,14 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  Alert,
-  ActivityIndicator,
 } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useRouter, useLocalSearchParams, type Href } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { 
   Mail, 
   Lock, 
   Eye, 
-  EyeOff, 
-  Apple, 
-  Chrome,
-  ArrowLeft,
+  EyeOff,
 } from 'lucide-react-native';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -40,6 +36,7 @@ const ONBOARDING_PREFERENCES_KEY = '@staygo:onboarding_preferences';
 
 export default function AuthScreen() {
   const router = useRouter();
+  const { returnTo } = useLocalSearchParams<{ returnTo?: string }>();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -49,7 +46,14 @@ export default function AuthScreen() {
   const loginMutation = useLogin({
     onSuccess: async () => {
       haptics.medium();
-      
+
+      // Came from a guarded screen: return to it (it re-renders as authenticated)
+      if (returnTo && returnTo.startsWith('/')) {
+        if (router.canGoBack()) router.back();
+        else router.replace(returnTo as Href);
+        return;
+      }
+
       // Verificar se o usuário tem preferências salvas
       try {
         const preferencesJson = await AsyncStorage.getItem(ONBOARDING_PREFERENCES_KEY);
@@ -63,13 +67,10 @@ export default function AuthScreen() {
         } else {
           router.replace('/onboarding');
         }
-      } catch (error) {
+      } catch {
         // Em caso de erro, ir para onboarding
         router.replace('/onboarding');
       }
-    },
-    onError: () => {
-      // Error handled by hook
     },
   });
 
@@ -80,7 +81,7 @@ export default function AuthScreen() {
     setPasswordError('');
 
     if (!email.trim()) {
-      setEmailError('Email é obrigatório');
+      setEmailError('Indique o seu email');
       isValid = false;
     } else if (!/\S+@\S+\.\S+/.test(email)) {
       setEmailError('Email inválido');
@@ -88,10 +89,7 @@ export default function AuthScreen() {
     }
 
     if (!password) {
-      setPasswordError('Senha é obrigatória');
-      isValid = false;
-    } else if (password.length < 6) {
-      setPasswordError('Senha deve ter pelo menos 6 caracteres');
+      setPasswordError('Indique a sua palavra-passe');
       isValid = false;
     }
 
@@ -99,56 +97,14 @@ export default function AuthScreen() {
   };
 
   const handleLogin = async () => {
-    if (!validateInputs()) return;
+    if (loginMutation.isPending || !validateInputs()) return;
 
-    // Mock login - aceita qualquer email/senha válido para teste
-    // Na produção, isso chamaria o backend real
     try {
-      await loginMutation.mutateAsync({ 
-        email, 
-        password 
-      });
-    } catch (error) {
-      // Se o login real falhar, fazer mock para desenvolvimento
-      if (__DEV__) {
-        console.log('Mock login - desenvolvimento local');
-        haptics.medium();
-        
-        // Verificar preferências no modo mock também
-        try {
-          const preferencesJson = await AsyncStorage.getItem(ONBOARDING_PREFERENCES_KEY);
-          const hasPreferences = preferencesJson 
-            ? JSON.parse(preferencesJson).completedAt !== null 
-            : false;
-          
-          if (hasPreferences) {
-            router.replace('/(tabs)');
-          } else {
-            router.replace('/onboarding');
-          }
-        } catch (err) {
-          router.replace('/onboarding');
-        }
-      }
+      await loginMutation.mutateAsync({ email: email.trim(), password });
+    } catch {
+      // Real error (wrong password, network, rate limit) is shown by useLogin's toast
+      haptics.error();
     }
-  };
-
-  const handleSocialLogin = (provider: 'google' | 'apple') => {
-    haptics.light();
-    Alert.alert(
-      'Em breve',
-      `Login com ${provider === 'google' ? 'Google' : 'Apple'} estará disponível em breve.`,
-      [{ text: 'OK' }]
-    );
-  };
-
-  const handleForgotPassword = () => {
-    haptics.light();
-    Alert.alert(
-      'Recuperação de Senha',
-      'Funcionalidade de recuperação de senha estará disponível em breve.',
-      [{ text: 'OK' }]
-    );
   };
 
   const handleRegister = () => {
@@ -172,21 +128,21 @@ export default function AuthScreen() {
           {/* Header */}
           <View className="items-center mb-10">
             {/* Logo/Brand */}
-            <View className="mb-6">
+            <View className="mb-6" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
               <View className="w-20 h-20 bg-primary rounded-2xl items-center justify-center mb-4">
                 <Text className="text-4xl font-bold text-white">S</Text>
               </View>
             </View>
-            <Text className="text-2xl font-bold text-gray-900 mb-2">
+            <Text className="text-2xl font-bold text-gray-900 mb-2" accessibilityRole="header">
               Bem-vindo de volta
             </Text>
             <Text className="text-base text-gray-500 text-center">
-              Entre na sua conta para continuar
+              Inicie sessão para continuar
             </Text>
           </View>
 
           {/* Formulário de Login */}
-          <View className="w-full mb-6">
+          <View className="w-full mb-8">
             {/* Email Input */}
             <Input
               label="Email"
@@ -199,6 +155,9 @@ export default function AuthScreen() {
               keyboardType="email-address"
               autoCapitalize="none"
               autoCorrect={false}
+              autoComplete="email"
+              textContentType="emailAddress"
+              returnKeyType="next"
               error={emailError}
               leftIcon={
                 <Mail size={20} color="#A3A3A3" strokeWidth={2} />
@@ -207,7 +166,7 @@ export default function AuthScreen() {
 
             {/* Password Input */}
             <Input
-              label="Senha"
+              label="Palavra-passe"
               placeholder="••••••••"
               value={password}
               onChangeText={(text) => {
@@ -215,14 +174,20 @@ export default function AuthScreen() {
                 if (passwordError) setPasswordError('');
               }}
               secureTextEntry={!showPassword}
+              autoComplete="current-password"
+              textContentType="password"
+              returnKeyType="go"
+              onSubmitEditing={handleLogin}
               error={passwordError}
               leftIcon={
                 <Lock size={20} color="#A3A3A3" strokeWidth={2} />
               }
               rightIcon={
-                <TouchableOpacity 
+                <TouchableOpacity
                   onPress={() => setShowPassword(!showPassword)}
-                  className="p-1"
+                  className="w-11 h-11 items-center justify-center -mr-3"
+                  accessibilityRole="button"
+                  accessibilityLabel={showPassword ? 'Ocultar palavra-passe' : 'Mostrar palavra-passe'}
                 >
                   {showPassword ? (
                     <EyeOff size={20} color="#A3A3A3" strokeWidth={2} />
@@ -233,16 +198,6 @@ export default function AuthScreen() {
               }
             />
 
-            {/* Esqueceu a senha */}
-            <TouchableOpacity 
-              onPress={handleForgotPassword}
-              className="self-end mb-6"
-            >
-              <Text className="text-sm font-medium text-primary">
-                Esqueceu a senha?
-              </Text>
-            </TouchableOpacity>
-
             {/* Botão de Login */}
             <Button
               size="lg"
@@ -251,48 +206,8 @@ export default function AuthScreen() {
               disabled={isLoading}
               loading={isLoading}
             >
-              {isLoading ? 'Entrando...' : 'Entrar'}
+              Entrar
             </Button>
-          </View>
-
-          {/* Divider */}
-          <View className="flex-row items-center mb-6 gap-3">
-            <View className="flex-1 h-px bg-gray-200" />
-            <Text className="text-[13px] font-medium text-gray-500">ou continue com</Text>
-            <View className="flex-1 h-px bg-gray-200" />
-          </View>
-
-          {/* Social Login */}
-          <View className="flex-row justify-center gap-4 mb-8">
-            <TouchableOpacity
-              onPress={() => handleSocialLogin('google')}
-              className="w-14 h-14 rounded-lg bg-white border-[1.5px] border-gray-200 items-center justify-center"
-              activeOpacity={0.7}
-              style={{
-                shadowColor: '#000',
-                shadowOffset: { width: 0, height: 2 },
-                shadowOpacity: 0.05,
-                shadowRadius: 4,
-                elevation: 2,
-              }}
-            >
-              <Chrome size={20} color="#171717" strokeWidth={2} />
-            </TouchableOpacity>
-            
-            <TouchableOpacity
-              onPress={() => handleSocialLogin('apple')}
-              className="w-14 h-14 rounded-lg bg-white border-[1.5px] border-gray-200 items-center justify-center"
-              activeOpacity={0.7}
-              style={{
-                shadowColor: '#000',
-                shadowOffset: { width: 0, height: 2 },
-                shadowOpacity: 0.05,
-                shadowRadius: 4,
-                elevation: 2,
-              }}
-            >
-              <Apple size={20} color="#171717" strokeWidth={2} />
-            </TouchableOpacity>
           </View>
 
           {/* Link para Registro */}
@@ -300,9 +215,13 @@ export default function AuthScreen() {
             <Text className="text-sm text-gray-500">
               Não tem conta?{' '}
             </Text>
-            <TouchableOpacity onPress={handleRegister}>
+            <TouchableOpacity
+              onPress={handleRegister}
+              accessibilityRole="link"
+              hitSlop={12}
+            >
               <Text className="text-sm font-semibold text-primary">
-                Cadastre-se
+                Criar conta
               </Text>
             </TouchableOpacity>
           </View>

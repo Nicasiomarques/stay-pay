@@ -1,67 +1,20 @@
 import { NestFactory } from '@nestjs/core';
-import { ValidationPipe, VersioningType } from '@nestjs/common';
+import { NestExpressApplication } from '@nestjs/platform-express';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { AppModule } from './app.module';
-import { HttpExceptionFilter } from '@common/filters/http-exception.filter';
-import { RequestIdInterceptor } from '@common/interceptors/request-id.interceptor';
-import { ResponseTimeInterceptor } from '@common/interceptors/response-time.interceptor';
-import { LoggingInterceptor } from '@common/interceptors/logging.interceptor';
+import { configureApp } from './app.setup';
+import { getJwtSecret } from '@config/jwt/jwt-secret';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  // Fail fast on a missing/example JWT secret (env is loaded by ConfigModule on import).
+  getJwtSecret();
+
+  // rawBody: payment webhooks verify the HMAC signature over the exact bytes received.
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, { rawBody: true });
+
+  configureApp(app);
 
   const port = process.env.PORT || 3000;
-
-  // Enable CORS - Support wildcard (*) for development
-  const allowedOriginsEnv = process.env.ALLOWED_ORIGINS || '';
-  
-  // Handle wildcard for development
-  const isWildcard = allowedOriginsEnv === '*';
-  const allowedOrigins = isWildcard ? '*' : allowedOriginsEnv.split(',').filter(Boolean);
-
-  if (allowedOrigins === '*') {
-    console.log('⚠️  CORS wildcard enabled - accepting all origins (development mode)');
-  } else if (allowedOrigins.length === 0) {
-    console.warn('⚠️  WARNING: ALLOWED_ORIGINS not set. CORS will block all requests.');
-  }
-
-  app.enableCors({
-    origin: isWildcard ? true : (allowedOrigins.length > 0 ? allowedOrigins : false),
-    methods: ['GET', 'OPTIONS', 'POST', 'PUT', 'DELETE', 'PATCH'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
-    credentials: true,
-  });
-
-  // Global prefix
-  app.setGlobalPrefix('api');
-
-  // API Versioning
-  app.enableVersioning({
-    type: VersioningType.URI,
-    defaultVersion: '1',
-  });
-
-  // Global validation pipe
-  app.useGlobalPipes(
-    new ValidationPipe({
-      whitelist: true,
-      forbidNonWhitelisted: true,
-      transform: true,
-      transformOptions: {
-        enableImplicitConversion: true,
-      },
-    }),
-  );
-
-  // Global exception filter
-  app.useGlobalFilters(new HttpExceptionFilter());
-
-  // Global interceptors
-  app.useGlobalInterceptors(
-    new RequestIdInterceptor(),
-    new ResponseTimeInterceptor(),
-    new LoggingInterceptor(),
-  );
 
   // Swagger configuration (development only)
   const isDevelopment = process.env.NODE_ENV !== 'production';
@@ -96,7 +49,7 @@ async function bootstrap() {
 
   console.log(`Application is running on: http://localhost:${port}`);
   console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
-  console.log(`Rate limiting: ${isDevelopment ? 'disabled (development)' : 'enabled (production)'}`);
+  console.log(`Rate limiting: ${process.env.NODE_ENV === 'test' ? 'disabled (test)' : 'enabled'}`);
   if (isDevelopment) {
     console.log(`Swagger documentation: http://localhost:${port}/docs`);
   }

@@ -1,48 +1,47 @@
-import { View, Text, ScrollView, ActivityIndicator, Alert, TouchableOpacity } from 'react-native';
+import { useState } from 'react';
+import { View, Text, ScrollView, ActivityIndicator, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
-import { Calendar, MapPin, Users, CreditCard, QrCode, X, RefreshCw } from 'lucide-react-native';
-import { Button, Card } from '@/components/ui';
+import { Calendar, MapPin, Users, CreditCard, X, Star } from 'lucide-react-native';
+import { Button, Card, ConfirmDialog } from '@/components/ui';
+import { BookingStatusBadge, PaymentStatusBadge } from '@/components/booking';
+import { PriceBreakdown } from '@/components/payment';
 import { useBooking, useCancelBooking } from '@/hooks/queries';
-import { formatCurrency, showToast } from '@/utils';
+import { formatDate, getApiErrorMessage, getPaymentMethodLabel, showToast } from '@/utils';
 import { colors } from '@theme';
+
+
+function InfoRow({ label, value, icon }: { label: string; value: string; icon?: React.ReactNode }) {
+  return (
+    <View className="flex-row items-center gap-3 mb-4">
+      {icon}
+      <View className="flex-1">
+        <Text className="text-sm text-gray-500 mb-0.5">{label}</Text>
+        <Text selectable className="text-base text-gray-900 font-medium">{value}</Text>
+      </View>
+    </View>
+  );
+}
 
 export default function BookingDetailScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams();
   const bookingId = String(id);
 
-  const { data: booking, isLoading, error } = useBooking(bookingId);
+  const { data: booking, isLoading, error, refetch, isRefetching } = useBooking(bookingId);
   const cancelMutation = useCancelBooking();
 
-  const handleCancel = () => {
-    Alert.alert(
-      'Cancelar Reserva',
-      'Tem certeza que deseja cancelar esta reserva? Esta ação não pode ser desfeita.',
-      [
-        {
-          text: 'Não',
-          style: 'cancel',
-        },
-        {
-          text: 'Sim, Cancelar',
-          style: 'destructive',
-          onPress: async () => {
-            try {
-              await cancelMutation.mutateAsync(bookingId);
-              showToast.success('Reserva cancelada com sucesso');
-              router.back();
-            } catch (err) {
-              showToast.error('Não foi possível cancelar a reserva');
-            }
-          },
-        },
-      ]
-    );
-  };
+  const [confirmCancel, setConfirmCancel] = useState(false);
 
-  const handleReschedule = () => {
-    showToast.info('A funcionalidade de reagendamento estará disponível em breve');
+  const handleCancel = async () => {
+    try {
+      const result = await cancelMutation.mutateAsync({ bookingId });
+      showToast.success(result.message || 'Reserva cancelada com sucesso');
+    } catch (err) {
+      showToast.error(getApiErrorMessage(err, 'Não foi possível cancelar a reserva'));
+    } finally {
+      setConfirmCancel(false);
+    }
   };
 
   if (isLoading) {
@@ -50,21 +49,29 @@ export default function BookingDetailScreen() {
       <SafeAreaView className="flex-1 bg-gray-50">
         <View className="flex-1 justify-center items-center p-6">
           <ActivityIndicator size="large" color={colors.primary} />
-          <Text className="mt-4 text-base text-gray-500">Carregando reserva...</Text>
+          <Text className="mt-4 text-base text-gray-500">A carregar reserva...</Text>
         </View>
       </SafeAreaView>
     );
   }
 
   if (error || !booking) {
+    const notFound = (error as { status?: number } | null)?.status === 404;
     return (
       <SafeAreaView className="flex-1 bg-gray-50">
-        <View className="flex-1 justify-center items-center p-6">
-          <Text className="text-lg font-semibold text-gray-900 mb-2">Reserva não encontrada</Text>
-          <Text className="text-sm text-gray-500 text-center">
-            {error instanceof Error ? error.message : 'Erro ao carregar reserva'}
+        <View className="flex-1 justify-center items-center p-6 gap-3">
+          <Text className="text-lg font-semibold text-gray-900">
+            {notFound ? 'Reserva não encontrada' : 'Erro ao carregar reserva'}
           </Text>
-          <Button onPress={() => router.back()} className="mt-4">
+          <Text className="text-sm text-gray-500 text-center mb-2">
+            {getApiErrorMessage(error, 'Tente novamente dentro de instantes.')}
+          </Text>
+          {!notFound && (
+            <Button onPress={() => refetch()} disabled={isRefetching}>
+              {isRefetching ? 'A tentar...' : 'Tentar novamente'}
+            </Button>
+          )}
+          <Button variant="outline" onPress={() => router.back()}>
             Voltar
           </Button>
         </View>
@@ -72,224 +79,138 @@ export default function BookingDetailScreen() {
     );
   }
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'Confirmed':
-        return colors.status.confirmed;
-      case 'Completed':
-        return colors.status.completed;
-      case 'Cancelled':
-        return colors.status.cancelled;
-      default:
-        return colors.gray500;
-    }
-  };
-
-  const canCancel = booking.status === 'Confirmed';
-  const canReschedule = booking.status === 'Confirmed';
-
   return (
     <SafeAreaView className="flex-1 bg-gray-50">
-      <ScrollView showsVerticalScrollIndicator={false}>
-        {/* Header */}
-        <View className="flex-row items-center justify-between bg-white px-4 py-3 border-b border-gray-200">
-          <TouchableOpacity onPress={() => router.back()} className="p-2">
-            <X size={24} color={colors.text.primary} />
-          </TouchableOpacity>
-          <Text className="text-lg font-semibold text-gray-900">Detalhes da Reserva</Text>
-          <View className="w-6" />
-        </View>
+      <View className="flex-row items-center justify-between bg-white px-4 py-3 border-b border-gray-200">
+        <TouchableOpacity
+          onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)/bookings'))}
+          className="w-11 h-11 items-center justify-center"
+          accessibilityRole="button"
+          accessibilityLabel="Fechar"
+        >
+          <X size={24} color={colors.text.primary} />
+        </TouchableOpacity>
+        <Text className="text-lg font-semibold text-gray-900">Detalhes da Reserva</Text>
+        <View className="w-10" />
+      </View>
 
+      <ScrollView showsVerticalScrollIndicator={false}>
         <View className="p-6">
-          {/* Status Badge */}
-          <View
-            className="self-center px-4 py-2 rounded-2xl mb-6"
-            style={{ backgroundColor: getStatusColor(booking.status) + '20' }}
-          >
-            <Text
-              className="text-sm font-semibold"
-              style={{ color: getStatusColor(booking.status) }}
-            >
-              {booking.status}
-            </Text>
+          <View className="flex-row justify-center gap-2 mb-6">
+            <BookingStatusBadge status={booking.status} size="md" />
+            <PaymentStatusBadge status={booking.paymentStatus} size="md" />
           </View>
 
-          {/* Hotel Info */}
           <Card className="p-4 mb-4">
-            <Text className="text-base font-semibold text-gray-900 mb-4">Hotel</Text>
             <Text className="text-xl font-bold text-gray-900 mb-2">{booking.hotel}</Text>
             <View className="flex-row items-center gap-2">
               <MapPin size={16} color={colors.gray500} />
-              <Text className="text-sm text-gray-500">{booking.location}</Text>
+              <Text className="text-sm text-gray-500 flex-1">{booking.location}</Text>
             </View>
+            {booking.room && (
+              <Text className="text-sm text-gray-700 mt-2">Quarto: {booking.room.type}</Text>
+            )}
           </Card>
 
-          {/* Booking Details */}
           <Card className="p-4 mb-4">
             <Text className="text-base font-semibold text-gray-900 mb-4">Detalhes da Reserva</Text>
-
-            <View className="flex-row items-center gap-3 mb-4">
-              <Text className="text-sm text-gray-500 mb-0.5">Código de Confirmação</Text>
-              <Text className="text-base text-gray-900 font-medium">{booking.confirmationCode}</Text>
-            </View>
-
-            <View className="flex-row items-center gap-3 mb-4">
-              <Text className="text-sm text-gray-500 mb-0.5">Número da Reserva</Text>
-              <Text className="text-base text-gray-900 font-medium">#{booking.id}</Text>
-            </View>
-
-            <View className="flex-row items-center gap-3 mb-4">
-              <Calendar size={16} color={colors.gray500} />
-              <View className="flex-1">
-                <Text className="text-sm text-gray-500 mb-0.5">Check-in</Text>
-                <Text className="text-base text-gray-900 font-medium">
-                  {new Date(booking.checkIn).toLocaleDateString('pt-PT', {
-                    weekday: 'short',
-                    day: 'numeric',
-                    month: 'short',
-                    year: 'numeric',
-                  })}
-                </Text>
-              </View>
-            </View>
-
-            <View className="flex-row items-center gap-3 mb-4">
-              <Calendar size={16} color={colors.gray500} />
-              <View className="flex-1">
-                <Text className="text-sm text-gray-500 mb-0.5">Check-out</Text>
-                <Text className="text-base text-gray-900 font-medium">
-                  {new Date(booking.checkOut).toLocaleDateString('pt-PT', {
-                    weekday: 'short',
-                    day: 'numeric',
-                    month: 'short',
-                    year: 'numeric',
-                  })}
-                </Text>
-              </View>
-            </View>
-
-            <View className="flex-row items-center gap-3">
-              <Users size={16} color={colors.gray500} />
-              <View className="flex-1">
-                <Text className="text-sm text-gray-500 mb-0.5">Hóspedes</Text>
-                <Text className="text-base text-gray-900 font-medium">
-                  {booking.guests} pessoa{booking.guests > 1 ? 's' : ''}
-                </Text>
-              </View>
-            </View>
+            <InfoRow label="Código da Reserva" value={booking.confirmationCode} />
+            <InfoRow
+              label="Check-in"
+              value={formatDate(booking.checkIn, 'weekday')}
+              icon={<Calendar size={16} color={colors.gray500} />}
+            />
+            <InfoRow
+              label="Check-out"
+              value={formatDate(booking.checkOut, 'weekday')}
+              icon={<Calendar size={16} color={colors.gray500} />}
+            />
+            <InfoRow
+              label="Hóspedes"
+              value={`${booking.guests} ${booking.guests === 1 ? 'pessoa' : 'pessoas'}`}
+              icon={<Users size={16} color={colors.gray500} />}
+            />
+            <InfoRow
+              label="Método de Pagamento"
+              value={getPaymentMethodLabel(booking.paymentMethod)}
+              icon={<CreditCard size={16} color={colors.gray500} />}
+            />
           </Card>
 
-          {/* Guest Details */}
           <Card className="p-4 mb-4">
             <Text className="text-base font-semibold text-gray-900 mb-4">Informações do Hóspede</Text>
-
-            <View className="flex-row items-center gap-3 mb-4">
-              <Text className="text-sm text-gray-500 mb-0.5">Nome</Text>
-              <Text className="text-base text-gray-900 font-medium">{booking.guestDetails.name}</Text>
-            </View>
-
-            <View className="flex-row items-center gap-3 mb-4">
-              <Text className="text-sm text-gray-500 mb-0.5">Email</Text>
-              <Text className="text-base text-gray-900 font-medium">{booking.guestDetails.email}</Text>
-            </View>
-
-            <View className="flex-row items-center gap-3">
-              <Text className="text-sm text-gray-500 mb-0.5">Telefone</Text>
-              <Text className="text-base text-gray-900 font-medium">{booking.guestDetails.phone}</Text>
-            </View>
+            <InfoRow label="Nome" value={booking.guestDetails.name} />
+            <InfoRow label="Email" value={booking.guestDetails.email} />
+            {booking.guestDetails.phone ? (
+              <InfoRow label="Telemóvel" value={booking.guestDetails.phone} />
+            ) : null}
           </Card>
 
-          {/* Payment Info */}
-          <Card className="p-4 mb-4">
-            <Text className="text-base font-semibold text-gray-900 mb-4">Informações de Pagamento</Text>
+          <View className="mb-4">
+            <PriceBreakdown
+              pricing={booking.pricing}
+              title="Pagamento"
+              totalLabel={booking.paymentStatus === 'PAID' ? 'Total pago' : 'Total'}
+            />
+          </View>
 
-            <View className="flex-row items-center gap-3 mb-4">
-              <CreditCard size={16} color={colors.gray500} />
-              <View className="flex-1">
-                <Text className="text-sm text-gray-500 mb-0.5">Método de Pagamento</Text>
-                <Text className="text-base text-gray-900 font-medium">
-                  {booking.paymentMethod === 'card' ? 'Cartão de Crédito' : 'Mobile Money'}
-                </Text>
-              </View>
-            </View>
+          {booking.status === 'PENDING' && booking.paymentStatus !== 'PAID' && (
+            <Text className="text-sm text-gray-500 text-center mb-4">
+              Esta reserva ainda não está paga. Reservas por pagar expiram após 30 minutos.
+            </Text>
+          )}
 
-            {booking.paymentDetails?.cardNumber && (
-              <View className="flex-row items-center gap-3 mb-4">
-                <Text className="text-sm text-gray-500 mb-0.5">Cartão</Text>
-                <Text className="text-base text-gray-900 font-medium">{booking.paymentDetails.cardNumber}</Text>
-              </View>
+          <View className="gap-3 mt-2">
+            {booking.canReview && (
+              <Button
+                variant="outline"
+                onPress={() =>
+                  router.push(
+                    `/review?hotelId=${booking.hotelId}&bookingId=${booking.id}&hotelName=${encodeURIComponent(booking.hotel)}`
+                  )
+                }
+              >
+                <View className="flex-row items-center gap-2">
+                  <Star size={16} color={colors.primary} fill={colors.primary} />
+                  <Text className="text-base font-semibold text-primary">Avaliar hotel</Text>
+                </View>
+              </Button>
             )}
 
-            <View className="h-px bg-gray-200 my-3" />
-
-            <View className="flex-row justify-between items-center mb-2">
-              <Text className="text-sm text-gray-500">Subtotal</Text>
-              <Text className="text-sm text-gray-900 font-medium">{formatCurrency(booking.pricing.subtotal)}</Text>
-            </View>
-
-            <View className="flex-row justify-between items-center mb-2">
-              <Text className="text-sm text-gray-500">Taxa de Serviço</Text>
-              <Text className="text-sm text-gray-900 font-medium">{formatCurrency(booking.pricing.serviceFee)}</Text>
-            </View>
-
-            <View className="flex-row justify-between items-center mb-2">
-              <Text className="text-sm text-gray-500">Impostos</Text>
-              <Text className="text-sm text-gray-900 font-medium">{formatCurrency(booking.pricing.tax)}</Text>
-            </View>
-
-            <View className="h-px bg-gray-200 my-3" />
-
-            <View className="flex-row justify-between items-center">
-              <Text className="text-lg font-semibold text-gray-900">Total</Text>
-              <Text className="text-xl font-bold text-primary">{formatCurrency(booking.pricing.total)}</Text>
-            </View>
-          </Card>
-
-          {/* QR Code */}
-          {booking.qrCode && (
-            <Card className="p-4 mb-4">
-              <View className="items-center p-4 gap-3">
-                <QrCode size={32} color={colors.primary} />
-                <Text className="text-sm text-gray-500">QR Code disponível no app</Text>
-              </View>
-            </Card>
-          )}
-
-          {/* Action Buttons */}
-          {(canCancel || canReschedule) && (
-            <View className="gap-3 mt-2">
-              {canReschedule && (
-                <Button
-                  variant="outline"
-                  onPress={handleReschedule}
-                  className="flex-row items-center justify-center gap-2"
-                >
-                  <RefreshCw size={16} color={colors.primary} />
-                  <Text className="text-base font-semibold text-primary">Reagendar</Text>
-                </Button>
-              )}
-
-              {canCancel && (
-                <Button
-                  variant="outline"
-                  onPress={handleCancel}
-                  className="flex-row items-center justify-center gap-2 border-error"
-                  disabled={cancelMutation.isPending}
-                >
-                  {cancelMutation.isPending ? (
-                    <ActivityIndicator size="small" color={colors.error} />
-                  ) : (
-                    <>
-                      <X size={16} color={colors.error} />
-                      <Text className="text-base font-semibold text-error">Cancelar Reserva</Text>
-                    </>
-                  )}
-                </Button>
-              )}
-            </View>
-          )}
+            {booking.canCancel && (
+              <Button
+                variant="outline"
+                onPress={() => setConfirmCancel(true)}
+                className="border-error"
+                disabled={cancelMutation.isPending}
+              >
+                {cancelMutation.isPending ? (
+                  <ActivityIndicator size="small" color={colors.error} />
+                ) : (
+                  <View className="flex-row items-center gap-2">
+                    <X size={16} color={colors.error} />
+                    <Text className="text-base font-semibold text-red-600">Cancelar reserva</Text>
+                  </View>
+                )}
+              </Button>
+            )}
+          </View>
         </View>
       </ScrollView>
+
+      <ConfirmDialog
+        visible={confirmCancel}
+        title="Cancelar reserva"
+        message={`Tem a certeza de que pretende cancelar esta reserva? Esta ação não pode ser desfeita.${
+          booking.paymentStatus === 'PAID' ? ' O valor pago será reembolsado.' : ''
+        }`}
+        confirmLabel="Sim, cancelar"
+        cancelLabel="Manter reserva"
+        destructive
+        loading={cancelMutation.isPending}
+        onConfirm={handleCancel}
+        onCancel={() => setConfirmCancel(false)}
+      />
     </SafeAreaView>
   );
 }

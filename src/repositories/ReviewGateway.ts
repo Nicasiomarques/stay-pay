@@ -18,21 +18,25 @@ export interface GetReviewsParams {
 }
 
 export interface CreateReviewData {
-  bookingId: string;
+  bookingId?: string | number;
   rating: number;
   comment: string;
-  images?: string[];
 }
 
 export interface CreateReviewResult {
   reviewId: number;
-  status: string;
 }
 
 export interface MarkHelpfulResult {
-  success: boolean;
   helpfulCount: number;
 }
+
+/** App sort options → backend `sortBy` values ('helpful' has no backend sort yet: newest first) */
+const REVIEW_SORT: Record<NonNullable<GetReviewsParams['sortBy']>, DTOs.ReviewSortDTO> = {
+  recent: 'date-desc',
+  rating: 'rating-desc',
+  helpful: 'date-desc',
+};
 
 export const createReviewGateway = (httpClient: IHttpClient) => {
   const getHotelReviews = async (
@@ -42,18 +46,22 @@ export const createReviewGateway = (httpClient: IHttpClient) => {
     const queryParams = new URLSearchParams();
     if (params?.page) queryParams.append('page', params.page.toString());
     if (params?.limit) queryParams.append('limit', params.limit.toString());
-    if (params?.sortBy) queryParams.append('sortBy', params.sortBy);
+    if (params?.sortBy) queryParams.append('sortBy', REVIEW_SORT[params.sortBy]);
 
     const queryString = queryParams.toString();
     const url = `/hotels/${hotelId}/reviews${queryString ? `?${queryString}` : ''}`;
 
-    const response = await httpClient.get<DTOs.HotelReviewsResponseDTO>(url);
+    // The list and the rating summary are two endpoints on the backend
+    const [list, summary] = await Promise.all([
+      httpClient.get<DTOs.HotelReviewsResponseDTO>(url),
+      httpClient.get<DTOs.HotelRatingAverageDTO>(`/hotels/${hotelId}/reviews/average`),
+    ]);
 
     return {
-      reviews: mapReviewsDTOToReviews(response.data.reviews),
-      total: response.data.total,
-      averageRating: response.data.averageRating,
-      ratingDistribution: mapRatingDistribution(response.data.ratingDistribution),
+      reviews: mapReviewsDTOToReviews(list.data.reviews ?? []),
+      total: list.data.meta?.total ?? summary.data.totalReviews ?? 0,
+      averageRating: summary.data.averageRating ?? 0,
+      ratingDistribution: mapRatingDistribution(summary.data.ratingDistribution),
     };
   };
 
@@ -61,26 +69,26 @@ export const createReviewGateway = (httpClient: IHttpClient) => {
     hotelId: number,
     data: CreateReviewData
   ): Promise<CreateReviewResult> => {
+    const bookingId = data.bookingId ? Number(data.bookingId) : undefined;
+    const body: DTOs.CreateReviewRequestDTO = {
+      rating: data.rating,
+      comment: data.comment,
+      ...(bookingId && Number.isInteger(bookingId) ? { bookingId } : {}),
+    };
     const response = await httpClient.post<DTOs.CreateReviewResponseDTO>(
       `/hotels/${hotelId}/reviews`,
-      data
+      body
     );
 
-    return {
-      reviewId: response.data.reviewId,
-      status: response.data.status,
-    };
+    return { reviewId: Number(response.data.review.id) };
   };
 
   const markReviewHelpful = async (reviewId: number): Promise<MarkHelpfulResult> => {
-    const response = await httpClient.patch<DTOs.MarkHelpfulResponseDTO>(
+    const response = await httpClient.post<DTOs.MarkHelpfulResponseDTO>(
       `/reviews/${reviewId}/helpful`
     );
 
-    return {
-      success: response.data.success,
-      helpfulCount: response.data.helpfulCount,
-    };
+    return { helpfulCount: response.data.helpfulCount };
   };
 
   return {

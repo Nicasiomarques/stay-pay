@@ -6,16 +6,19 @@ import { AuthService } from './auth.service';
 import { PrismaModule } from '@config/prisma/prisma.module';
 import { JwtModule } from '@config/jwt/jwt.module';
 import { UsersModule } from '@modules/users/users.module';
+import { getJwtSecret } from '@config/jwt/jwt-secret';
+import { ACCESS_TOKEN_TTL_SECONDS } from './utils/token.utils';
 
 @Module({
   imports: [
     PrismaModule,
     PassportModule,
-    NestJwtModule.register({
-      secret: process.env.JWT_SECRET || 'staygo-secret-key-development',
-      signOptions: {
-        expiresIn: '15m',
-      },
+    // Factory runs after ConfigModule has loaded .env (a static register() would not).
+    NestJwtModule.registerAsync({
+      useFactory: () => ({
+        secret: getJwtSecret(),
+        signOptions: { expiresIn: ACCESS_TOKEN_TTL_SECONDS },
+      }),
     }),
     JwtModule,
     UsersModule,

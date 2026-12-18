@@ -3,8 +3,6 @@
  * These types represent the raw data structure from the API
  */
 
-import { HotelDTO } from './hotels.dto';
-
 export interface FavoriteHotelDTO {
   id: number;
   name: string;

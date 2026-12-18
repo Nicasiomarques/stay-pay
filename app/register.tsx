@@ -3,7 +3,7 @@
  * Tela de registro de nova conta do app StayGo
  * 
  * Funcionalidades:
- * - Registro com nome, email e senha
+ * - Registo com nome, email e palavra-passe
  * - Confirmação de senha
  * - Termos e condições
  */
@@ -16,7 +16,6 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  Alert,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { 
@@ -61,27 +60,27 @@ export default function RegisterScreen() {
     const newErrors: typeof errors = {};
     
     if (!name.trim()) {
-      newErrors.name = 'Nome é obrigatório';
+      newErrors.name = 'Indique o seu nome';
     }
 
     if (!email.trim()) {
-      newErrors.email = 'Email é obrigatório';
+      newErrors.email = 'Indique o seu email';
     } else if (!/\S+@\S+\.\S+/.test(email)) {
       newErrors.email = 'Email inválido';
     }
 
     if (!password) {
-      newErrors.password = 'Senha é obrigatória';
-    } else if (password.length < 6) {
-      newErrors.password = 'Senha deve ter pelo menos 6 caracteres';
+      newErrors.password = 'Indique uma palavra-passe';
+    } else if (password.length < 8) {
+      newErrors.password = 'A palavra-passe deve ter pelo menos 8 caracteres';
     }
 
     if (password !== confirmPassword) {
-      newErrors.confirmPassword = 'As senhas não conferem';
+      newErrors.confirmPassword = 'As palavras-passe não coincidem';
     }
 
     if (!acceptTerms) {
-      newErrors.terms = 'Você deve aceitar os termos de serviço';
+      newErrors.terms = 'Tem de aceitar os Termos de Serviço para continuar';
     }
 
     setErrors(newErrors);
@@ -89,27 +88,24 @@ export default function RegisterScreen() {
   };
 
   const handleRegister = async () => {
-    if (!validateInputs()) return;
+    if (registerMutation.isPending || !validateInputs()) return;
 
     try {
       await registerMutation.mutateAsync({
-        name,
-        email,
+        name: name.trim(),
+        email: email.trim(),
         password,
       });
-    } catch (error) {
-      // Se o registro real falhar, fazer mock para desenvolvimento
-      if (__DEV__) {
-        console.log('Mock register - desenvolvimento local');
-        haptics.medium();
-        router.replace('/onboarding');
-      }
+    } catch {
+      // Real error (email already used, network, validation) is shown by useRegister's toast
+      haptics.error();
     }
   };
 
   const handleLogin = () => {
     haptics.light();
-    router.back();
+    if (router.canGoBack()) router.back();
+    else router.replace('/auth');
   };
 
   const isLoading = registerMutation.isPending;
@@ -126,9 +122,11 @@ export default function RegisterScreen() {
       >
         <View className="flex-1 px-6 pt-8 pb-8">
           {/* Header com botão de voltar */}
-          <TouchableOpacity 
+          <TouchableOpacity
             onPress={handleLogin}
-            className="flex-row items-center mb-6"
+            className="flex-row items-center self-start min-h-[44px] mb-4 pr-3"
+            accessibilityRole="button"
+            accessibilityLabel="Voltar"
           >
             <ArrowLeft size={24} color="#171717" strokeWidth={2} />
             <Text className="ml-2 text-base font-medium text-gray-900">
@@ -138,11 +136,11 @@ export default function RegisterScreen() {
 
           {/* Título */}
           <View className="mb-8">
-            <Text className="text-2xl font-bold text-gray-900 mb-2">
+            <Text className="text-2xl font-bold text-gray-900 mb-2" accessibilityRole="header">
               Criar conta
             </Text>
             <Text className="text-base text-gray-500">
-              Preencha os dados para se cadastrar
+              Preencha os seus dados para criar a conta
             </Text>
           </View>
 
@@ -150,8 +148,10 @@ export default function RegisterScreen() {
           <View className="w-full mb-6">
             {/* Nome Input */}
             <Input
-              label="Nome Completo"
-              placeholder="Seu nome"
+              label="Nome completo"
+              placeholder="O seu nome"
+              autoComplete="name"
+              textContentType="name"
               value={name}
               onChangeText={(text) => {
                 setName(text);
@@ -176,6 +176,8 @@ export default function RegisterScreen() {
               keyboardType="email-address"
               autoCapitalize="none"
               autoCorrect={false}
+              autoComplete="email"
+              textContentType="emailAddress"
               error={errors.email}
               leftIcon={
                 <Mail size={20} color="#A3A3A3" strokeWidth={2} />
@@ -184,7 +186,7 @@ export default function RegisterScreen() {
 
             {/* Password Input */}
             <Input
-              label="Senha"
+              label="Palavra-passe"
               placeholder="••••••••"
               value={password}
               onChangeText={(text) => {
@@ -192,14 +194,18 @@ export default function RegisterScreen() {
                 if (errors.password) setErrors(prev => ({ ...prev, password: undefined }));
               }}
               secureTextEntry={!showPassword}
+              autoComplete="new-password"
+              textContentType="newPassword"
               error={errors.password}
               leftIcon={
                 <Lock size={20} color="#A3A3A3" strokeWidth={2} />
               }
               rightIcon={
-                <TouchableOpacity 
+                <TouchableOpacity
                   onPress={() => setShowPassword(!showPassword)}
-                  className="p-1"
+                  className="w-11 h-11 items-center justify-center -mr-3"
+                  accessibilityRole="button"
+                  accessibilityLabel={showPassword ? 'Ocultar palavra-passe' : 'Mostrar palavra-passe'}
                 >
                   {showPassword ? (
                     <EyeOff size={20} color="#A3A3A3" strokeWidth={2} />
@@ -212,7 +218,7 @@ export default function RegisterScreen() {
 
             {/* Confirm Password Input */}
             <Input
-              label="Confirmar Senha"
+              label="Confirmar palavra-passe"
               placeholder="••••••••"
               value={confirmPassword}
               onChangeText={(text) => {
@@ -220,6 +226,9 @@ export default function RegisterScreen() {
                 if (errors.confirmPassword) setErrors(prev => ({ ...prev, confirmPassword: undefined }));
               }}
               secureTextEntry={!showPassword}
+              autoComplete="new-password"
+              textContentType="newPassword"
+              onSubmitEditing={handleRegister}
               error={errors.confirmPassword}
               leftIcon={
                 <Lock size={20} color="#A3A3A3" strokeWidth={2} />
@@ -232,7 +241,9 @@ export default function RegisterScreen() {
                 setAcceptTerms(!acceptTerms);
                 if (errors.terms) setErrors(prev => ({ ...prev, terms: undefined }));
               }}
-              className="flex-row items-center mb-4"
+              className="flex-row items-center min-h-[44px] mb-4"
+              accessibilityRole="checkbox"
+              accessibilityState={{ checked: acceptTerms }}
             >
               <View className={`
                 w-5 h-5 rounded-md border-2 items-center justify-center mr-3
@@ -241,14 +252,14 @@ export default function RegisterScreen() {
                 {acceptTerms && <Check size={12} color="#FFFFFF" strokeWidth={3} />}
               </View>
               <Text className="flex-1 text-sm text-gray-600">
-                Eu aceito os{' '}
+                Aceito os{' '}
                 <Text className="text-primary font-semibold">Termos de Serviço</Text>
                 {' '}e{' '}
                 <Text className="text-primary font-semibold">Política de Privacidade</Text>
               </Text>
             </TouchableOpacity>
             {errors.terms && (
-              <Text className="text-xs text-error mb-2">{errors.terms}</Text>
+              <Text className="text-xs text-red-600 mb-2" accessibilityRole="alert">{errors.terms}</Text>
             )}
 
             {/* Botão de Registro */}
@@ -259,15 +270,8 @@ export default function RegisterScreen() {
               disabled={isLoading}
               loading={isLoading}
             >
-              {isLoading ? 'Criando conta...' : 'Criar conta'}
+              Criar conta
             </Button>
-          </View>
-
-          {/* Divider */}
-          <View className="flex-row items-center mb-6 gap-3">
-            <View className="flex-1 h-px bg-gray-200" />
-            <Text className="text-[13px] font-medium text-gray-500">ou</Text>
-            <View className="flex-1 h-px bg-gray-200" />
           </View>
 
           {/* Link para Login */}
@@ -275,9 +279,9 @@ export default function RegisterScreen() {
             <Text className="text-sm text-gray-500">
               Já tem conta?{' '}
             </Text>
-            <TouchableOpacity onPress={handleLogin}>
+            <TouchableOpacity onPress={handleLogin} accessibilityRole="link" hitSlop={12}>
               <Text className="text-sm font-semibold text-primary">
-                Entre
+                Iniciar sessão
               </Text>
             </TouchableOpacity>
           </View>

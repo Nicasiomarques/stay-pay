@@ -10,4 +10,7 @@ export { AuthRequired, useIsAuthenticated, AuthGuard } from './AuthRequired';
 export { AuthGuardScreen, useAuthCheck, AuthLoadingScreen } from './AuthGuardScreen';
 export { AuthPrompt } from './AuthPrompt';
 export { default as ImagePicker } from './ImagePicker';
-export { MultiImagePicker } from './MultiImagePicker';
+export { MultiImagePicker } from './MultiImagePicker';export { InlineError } from './InlineError';
+export { ConfirmDialog } from './ConfirmDialog';
+export { ScreenHeader } from './ScreenHeader';
+export { FadeInView } from './FadeInView';

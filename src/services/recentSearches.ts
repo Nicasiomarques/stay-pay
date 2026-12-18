@@ -14,7 +14,7 @@ export const RecentSearchesService = {
       const value = await AsyncStorage.getItem(STORAGE_KEY);
       return value ? JSON.parse(value) : [];
     } catch (error) {
-      console.error('Error getting recent searches:', error);
+      if (__DEV__) console.error('Error getting recent searches:', error);
       return [];
     }
   },
@@ -33,7 +33,7 @@ export const RecentSearchesService = {
 
       await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
     } catch (error) {
-      console.error('Error adding recent search:', error);
+      if (__DEV__) console.error('Error adding recent search:', error);
     }
   },
 
@@ -41,7 +41,7 @@ export const RecentSearchesService = {
     try {
       await AsyncStorage.removeItem(STORAGE_KEY);
     } catch (error) {
-      console.error('Error clearing recent searches:', error);
+      if (__DEV__) console.error('Error clearing recent searches:', error);
     }
   },
 
@@ -51,7 +51,7 @@ export const RecentSearchesService = {
       const filtered = searches.filter(s => s !== search);
       await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
     } catch (error) {
-      console.error('Error removing recent search:', error);
+      if (__DEV__) console.error('Error removing recent search:', error);
     }
   },
 };

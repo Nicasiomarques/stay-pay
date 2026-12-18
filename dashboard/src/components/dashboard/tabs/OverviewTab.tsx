@@ -1,7 +1,11 @@
 import { useAuth } from '@/contexts/AuthContext';
 import { useDashboardStats, useRecentBookings } from '@/hooks/useDashboard';
 import { StatCard } from '@/components/dashboard/StatCard';
-import { DollarSign, Calendar, TrendingUp, Users, WifiOff, AlertTriangle } from 'lucide-react';
+import { DollarSign, Calendar, TrendingUp, Building, WifiOff } from 'lucide-react';
+import { formatCurrency, formatDate } from '@/lib/format';
+import { ErrorState } from '@/components/dashboard/common/StateViews';
+import { StatusBreakdown } from '@/components/dashboard/analytics/StatusBreakdown';
+import { BookingStatusBadge } from '@/components/dashboard/bookings/StatusBadge';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { isNetworkError } from '@/lib/api';
@@ -70,30 +74,17 @@ export function OverviewTab() {
         </div>
       ) : stats ? (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          <StatCard title="Receita Total" value={stats.totalRevenue || 0} icon={DollarSign} />
-          <StatCard title="Reservas" value={stats.totalBookings || 0} icon={Calendar} />
-          <StatCard title="Taxa de Ocupação" value={`${stats.occupancyRate || 0}%`} icon={TrendingUp} />
-          <StatCard title="Hóspedes Ativos" value={stats.activeGuests || 0} icon={Users} />
+          <StatCard title="Receita Total" value={stats.totalRevenue} icon={DollarSign} hint={`Este mês: ${formatCurrency(stats.monthlyRevenue)}`} />
+          <StatCard title="Reservas" value={stats.totalBookings} format="number" icon={Calendar} />
+          <StatCard title="Reservas Ativas" value={stats.activeBookings} format="number" icon={TrendingUp} hint="Pendentes e confirmadas" />
+          {stats.totalHotels !== null ? (
+            <StatCard title="Hotéis" value={stats.totalHotels} format="number" icon={Building} />
+          ) : (
+            <StatCard title="Quartos" value={stats.totalRooms ?? 0} format="number" icon={Building} />
+          )}
         </div>
-      ) : statsError ? (
-        <Card>
-          <CardContent className="py-8">
-            <div className="text-center">
-              <AlertTriangle className="h-8 w-8 text-amber-500 mx-auto mb-2" />
-              <p className="text-gray-600">Erro ao carregar estatísticas.</p>
-              <Button variant="outline" size="sm" className="mt-2" onClick={() => refetchStats()}>
-                Tentar novamente
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
       ) : (
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          <StatCard title="Receita Total" value={0} icon={DollarSign} />
-          <StatCard title="Reservas" value={0} icon={Calendar} />
-          <StatCard title="Taxa de Ocupação" value="0%" icon={TrendingUp} />
-          <StatCard title="Hóspedes Ativos" value={0} icon={Users} />
-        </div>
+        <ErrorState error={statsError} title="Erro ao carregar estatísticas" onRetry={() => refetchStats()} />
       )}
 
       <div className="grid gap-6 lg:grid-cols-2">
@@ -104,21 +95,19 @@ export function OverviewTab() {
               <div className="space-y-3">
                 {[1, 2, 3].map((i) => (<div key={i} className="h-16 bg-gray-200 animate-pulse rounded-lg" />))}
               </div>
+            ) : bookingsError ? (
+              <ErrorState bare error={bookingsError} onRetry={() => refetchBookings()} />
             ) : recentBookings && recentBookings.length > 0 ? (
               <div className="space-y-3">
                 {recentBookings.map((booking: Booking) => (
                   <div key={booking.id} className="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
                     <div>
                       <p className="font-medium text-gray-900">{booking.hotel?.name || 'Hotel'}</p>
-                      <p className="text-sm text-gray-500">{new Date(booking.checkIn).toLocaleDateString('pt-PT')}</p>
+                      <p className="text-sm text-gray-500">
+                        {booking.user?.name ?? 'Hóspede'} · {formatDate(booking.checkIn)} · {formatCurrency(booking.totalPrice)}
+                      </p>
                     </div>
-                    <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                      booking.status === 'CONFIRMED' ? 'bg-green-100 text-green-700' :
-                      booking.status === 'PENDING' ? 'bg-yellow-100 text-yellow-700' :
-                      'bg-gray-100 text-gray-700'
-                    }`}>
-                      {booking.status}
-                    </span>
+                    <BookingStatusBadge status={booking.status} />
                   </div>
                 ))}
               </div>
@@ -128,12 +117,7 @@ export function OverviewTab() {
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader><CardTitle>Atividade Recente</CardTitle></CardHeader>
-          <CardContent>
-            <p className="text-sm text-gray-500">Nenhuma atividade recente.</p>
-          </CardContent>
-        </Card>
+        <StatusBreakdown hotelId={hotelId} />
       </div>
     </div>
   );

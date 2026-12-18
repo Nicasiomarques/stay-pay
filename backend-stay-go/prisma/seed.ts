@@ -12,6 +12,7 @@ async function main() {
   await prisma.pensaoHourlyPrice.deleteMany();
   await prisma.hotelAmenity.deleteMany();
   await prisma.review.deleteMany();
+  await prisma.payment.deleteMany();
   await prisma.booking.deleteMany();
   await prisma.favorite.deleteMany();
   await prisma.room.deleteMany();
@@ -86,7 +87,7 @@ async function main() {
     galleryImages?: string[];
     description?: string;
     category: CategoryType;
-    rooms: Array<{ type: string; price: number; capacity: number }>;
+    rooms: Array<{ type: string; price: number; capacity: number; quantity?: number }>;
     amenityNames: string[];
     isPensao?: boolean;
     pensaoDetails?: {
@@ -162,9 +163,9 @@ async function main() {
       description: 'Hotel elegante no centro de Luanda com excelente infraestrutura.',
       category: CategoryType.HOTEL,
       rooms: [
-        { type: 'Standard', price: 45000, capacity: 2 },
-        { type: 'Deluxe', price: 65000, capacity: 2 },
-        { type: 'Suite', price: 120000, capacity: 4 },
+        { type: 'Standard', price: 45000, capacity: 2, quantity: 10 },
+        { type: 'Deluxe', price: 65000, capacity: 2, quantity: 5 },
+        { type: 'Suite', price: 120000, capacity: 4, quantity: 1 },
       ],
       amenityNames: ['wifi', 'pool', 'parking', 'breakfast', 'restaurant', 'bar', 'ac', 'tv'],
     }),
@@ -180,9 +181,9 @@ async function main() {
       description: 'Hotel de luxo com centro de convenções e todas as comodidades.',
       category: CategoryType.LUXURY,
       rooms: [
-        { type: 'Deluxe', price: 85000, capacity: 2 },
-        { type: 'Executive Suite', price: 150000, capacity: 3 },
-        { type: 'Presidential Suite', price: 350000, capacity: 6 },
+        { type: 'Deluxe', price: 85000, capacity: 2, quantity: 8 },
+        { type: 'Executive Suite', price: 150000, capacity: 3, quantity: 3 },
+        { type: 'Presidential Suite', price: 350000, capacity: 6, quantity: 1 },
       ],
       amenityNames: ['wifi', 'pool', 'parking', 'breakfast', 'gym', 'spa', 'restaurant', 'bar', 'ac', 'tv', 'safe', 'laundry'],
     }),
@@ -532,8 +533,14 @@ console.log(`Created ${hotels.length} hotels`);
   console.log(`Created ${bundleHotels.length} bundle offers`);
 
   // Create admin users
-  const superuserPassword = await bcrypt.hash('Admin123!', 10);
-  const hotelAdminPassword = await bcrypt.hash('Hotel123!', 10);
+  // Never use the default passwords outside local development: set SEED_SUPERUSER_PASSWORD / SEED_HOTEL_ADMIN_PASSWORD.
+  if (process.env.NODE_ENV === 'production' && (!process.env.SEED_SUPERUSER_PASSWORD || !process.env.SEED_HOTEL_ADMIN_PASSWORD)) {
+    throw new Error('Set SEED_SUPERUSER_PASSWORD and SEED_HOTEL_ADMIN_PASSWORD before seeding a production database');
+  }
+  const superuserPlain = process.env.SEED_SUPERUSER_PASSWORD || 'Admin123!';
+  const hotelAdminPlain = process.env.SEED_HOTEL_ADMIN_PASSWORD || 'Hotel123!';
+  const superuserPassword = await bcrypt.hash(superuserPlain, 10);
+  const hotelAdminPassword = await bcrypt.hash(hotelAdminPlain, 10);
 
   const superuser = await prisma.user.create({
     data: {
@@ -544,7 +551,7 @@ console.log(`Created ${hotels.length} hotels`);
     },
   });
 
-  console.log('Created superuser: admin@staygo.ao / Admin123!');
+  console.log('Created superuser: admin@staygo.ao' + (process.env.SEED_SUPERUSER_PASSWORD ? '' : ' / Admin123! (default dev password)'));
 
   // Create hotel admins for first few hotels
   const hotelAdmins = await Promise.all([

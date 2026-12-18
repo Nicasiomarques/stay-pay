@@ -4,14 +4,14 @@
  * when user is not logged in
  */
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback } from 'react';
 import { View, Text, ActivityIndicator } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Animatable from 'react-native-animatable';
-import { useRouter } from 'expo-router';
+import { useRouter, usePathname } from 'expo-router';
 import { Lock } from 'lucide-react-native';
 import { Button } from './button';
 import { colors } from '@theme';
+import { useAuthSession } from '@/hooks/useAuthSession';
 
 interface AuthRequiredProps {
   title?: string;
@@ -20,25 +20,23 @@ interface AuthRequiredProps {
   onLoginPress?: () => void;
 }
 
-const AUTH_TOKEN_KEY = '@staygo:auth_token';
-
 export function AuthRequired({
   title = 'Autenticação necessária',
-  message = 'Você precisa fazer login para acessar este recurso',
-  buttonText = 'Fazer Login',
+  message = 'Inicie sessão para aceder a esta funcionalidade',
+  buttonText = 'Iniciar sessão',
   onLoginPress,
 }: AuthRequiredProps) {
   const router = useRouter();
-  const [isLoading, setIsLoading] = useState(true);
+  const pathname = usePathname();
 
   const handleLoginPress = useCallback(() => {
     if (onLoginPress) {
       onLoginPress();
     } else {
-      // Navigate to login screen
-      router.push('/auth');
+      // Navigate to login screen and come back here afterwards
+      router.push({ pathname: '/auth', params: { returnTo: pathname } });
     }
-  }, [onLoginPress, router]);
+  }, [onLoginPress, router, pathname]);
 
   return (
     <Animatable.View
@@ -47,14 +45,9 @@ export function AuthRequired({
       className="flex-1 justify-center items-center p-6"
     >
       {/* Icon */}
-      <Animatable.View
-        animation="pulse"
-        duration={1500}
-        iterationCount="infinite"
-        className="w-20 h-20 rounded-full bg-blue-50 items-center justify-center mb-6"
-      >
-        <Lock size={36} color={colors.primary} strokeWidth={2} />
-      </Animatable.View>
+      <View className="w-20 h-20 rounded-full bg-blue-50 items-center justify-center mb-6">
+          <Lock size={36} color={colors.primary} strokeWidth={2} />
+        </View>
 
       {/* Title */}
       <Text className="text-xl font-bold text-gray-900 mb-3 text-center">
@@ -83,23 +76,7 @@ export function AuthRequired({
  * Hook to check if user is authenticated
  */
 export function useIsAuthenticated() {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    const checkAuth = async () => {
-      try {
-        const token = await AsyncStorage.getItem(AUTH_TOKEN_KEY);
-        setIsAuthenticated(!!token);
-      } catch (error) {
-        console.error('Error checking auth:', error);
-        setIsAuthenticated(false);
-      }
-    };
-
-    checkAuth();
-  }, []);
-
-  return isAuthenticated;
+  return useAuthSession();
 }
 
 /**

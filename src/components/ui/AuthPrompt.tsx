@@ -4,11 +4,11 @@
  * Allows public browsing but encourages login for full features
  */
 
-import { View, Text, Image } from 'react-native';
+import { View, Text } from 'react-native';
 import * as Animatable from 'react-native-animatable';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
-import { Lock, LogIn, Heart, Calendar, User, BookmarkPlus, Bell, Smartphone, ClipboardList, Star, FileText, UserCircle, CreditCard, Settings, ShieldCheck, Zap } from 'lucide-react-native';
+import { useRouter, usePathname } from 'expo-router';
+import { Lock, LogIn, Heart, Calendar, User, BookmarkPlus, Smartphone, ClipboardList, Star, UserCircle, ShieldCheck, Zap, Search } from 'lucide-react-native';
 import { Button } from './button';
 import { colors } from '@theme';
 
@@ -32,44 +32,41 @@ const iconMap = {
   generic: Lock,
 };
 
+// Only features that exist in the app today (no price alerts, receipts or saved cards)
 const defaultContent = {
   favorites: {
-    title: 'Acesse seus favoritos',
-    message: 'Salve seus hotéis preferidos e encontre-os facilmente quando quiser reservar.',
+    title: 'Guarde os seus favoritos',
+    message: 'Inicie sessão para guardar hotéis e encontrá-los facilmente quando quiser reservar.',
     features: [
-      { icon: BookmarkPlus, text: 'Salve hotéis ilimitados' },
-      { icon: Bell, text: 'Receba alertas de preço' },
-      { icon: Smartphone, text: 'Sincronize entre dispositivos' },
+      { icon: BookmarkPlus, text: 'Guarde os hotéis de que gosta' },
+      { icon: Smartphone, text: 'Disponíveis em qualquer dispositivo' },
     ],
     headerTitle: 'Favoritos',
   },
   bookings: {
-    title: 'Gerencie suas reservas',
-    message: 'Acompanhe suas reservas, faça check-in e avalie sua experiência.',
+    title: 'Acompanhe as suas reservas',
+    message: 'Inicie sessão para ver o estado das suas reservas e avaliar as suas estadias.',
     features: [
-      { icon: ClipboardList, text: 'Veja todas suas reservas' },
-      { icon: Star, text: 'Avalie hotéis' },
-      { icon: FileText, text: 'Baixe comprovantes' },
+      { icon: ClipboardList, text: 'Todas as suas reservas num só lugar' },
+      { icon: Star, text: 'Avalie os hotéis onde ficou' },
     ],
     headerTitle: 'Minhas Reservas',
   },
   profile: {
-    title: 'Complete seu perfil',
-    message: 'Personalize sua experiência e acesse recursos exclusivos.',
+    title: 'Entre na sua conta',
+    message: 'Inicie sessão para gerir os seus dados e reservas.',
     features: [
-      { icon: UserCircle, text: 'Informações pessoais' },
-      { icon: CreditCard, text: 'Métodos de pagamento' },
-      { icon: Settings, text: 'Preferências de notificações' },
+      { icon: UserCircle, text: 'Dados pessoais e foto de perfil' },
+      { icon: Search, text: 'Recomendações à sua medida' },
     ],
     headerTitle: 'Perfil',
   },
   generic: {
-    title: 'Faça login para continuar',
-    message: 'Acesse recursos exclusivos e personalize sua experiência.',
+    title: 'Inicie sessão para continuar',
+    message: 'Esta funcionalidade precisa de uma conta StayGo.',
     features: [
-      { icon: Zap, text: 'Recursos exclusivos' },
       { icon: ShieldCheck, text: 'Dados protegidos' },
-      { icon: Zap, text: 'Acesso rápido' },
+      { icon: Zap, text: 'Reserva rápida' },
     ],
     headerTitle: '',
   },
@@ -80,7 +77,7 @@ export function AuthPrompt({
   title,
   message,
   features,
-  primaryActionText = 'Fazer Login',
+  primaryActionText = 'Iniciar sessão',
   secondaryActionText = 'Explorar Hotéis',
   onPrimaryAction,
   onSecondaryAction,
@@ -88,6 +85,7 @@ export function AuthPrompt({
   headerTitle,
 }: AuthPromptProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const IconComponent = iconMap[icon];
   const content = defaultContent[icon];
 
@@ -95,7 +93,7 @@ export function AuthPrompt({
     if (onPrimaryAction) {
       onPrimaryAction();
     } else {
-      router.push('/auth');
+      router.push({ pathname: '/auth', params: { returnTo: pathname } });
     }
   };
 
@@ -103,7 +101,7 @@ export function AuthPrompt({
     if (onSecondaryAction) {
       onSecondaryAction();
     } else {
-      router.push('/');
+      router.push('/(tabs)');
     }
   };
 
@@ -111,49 +109,36 @@ export function AuthPrompt({
     <SafeAreaView className="flex-1 bg-gray-50">
       {/* Header */}
       {showHeader && (
-        <Animatable.View
-          animation="fadeInDown"
-          duration={500}
-          className="bg-white px-6 pt-4 pb-4 border-b border-gray-200"
-        >
-          <Text className="text-[28px] font-bold text-gray-900 mb-1">
+        <View className="bg-white px-6 pt-4 pb-4 border-b border-gray-200">
+          <Text className="text-[28px] font-bold text-gray-900 mb-1" accessibilityRole="header">
             {headerTitle || content.headerTitle}
           </Text>
-        </Animatable.View>
+        </View>
       )}
 
       {/* Content */}
-      <View className="flex-1 justify-center items-center px-6">
+      <Animatable.View animation="fadeIn" duration={250} useNativeDriver className="flex-1 justify-center items-center px-6">
         {/* Icon */}
-        <Animatable.View
-          animation="bounceIn"
-          duration={1000}
-          className="w-24 h-24 rounded-full bg-blue-50 items-center justify-center mb-6"
-        >
+        <View className="w-24 h-24 rounded-full bg-blue-50 items-center justify-center mb-6">
           <IconComponent size={48} color={colors.primary} strokeWidth={1.5} />
-        </Animatable.View>
+        </View>
 
         {/* Title */}
-        <Animatable.View animation="fadeInUp" duration={500} delay={200}>
+        <View>
           <Text className="text-2xl font-bold text-gray-900 mb-3 text-center">
             {title || content.title}
           </Text>
-        </Animatable.View>
+        </View>
 
         {/* Message */}
-        <Animatable.View animation="fadeInUp" duration={500} delay={300}>
+        <View>
           <Text className="text-base text-gray-500 text-center mb-8 max-w-[300px] leading-relaxed">
             {message || content.message}
           </Text>
-        </Animatable.View>
+        </View>
 
         {/* Features */}
-        <Animatable.View 
-          animation="fadeInUp" 
-          duration={500} 
-          delay={400}
-          className="w-full max-w-[320px] mb-8"
-        >
+        <View className="w-full max-w-[320px] mb-8">
           {(features || content.features).map((feature, index) => (
             <View
               key={index}
@@ -170,15 +155,10 @@ export function AuthPrompt({
               <Text className="text-base text-gray-700 ml-3">{feature.text}</Text>
             </View>
           ))}
-        </Animatable.View>
+        </View>
 
         {/* Actions */}
-        <Animatable.View 
-          animation="fadeInUp" 
-          duration={500} 
-          delay={500}
-          className="w-full max-w-[320px] gap-4"
-        >
+        <View className="w-full max-w-[320px] gap-4">
           <Button
             variant="primary"
             size="lg"
@@ -202,21 +182,16 @@ export function AuthPrompt({
               {secondaryActionText}
             </Text>
           </Button>
-        </Animatable.View>
+        </View>
 
         {/* Trust indicators */}
-        <Animatable.View 
-          animation="fadeIn" 
-          duration={500} 
-          delay={600}
-          className="mt-8 flex-row items-center gap-2"
-        >
+        <View className="mt-8 flex-row items-center gap-2">
           <Lock size={14} color={colors.gray400} />
-          <Text className="text-xs text-gray-400">
-            Seus dados estão protegidos
+          <Text className="text-xs text-gray-500">
+            Os seus dados estão protegidos
           </Text>
-        </Animatable.View>
-      </View>
+        </View>
+      </Animatable.View>
     </SafeAreaView>
   );
 }

@@ -93,7 +93,7 @@ export function SelectWithSearch({
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Buscar..."
+              placeholder="Pesquisar..."
               className="h-8 w-full rounded border bg-transparent px-7 py-1 text-sm outline-none focus:border-primary"
               autoFocus
             />

@@ -44,6 +44,8 @@ export const OfferCard = React.memo(function OfferCard({
       onPress={handlePress}
       activeOpacity={0.9}
       className="w-[280px] bg-white rounded-2xl overflow-hidden mr-4 border border-gray-100"
+      accessibilityRole="button"
+      accessibilityLabel={`${title}, ${hotelName}`}
     >
       {/* Image */}
       <View className="relative">

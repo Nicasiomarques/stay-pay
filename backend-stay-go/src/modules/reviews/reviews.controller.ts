@@ -120,6 +120,19 @@ export class ReviewsController {
     return this.reviewsService.getReviewById(id);
   }
 
+  @Post('reviews/:id/helpful')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Mark a review as helpful (one vote per user is not tracked yet)' })
+  @ApiResponse({ status: 200, description: '{ helpfulCount }' })
+  @ApiResponse({ status: 401, description: 'Não autenticado' })
+  @ApiResponse({ status: 404, description: 'Avaliação não encontrada' })
+  @ApiParam({ name: 'id', description: 'Review ID', type: Number })
+  async markHelpful(@Param('id', ParseIntPipe) id: number): Promise<{ helpfulCount: number }> {
+    return this.reviewsService.markHelpful(id);
+  }
+
   @Put('reviews/:id')
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()

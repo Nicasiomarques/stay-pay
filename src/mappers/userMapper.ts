@@ -47,6 +47,7 @@ export interface AuthState {
   user: User;
   token: string;
   refreshToken: string;
+  expiresAt: string;
 }
 
 /**
@@ -90,6 +91,7 @@ export interface RegistrationData {
   name: string;
   email: string;
   password: string;
+  /** Not accepted by POST /auth/register — saved with PATCH /users/profile right after */
   phone?: string;
   avatar?: string;
 }
@@ -102,7 +104,6 @@ export const mapRegistrationDataToDTO = (data: RegistrationData): RegisterReques
     name: data.name,
     email: data.email,
     password: data.password,
-    phone: data.phone,
   };
 };
 

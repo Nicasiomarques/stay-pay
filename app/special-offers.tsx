@@ -1,14 +1,14 @@
 import React from 'react';
-import { View, Text, FlatList, Dimensions, RefreshControl, TouchableOpacity } from 'react-native';
+import { View, Text, FlatList, RefreshControl } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useOffers } from '@/hooks/queries';
 import { OfferCard } from '@/components/home-screen/OfferCard';
 import { Loading } from '@/components/ui/Loading';
 import { Offer } from '@/types/offer';
-import { AlertCircle, RefreshCw } from 'lucide-react-native';
-
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
+import { AlertCircle } from 'lucide-react-native';
+import { Button, ScreenHeader } from '@/components/ui';
+import { getApiErrorMessage } from '@/utils';
 
 export default function SpecialOffersScreen() {
   const router = useRouter();
@@ -42,13 +42,8 @@ export default function SpecialOffersScreen() {
 
   if (isLoading && !refreshing) {
     return (
-      <SafeAreaView className="flex-1 bg-white">
-        <View className="pt-4 px-5">
-          <Text className="text-2xl font-bold text-gray-900">Ofertas Especiais</Text>
-          <Text className="text-sm text-gray-500 mt-1">
-            Descubra as melhores promoções
-          </Text>
-        </View>
+      <SafeAreaView className="flex-1 bg-white" edges={['top']}>
+        <ScreenHeader title="Ofertas especiais" />
         <View className="flex-1 justify-center items-center">
           <Loading message="A carregar ofertas..." />
         </View>
@@ -58,26 +53,18 @@ export default function SpecialOffersScreen() {
 
   if (error) {
     return (
-      <SafeAreaView className="flex-1 bg-white">
-        <View className="pt-4 px-5">
-          <Text className="text-2xl font-bold text-gray-900">Ofertas Especiais</Text>
-          <Text className="text-sm text-gray-500 mt-1">
-            Descubra as melhores promoções
-          </Text>
-        </View>
+      <SafeAreaView className="flex-1 bg-white" edges={['top']}>
+        <ScreenHeader title="Ofertas especiais" />
         <View className="flex-1 justify-center items-center px-5">
           <View className="items-center">
             <AlertCircle size={48} color="#EF4444" />
-            <Text className="text-base text-gray-600 mt-4 text-center">
+            <Text className="text-lg font-semibold text-gray-900 mt-4 text-center">
               Erro ao carregar ofertas
             </Text>
-            <TouchableOpacity
-              onPress={() => refetch()}
-              className="flex-row items-center gap-2 mt-4 px-4 py-2 bg-[#0E64D2] rounded-lg"
-            >
-              <RefreshCw size={16} color="#FFFFFF" />
-              <Text className="text-white font-medium">Tentar novamente</Text>
-            </TouchableOpacity>
+            <Text className="text-sm text-gray-500 mt-2 mb-6 text-center">
+              {getApiErrorMessage(error, 'Tente novamente dentro de instantes.')}
+            </Text>
+            <Button onPress={() => refetch()}>Tentar novamente</Button>
           </View>
         </View>
       </SafeAreaView>
@@ -86,13 +73,7 @@ export default function SpecialOffersScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-white" edges={['top']}>
-      {/* Header */}
-      <View className="pt-4 px-5 pb-4 border-b border-gray-100">
-        <Text className="text-2xl font-bold text-gray-900">Ofertas Especiais</Text>
-        <Text className="text-sm text-gray-500 mt-1">
-          Descubra as melhores promoções de hotéis
-        </Text>
-      </View>
+      <ScreenHeader title="Ofertas especiais" subtitle="As melhores promoções de hotéis" />
 
       {offers.length === 0 ? (
         <View className="flex-1 justify-center items-center px-5">
@@ -100,9 +81,10 @@ export default function SpecialOffersScreen() {
             <Text className="text-lg font-semibold text-gray-900">
               Nenhuma oferta disponível
             </Text>
-            <Text className="text-base text-gray-500 mt-2 text-center">
-              Volte mais tarde para novas promoções
+            <Text className="text-base text-gray-500 mt-2 mb-6 text-center">
+              Volte mais tarde para novas promoções.
             </Text>
+            <Button onPress={() => router.replace('/(tabs)')}>Explorar hotéis</Button>
           </View>
         </View>
       ) : (

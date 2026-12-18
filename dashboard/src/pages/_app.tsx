@@ -3,6 +3,7 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import type { AppProps } from 'next/app';
 import { AuthProvider, useAuth } from '@/contexts/AuthContext';
 import { WifiOff } from 'lucide-react';
+import { Toaster } from '@/components/ui/toaster';
 import '@/styles/globals.css';
 
 const queryClient = new QueryClient({
@@ -27,8 +28,8 @@ function NetworkBanner() {
   if (!networkError) return null;
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-[100] bg-amber-500 text-white py-2 px-4 text-center text-sm font-medium flex items-center justify-center gap-2">
-      <WifiOff className="h-4 w-4" />
+    <div role="status" className="fixed top-0 left-0 right-0 z-[100] bg-amber-500 text-gray-900 py-2 px-4 text-center text-sm font-medium flex items-center justify-center gap-2">
+      <WifiOff className="h-4 w-4" aria-hidden="true" />
       <span>Servidor indisponível — a tentar reconectar...</span>
     </div>
   );
@@ -40,6 +41,7 @@ export default function App({ Component, pageProps }: AppProps) {
       <AuthProvider>
         <NetworkBanner />
         <Component {...pageProps} />
+        <Toaster />
       </AuthProvider>
       <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>

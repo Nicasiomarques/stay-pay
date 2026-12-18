@@ -95,7 +95,7 @@ export function StaffTable({ staff, onEdit, onDelete, onCreate, isLoading = fals
               <User className="h-8 w-8 text-primary" />
             </div>
             <h3 className="text-lg font-semibold text-gray-900">Nenhum funcionário encontrado</h3>
-            <p className="text-gray-500 mt-1 mb-6">Comece adicionando membros à sua equipe.</p>
+            <p className="text-gray-500 mt-1 mb-6">Comece por adicionar membros à sua equipa.</p>
             {onCreate && (
               <Button onClick={onCreate} className="gap-2">
                 <Plus className="h-4 w-4" />
@@ -137,7 +137,8 @@ export function StaffTable({ staff, onEdit, onDelete, onCreate, isLoading = fals
             <SearchInput
               value={search}
               onChange={setSearch}
-              placeholder="Buscar por nome, email ou cargo..."
+              placeholder="Pesquisar por nome, email ou cargo..."
+              aria-label="Pesquisar funcionários"
             />
           </div>
           {search && (
@@ -153,7 +154,7 @@ export function StaffTable({ staff, onEdit, onDelete, onCreate, isLoading = fals
 
         {/* Results info */}
         <div className="px-4 py-2 text-sm text-muted-foreground border-b">
-          Mostrando {paginatedStaff.length} de {filteredStaff.length} funcionários
+          A mostrar {paginatedStaff.length} de {filteredStaff.length} funcionários
         </div>
 
         {/* Table */}
@@ -238,22 +239,24 @@ export function StaffTable({ staff, onEdit, onDelete, onCreate, isLoading = fals
                     </span>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-right">
-                    <div className="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 group-focus-within:opacity-100 transition-opacity">
                       <Button
                         size="sm"
                         variant="ghost"
                         onClick={() => onEdit(member)}
                         className="hover:bg-primary/10"
+                        aria-label={`Editar ${member.name}`}
                       >
-                        <Pencil className="h-4 w-4" />
+                        <Pencil className="h-4 w-4" aria-hidden="true" />
                       </Button>
                       <Button
                         size="sm"
                         variant="ghost"
                         onClick={() => onDelete(member)}
                         className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                        aria-label={`Remover ${member.name}`}
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <Trash2 className="h-4 w-4" aria-hidden="true" />
                       </Button>
                     </div>
                   </td>

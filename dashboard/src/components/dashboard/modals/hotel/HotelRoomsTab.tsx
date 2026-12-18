@@ -12,6 +12,9 @@ import {
 import { useRooms, useCreateRoom, useUpdateRoom, useDeleteRoom } from '@/hooks/useRooms';
 import { cn } from '@/lib/utils';
 import { formatCurrency } from '@/lib/format';
+import { getErrorMessage } from '@/lib/api';
+import { toast } from '@/components/ui/toaster';
+import { ConfirmDialog } from '@/components/dashboard/common/ConfirmDialog';
 import { ROOM_TYPES } from './constants';
 import type { Room } from '@/types/api';
 
@@ -32,6 +35,7 @@ export function HotelRoomsTab({ hotelId }: HotelRoomsTabProps) {
   const [isRoomFormOpen, setIsRoomFormOpen] = useState(false);
   const [roomFormCapacity, setRoomFormCapacity] = useState(2);
   const [roomFormSelectedType, setRoomFormSelectedType] = useState('');
+  const [roomToDelete, setRoomToDelete] = useState<Room | null>(null);
 
   const { data: rooms, isLoading: roomsLoading } = useRooms(hotelId);
   const createRoom = useCreateRoom(hotelId);
@@ -73,9 +77,14 @@ export function HotelRoomsTab({ hotelId }: HotelRoomsTabProps) {
   const closeRoomForm = () => { setIsRoomFormOpen(false); setEditingRoom(undefined); };
 
   const onSaveRoom = async (data: RoomFormData) => {
-    if (editingRoom) { await updateRoom.mutateAsync({ roomId: editingRoom.id, data }); }
-    else { await createRoom.mutateAsync(data); }
-    closeRoomForm();
+    try {
+      if (editingRoom) { await updateRoom.mutateAsync({ roomId: editingRoom.id, data }); }
+      else { await createRoom.mutateAsync(data); }
+      toast.success(editingRoom ? `Quarto ${data.type} atualizado.` : `Quarto ${data.type} criado.`);
+      closeRoomForm();
+    } catch (err) {
+      toast.error(getErrorMessage(err));
+    }
   };
 
   const handleRoomTypeSelect = (typeValue: string) => {
@@ -87,9 +96,19 @@ export function HotelRoomsTab({ hotelId }: HotelRoomsTabProps) {
     }
   };
 
-  const handleDeleteRoom = async (room: Room) => {
-    if (confirm(`Tem certeza que deseja remover o quarto "${room.type}"?`)) {
-      await deleteRoom.mutateAsync(room.id);
+  const handleDeleteRoom = (room: Room) => {
+    deleteRoom.reset();
+    setRoomToDelete(room);
+  };
+
+  const confirmDeleteRoom = async () => {
+    if (!roomToDelete) return;
+    try {
+      await deleteRoom.mutateAsync(roomToDelete.id);
+      toast.success(`Quarto ${roomToDelete.type} removido.`);
+      setRoomToDelete(null);
+    } catch {
+      // error is shown inside the confirm dialog
     }
   };
 
@@ -153,11 +172,11 @@ export function HotelRoomsTab({ hotelId }: HotelRoomsTabProps) {
             <div className="form-field">
               <Label className="form-label">Capacidade (hóspedes) *</Label>
               <div className="flex items-center gap-3">
-                <Button type="button" variant="outline" size="icon" onClick={() => { const v = Math.max(1, roomFormCapacity - 1); setRoomFormCapacity(v); setRoomValue('capacity', v, { shouldValidate: true }); }} disabled={createRoom.isPending || updateRoom.isPending || roomFormCapacity <= 1} className="h-11 w-11 rounded-xl"><Minus className="h-4 w-4" /></Button>
+                <Button type="button" variant="outline" size="icon" onClick={() => { const v = Math.max(1, roomFormCapacity - 1); setRoomFormCapacity(v); setRoomValue('capacity', v, { shouldValidate: true }); }} disabled={createRoom.isPending || updateRoom.isPending || roomFormCapacity <= 1} className="h-11 w-11 rounded-xl" aria-label="Diminuir capacidade"><Minus className="h-4 w-4" aria-hidden="true" /></Button>
                 <Input id="room-capacity" type="number" min="1" max="20" value={roomFormCapacity}
                   onChange={(e) => { const val = Math.max(1, Math.min(20, parseInt(e.target.value) || 1)); setRoomFormCapacity(val); setRoomValue('capacity', val, { shouldValidate: true }); }}
                   disabled={createRoom.isPending || updateRoom.isPending} className="text-center text-lg font-semibold w-20 h-11" />
-                <Button type="button" variant="outline" size="icon" onClick={() => { const v = Math.min(20, roomFormCapacity + 1); setRoomFormCapacity(v); setRoomValue('capacity', v, { shouldValidate: true }); }} disabled={createRoom.isPending || updateRoom.isPending || roomFormCapacity >= 20} className="h-11 w-11 rounded-xl"><Plus className="h-4 w-4" /></Button>
+                <Button type="button" variant="outline" size="icon" onClick={() => { const v = Math.min(20, roomFormCapacity + 1); setRoomFormCapacity(v); setRoomValue('capacity', v, { shouldValidate: true }); }} disabled={createRoom.isPending || updateRoom.isPending || roomFormCapacity >= 20} className="h-11 w-11 rounded-xl" aria-label="Aumentar capacidade"><Plus className="h-4 w-4" aria-hidden="true" /></Button>
               </div>
               {roomErrors.capacity && <p className="form-error mt-1"><AlertCircle className="h-3 w-3" />{roomErrors.capacity.message}</p>}
               <p className="form-hint mt-1">Min: 1 | Max: 20 hóspedes</p>
@@ -189,7 +208,7 @@ export function HotelRoomsTab({ hotelId }: HotelRoomsTabProps) {
             <Button size="sm" onClick={() => openRoomForm()} className="gap-2 h-9"><Plus className="h-3.5 w-3.5" />Adicionar Quarto</Button>
           </div>
           {roomsLoading ? (
-            <div className="py-8 text-center"><div className="h-8 w-8 mx-auto border-4 border-primary border-t-transparent rounded-full animate-spin" /><p className="mt-3 text-sm text-gray-400">Carregando...</p></div>
+            <div className="py-8 text-center"><div className="h-8 w-8 mx-auto border-4 border-primary border-t-transparent rounded-full animate-spin" /><p className="mt-3 text-sm text-gray-500">A carregar...</p></div>
           ) : rooms && rooms.length > 0 ? (
             <div className="space-y-3">
               {rooms.map((room) => (
@@ -201,18 +220,30 @@ export function HotelRoomsTab({ hotelId }: HotelRoomsTabProps) {
                       <p className="text-sm text-gray-400">{room.capacity} hóspede{room.capacity > 1 ? 's' : ''} • {formatCurrency(room.price)}/noite</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <button type="button" onClick={() => openRoomForm(room)} className="p-2 rounded-lg hover:bg-gray-100 text-gray-400 hover:text-primary transition-colors"><Pencil className="h-4 w-4" /></button>
-                    <button type="button" onClick={() => handleDeleteRoom(room)} className="p-2 rounded-lg hover:bg-red-50 text-gray-400 hover:text-red-500 transition-colors"><Trash2 className="h-4 w-4" /></button>
+                  <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 group-focus-within:opacity-100 transition-opacity">
+                    <button type="button" onClick={() => openRoomForm(room)} className="p-2 rounded-lg hover:bg-gray-100 text-gray-500 hover:text-primary transition-colors" aria-label={`Editar quarto ${room.type}`}><Pencil className="h-4 w-4" aria-hidden="true" /></button>
+                    <button type="button" onClick={() => handleDeleteRoom(room)} className="p-2 rounded-lg hover:bg-red-50 text-gray-500 hover:text-red-600 transition-colors" aria-label={`Remover quarto ${room.type}`}><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="empty-state"><DoorOpen className="empty-state-icon" /><p className="empty-state-text">Nenhum quarto cadastrado.</p><Button className="mt-4 gap-2" onClick={() => openRoomForm()}><Plus className="h-4 w-4" />Adicionar Primeiro Quarto</Button></div>
+            <div className="empty-state"><DoorOpen className="empty-state-icon" /><p className="empty-state-text">Ainda não há quartos registados.</p><Button className="mt-4 gap-2" onClick={() => openRoomForm()}><Plus className="h-4 w-4" aria-hidden="true" />Adicionar primeiro quarto</Button></div>
           )}
         </div>
       )}
+
+      <ConfirmDialog
+        open={!!roomToDelete}
+        title="Remover quarto?"
+        description={roomToDelete ? `O quarto "${roomToDelete.type}" será removido deste hotel. Esta ação não pode ser desfeita.` : ''}
+        confirmLabel="Remover quarto"
+        destructive
+        loading={deleteRoom.isPending}
+        error={deleteRoom.isError ? getErrorMessage(deleteRoom.error) : null}
+        onConfirm={confirmDeleteRoom}
+        onCancel={() => setRoomToDelete(null)}
+      />
     </div>
   );
 }

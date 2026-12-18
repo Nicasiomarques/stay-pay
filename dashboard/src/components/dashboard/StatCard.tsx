@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils';
 import { TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { formatCurrency } from '@/lib/format';
+import { formatCurrency, formatNumber } from '@/lib/format';
 
 interface StatCardProps {
   title: string;
@@ -9,12 +9,15 @@ interface StatCardProps {
   change?: number;
   icon: LucideIcon;
   trend?: 'up' | 'down' | 'neutral';
+  /** How numeric values are rendered. Strings are always shown as-is. */
+  format?: 'currency' | 'number';
+  hint?: string;
 }
 
-export function StatCard({ title, value, change, icon: Icon, trend }: StatCardProps) {
+export function StatCard({ title, value, change, icon: Icon, trend, format = 'currency', hint }: StatCardProps) {
   const formatValue = (val: string | number) => {
     if (typeof val === 'number') {
-      return formatCurrency(val);
+      return format === 'currency' ? formatCurrency(val) : formatNumber(val);
     }
     return val;
   };
@@ -25,6 +28,7 @@ export function StatCard({ title, value, change, icon: Icon, trend }: StatCardPr
         <div className="flex-1">
           <p className="text-sm font-medium text-gray-600">{title}</p>
           <p className="text-2xl font-bold text-gray-900 mt-2">{formatValue(value)}</p>
+          {hint && <p className="text-xs text-gray-500 mt-1">{hint}</p>}
           {change !== undefined && (
             <div className="flex items-center gap-1 mt-2">
               {trend === 'up' && <TrendingUp className="w-4 h-4 text-green-600" />}
@@ -45,7 +49,7 @@ export function StatCard({ title, value, change, icon: Icon, trend }: StatCardPr
           )}
         </div>
         <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
-          <Icon className="h-6 w-6 text-primary" />
+          <Icon className="h-6 w-6 text-primary" aria-hidden="true" />
         </div>
       </div>
     </div>

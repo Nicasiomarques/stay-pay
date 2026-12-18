@@ -35,19 +35,24 @@ export function Input({
         <TextInput
           style={[
             styles.input,
-            leftIcon && styles.inputWithLeftIcon,
-            rightIcon && styles.inputWithRightIcon,
+            leftIcon ? styles.inputWithLeftIcon : undefined,
+            rightIcon ? styles.inputWithRightIcon : undefined,
           ]}
           placeholderTextColor={colors.gray400}
+          accessibilityLabel={label ?? props.placeholder}
+          accessibilityHint={error || undefined}
+          aria-invalid={!!error}
           {...props}
         />
 
         {rightIcon && <View style={styles.iconRight}>{rightIcon}</View>}
       </View>
 
-      {error && (
-        <Text style={styles.errorText}>{error}</Text>
-      )}
+      {error ? (
+        <Text style={styles.errorText} accessibilityRole="alert" accessibilityLiveRegion="polite">
+          {error}
+        </Text>
+      ) : null}
     </View>
   );
 }
@@ -97,7 +102,8 @@ const styles = StyleSheet.create({
   },
   errorText: {
     fontSize: 12,
-    color: '#EF4444',
+    // red-600: 4.8:1 on white (red-500 #EF4444 fails WCAG AA for small text)
+    color: '#DC2626',
     marginTop: 4,
     marginLeft: 4,
   },

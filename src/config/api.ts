@@ -1,27 +1,44 @@
 /**
  * API Configuration
- * Centralizes API-related configuration for different environments
+ * Centralizes API-related configuration for different environments.
+ *
+ * Resolution order:
+ * 1. EXPO_PUBLIC_API_URL (see .env.example) — always wins
+ * 2. In development: the host of the machine running Metro (from expo-constants),
+ *    so physical devices and simulators reach the local backend without a hard-coded IP
+ * 3. http://localhost:3000/api/v1
  */
+
+import Constants from 'expo-constants';
+
+const API_PORT = 3000;
+const API_PATH = '/api/v1';
+const LOCALHOST_URL = `http://localhost:${API_PORT}${API_PATH}`;
+
+/** Host (without port) of the dev server, e.g. "192.168.1.20" from "192.168.1.20:8081" */
+const getDevServerHost = (): string | null => {
+  const hostUri = Constants.expoConfig?.hostUri;
+  if (!hostUri) return null;
+  const host = hostUri.split(':')[0];
+  return host || null;
+};
 
 /**
  * Get the base URL for the API based on the current environment
  */
 export const getApiBaseUrl = (): string => {
-  // Check for environment variable first (for production/CI)
-  if (process.env.EXPO_PUBLIC_API_URL) {
-    return process.env.EXPO_PUBLIC_API_URL;
+  const envUrl = process.env.EXPO_PUBLIC_API_URL;
+  if (envUrl) {
+    return envUrl.replace(/\/+$/, '');
   }
 
-  // Development environment defaults
   if (__DEV__) {
-    // Use local IP for iOS/Android simulator compatibility
-    // localhost doesn't work on iOS Simulator - need to use host machine IP
-    return 'http://10.99.248.73:3000/api/v1';
+    const host = getDevServerHost();
+    return host ? `http://${host}:${API_PORT}${API_PATH}` : LOCALHOST_URL;
   }
 
-  // Production environment - should be set via EXPO_PUBLIC_API_URL
-  // Fallback to production API URL (to be configured)
-  return 'https://api.staygo.com/api/v1';
+  // Production builds must define EXPO_PUBLIC_API_URL; localhost makes a misconfiguration obvious
+  return LOCALHOST_URL;
 };
 
 /**

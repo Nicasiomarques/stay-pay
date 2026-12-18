@@ -3,10 +3,12 @@ import * as DTOs from '@/types/dto';
 import {
   mapHotelDTOsToHotels,
   mapHotelDTOToHotel,
-  mapDestinationDTOsToDestinations,
+  mapHotelsToDestinations,
+  mapRoomAvailabilityDTO,
   Destination,
+  RoomAvailability,
 } from '@/mappers';
-import { Hotel, Room } from '@/types';
+import { Hotel } from '@/types';
 
 export const createHotelGateway = (httpClient: IHttpClient) => {
   const getHotels = async (params?: DTOs.HotelsSearchParamsDTO): Promise<{
@@ -18,15 +20,8 @@ export const createHotelGateway = (httpClient: IHttpClient) => {
       totalPages: number;
     };
   }> => {
-    // Map params to backend format (backend uses 'limit' not 'perPage')
-    const queryParams = params ? { ...params } : undefined;
-    if (queryParams?.perPage) {
-      queryParams.limit = queryParams.perPage;
-      delete (queryParams as any).perPage;
-    }
-
     const response = await httpClient.get<DTOs.HotelsListResponseDTO>('/hotels', {
-      params: queryParams,
+      params: params ? { ...params } : undefined,
     });
 
     return {
@@ -60,23 +55,20 @@ export const createHotelGateway = (httpClient: IHttpClient) => {
     return mapHotelDTOsToHotels(response.data.hotels);
   };
 
+  /**
+   * Destinations derived from real hotels (there is no /destinations endpoint):
+   * top cities by number of hotels.
+   */
   const getDestinations = async (): Promise<Destination[]> => {
-    // Backend doesn't have /destinations endpoint yet
-    // Return hardcoded destinations for now
-    // TODO: Implement destinations endpoint in backend
-    const hardcodedDestinations: DTOs.DestinationDTO[] = [
-      { name: 'Luanda', hotelCount: 8, image: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800' },
-      { name: 'Benguela', hotelCount: 3, image: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800' },
-      { name: 'Huambo', hotelCount: 2, image: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800' },
-      { name: 'Namibe', hotelCount: 2, image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800' },
-    ];
-    return mapDestinationDTOsToDestinations(hardcodedDestinations);
+    const response = await httpClient.get<DTOs.HotelsListResponseDTO>('/hotels', {
+      params: { limit: 50, sortBy: 'rating' },
+    });
+    return mapHotelsToDestinations(mapHotelDTOsToHotels(response.data.hotels));
   };
 
-  const checkRoomAvailability = async (params: DTOs.RoomAvailabilityParamsDTO): Promise<{
-    available: boolean;
-    rooms: Room[];
-  }> => {
+  const checkRoomAvailability = async (
+    params: DTOs.RoomAvailabilityParamsDTO
+  ): Promise<RoomAvailability> => {
     const response = await httpClient.get<DTOs.RoomAvailabilityResponseDTO>(
       `/hotels/${params.hotelId}/rooms/availability`,
       {
@@ -87,16 +79,7 @@ export const createHotelGateway = (httpClient: IHttpClient) => {
         },
       }
     );
-
-    return {
-      available: response.data.available,
-      rooms: response.data.rooms.map((room: DTOs.RoomDTO) => ({
-        id: room.id,
-        type: room.type,
-        price: room.price,
-        capacity: room.capacity,
-      })),
-    };
+    return mapRoomAvailabilityDTO(response.data);
   };
 
   const getNearbyHotels = async (
@@ -114,12 +97,7 @@ export const createHotelGateway = (httpClient: IHttpClient) => {
     location: string,
     otherParams?: Omit<DTOs.HotelsSearchParamsDTO, 'location'>
   ): Promise<Hotel[]> => {
-    // Map params to backend format (backend uses 'limit' not 'perPage')
-    const queryParams: any = { location, ...otherParams };
-    if (queryParams?.perPage) {
-      queryParams.limit = queryParams.perPage;
-      delete queryParams.perPage;
-    }
+    const queryParams = { location, ...otherParams };
 
     const response = await httpClient.get<DTOs.HotelsListResponseDTO>('/hotels', {
       params: queryParams,

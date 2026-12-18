@@ -13,7 +13,6 @@ import {
   Recycle,
   MapPin,
   BadgeCheck,
-  Check,
 } from 'lucide-react-native';
 import { SUSTAINABILITY_OPTIONS } from '@/config/constants/filters';
 import { haptics } from '@/utils/haptics';

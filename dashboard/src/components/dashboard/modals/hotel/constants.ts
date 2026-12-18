@@ -6,7 +6,7 @@ import {
   ShoppingBag, BedDouble, Building2, Home, Palmtree, Tent,
   Wallet, Store, Heart, Crown, Camera, Gift, DoorOpen,
 } from 'lucide-react';
-import type { ProductService } from '@/types/api';
+import type { Offer, ProductService } from '@/types/api';
 
 export const hotelInfoSchema = z.object({
   name: z.string().min(2, 'Nome deve ter pelo menos 2 caracteres'),
@@ -88,3 +88,14 @@ export const TABS = [
   { id: 'offers', label: 'Ofertas', icon: Gift },
   { id: 'rooms', label: 'Quartos', icon: DoorOpen },
 ];
+export type DiscountType = Offer['discountType'];
+
+export const DISCOUNT_TYPES: { value: DiscountType; label: string }[] = [
+  { value: 'PERCENTAGE', label: 'Percentagem' },
+  { value: 'FIXED', label: 'Valor fixo' },
+];
+
+/** Amount taken off `price`: `value` is a % for PERCENTAGE offers and an AOA amount for FIXED ones. */
+export function discountAmount(price: number, type: DiscountType, value: number): number {
+  return type === 'FIXED' ? Math.min(value, price) : price * (value / 100);
+}

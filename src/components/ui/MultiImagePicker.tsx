@@ -5,7 +5,6 @@ import {
   TouchableOpacity,
   Image,
   Modal,
-  Alert,
   ActivityIndicator,
   Pressable,
   FlatList,
@@ -14,6 +13,7 @@ import { Camera, Image as ImageIcon, X, Trash2, Star, ChevronLeft, ChevronRight 
 import * as ExpoImagePicker from 'expo-image-picker';
 import * as Animatable from 'react-native-animatable';
 import { haptics } from '@/utils/haptics';
+import { showToast } from '@/utils/toast';
 import { compressImage, generateUniqueFilename, uriToFile, FileInfo } from '@/utils/file';
 
 export interface SelectedImage {
@@ -79,8 +79,8 @@ export const MultiImagePicker: React.FC<MultiImagePickerProps> = ({
 
       onImagesChange([...images, ...newImages]);
     } catch (error) {
-      console.error('Error processing images:', error);
-      Alert.alert('Erro', 'Não foi possível processar as imagens');
+      if (__DEV__) console.error('Error processing images:', error);
+      showToast.error('Não foi possível processar as imagens');
     } finally {
       setIsProcessing(false);
       setIsModalVisible(false);
@@ -91,7 +91,7 @@ export const MultiImagePicker: React.FC<MultiImagePickerProps> = ({
     try {
       const { status } = await ExpoImagePicker.requestMediaLibraryPermissionsAsync();
       if (status !== 'granted') {
-        Alert.alert('Permissão necessária', 'Precisamos de acesso à galeria.');
+        showToast.warning('Permita o acesso à galeria nas definições do dispositivo');
         return;
       }
 
@@ -106,8 +106,8 @@ export const MultiImagePicker: React.FC<MultiImagePickerProps> = ({
         await addImages(result.assets.map((a) => a.uri));
       }
     } catch (error) {
-      console.error('Error picking from gallery:', error);
-      Alert.alert('Erro', 'Não foi possível selecionar as imagens');
+      if (__DEV__) console.error('Error picking from gallery:', error);
+      showToast.error('Não foi possível selecionar as imagens');
     }
   }, [addImages, images.length, maxImages]);
 
@@ -115,7 +115,7 @@ export const MultiImagePicker: React.FC<MultiImagePickerProps> = ({
     try {
       const { status } = await ExpoImagePicker.requestCameraPermissionsAsync();
       if (status !== 'granted') {
-        Alert.alert('Permissão necessária', 'Precisamos de acesso à câmera.');
+        showToast.warning('Permita o acesso à câmara nas definições do dispositivo');
         return;
       }
 
@@ -128,8 +128,8 @@ export const MultiImagePicker: React.FC<MultiImagePickerProps> = ({
         await addImages([result.assets[0].uri]);
       }
     } catch (error) {
-      console.error('Error taking photo:', error);
-      Alert.alert('Erro', 'Não foi possível tirar a foto');
+      if (__DEV__) console.error('Error taking photo:', error);
+      showToast.error('Não foi possível tirar a foto');
     }
   }, [addImages]);
 
@@ -224,6 +224,8 @@ export const MultiImagePicker: React.FC<MultiImagePickerProps> = ({
               {index > 0 && (
                 <TouchableOpacity
                   onPress={() => moveImage(index, index - 1)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Mover foto ${index + 1} para a esquerda`}
                   className="w-6 h-6 rounded-full bg-black/50 items-center justify-center"
                 >
                   <ChevronLeft size={14} color="#FFFFFF" />
@@ -232,6 +234,8 @@ export const MultiImagePicker: React.FC<MultiImagePickerProps> = ({
               {index < images.length - 1 && (
                 <TouchableOpacity
                   onPress={() => moveImage(index, index + 1)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Mover foto ${index + 1} para a direita`}
                   className="w-6 h-6 rounded-full bg-black/50 items-center justify-center"
                 >
                   <ChevronRight size={14} color="#FFFFFF" />
@@ -245,11 +249,13 @@ export const MultiImagePicker: React.FC<MultiImagePickerProps> = ({
                   onPress={() => setAsThumbnail(index)}
                   className="flex-1 py-1 rounded-md bg-black/60 items-center"
                 >
-                  <Text className="text-[10px] font-semibold text-white">Thumb</Text>
+                  <Text className="text-[10px] font-semibold text-white">Capa</Text>
                 </TouchableOpacity>
               )}
               <TouchableOpacity
                 onPress={() => removeImage(index)}
+                accessibilityRole="button"
+                accessibilityLabel={`Remover foto ${index + 1}`}
                 className="w-8 rounded-md bg-red-500/80 items-center justify-center"
               >
                 <Trash2 size={12} color="#FFFFFF" />
@@ -278,6 +284,8 @@ export const MultiImagePicker: React.FC<MultiImagePickerProps> = ({
               <Text className="text-lg font-semibold text-gray-900">Adicionar fotos</Text>
               <TouchableOpacity
                 onPress={() => setIsModalVisible(false)}
+                accessibilityRole="button"
+                accessibilityLabel="Fechar"
                 className="w-8 h-8 rounded-full bg-gray-100 items-center justify-center"
               >
                 <X size={18} color="#6B7280" />

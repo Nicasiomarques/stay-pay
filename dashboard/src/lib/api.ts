@@ -2,7 +2,7 @@ import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
 import tokenCookies from './tokenCookies';
 import { logger } from './logger';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://10.99.248.73:3000/api/v1';
+export const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000/api/v1';
 
 export const api = axios.create({
   baseURL: API_URL,
@@ -64,9 +64,8 @@ api.interceptors.response.use(
 
       isRefreshing = true;
 
+      const refreshToken = tokenCookies.getRefreshToken();
       try {
-        const refreshToken = tokenCookies.getRefreshToken();
-
         if (refreshToken) {
           const response = await axios.post(`${API_URL}/auth/refresh`, {
             refreshToken,
@@ -83,6 +82,15 @@ api.interceptors.response.use(
         processQueue(error, null);
         tokenCookies.removeAll();
       } catch (refreshError) {
+        // Another tab may have rotated the (shared cookie) refresh token at the same time:
+        // if the cookie changed meanwhile, use the new access token instead of logging out.
+        const rotatedToken = tokenCookies.getAccessToken();
+        if (tokenCookies.getRefreshToken() !== refreshToken && rotatedToken) {
+          processQueue(null, rotatedToken);
+          originalRequest.headers.Authorization = `Bearer ${rotatedToken}`;
+          return api(originalRequest);
+        }
+
         processQueue(refreshError, null);
         tokenCookies.removeAll();
 
@@ -112,7 +120,12 @@ export function getErrorMessage(error: unknown): string {
 
   if (error instanceof AxiosError) {
     const status = error.response?.status;
-    const data = error.response?.data as { message?: string } | undefined;
+    // Backend shape (HttpExceptionFilter): { error: { code, message, details? }, requestId }
+    const body = error.response?.data as
+      | { message?: string; error?: { message?: string; details?: Record<string, string[]> } }
+      | undefined;
+    const firstDetail = body?.error?.details ? Object.values(body.error.details).flat()[0] : undefined;
+    const data = { message: firstDetail || body?.error?.message || body?.message };
 
     if (status === 401) return 'Sessão expirada. Faça login novamente.';
     if (status === 403) return 'Não tem permissão para esta ação.';

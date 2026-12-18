@@ -4,7 +4,8 @@ import * as Animatable from 'react-native-animatable';
 import { MapPin, Bed, Bath, Users, Clock } from 'lucide-react-native';
 import { haptics } from '@/utils/haptics';
 import { shadows } from '@/utils/shadows';
-import { useRouter } from 'expo-router';
+import { useRouter, usePathname } from 'expo-router';
+import { showToast } from '@/utils/toast';
 import { StarRating, FavoriteButton } from '@/components/ui';
 import { formatCurrency, formatReviewCount } from '@/utils/formatters';
 import { PensaoDetails } from '@/types/hotel';
@@ -48,6 +49,7 @@ export const HotelCardLarge = memo(function HotelCardLarge({
   isAuthenticated = false,
 }: HotelCardLargeProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const cardRef = useRef<any>(null);
 
   const isPensao = category === 'pensao';
@@ -80,9 +82,8 @@ export const HotelCardLarge = memo(function HotelCardLarge({
 
   const handleFavorite = () => {
     if (!isAuthenticated) {
-      const { showToast } = require('@/utils');
-      showToast.info('Faça login para salvar favoritos');
-      router.push('/auth');
+      showToast.info('Inicie sessão para guardar favoritos');
+      router.push({ pathname: '/auth', params: { returnTo: pathname } });
       return;
     }
 
@@ -99,6 +100,8 @@ export const HotelCardLarge = memo(function HotelCardLarge({
         onPress={handlePress}
         activeOpacity={1}
         style={shadows.card}
+        accessibilityRole="button"
+        accessibilityLabel={`${name}, ${location}`}
       >
         {/* Image */}
         <View className="w-full h-[200px] relative">

@@ -30,6 +30,9 @@ export class ReviewDto {
   @ApiProperty({ description: 'Hotel ID' })
   hotelId: number;
 
+  @ApiProperty({ description: 'How many users found this review helpful' })
+  helpfulCount: number;
+
   @ApiProperty({ description: 'Review author' })
   user: UserDto;
 }

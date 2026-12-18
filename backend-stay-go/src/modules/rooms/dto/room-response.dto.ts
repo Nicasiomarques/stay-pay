@@ -15,4 +15,22 @@ export class RoomResponseDto {
 
   @ApiProperty({ description: 'Room capacity' })
   capacity: number;
+
+  @ApiProperty({ description: 'Number of identical units of this room type' })
+  quantity: number;
+}
+
+export class RoomAvailabilityItemDto {
+  @ApiProperty() id: number;
+  @ApiProperty() type: string;
+  @ApiProperty() price: number;
+  @ApiProperty() capacity: number;
+  @ApiProperty() quantity: number;
+  @ApiProperty({ description: 'Units still free for the requested dates' }) remaining: number;
+  @ApiProperty({ description: 'remaining > 0 and capacity >= guests' }) available: boolean;
+}
+
+export class RoomAvailabilityResponseDto {
+  @ApiProperty({ description: 'At least one room is available' }) available: boolean;
+  @ApiProperty({ type: [RoomAvailabilityItemDto] }) rooms: RoomAvailabilityItemDto[];
 }

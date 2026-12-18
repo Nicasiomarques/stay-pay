@@ -1,4 +1,4 @@
-import { useReducer, useState, useMemo, useCallback } from 'react';
+import { useReducer, useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { useRouter } from 'next/router';
 import type { Hotel } from '@/types/api';
 import {
@@ -17,18 +17,24 @@ import {
 } from '@/types/hotel-filters';
 import { useDebounce } from '@/hooks/useDebounce';
 
-export function useHotelsFilters(hotels: Hotel[]) {
+export function useHotelsFilters() {
   const router = useRouter();
 
-  const initialState = useMemo(() => {
-    if (!router.isReady) return INITIAL_HOTEL_FILTERS;
-    const parsed = parseQueryParams(router.query);
-    return { ...INITIAL_HOTEL_FILTERS, ...parsed.filters };
-  }, [router.isReady]);
-
-  const [filters, dispatch] = useReducer(filtersReducer, initialState);
+  const [filters, dispatch] = useReducer(filtersReducer, INITIAL_HOTEL_FILTERS);
   const [sortBy, setSortBy] = useState<SortBy>('name');
   const [sortOrder, setSortOrder] = useState<SortOrder>('asc');
+
+  // Restore filters from the URL once the router has parsed the query string.
+  // (useReducer's initial state is captured on the first render, before router.isReady.)
+  const hydrated = useRef(false);
+  useEffect(() => {
+    if (!router.isReady || hydrated.current) return;
+    hydrated.current = true;
+    const parsed = parseQueryParams(router.query);
+    dispatch({ type: 'HYDRATE', payload: parsed.filters });
+    if (parsed.sortBy) setSortBy(parsed.sortBy);
+    if (parsed.sortOrder) setSortOrder(parsed.sortOrder);
+  }, [router.isReady, router.query]);
   const [viewMode, setViewMode] = useState<ViewMode>('table');
   const [showMoreFilters, setShowMoreFilters] = useState(false);
   const [expandedCategories, setExpandedCategories] = useState<Set<number>>(new Set());
@@ -75,70 +81,14 @@ export function useHotelsFilters(hotels: Hotel[]) {
 
   const needsClientSort = !isServerSort(sortBy);
 
-  const allAmenities = useMemo(() => {
-    const set = new Set<string>();
-    hotels.forEach((h) => h.amenities?.forEach((a) => set.add(a)));
-    return Array.from(set).sort().map((a) => ({ value: a, label: a }));
-  }, [hotels]);
-
   const queryParams = useMemo(
     () => toQueryParams(
-      { ...filters, priceMin: debouncedPriceMin, priceMax: debouncedPriceMax },
+      { ...filters, search: debouncedSearch, priceMin: debouncedPriceMin, priceMax: debouncedPriceMax },
       sortBy,
       sortOrder
     ),
-    [filters, debouncedPriceMin, debouncedPriceMax, sortBy, sortOrder]
+    [filters, debouncedSearch, debouncedPriceMin, debouncedPriceMax, sortBy, sortOrder]
   );
-
-  const clientFilteredHotels = useMemo(() => {
-    if (!needsClientFilter && !needsClientSort) return hotels;
-
-    let result = [...hotels];
-
-    if (filters.status !== 'all') {
-      result = result.filter((h) =>
-        filters.status === 'active' ? h.isActive !== false : h.isActive === false
-      );
-    }
-
-    if (filters.hasOffers) {
-      result = result.filter((h) => h.offers && h.offers.length > 0);
-    }
-
-    if (filters.hasBundle) {
-      result = result.filter((h) => !!h.bundle);
-    }
-
-    if (filters.minReviews > 0) {
-      result = result.filter((h) => h.reviews >= filters.minReviews);
-    }
-
-    if (filters.checkIn && filters.checkOut) {
-      const checkIn = new Date(filters.checkIn);
-      const checkOut = new Date(filters.checkOut);
-      result = result.filter((h) => {
-        if (!h.offers || h.offers.length === 0) return true;
-        return h.offers.some((offer) => {
-          if (!offer.isActive) return false;
-          const offerStart = new Date(offer.startDate);
-          const offerEnd = new Date(offer.endDate);
-          return offerStart <= checkOut && offerEnd >= checkIn;
-        });
-      });
-    }
-
-    if (needsClientSort) {
-      result.sort((a, b) => {
-        let comparison = 0;
-        if (sortBy === 'name') comparison = a.name.localeCompare(b.name);
-        else if (sortBy === 'location') comparison = a.location.localeCompare(b.location);
-        else if (sortBy === 'reviews') comparison = a.reviews - b.reviews;
-        return sortOrder === 'asc' ? comparison : -comparison;
-      });
-    }
-
-    return result;
-  }, [hotels, filters.status, filters.hasOffers, filters.hasBundle, filters.minReviews, filters.checkIn, filters.checkOut, sortBy, sortOrder, needsClientFilter, needsClientSort]);
 
   const syncToURL = useCallback(
     (newFilters: HotelFiltersState, newSortBy: SortBy, newSortOrder: SortOrder) => {
@@ -231,11 +181,79 @@ if (newFilters.amenities.length > 0) params.amenities = newFilters.amenities.joi
     hasActiveFilters,
     activeFilterCount,
     clearFilters,
-    clientFilteredHotels,
     expandedCategories,
     toggleCategories,
-    allAmenities,
     queryParams,
     needsClientFilter,
+    needsClientSort,
   };
+}
+
+type HotelsFiltersResult = ReturnType<typeof useHotelsFilters>;
+
+/**
+ * Filters/sorts that the API does not support are applied to the current page of results.
+ * Kept separate from useHotelsFilters so the query params can be computed before fetching.
+ */
+export function useClientHotelFilter(
+  hotels: Hotel[],
+  { filters, sortBy, sortOrder, needsClientFilter, needsClientSort }: Pick<HotelsFiltersResult, 'filters' | 'sortBy' | 'sortOrder' | 'needsClientFilter' | 'needsClientSort'>
+) {
+  const allAmenities = useMemo(() => {
+    const set = new Set<string>();
+    hotels.forEach((h) => h.amenities?.forEach((a) => set.add(a)));
+    return Array.from(set).sort().map((a) => ({ value: a, label: a }));
+  }, [hotels]);
+
+  const clientFilteredHotels = useMemo(() => {
+    if (!needsClientFilter && !needsClientSort) return hotels;
+
+    let result = [...hotels];
+
+    if (filters.status !== 'all') {
+      result = result.filter((h) =>
+        filters.status === 'active' ? h.isActive !== false : h.isActive === false
+      );
+    }
+
+    if (filters.hasOffers) {
+      result = result.filter((h) => h.offers && h.offers.length > 0);
+    }
+
+    if (filters.hasBundle) {
+      result = result.filter((h) => !!h.bundle);
+    }
+
+    if (filters.minReviews > 0) {
+      result = result.filter((h) => h.reviews >= filters.minReviews);
+    }
+
+    if (filters.checkIn && filters.checkOut) {
+      const checkIn = new Date(filters.checkIn);
+      const checkOut = new Date(filters.checkOut);
+      result = result.filter((h) => {
+        if (!h.offers || h.offers.length === 0) return true;
+        return h.offers.some((offer) => {
+          if (!offer.isActive) return false;
+          const offerStart = new Date(offer.startDate);
+          const offerEnd = new Date(offer.endDate);
+          return offerStart <= checkOut && offerEnd >= checkIn;
+        });
+      });
+    }
+
+    if (needsClientSort) {
+      result.sort((a, b) => {
+        let comparison = 0;
+        if (sortBy === 'name') comparison = a.name.localeCompare(b.name);
+        else if (sortBy === 'location') comparison = a.location.localeCompare(b.location);
+        else if (sortBy === 'reviews') comparison = a.reviews - b.reviews;
+        return sortOrder === 'asc' ? comparison : -comparison;
+      });
+    }
+
+    return result;
+  }, [hotels, filters.status, filters.hasOffers, filters.hasBundle, filters.minReviews, filters.checkIn, filters.checkOut, sortBy, sortOrder, needsClientFilter, needsClientSort]);
+
+  return { allAmenities, clientFilteredHotels };
 }

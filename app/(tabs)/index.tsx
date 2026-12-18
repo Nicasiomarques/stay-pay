@@ -25,7 +25,8 @@ import {
 import { useRecentlyViewed } from '@/hooks/useRecentlyViewed';
 import { SearchModal } from '@/components/search';
 import { haptics } from '@/utils/haptics';
-import { LoadingText } from '@/components/ui';
+import { LoadingText, InlineError } from '@/components/ui';
+import { SkeletonHotelCard } from '@/components/skeletons';
 import { ArrowRight } from 'lucide-react-native';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
@@ -42,8 +43,18 @@ export default function HomeScreen() {
   const isUserAuthenticated = useIsAuthenticated();
 
   // Fetch data from API - public data (doesn't require auth)
-  const { data: popularHotels, isLoading: isLoadingHotels } = usePopularHotels();
-  const { data: trendingDestinations, isLoading: isLoadingDestinations } = useTrendingDestinations();
+  const {
+    data: popularHotels,
+    isLoading: isLoadingHotels,
+    error: popularError,
+    refetch: refetchPopular,
+  } = usePopularHotels();
+  const {
+    data: trendingDestinations,
+    isLoading: isLoadingDestinations,
+    error: destinationsError,
+    refetch: refetchDestinations,
+  } = useTrendingDestinations();
   
   // Private data - only fetch when authenticated
   const { data: userProfile } = useUserProfile({ 
@@ -63,7 +74,7 @@ export default function HomeScreen() {
   }, [favorites]);
   
   const { recentlyViewed } = useRecentlyViewed();
-  const { data: offersData, isLoading: isLoadingOffers } = useOffers({ limit: 10 });
+  const { data: offersData } = useOffers({ limit: 10 });
 
   const { userLocation, requestPermission } = useUserLocation();
   const { data: nearbyHotels, isLoading: isLoadingNearby } = useNearbyHotels(
@@ -102,8 +113,10 @@ export default function HomeScreen() {
     router.push('/search');
   };
 
+  // "Ver todos" lists every property, so clear any location left from a previous search
   const handleSeeAll = () => {
     haptics.light();
+    setSearchLocation('');
     router.push('/search');
   };
 
@@ -126,14 +139,16 @@ export default function HomeScreen() {
         {offersData?.offers && offersData.offers.length > 0 && (
           <View className="mt-6">
             <View className="flex-row items-center justify-between px-5">
-              <Text className="text-lg font-bold text-gray-900">
-                Promoções Imperdíveis
+              <Text className="text-lg font-bold text-gray-900" accessibilityRole="header">
+                Promoções imperdíveis
               </Text>
               <TouchableOpacity
                 onPress={() => router.push('/special-offers')}
-                className="flex-row items-center gap-1"
+                className="flex-row items-center gap-1 min-h-[44px] pl-3"
+                accessibilityRole="link"
+                accessibilityLabel="Ver todas as promoções"
               >
-                <Text className="text-sm text-[#0E64D2] font-medium">Ver todas</Text>
+                <Text className="text-sm text-primary font-medium">Ver todas</Text>
                 <ArrowRight size={16} color="#0E64D2" />
               </TouchableOpacity>
             </View>
@@ -165,7 +180,7 @@ export default function HomeScreen() {
         {/* Estadia por Hora (Pensões) */}
         {pensoes.length > 0 && (
           <View className="mt-6">
-            <SectionHeader title="Estadia por Hora" onSeeAll={handleSeeAll} />
+            <SectionHeader title="Estadia por hora" showSeeAll={false} />
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
@@ -192,11 +207,14 @@ export default function HomeScreen() {
           </View>
         )}
 
-        {/* Destinos em Alta */}
+        {/* Destinos em Alta (cidades com mais alojamentos) */}
+        {(isLoadingDestinations || destinationsError || (trendingDestinations?.length ?? 0) > 0) && (
         <View className="mt-6">
-          <SectionHeader title="Destinos em Alta" onSeeAll={handleSeeAll} />
+          <SectionHeader title="Destinos em alta" onSeeAll={handleSeeAll} />
           {isLoadingDestinations ? (
             <LoadingText />
+          ) : destinationsError ? (
+            <InlineError error={destinationsError} onRetry={() => refetchDestinations()} />
           ) : (
             <ScrollView
               horizontal
@@ -205,35 +223,37 @@ export default function HomeScreen() {
             >
               {trendingDestinations?.map((destination, index) => (
                 <DestinationCard
-                  key={destination.id || `${destination.name}-${index}`}
+                  key={destination.name}
                   name={destination.name}
-                  province={destination.province}
                   image={destination.image}
-                  hotelsCount={destination.hotelsCount}
-                  trending={destination.trending}
+                  hotelsCount={destination.hotelCount}
+                  trending={index === 0}
                   onPress={() => handleDestinationPress(destination.name)}
                 />
               ))}
             </ScrollView>
           )}
         </View>
+        )}
 
-        {/* Perto de Você */}
+        {/* Perto de si */}
         <View className="mt-6">
           <SectionHeader
-            title="Perto de Você"
+            title="Perto de si"
             onSeeAll={!userLocation ? () => requestPermission() : handleSeeAll}
           />
           {!userLocation ? (
             <TouchableOpacity
               onPress={requestPermission}
               className="mx-5 p-4 bg-white rounded-2xl border border-gray-200 items-center"
+              accessibilityRole="button"
+              accessibilityLabel="Ativar localização para ver hotéis perto de si"
             >
               <Text className="text-gray-500 text-sm text-center">
                 Ative a localização para descobrir hotéis perto de si
               </Text>
-              <Text className="text-[#0E64D2] text-sm font-medium mt-2">
-                Ativar Localização
+              <Text className="text-primary text-sm font-medium mt-2">
+                Ativar localização
               </Text>
             </TouchableOpacity>
           ) : isLoadingNearby ? (
@@ -269,7 +289,7 @@ export default function HomeScreen() {
         {/* Vistos Recentemente */}
         {recentlyViewed.length > 0 && (
           <View className="mt-6">
-            <SectionHeader title="Vistos Recentemente" showSeeAll={false} />
+            <SectionHeader title="Vistos recentemente" showSeeAll={false} />
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
@@ -291,9 +311,21 @@ export default function HomeScreen() {
 
         {/* Mais Populares */}
         <View className="mt-6">
-          <SectionHeader title="Mais Populares" onSeeAll={handleSeeAll} />
+          <SectionHeader title="Mais populares" onSeeAll={handleSeeAll} />
           {isLoadingHotels ? (
-            <LoadingText />
+            <ScrollView
+              horizontal
+              scrollEnabled={false}
+              contentContainerStyle={{ paddingHorizontal: 20, gap: CARD_GAP }}
+              accessibilityLabel="A carregar alojamentos"
+            >
+              <SkeletonHotelCard />
+              <SkeletonHotelCard />
+            </ScrollView>
+          ) : popularError ? (
+            <InlineError error={popularError} onRetry={() => refetchPopular()} />
+          ) : !popularHotels?.length ? (
+            <LoadingText message="Ainda não há alojamentos disponíveis." />
           ) : (
             <ScrollView
               horizontal

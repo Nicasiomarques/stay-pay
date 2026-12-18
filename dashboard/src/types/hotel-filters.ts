@@ -35,7 +35,8 @@ export type HotelFiltersAction =
   | { type: 'SET_CHECK_IN'; payload: string }
   | { type: 'SET_CHECK_OUT'; payload: string }
   | { type: 'SET_PAGE'; payload: number }
-  | { type: 'CLEAR_ALL' };
+  | { type: 'CLEAR_ALL' }
+  | { type: 'HYDRATE'; payload: Partial<HotelFiltersState> };
 
 export interface HotelFiltersQuery {
   location?: string;
@@ -225,6 +226,8 @@ export function filtersReducer(state: HotelFiltersState, action: HotelFiltersAct
       return { ...state, page: action.payload };
     case 'CLEAR_ALL':
       return { ...INITIAL_HOTEL_FILTERS };
+    case 'HYDRATE':
+      return { ...INITIAL_HOTEL_FILTERS, ...action.payload };
     default:
       return state;
   }
