@@ -1,7 +1,7 @@
 import React, { useRef, memo } from 'react';
 import { View, Text, Image, TouchableOpacity } from 'react-native';
 import * as Animatable from 'react-native-animatable';
-import { MapPin, Bed, Bath, Users, Clock } from 'lucide-react-native';
+import { MapPin, Users, Clock } from 'lucide-react-native';
 import { haptics } from '@/utils/haptics';
 import { shadows } from '@/utils/shadows';
 import { useRouter, usePathname } from 'expo-router';
@@ -18,9 +18,10 @@ interface HotelCardLargeProps {
   rating: number;
   reviews: number;
   price: number;
-  beds?: number;
-  baths?: number;
-  guests?: number;
+  /** Real amenities of the property (first ones are shown). Omitted → row hidden. */
+  amenities?: string[];
+  /** Largest room capacity, when known. Omitted → not shown (never a made-up default). */
+  maxGuests?: number;
   isFavorite?: boolean;
   onFavoritePress?: () => void;
   /** Hotel category (e.g. hotel, pensao, luxury, resort) */
@@ -39,9 +40,8 @@ export const HotelCardLarge = memo(function HotelCardLarge({
   rating,
   reviews,
   price,
-  beds = 2,
-  baths = 2,
-  guests = 4,
+  amenities,
+  maxGuests,
   isFavorite = false,
   onFavoritePress,
   category,
@@ -101,7 +101,7 @@ export const HotelCardLarge = memo(function HotelCardLarge({
         activeOpacity={1}
         style={shadows.card}
         accessibilityRole="button"
-        accessibilityLabel={`${name}, ${location}`}
+        accessibilityLabel={`${name}, ${location}, ${isPensao && minHourlyPrice ? `${formatCurrency(minHourlyPrice.price)} por ${minHourlyPrice.duration} horas` : `${formatCurrency(price)} por noite`}`}
       >
         {/* Image */}
         <View className="w-full h-[200px] relative">
@@ -142,7 +142,11 @@ export const HotelCardLarge = memo(function HotelCardLarge({
                 <Text className="text-xs text-gray-500">/ {minHourlyPrice.duration}h</Text>
               </View>
             ) : (
-              <Text className="text-lg font-bold text-secondary">{formatCurrency(price)}</Text>
+              <View className="items-end">
+                {/* secondary-dark: 3.8:1 on white (large text); #10B981 gave 2.5:1 */}
+                <Text className="text-lg font-bold text-secondary-dark">{formatCurrency(price)}</Text>
+                <Text className="text-xs text-gray-500">/ noite</Text>
+              </View>
             )}
           </View>
 
@@ -155,21 +159,22 @@ export const HotelCardLarge = memo(function HotelCardLarge({
             <Text className="text-[13px] text-gray-500">{formatReviewCount(reviews)}</Text>
           </View>
 
-          {/* Specs Row */}
-          <View className="flex-row gap-4">
-            <View className="flex-row items-center gap-1.5">
-              <Bed size={14} color="#737373" strokeWidth={2} />
-              <Text className="text-[13px] text-gray-500 font-medium">{beds} Camas</Text>
+          {/* Specs Row — only data the API returned (beds/WC were hard-coded before) */}
+          {(maxGuests || (amenities && amenities.length > 0)) ? (
+            <View className="flex-row flex-wrap items-center gap-x-4 gap-y-1">
+              {maxGuests ? (
+                <View className="flex-row items-center gap-1.5">
+                  <Users size={14} color="#737373" strokeWidth={2} />
+                  <Text className="text-[13px] text-gray-500 font-medium">Até {maxGuests} hóspedes</Text>
+                </View>
+              ) : null}
+              {amenities?.slice(0, 3).map((amenity) => (
+                <Text key={amenity} className="text-[13px] text-gray-500 font-medium">
+                  {amenity}
+                </Text>
+              ))}
             </View>
-            <View className="flex-row items-center gap-1.5">
-              <Bath size={14} color="#737373" strokeWidth={2} />
-              <Text className="text-[13px] text-gray-500 font-medium">{baths} WC</Text>
-            </View>
-            <View className="flex-row items-center gap-1.5">
-              <Users size={14} color="#737373" strokeWidth={2} />
-              <Text className="text-[13px] text-gray-500 font-medium">{guests} Hóspedes</Text>
-            </View>
-          </View>
+          ) : null}
         </View>
       </TouchableOpacity>
     </Animatable.View>
@@ -184,6 +189,9 @@ export const HotelCardLarge = memo(function HotelCardLarge({
     prevProps.reviews === nextProps.reviews &&
     prevProps.price === nextProps.price &&
     prevProps.isFavorite === nextProps.isFavorite &&
-    prevProps.category === nextProps.category
+    prevProps.category === nextProps.category &&
+    prevProps.maxGuests === nextProps.maxGuests &&
+    prevProps.amenities === nextProps.amenities &&
+    prevProps.isAuthenticated === nextProps.isAuthenticated
   );
 });

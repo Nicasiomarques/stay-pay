@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { View, Text, ScrollView, Dimensions, TouchableOpacity } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useBooking, useUserLocation } from '@/contexts';
@@ -21,23 +21,27 @@ import {
   RecentlyViewedCard,
   SectionHeader,
   OfferCard,
+  CardRail,
 } from '@/components/home-screen';
+import { PageContainer, StateMessage } from '@/components/layout';
+import { useBreakpoint } from '@/hooks/useBreakpoint';
+import type { SearchMode } from '@/utils/filters';
+import type { Hotel } from '@/types';
 import { useRecentlyViewed } from '@/hooks/useRecentlyViewed';
 import { SearchModal } from '@/components/search';
 import { haptics } from '@/utils/haptics';
 import { LoadingText, InlineError } from '@/components/ui';
 import { SkeletonHotelCard } from '@/components/skeletons';
-import { ArrowRight } from 'lucide-react-native';
+import { ArrowRight, Building2 } from 'lucide-react-native';
 
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const CARD_GAP = 16;
-const CARD_WIDTH = SCREEN_WIDTH * 0.45;
 
 export default function HomeScreen() {
   const router = useRouter();
   const { setSearchLocation } = useBooking();
   const [searchModalVisible, setSearchModalVisible] = useState(false);
-  const [searchMode, setSearchMode] = useState<'hotels' | 'pensoes'>('hotels');
+  const [searchMode, setSearchMode] = useState<SearchMode>('hotels');
+  const { isWide } = useBreakpoint();
   
   // Check if user is authenticated
   const isUserAuthenticated = useIsAuthenticated();
@@ -96,29 +100,52 @@ export default function HomeScreen() {
     setSearchModalVisible(true);
   };
 
-  const handleModeChange = (mode: 'hotels' | 'pensoes') => {
+  const handleModeChange = (mode: SearchMode) => {
     haptics.light();
     setSearchMode(mode);
   };
 
+  // The search term and mode also go in the URL (?q=&tipo=) so web refresh / back keep them
+  const goToSearch = (location: string, mode: SearchMode = 'hotels') => {
+    setSearchLocation(location);
+    router.push({
+      pathname: '/search',
+      params: { ...(location ? { q: location } : {}), ...(mode === 'hourly' ? { tipo: 'por-hora' } : {}) },
+    });
+  };
+
   const handleSearchFromModal = (selectedLocation: string) => {
     haptics.medium();
-    setSearchLocation(selectedLocation);
-    router.push('/search');
+    goToSearch(selectedLocation, searchMode);
   };
 
   const handleDestinationPress = (destination: string) => {
     haptics.light();
-    setSearchLocation(destination);
-    router.push('/search');
+    goToSearch(destination);
   };
 
   // "Ver todos" lists every property, so clear any location left from a previous search
   const handleSeeAll = () => {
     haptics.light();
-    setSearchLocation('');
-    router.push('/search');
+    goToSearch('');
   };
+
+  const renderCompact = (hotel: Hotel, width: number) => (
+    <HotelCardCompact
+      id={hotel.id}
+      name={hotel.name}
+      location={hotel.location}
+      image={hotel.image}
+      rating={hotel.rating}
+      price={hotel.price}
+      category={hotel.category === 'pensao' ? 'pensao' : 'hotel'}
+      pensaoDetails={hotel.pensaoDetails}
+      isFavorite={favoriteHotelIds.has(hotel.id)}
+      onFavoritePress={() => toggleFavoriteMutation.mutate({ hotelId: hotel.id, isFavorite: favoriteHotelIds.has(hotel.id) })}
+      isAuthenticated={isUserAuthenticated}
+      style={{ width }}
+    />
+  );
 
   return (
     <SafeAreaView className="flex-1 bg-gray-50" edges={['top']}>
@@ -130,10 +157,13 @@ export default function HomeScreen() {
         {/* Search Header */}
         <SearchHeader
           onSearchPress={handleSearchPress}
+          onSubmitSearch={(q) => goToSearch(q, searchMode)}
           userName={firstName}
           mode={searchMode}
           onModeChange={handleModeChange}
         />
+
+        <PageContainer>
 
         {/* Promoções Imperdíveis - Bundle Offers da API */}
         {offersData?.offers && offersData.offers.length > 0 && (
@@ -154,8 +184,8 @@ export default function HomeScreen() {
             </View>
             <ScrollView
               horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 12 }}
+              showsHorizontalScrollIndicator={isWide}
+              contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 12, paddingBottom: isWide ? 8 : 0 }}
             >
               {offersData.offers.slice(0, 5).map((offer) => (
                 <OfferCard
@@ -180,30 +210,14 @@ export default function HomeScreen() {
         {/* Estadia por Hora (Pensões) */}
         {pensoes.length > 0 && (
           <View className="mt-6">
-            <SectionHeader title="Estadia por hora" showSeeAll={false} />
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={{ paddingHorizontal: 20, gap: CARD_GAP }}
-            >
-              {pensoes.map((pensao) => (
-                <HotelCardCompact
-                  key={pensao.id}
-                  id={pensao.id}
-                  name={pensao.name}
-                  location={pensao.location}
-                  image={pensao.image}
-                  rating={pensao.rating}
-                  price={pensao.price}
-                  category={pensao.category}
-                  pensaoDetails={pensao.pensaoDetails}
-                  isFavorite={favoriteHotelIds.has(pensao.id)}
-                  onFavoritePress={() => toggleFavoriteMutation.mutate({ hotelId: pensao.id, isFavorite: favoriteHotelIds.has(pensao.id) })}
-                  isAuthenticated={isUserAuthenticated}
-                  style={{ width: CARD_WIDTH }}
-                />
-              ))}
-            </ScrollView>
+            <SectionHeader
+              title="Estadia por hora"
+              onSeeAll={() => {
+                haptics.light();
+                goToSearch('', 'hourly');
+              }}
+            />
+            <CardRail items={pensoes} keyOf={(h) => h.id} renderItem={renderCompact} />
           </View>
         )}
 
@@ -218,8 +232,8 @@ export default function HomeScreen() {
           ) : (
             <ScrollView
               horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={{ paddingHorizontal: 20 }}
+              showsHorizontalScrollIndicator={isWide}
+              contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: isWide ? 8 : 0 }}
             >
               {trendingDestinations?.map((destination, index) => (
                 <DestinationCard
@@ -259,30 +273,11 @@ export default function HomeScreen() {
           ) : isLoadingNearby ? (
             <LoadingText />
           ) : (
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={{ paddingHorizontal: 20, gap: CARD_GAP }}
-            >
-              {(nearbyHotels && nearbyHotels.length > 0
-                ? nearbyHotels.slice(0, 6)
-                : popularHotels?.slice(0, 6) ?? []
-              ).map((hotel) => (
-                <HotelCardCompact
-                  key={hotel.id}
-                  id={hotel.id}
-                  name={hotel.name}
-                  location={hotel.location}
-                  image={hotel.image}
-                  rating={hotel.rating}
-                  price={hotel.price}
-                  isFavorite={favoriteHotelIds.has(hotel.id)}
-                  onFavoritePress={() => toggleFavoriteMutation.mutate({ hotelId: hotel.id, isFavorite: favoriteHotelIds.has(hotel.id) })}
-                  isAuthenticated={isUserAuthenticated}
-                  style={{ width: CARD_WIDTH }}
-                />
-              ))}
-            </ScrollView>
+            <CardRail
+              items={(nearbyHotels && nearbyHotels.length > 0 ? nearbyHotels : popularHotels ?? []).slice(0, isWide ? 4 : 6)}
+              keyOf={(h) => h.id}
+              renderItem={renderCompact}
+            />
           )}
         </View>
 
@@ -292,8 +287,8 @@ export default function HomeScreen() {
             <SectionHeader title="Vistos recentemente" showSeeAll={false} />
             <ScrollView
               horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={{ paddingHorizontal: 20 }}
+              showsHorizontalScrollIndicator={isWide}
+              contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: isWide ? 8 : 0 }}
             >
               {recentlyViewed.map((hotel) => (
                 <RecentlyViewedCard
@@ -325,31 +320,17 @@ export default function HomeScreen() {
           ) : popularError ? (
             <InlineError error={popularError} onRetry={() => refetchPopular()} />
           ) : !popularHotels?.length ? (
-            <LoadingText message="Ainda não há alojamentos disponíveis." />
+            <StateMessage
+              icon={Building2}
+              title="Ainda não há alojamentos disponíveis"
+              message="Quando forem publicados alojamentos, aparecem aqui."
+              primaryAction={{ label: 'Atualizar', onPress: () => { void refetchPopular(); } }}
+            />
           ) : (
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={{ paddingHorizontal: 20, gap: CARD_GAP }}
-            >
-{popularHotels?.slice(0, 8).map((hotel) => (
-                <HotelCardCompact
-                  key={hotel.id}
-                  id={hotel.id}
-                  name={hotel.name}
-                  location={hotel.location}
-                  image={hotel.image}
-                  rating={hotel.rating}
-                  price={hotel.price}
-                  isFavorite={favoriteHotelIds.has(hotel.id)}
-                  onFavoritePress={() => toggleFavoriteMutation.mutate({ hotelId: hotel.id, isFavorite: favoriteHotelIds.has(hotel.id) })}
-                  isAuthenticated={isUserAuthenticated}
-                  style={{ width: CARD_WIDTH }}
-                />
-              ))}
-            </ScrollView>
+            <CardRail items={popularHotels.slice(0, 8)} keyOf={(h) => h.id} renderItem={renderCompact} />
           )}
         </View>
+        </PageContainer>
       </ScrollView>
 
       {/* Search Modal */}

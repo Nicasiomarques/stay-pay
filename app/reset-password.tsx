@@ -8,6 +8,7 @@ import { useState } from 'react';
 import { View, Text, KeyboardAvoidingView, Platform, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { PageContainer } from '@/components/layout/PageContainer';
 import { KeyRound, Lock } from 'lucide-react-native';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -112,7 +113,8 @@ export default function ResetPasswordScreen() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          <View className="flex-1 px-6 pt-8 pb-8">
+          {/* Form column: readable width on tablet/desktop (was full window width) */}
+          <PageContainer width="form" gutter={24} style={{ flexGrow: 1, paddingTop: 32, paddingBottom: 32 }}>
             <Text className="text-2xl font-bold text-gray-900 mb-2" accessibilityRole="header">
               Introduza o código
             </Text>
@@ -201,7 +203,7 @@ export default function ResetPasswordScreen() {
             >
               Alterar palavra-passe
             </Button>
-          </View>
+          </PageContainer>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

@@ -8,6 +8,8 @@ const API_INTERNAL_URL = (process.env.API_INTERNAL_URL || 'http://localhost:3000
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Self-contained server bundle for the Docker image (see Dockerfile); `next start` is unaffected.
+  ...(process.env.NEXT_OUTPUT === 'standalone' && { output: 'standalone' }),
   // The repo root has its own lockfile; pin the dashboard as the workspace root.
   outputFileTracingRoot: __dirname,
   turbopack: {

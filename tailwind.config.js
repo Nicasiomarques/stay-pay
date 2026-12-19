@@ -35,11 +35,9 @@ module.exports = {
         warning: '#F59E0B',
         error: '#EF4444',
       },
-      fontFamily: {
-        regular: ['System'],
-        medium: ['System-Medium'],
-        bold: ['System-Bold'],
-      },
+      // No custom fontFamily: keys named `medium`/`bold` generated `font-medium`/`font-bold`
+      // classes that set fontFamily "System-Medium"/"System-Bold", which do not exist on web
+      // (text fell back to a serif font). The platform system font plus fontWeight is used instead.
       fontSize: {
         xs: '12px',
         sm: '14px',

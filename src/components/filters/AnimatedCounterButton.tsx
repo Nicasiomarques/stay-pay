@@ -37,7 +37,7 @@ export function AnimatedCounterButton({ type, onPress, disabled }: AnimatedCount
   return (
     <Animatable.View ref={btnRef}>
       <TouchableOpacity
-        className={`w-9 h-9 rounded-full bg-gray-100 items-center justify-center border border-gray-200 ${
+        className={`w-11 h-11 rounded-full bg-gray-100 items-center justify-center border border-gray-200 ${
           disabled ? 'opacity-50' : ''
         }`}
         onPressIn={handlePressIn}

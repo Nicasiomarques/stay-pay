@@ -21,6 +21,7 @@ import {
   ScrollView,
 } from 'react-native';
 import { useRouter, useLocalSearchParams, type Href } from 'expo-router';
+import { PageContainer } from '@/components/layout/PageContainer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { 
   Mail, 
@@ -131,7 +132,8 @@ export default function AuthScreen() {
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-        <View className="flex-1 px-6 pt-12 pb-8">
+        {/* Form column: readable width on tablet/desktop (was full window width) */}
+        <PageContainer width="form" gutter={24} style={{ flexGrow: 1, paddingTop: 48, paddingBottom: 32 }}>
           {/* Header */}
           <View className="items-center mb-10">
             {/* Logo/Brand */}
@@ -241,7 +243,7 @@ export default function AuthScreen() {
               </Text>
             </TouchableOpacity>
           </View>
-        </View>
+        </PageContainer>
       </ScrollView>
     </KeyboardAvoidingView>
   );
