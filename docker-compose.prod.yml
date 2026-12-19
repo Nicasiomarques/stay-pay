@@ -32,6 +32,23 @@ services:
         condition: service_healthy
     restart: "no"
 
+  # One-shot, opt-in: imports the real Luanda establishments (prisma/data/luanda-hotels.json) and the
+  # superuser. Does nothing unless IMPORT_HOTELS=true. Never deletes or changes existing rows.
+  import:
+    build:
+      context: ./backend-stay-go
+      dockerfile: docker/Dockerfile
+      target: tools
+    environment:
+      DATABASE_URL: postgresql://staygo:${POSTGRES_PASSWORD}@db:5432/staygo?schema=public
+      IMPORT_HOTELS: ${IMPORT_HOTELS:-false}
+      SEED_SUPERUSER_EMAIL: ${SEED_SUPERUSER_EMAIL:-admin@staygo.ao}
+      SEED_SUPERUSER_PASSWORD: ${SEED_SUPERUSER_PASSWORD:-}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: "no"
+
   api:
     build:
       context: ./backend-stay-go

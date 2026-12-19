@@ -1,0 +1,5032 @@
+{
+ "source": "OpenStreetMap via Overpass API, bbox Luanda (-9.05,13.05,-8.70,13.40), fetched 2026-12-19",
+ "license": "Location data © OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright). Photos from Wikimedia Commons under the licenses listed per hotel.",
+ "hotels": [
+  {
+   "osmId": "node/5151070840",
+   "name": "ABS-Guest House",
+   "category": "PENSAO",
+   "location": "Avenida Murtala Mohamed (Ex Avenida Marchal Gomes da Costa) 5, Luanda",
+   "latitude": -8.7697117,
+   "longitude": 13.2532883,
+   "distance": "5.6 km",
+   "rating": 3.9,
+   "basePrice": 18000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "ABS-Guest House em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: 104artsuites (CC BY-SA 4.0, Wikimedia Commons); IHG (CC BY-SA 4.0, Wikimedia Commons); PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Simples",
+     "price": 18000,
+     "capacity": 1,
+     "quantity": 6
+    },
+    {
+     "type": "Quarto Duplo",
+     "price": 25000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac",
+    "tv"
+   ],
+   "phone": "+244 930 038 049",
+   "website": "https://www.abs-guesthouse.com/"
+  },
+  {
+   "osmId": "node/8849532954",
+   "name": "Albergaria 3 Lu's",
+   "category": "PENSAO",
+   "location": "Luanda",
+   "latitude": -8.8928376,
+   "longitude": 13.2108542,
+   "distance": "8.9 km",
+   "rating": 3.6,
+   "basePrice": 18000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Albergaria 3 Lu's em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons); Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Simples",
+     "price": 18000,
+     "capacity": 1,
+     "quantity": 6
+    },
+    {
+     "type": "Quarto Duplo",
+     "price": 25000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac",
+    "tv"
+   ],
+   "phone": "+244 932 375 807, +244 923 416 994",
+   "website": null
+  },
+  {
+   "osmId": "node/5977867672",
+   "name": "Aldeamento da Mulemba",
+   "category": "RESORT",
+   "location": "Luanda",
+   "latitude": -8.7861109,
+   "longitude": 13.3083334,
+   "distance": "9.2 km",
+   "rating": 4.3,
+   "basePrice": 110000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/BHA_Nassau%2C_Paradise_Island%2C_Atlantis_Resort_001.jpg/960px-BHA_Nassau%2C_Paradise_Island%2C_Atlantis_Resort_001.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Aldeamento da Mulemba em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Mattes (CC BY 2.0 de, Wikimedia Commons); Der-wuppertaler (CC BY-SA 3.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Vista Mar",
+     "price": 110000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Bungalow Familiar",
+     "price": 180000,
+     "capacity": 4,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "pool",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "way/577539819",
+   "name": "Apart-hotel Tropicana",
+   "category": "BOUTIQUE",
+   "location": "Avenida Comandante Valódia (ex Combatentes), Luanda",
+   "latitude": -8.8174485,
+   "longitude": 13.2455635,
+   "distance": "1.7 km",
+   "rating": 4.1,
+   "basePrice": 70000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Apart-hotel Tropicana em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Ithadidi (CC BY-SA 4.0, Wikimedia Commons); Mattes (CC BY 2.0 de, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Estúdio",
+     "price": 70000,
+     "capacity": 2,
+     "quantity": 8
+    },
+    {
+     "type": "Apartamento T1",
+     "price": 95000,
+     "capacity": 3,
+     "quantity": 6
+    },
+    {
+     "type": "Apartamento T2",
+     "price": 140000,
+     "capacity": 4,
+     "quantity": 3
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "ac",
+    "tv",
+    "laundry"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "way/148720963",
+   "name": "Aparthotel Colinas do Sol",
+   "category": "BOUTIQUE",
+   "location": "Via S7A S/N, Talatona, Luanda",
+   "latitude": -8.9221075,
+   "longitude": 13.1801156,
+   "distance": "13.1 km",
+   "rating": 4.2,
+   "basePrice": 70000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Aparthotel Colinas do Sol em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Ithadidi (CC BY-SA 4.0, Wikimedia Commons); Mattes (CC BY 2.0 de, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Estúdio",
+     "price": 70000,
+     "capacity": 2,
+     "quantity": 8
+    },
+    {
+     "type": "Apartamento T1",
+     "price": 95000,
+     "capacity": 3,
+     "quantity": 6
+    },
+    {
+     "type": "Apartamento T2",
+     "price": 140000,
+     "capacity": 4,
+     "quantity": 3
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "ac",
+    "tv",
+    "laundry"
+   ],
+   "phone": null,
+   "website": "https://sunlifeangola.wixsite.com/colinasdosol"
+  },
+  {
+   "osmId": "node/6190679185",
+   "name": "Aparthotel Flamingo",
+   "category": "BOUTIQUE",
+   "location": "Avenida P Marien Ngouabi 37, Luanda",
+   "latitude": -8.8255302,
+   "longitude": 13.2297755,
+   "distance": "1.2 km",
+   "rating": 4.5,
+   "basePrice": 70000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Aparthotel Flamingo em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: IHG (CC BY-SA 4.0, Wikimedia Commons); PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons); Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Estúdio",
+     "price": 70000,
+     "capacity": 2,
+     "quantity": 8
+    },
+    {
+     "type": "Apartamento T1",
+     "price": 95000,
+     "capacity": 3,
+     "quantity": 6
+    },
+    {
+     "type": "Apartamento T2",
+     "price": 140000,
+     "capacity": 4,
+     "quantity": 3
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "ac",
+    "tv",
+    "laundry"
+   ],
+   "phone": "+244 222 338 598",
+   "website": null
+  },
+  {
+   "osmId": "node/1042251449",
+   "name": "Arroeira",
+   "category": "HOTEL",
+   "location": "Luanda",
+   "latitude": -8.7711504,
+   "longitude": 13.3848121,
+   "distance": "17.7 km",
+   "rating": 4.2,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Arroeira em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons); Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/5253864540",
+   "name": "Atlântico Sul",
+   "category": "BOUTIQUE",
+   "location": "Luanda",
+   "latitude": -8.9261215,
+   "longitude": 13.1820134,
+   "distance": "13.5 km",
+   "rating": 4.1,
+   "basePrice": 70000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Atlântico Sul em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: IHG (CC BY-SA 4.0, Wikimedia Commons); PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons); Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Estúdio",
+     "price": 70000,
+     "capacity": 2,
+     "quantity": 8
+    },
+    {
+     "type": "Apartamento T1",
+     "price": 95000,
+     "capacity": 3,
+     "quantity": 6
+    },
+    {
+     "type": "Apartamento T2",
+     "price": 140000,
+     "capacity": 4,
+     "quantity": 3
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "ac",
+    "tv",
+    "laundry"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/14320256047",
+   "name": "Baleia Guest House",
+   "category": "RESORT",
+   "location": "Avenida Murtala Mohamed, Ilha de, Luanda",
+   "latitude": -8.7863093,
+   "longitude": 13.2325927,
+   "distance": "3.2 km",
+   "rating": 4.3,
+   "basePrice": 110000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Baleia Guest House em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons); IHG (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Vista Mar",
+     "price": 110000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Bungalow Familiar",
+     "price": 180000,
+     "capacity": 4,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "pool",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv"
+   ],
+   "phone": "+244 935 386 006",
+   "website": "https://www.fortalezagh.com/properties/baleia-guest-house/"
+  },
+  {
+   "osmId": "node/5148614596",
+   "name": "Bay In",
+   "category": "RESORT",
+   "location": "Avenida Murtala Mohamed (Ex Avenida Marchal Gomes da Costa), Luanda",
+   "latitude": -8.7955404,
+   "longitude": 13.2249918,
+   "distance": "2.2 km",
+   "rating": 4.4,
+   "basePrice": 110000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/2013-01-15_Sangri-La_Cebu_Infinity_pool_pano.jpeg/960px-2013-01-15_Sangri-La_Cebu_Infinity_pool_pano.jpeg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/2013-01-15_Sangri-La_Cebu_Infinity_pool_pano.jpeg/960px-2013-01-15_Sangri-La_Cebu_Infinity_pool_pano.jpeg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Bay In em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Nsaa (CC BY-SA 3.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Vista Mar",
+     "price": 110000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Bungalow Familiar",
+     "price": 180000,
+     "capacity": 4,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "pool",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/6041723785",
+   "name": "Cantinho Residencial",
+   "category": "PENSAO",
+   "location": "Luanda",
+   "latitude": -8.8964857,
+   "longitude": 13.1917388,
+   "distance": "10.0 km",
+   "rating": 3.9,
+   "basePrice": 18000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Cantinho Residencial em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Simples",
+     "price": 18000,
+     "capacity": 1,
+     "quantity": 6
+    },
+    {
+     "type": "Quarto Duplo",
+     "price": 25000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/14320242665",
+   "name": "Carla Guesthouse",
+   "category": "PENSAO",
+   "location": "Avenida Talatona, Talatona, Luanda",
+   "latitude": -8.9052344,
+   "longitude": 13.1968427,
+   "distance": "10.7 km",
+   "rating": 4.0,
+   "basePrice": 18000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Carla Guesthouse em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons); Matti Blume (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Simples",
+     "price": 18000,
+     "capacity": 1,
+     "quantity": 6
+    },
+    {
+     "type": "Quarto Duplo",
+     "price": 25000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac",
+    "tv"
+   ],
+   "phone": "+244 926 372 252",
+   "website": "https://www.fortalezagh.com/properties/carla-guesthouse/"
+  },
+  {
+   "osmId": "node/14393445026",
+   "name": "Casa Linda",
+   "category": "PENSAO",
+   "location": "Rua Marechal Brós Tito, Miramar, Luanda",
+   "latitude": -8.8132408,
+   "longitude": 13.242762,
+   "distance": "1.4 km",
+   "rating": 4.0,
+   "basePrice": 18000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG"
+   ],
+   "ownPhoto": false,
+   "description": "Casa Linda em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Matti Blume (CC BY-SA 4.0, Wikimedia Commons); Ithadidi (CC BY-SA 4.0, Wikimedia Commons); Mattes (CC BY 2.0 de, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Simples",
+     "price": 18000,
+     "capacity": 1,
+     "quantity": 6
+    },
+    {
+     "type": "Quarto Duplo",
+     "price": 25000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac",
+    "tv"
+   ],
+   "phone": "+244 921 712 949",
+   "website": "https://www.fortalezagh.com/properties/casa-linda/"
+  },
+  {
+   "osmId": "node/11397332569",
+   "name": "Casa Natália",
+   "category": "PENSAO",
+   "location": "Rua Marechal Brós Tito 36, Miramar, Luanda",
+   "latitude": -8.8143688,
+   "longitude": 13.2411424,
+   "distance": "1.2 km",
+   "rating": 3.9,
+   "basePrice": 18000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Casa Natália em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: 104artsuites (CC BY-SA 4.0, Wikimedia Commons); IHG (CC BY-SA 4.0, Wikimedia Commons); PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Simples",
+     "price": 18000,
+     "capacity": 1,
+     "quantity": 6
+    },
+    {
+     "type": "Quarto Duplo",
+     "price": 25000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac",
+    "tv"
+   ],
+   "phone": "+244 921 712 949",
+   "website": "https://www.fortalezagh.com/properties/casa-natalia/"
+  },
+  {
+   "osmId": "node/5168357835",
+   "name": "Casino Hotel D&D Golden Dragon",
+   "category": "HOTEL",
+   "location": "Estrada da Samba, Luanda",
+   "latitude": -8.9467262,
+   "longitude": 13.1551681,
+   "distance": "16.8 km",
+   "rating": 4.1,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Casino Hotel D&D Golden Dragon em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "way/373898387",
+   "name": "Casino Victoria",
+   "category": "HOTEL",
+   "location": "Via Expressa Fidel Castro Ruz, Luanda",
+   "latitude": -8.9715292,
+   "longitude": 13.2708242,
+   "distance": "18.0 km",
+   "rating": 4.2,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Casino Victoria em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: IHG (CC BY-SA 4.0, Wikimedia Commons); PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons); Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/5152737060",
+   "name": "Chicaiamar Luanda",
+   "category": "RESORT",
+   "location": "Avenida Murtala Mohamed (Ex Avenida Marchal Gomes da Costa), Luanda",
+   "latitude": -8.8003375,
+   "longitude": 13.2230941,
+   "distance": "1.8 km",
+   "rating": 4.6,
+   "basePrice": 110000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Crown_Metropol_Perth_pool_and_recliners_OIC.jpg/960px-Crown_Metropol_Perth_pool_and_recliners_OIC.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Chicaiamar Luanda em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); Orderinchaos (CC BY-SA 3.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Vista Mar",
+     "price": 110000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Bungalow Familiar",
+     "price": 180000,
+     "capacity": 4,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "pool",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/6143924508",
+   "name": "Complexo Hoteleiro da Endiama (CHE) Miramar",
+   "category": "HOTEL",
+   "location": "Houari Boumedienne, Luanda",
+   "latitude": -8.807775,
+   "longitude": 13.2478419,
+   "distance": "2.1 km",
+   "rating": 4.2,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Complexo Hoteleiro da Endiama (CHE) Miramar em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: 104artsuites (CC BY-SA 4.0, Wikimedia Commons); IHG (CC BY-SA 4.0, Wikimedia Commons); PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": "+244 928 394 768",
+   "website": null
+  },
+  {
+   "osmId": "node/9510534217",
+   "name": "Coral da Ilha",
+   "category": "RESORT",
+   "location": "Avenida Murtala Mohamed, Luanda",
+   "latitude": -8.7797429,
+   "longitude": 13.2405961,
+   "distance": "4.1 km",
+   "rating": 4.4,
+   "basePrice": 110000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Basseng_ved_comlex_Pelican_Palas_i_Mamaia%2C_Romania.jpg/960px-Basseng_ved_comlex_Pelican_Palas_i_Mamaia%2C_Romania.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Coral da Ilha em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Ithadidi (CC BY-SA 4.0, Wikimedia Commons); Kindrob (Public domain, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Vista Mar",
+     "price": 110000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Bungalow Familiar",
+     "price": 180000,
+     "capacity": 4,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "pool",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/5891886363",
+   "name": "Costa Hotel",
+   "category": "HOTEL",
+   "location": "Rua Rainha Ginga, Luanda",
+   "latitude": -8.8119134,
+   "longitude": 13.2271958,
+   "distance": "0.5 km",
+   "rating": 3.9,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Costa Hotel em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Ithadidi (CC BY-SA 4.0, Wikimedia Commons); Mattes (CC BY 2.0 de, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/6190658787",
+   "name": "Cruzeiro",
+   "category": "BUDGET",
+   "location": "Luanda",
+   "latitude": -8.8146455,
+   "longitude": 13.2428997,
+   "distance": "1.4 km",
+   "rating": 3.7,
+   "basePrice": 8000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Cruzeiro em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: 104artsuites (CC BY-SA 4.0, Wikimedia Commons); IHG (CC BY-SA 4.0, Wikimedia Commons); PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Cama em Dormitório",
+     "price": 8000,
+     "capacity": 1,
+     "quantity": 12
+    },
+    {
+     "type": "Quarto Privado",
+     "price": 15000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/6372445286",
+   "name": "Cruzeiro, ANTEX",
+   "category": "BUDGET",
+   "location": "Luanda",
+   "latitude": -8.8146144,
+   "longitude": 13.2436794,
+   "distance": "1.5 km",
+   "rating": 3.6,
+   "basePrice": 8000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG"
+   ],
+   "ownPhoto": false,
+   "description": "Cruzeiro, ANTEX em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Matti Blume (CC BY-SA 4.0, Wikimedia Commons); Ithadidi (CC BY-SA 4.0, Wikimedia Commons); Mattes (CC BY 2.0 de, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Cama em Dormitório",
+     "price": 8000,
+     "capacity": 1,
+     "quantity": 12
+    },
+    {
+     "type": "Quarto Privado",
+     "price": 15000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "way/623965787",
+   "name": "Dalia",
+   "category": "BUDGET",
+   "location": "Luanda",
+   "latitude": -8.8118697,
+   "longitude": 13.2262313,
+   "distance": "0.5 km",
+   "rating": 3.5,
+   "basePrice": 8000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Dalia em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons); Matti Blume (CC BY-SA 4.0, Wikimedia Commons); Ithadidi (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Cama em Dormitório",
+     "price": 8000,
+     "capacity": 1,
+     "quantity": 12
+    },
+    {
+     "type": "Quarto Privado",
+     "price": 15000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/8699472787",
+   "name": "Don Gal Hotel",
+   "category": "HOTEL",
+   "location": "Luanda",
+   "latitude": -8.9158678,
+   "longitude": 13.3296007,
+   "distance": "15.7 km",
+   "rating": 4.0,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Don Gal Hotel em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: 104artsuites (CC BY-SA 4.0, Wikimedia Commons); IHG (CC BY-SA 4.0, Wikimedia Commons); PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/5924655785",
+   "name": "El-Ad Ilha Residences & Suites (Luanda)",
+   "category": "BUDGET",
+   "location": "Luanda",
+   "latitude": -8.7799967,
+   "longitude": 13.2417769,
+   "distance": "4.1 km",
+   "rating": 3.6,
+   "basePrice": 8000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "El-Ad Ilha Residences & Suites (Luanda) em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons); Matti Blume (CC BY-SA 4.0, Wikimedia Commons); Ithadidi (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Cama em Dormitório",
+     "price": 8000,
+     "capacity": 1,
+     "quantity": 12
+    },
+    {
+     "type": "Quarto Privado",
+     "price": 15000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/7499505856",
+   "name": "Esplanada Luena",
+   "category": "BUDGET",
+   "location": "Rua da Sapú, Luanda Sul, Luanda",
+   "latitude": -8.9276258,
+   "longitude": 13.3030549,
+   "distance": "14.9 km",
+   "rating": 3.5,
+   "basePrice": 8000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Esplanada Luena em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Cama em Dormitório",
+     "price": 8000,
+     "capacity": 1,
+     "quantity": 12
+    },
+    {
+     "type": "Quarto Privado",
+     "price": 15000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/14320256048",
+   "name": "Filipe Guest House",
+   "category": "PENSAO",
+   "location": "Rua Fernando Pessoa 126, Vila Alice, Luanda",
+   "latitude": -8.828721,
+   "longitude": 13.2495469,
+   "distance": "2.6 km",
+   "rating": 3.9,
+   "basePrice": 18000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG"
+   ],
+   "ownPhoto": false,
+   "description": "Filipe Guest House em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Matti Blume (CC BY-SA 4.0, Wikimedia Commons); Ithadidi (CC BY-SA 4.0, Wikimedia Commons); Mattes (CC BY 2.0 de, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Simples",
+     "price": 18000,
+     "capacity": 1,
+     "quantity": 6
+    },
+    {
+     "type": "Quarto Duplo",
+     "price": 25000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac",
+    "tv"
+   ],
+   "phone": "+244 921 712 949",
+   "website": "https://www.fortalezagh.com/properties/filipe-guest-house/"
+  },
+  {
+   "osmId": "node/5977939735",
+   "name": "Fortaleza Guest House",
+   "category": "PENSAO",
+   "location": "Calçada Dom Simão Mascarenhas 5, Coqueiros, Luanda",
+   "latitude": -8.8105342,
+   "longitude": 13.2246882,
+   "distance": "0.8 km",
+   "rating": 3.8,
+   "basePrice": 18000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Fortaleza Guest House em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Mattes (CC BY 2.0 de, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); IHG (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Simples",
+     "price": 18000,
+     "capacity": 1,
+     "quantity": 6
+    },
+    {
+     "type": "Quarto Duplo",
+     "price": 25000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac",
+    "tv"
+   ],
+   "phone": "+244 921 712 949",
+   "website": "https://www.fortalezagh.com/properties/fortaleza-guest-house/"
+  },
+  {
+   "osmId": "node/14320256049",
+   "name": "Gabriela Guesthouse",
+   "category": "PENSAO",
+   "location": "Rua Alberto Mãe, Maculusso, Luanda",
+   "latitude": -8.8245767,
+   "longitude": 13.2360437,
+   "distance": "1.3 km",
+   "rating": 3.6,
+   "basePrice": 18000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Gabriela Guesthouse em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons); Matti Blume (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Simples",
+     "price": 18000,
+     "capacity": 1,
+     "quantity": 6
+    },
+    {
+     "type": "Quarto Duplo",
+     "price": 25000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac",
+    "tv"
+   ],
+   "phone": "+244 921 712 949",
+   "website": "https://www.fortalezagh.com/properties/gabriela-guesthouse/"
+  },
+  {
+   "osmId": "way/666200673",
+   "name": "Golai Hotel",
+   "category": "HOTEL",
+   "location": "Luanda",
+   "latitude": -8.9504506,
+   "longitude": 13.1863848,
+   "distance": "15.8 km",
+   "rating": 4.0,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Golai Hotel em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: 104artsuites (CC BY-SA 4.0, Wikimedia Commons); IHG (CC BY-SA 4.0, Wikimedia Commons); PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/5891924765",
+   "name": "Grande Hotel de Luanda",
+   "category": "HOTEL",
+   "location": "Luanda",
+   "latitude": -8.8137282,
+   "longitude": 13.2282793,
+   "distance": "0.2 km",
+   "rating": 4.1,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Grande Hotel de Luanda em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons); Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/5171684559",
+   "name": "Hospedaria Bem Estar",
+   "category": "PENSAO",
+   "location": "Avenida Revolução de Outubro, Luanda",
+   "latitude": -8.8359885,
+   "longitude": 13.2277491,
+   "distance": "2.4 km",
+   "rating": 3.6,
+   "basePrice": 18000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hospedaria Bem Estar em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons); Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Simples",
+     "price": 18000,
+     "capacity": 1,
+     "quantity": 6
+    },
+    {
+     "type": "Quarto Duplo",
+     "price": 25000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac",
+    "tv"
+   ],
+   "phone": "+244 929 835 363, +244 925 561 919",
+   "website": null
+  },
+  {
+   "osmId": "node/4834685471",
+   "name": "Hospedaria Cassesse",
+   "category": "PENSAO",
+   "location": "Luanda",
+   "latitude": -8.8956559,
+   "longitude": 13.1951024,
+   "distance": "9.8 km",
+   "rating": 3.8,
+   "basePrice": 18000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hospedaria Cassesse em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Mattes (CC BY 2.0 de, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); IHG (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Simples",
+     "price": 18000,
+     "capacity": 1,
+     "quantity": 6
+    },
+    {
+     "type": "Quarto Duplo",
+     "price": 25000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac",
+    "tv"
+   ],
+   "phone": "+244 926 153 272",
+   "website": null
+  },
+  {
+   "osmId": "node/5172297619",
+   "name": "Hospedaria KiKafrica",
+   "category": "PENSAO",
+   "location": "Luanda",
+   "latitude": -8.8477088,
+   "longitude": 13.2268215,
+   "distance": "3.7 km",
+   "rating": 4.0,
+   "basePrice": 18000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hospedaria KiKafrica em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Simples",
+     "price": 18000,
+     "capacity": 1,
+     "quantity": 6
+    },
+    {
+     "type": "Quarto Duplo",
+     "price": 25000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac",
+    "tv"
+   ],
+   "phone": "+244 936 130 879",
+   "website": null
+  },
+  {
+   "osmId": "node/4792601728",
+   "name": "Hospedaria Majú Comercial",
+   "category": "PENSAO",
+   "location": "Estrada da Samba, Luanda",
+   "latitude": -8.8585273,
+   "longitude": 13.2056045,
+   "distance": "5.6 km",
+   "rating": 3.7,
+   "basePrice": 18000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hospedaria Majú Comercial em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons); Matti Blume (CC BY-SA 4.0, Wikimedia Commons); Ithadidi (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Simples",
+     "price": 18000,
+     "capacity": 1,
+     "quantity": 6
+    },
+    {
+     "type": "Quarto Duplo",
+     "price": 25000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/5148615018",
+   "name": "Hospedaria Mar Azul",
+   "category": "PENSAO",
+   "location": "Avenida Murtala Mohamed, Luanda",
+   "latitude": -8.7775084,
+   "longitude": 13.2435944,
+   "distance": "4.4 km",
+   "rating": 4.0,
+   "basePrice": 18000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hospedaria Mar Azul em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Mattes (CC BY 2.0 de, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); IHG (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Simples",
+     "price": 18000,
+     "capacity": 1,
+     "quantity": 6
+    },
+    {
+     "type": "Quarto Duplo",
+     "price": 25000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/14246983401",
+   "name": "Hospedaria Rua do Congo Morro Bento",
+   "category": "PENSAO",
+   "location": "Luanda",
+   "latitude": -8.8888004,
+   "longitude": 13.2064204,
+   "distance": "8.6 km",
+   "rating": 3.9,
+   "basePrice": 18000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hospedaria Rua do Congo Morro Bento em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Simples",
+     "price": 18000,
+     "capacity": 1,
+     "quantity": 6
+    },
+    {
+     "type": "Quarto Duplo",
+     "price": 25000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/6231160227",
+   "name": "Hospedaria e Restaurante Esperança",
+   "category": "PENSAO",
+   "location": "Luanda",
+   "latitude": -8.926377,
+   "longitude": 13.2144992,
+   "distance": "12.5 km",
+   "rating": 3.7,
+   "basePrice": 18000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hospedaria e Restaurante Esperança em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons); Matti Blume (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Simples",
+     "price": 18000,
+     "capacity": 1,
+     "quantity": 6
+    },
+    {
+     "type": "Quarto Duplo",
+     "price": 25000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac",
+    "tv"
+   ],
+   "phone": "+244 917 934 526, +244 921 439 667",
+   "website": null
+  },
+  {
+   "osmId": "node/6236701610",
+   "name": "Hospidaria Chaynel",
+   "category": "PENSAO",
+   "location": "Luanda",
+   "latitude": -8.942359,
+   "longitude": 13.1910328,
+   "distance": "14.8 km",
+   "rating": 4.0,
+   "basePrice": 18000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG"
+   ],
+   "ownPhoto": false,
+   "description": "Hospidaria Chaynel em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Matti Blume (CC BY-SA 4.0, Wikimedia Commons); Ithadidi (CC BY-SA 4.0, Wikimedia Commons); Mattes (CC BY 2.0 de, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Simples",
+     "price": 18000,
+     "capacity": 1,
+     "quantity": 6
+    },
+    {
+     "type": "Quarto Duplo",
+     "price": 25000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/5531966069",
+   "name": "Hotel 3J - Qualidade e Excelência",
+   "category": "HOTEL",
+   "location": "Avenida Pedro de C. Vandunem-Loy, Luanda",
+   "latitude": -8.903172,
+   "longitude": 13.1965535,
+   "distance": "10.5 km",
+   "rating": 4.1,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel 3J - Qualidade e Excelência em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons); Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/744528827",
+   "name": "Hotel Agatha",
+   "category": "HOTEL",
+   "location": "Luanda",
+   "latitude": -8.8902561,
+   "longitude": 13.2012784,
+   "distance": "9.0 km",
+   "rating": 4.0,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Agatha em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/6145481508",
+   "name": "Hotel Alameda",
+   "category": "HOTEL",
+   "location": "Alameda Ho Chi Minh, Luanda",
+   "latitude": -8.8170166,
+   "longitude": 13.2470194,
+   "distance": "1.9 km",
+   "rating": 3.8,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Alameda em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: IHG (CC BY-SA 4.0, Wikimedia Commons); PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons); Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": "+244 222 444 850, +244 222 342 411, +244 222 344 667",
+   "website": null
+  },
+  {
+   "osmId": "way/60334858",
+   "name": "Hotel Alvalade",
+   "category": "BUSINESS",
+   "location": "Avenida Commandante Gika, Luanda",
+   "latitude": -8.8351782,
+   "longitude": 13.2331832,
+   "distance": "2.3 km",
+   "rating": 4.0,
+   "basePrice": 85000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/2013-01-15_Sangri-La_Cebu_Infinity_pool_pano.jpeg/960px-2013-01-15_Sangri-La_Cebu_Infinity_pool_pano.jpeg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Alvalade em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Nsaa (CC BY-SA 3.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 85000,
+     "capacity": 2,
+     "quantity": 25
+    },
+    {
+     "type": "Quarto Executivo",
+     "price": 120000,
+     "capacity": 2,
+     "quantity": 10
+    },
+    {
+     "type": "Suíte",
+     "price": 190000,
+     "capacity": 3,
+     "quantity": 4
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "gym",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv",
+    "safe"
+   ],
+   "phone": "+244 222 327 629, +244 222 327 614, +244 222 328 950, +244 222 327 815",
+   "website": null
+  },
+  {
+   "osmId": "node/14042438451",
+   "name": "Hotel Apart Luar",
+   "category": "BOUTIQUE",
+   "location": "1ª Travessia, Luanda",
+   "latitude": -8.9450392,
+   "longitude": 13.1562041,
+   "distance": "16.6 km",
+   "rating": 4.1,
+   "basePrice": 70000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Apart Luar em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Mattes (CC BY 2.0 de, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); IHG (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Estúdio",
+     "price": 70000,
+     "capacity": 2,
+     "quantity": 8
+    },
+    {
+     "type": "Apartamento T1",
+     "price": 95000,
+     "capacity": 3,
+     "quantity": 6
+    },
+    {
+     "type": "Apartamento T2",
+     "price": 140000,
+     "capacity": 4,
+     "quantity": 3
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "ac",
+    "tv",
+    "laundry"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/5892076271",
+   "name": "Hotel Avenida",
+   "category": "HOTEL",
+   "location": "Rua Cerqueira de Lukoki, Luanda",
+   "latitude": -8.8133476,
+   "longitude": 13.2331572,
+   "distance": "0.4 km",
+   "rating": 3.8,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Avenida em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Mattes (CC BY 2.0 de, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); IHG (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": "+244 222 334 726, +244 222 334 727, +244 222 371 402, +244 222 395 134",
+   "website": "https://www.geocities.com/hotel_avenida"
+  },
+  {
+   "osmId": "way/159803898",
+   "name": "Hotel Baía",
+   "category": "BUSINESS",
+   "location": "Luanda",
+   "latitude": -8.8195691,
+   "longitude": 13.2169962,
+   "distance": "1.5 km",
+   "rating": 4.0,
+   "basePrice": 85000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Our_hotel_%286178095340%29.jpg/960px-Our_hotel_%286178095340%29.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Our_hotel_%286178095340%29.jpg/960px-Our_hotel_%286178095340%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg"
+   ],
+   "ownPhoto": true,
+   "description": "Hotel Baía em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons); Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons); Matti Blume (CC BY-SA 4.0, Wikimedia Commons).",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 85000,
+     "capacity": 2,
+     "quantity": 25
+    },
+    {
+     "type": "Quarto Executivo",
+     "price": 120000,
+     "capacity": 2,
+     "quantity": 10
+    },
+    {
+     "type": "Suíte",
+     "price": 190000,
+     "capacity": 3,
+     "quantity": 4
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "gym",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv",
+    "safe"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/5168357774",
+   "name": "Hotel Beja",
+   "category": "HOTEL",
+   "location": "Estrada da Samba, Luanda",
+   "latitude": -8.9472742,
+   "longitude": 13.1543014,
+   "distance": "16.9 km",
+   "rating": 4.2,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Beja em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "way/384894446",
+   "name": "Hotel Bikuku",
+   "category": "HOTEL",
+   "location": "Luanda",
+   "latitude": -8.8306884,
+   "longitude": 13.2375998,
+   "distance": "2.0 km",
+   "rating": 3.9,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Bikuku em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/5168357787",
+   "name": "Hotel Béu-mar",
+   "category": "HOTEL",
+   "location": "Estrada da Samba, Luanda",
+   "latitude": -8.9495628,
+   "longitude": 13.153297,
+   "distance": "17.2 km",
+   "rating": 4.0,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Béu-mar em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Mattes (CC BY 2.0 de, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); IHG (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/4799457401",
+   "name": "Hotel Calor Tropical",
+   "category": "HOTEL",
+   "location": "Estrada da Samba, Luanda",
+   "latitude": -8.8741301,
+   "longitude": 13.1925653,
+   "distance": "7.8 km",
+   "rating": 3.9,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Calor Tropical em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons); Matti Blume (CC BY-SA 4.0, Wikimedia Commons); Ithadidi (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": "+244 948 313 427",
+   "website": null
+  },
+  {
+   "osmId": "node/8038508800",
+   "name": "Hotel Camama",
+   "category": "HOTEL",
+   "location": "Luanda",
+   "latitude": -8.9205518,
+   "longitude": 13.2697946,
+   "distance": "12.5 km",
+   "rating": 4.1,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Camama em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons); Matti Blume (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "relation/6820019",
+   "name": "Hotel Celeste",
+   "category": "HOTEL",
+   "location": "Avenida da Cidade de Coimbra, Luanda",
+   "latitude": -8.8380386,
+   "longitude": 13.2537997,
+   "distance": "3.7 km",
+   "rating": 4.2,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Celeste em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons); Matti Blume (CC BY-SA 4.0, Wikimedia Commons); Ithadidi (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "way/225711569",
+   "name": "Hotel Chinês",
+   "category": "HOTEL",
+   "location": "Luanda",
+   "latitude": -8.9754351,
+   "longitude": 13.1729477,
+   "distance": "18.9 km",
+   "rating": 3.8,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Chinês em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Matti Blume (CC BY-SA 4.0, Wikimedia Commons); Ithadidi (CC BY-SA 4.0, Wikimedia Commons); Mattes (CC BY 2.0 de, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/4792188623",
+   "name": "Hotel Confidente",
+   "category": "HOTEL",
+   "location": "Rua Costa do Sol - Av 21 de Janeiro, Luanda",
+   "latitude": -8.8511938,
+   "longitude": 13.217528,
+   "distance": "4.3 km",
+   "rating": 4.1,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Confidente em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Mattes (CC BY 2.0 de, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); IHG (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/2026106457",
+   "name": "Hotel Continental",
+   "category": "BUSINESS",
+   "location": "Rua Rainha Ginga 18/21, Luanda",
+   "latitude": -8.8108913,
+   "longitude": 13.2254168,
+   "distance": "0.7 km",
+   "rating": 4.4,
+   "basePrice": 85000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Continental em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons); Matti Blume (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 85000,
+     "capacity": 2,
+     "quantity": 25
+    },
+    {
+     "type": "Quarto Executivo",
+     "price": 120000,
+     "capacity": 2,
+     "quantity": 10
+    },
+    {
+     "type": "Suíte",
+     "price": 190000,
+     "capacity": 3,
+     "quantity": 4
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "gym",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv",
+    "safe"
+   ],
+   "phone": "+244 222 334 241, +244 222 334 242, +244 222 334 243, +244 222 334 244",
+   "website": null
+  },
+  {
+   "osmId": "way/60334854",
+   "name": "Hotel Costa do Sol, Estrada da Corimba",
+   "category": "HOTEL",
+   "location": "Luanda",
+   "latitude": -8.8843253,
+   "longitude": 13.1789288,
+   "distance": "9.6 km",
+   "rating": 3.8,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Costa do Sol, Estrada da Corimba em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Mattes (CC BY 2.0 de, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); IHG (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": "+244 222 354 289, +244 222 354 264",
+   "website": null
+  },
+  {
+   "osmId": "way/569454021",
+   "name": "Hotel Cristânia",
+   "category": "HOTEL",
+   "location": "Luanda",
+   "latitude": -8.9230017,
+   "longitude": 13.2622573,
+   "distance": "12.5 km",
+   "rating": 4.1,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Cristânia em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons); Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "way/413377827",
+   "name": "Hotel Diamante",
+   "category": "HOTEL",
+   "location": "Largo 17 de Setembro, Luanda",
+   "latitude": -8.804069,
+   "longitude": 13.2429823,
+   "distance": "1.8 km",
+   "rating": 4.0,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Diamante em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons); Matti Blume (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": "+244 222 706 000",
+   "website": null
+  },
+  {
+   "osmId": "way/220688398",
+   "name": "Epic Sana Luanda Hotel",
+   "category": "LUXURY",
+   "location": "Luanda",
+   "latitude": -8.8144743,
+   "longitude": 13.2350727,
+   "distance": "0.5 km",
+   "rating": 4.6,
+   "basePrice": 180000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Epic Sana Luanda Hotel em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons); IHG (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Deluxe",
+     "price": 180000,
+     "capacity": 2,
+     "quantity": 20
+    },
+    {
+     "type": "Suíte Executiva",
+     "price": 320000,
+     "capacity": 2,
+     "quantity": 8
+    },
+    {
+     "type": "Suíte Presidencial",
+     "price": 650000,
+     "capacity": 4,
+     "quantity": 2
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "pool",
+    "parking",
+    "breakfast",
+    "gym",
+    "spa",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv",
+    "safe",
+    "laundry"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "way/421701672",
+   "name": "Hotel Erivando",
+   "category": "HOTEL",
+   "location": "Luanda",
+   "latitude": -8.9377348,
+   "longitude": 13.1694478,
+   "distance": "15.2 km",
+   "rating": 3.9,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Erivando em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Matti Blume (CC BY-SA 4.0, Wikimedia Commons); Ithadidi (CC BY-SA 4.0, Wikimedia Commons); Mattes (CC BY 2.0 de, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "way/996639115",
+   "name": "Hotel Fleuma",
+   "category": "HOTEL",
+   "location": "Luanda",
+   "latitude": -8.8870529,
+   "longitude": 13.2058419,
+   "distance": "8.5 km",
+   "rating": 3.8,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Fleuma em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons); Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": "+244 222 015 346, +244 222 338 078, +244 924 932 956, +244 929 786 714",
+   "website": null
+  },
+  {
+   "osmId": "way/1321810705",
+   "name": "Hotel Florença",
+   "category": "BUSINESS",
+   "location": "Via Luanda Sul S/N, Talatona, Luanda",
+   "latitude": -8.9231077,
+   "longitude": 13.1838373,
+   "distance": "13.1 km",
+   "rating": 4.4,
+   "basePrice": 85000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/BHA_Nassau%2C_Paradise_Island%2C_Atlantis_Resort_001.jpg/960px-BHA_Nassau%2C_Paradise_Island%2C_Atlantis_Resort_001.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/BHA_Nassau%2C_Paradise_Island%2C_Atlantis_Resort_001.jpg/960px-BHA_Nassau%2C_Paradise_Island%2C_Atlantis_Resort_001.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Florença em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Der-wuppertaler (CC BY-SA 3.0, Wikimedia Commons); Mattes (CC BY 2.0 de, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 85000,
+     "capacity": 2,
+     "quantity": 25
+    },
+    {
+     "type": "Quarto Executivo",
+     "price": 120000,
+     "capacity": 2,
+     "quantity": 10
+    },
+    {
+     "type": "Suíte",
+     "price": 190000,
+     "capacity": 3,
+     "quantity": 4
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "gym",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv",
+    "safe"
+   ],
+   "phone": "+244931744251",
+   "website": null
+  },
+  {
+   "osmId": "way/60334883",
+   "name": "Hotel Forum",
+   "category": "BUSINESS",
+   "location": "Travessa Ho Chi Mimh, Luanda",
+   "latitude": -8.8379362,
+   "longitude": 13.2346111,
+   "distance": "2.6 km",
+   "rating": 4.0,
+   "basePrice": 85000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Basseng_ved_comlex_Pelican_Palas_i_Mamaia%2C_Romania.jpg/960px-Basseng_ved_comlex_Pelican_Palas_i_Mamaia%2C_Romania.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Basseng_ved_comlex_Pelican_Palas_i_Mamaia%2C_Romania.jpg/960px-Basseng_ved_comlex_Pelican_Palas_i_Mamaia%2C_Romania.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Forum em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Kindrob (Public domain, Wikimedia Commons); Ithadidi (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 85000,
+     "capacity": 2,
+     "quantity": 25
+    },
+    {
+     "type": "Quarto Executivo",
+     "price": 120000,
+     "capacity": 2,
+     "quantity": 10
+    },
+    {
+     "type": "Suíte",
+     "price": 190000,
+     "capacity": 3,
+     "quantity": 4
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "gym",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv",
+    "safe"
+   ],
+   "phone": "+244 222 321 858, +244 222 321 882, +244 222 324 344, +244 222 324 346, +244 222 324 348, +244 222 324 349, +244 222 324 350",
+   "website": null
+  },
+  {
+   "osmId": "way/480538483",
+   "name": "Hotel Kudissanga",
+   "category": "HOTEL",
+   "location": "Estrada da Samba, Luanda",
+   "latitude": -8.842526,
+   "longitude": 13.2127213,
+   "distance": "3.6 km",
+   "rating": 4.2,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Kudissanga em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons); Matti Blume (CC BY-SA 4.0, Wikimedia Commons); Ithadidi (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/6533179938",
+   "name": "Hotel Lukweku",
+   "category": "HOTEL",
+   "location": "Luanda",
+   "latitude": -8.9589447,
+   "longitude": 13.1464873,
+   "distance": "18.5 km",
+   "rating": 4.0,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Lukweku em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: IHG (CC BY-SA 4.0, Wikimedia Commons); PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons); Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/2024675610",
+   "name": "Hotel Marinha",
+   "category": "HOTEL",
+   "location": "Travessa Mortala Mohamed, Luanda",
+   "latitude": -8.7872312,
+   "longitude": 13.2332223,
+   "distance": "3.1 km",
+   "rating": 4.0,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Marinha em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: IHG (CC BY-SA 4.0, Wikimedia Commons); PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons); Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": "+244 222 309 072, +244 222 309 399",
+   "website": null
+  },
+  {
+   "osmId": "node/2426722933",
+   "name": "Hotel Palanca",
+   "category": "HOTEL",
+   "location": "Luanda",
+   "latitude": -8.8261535,
+   "longitude": 13.2543347,
+   "distance": "2.9 km",
+   "rating": 3.9,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Palanca em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Matti Blume (CC BY-SA 4.0, Wikimedia Commons); Ithadidi (CC BY-SA 4.0, Wikimedia Commons); Mattes (CC BY 2.0 de, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "way/645564936",
+   "name": "Hotel Palmeiras",
+   "category": "HOTEL",
+   "location": "Luanda",
+   "latitude": -8.9120149,
+   "longitude": 13.1889436,
+   "distance": "11.7 km",
+   "rating": 3.9,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Palmeiras em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: 104artsuites (CC BY-SA 4.0, Wikimedia Commons); IHG (CC BY-SA 4.0, Wikimedia Commons); PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/6234469669",
+   "name": "Hotel Patriota, Lda",
+   "category": "HOTEL",
+   "location": "Luanda",
+   "latitude": -8.9507837,
+   "longitude": 13.190096,
+   "distance": "15.8 km",
+   "rating": 4.1,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Patriota, Lda em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "way/61885002",
+   "name": "Hotel Presidente Luanda",
+   "category": "LUXURY",
+   "location": "Rua Diogo Cao 4, Luanda",
+   "latitude": -8.8036773,
+   "longitude": 13.2422885,
+   "distance": "1.8 km",
+   "rating": 4.7,
+   "basePrice": 180000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Hotel_President_Meridien.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/a/a6/Hotel_President_Meridien.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/e/ed/Hotel_President-Luanda.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Basseng_ved_comlex_Pelican_Palas_i_Mamaia%2C_Romania.jpg/960px-Basseng_ved_comlex_Pelican_Palas_i_Mamaia%2C_Romania.jpg"
+   ],
+   "ownPhoto": true,
+   "description": "Hotel Presidente Luanda em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Tio do Claudio (CC0, Wikimedia Commons); Grupo.Arq.2013 (CC0, Wikimedia Commons); Ithadidi (CC BY-SA 4.0, Wikimedia Commons); Kindrob (Public domain, Wikimedia Commons).",
+   "rooms": [
+    {
+     "type": "Quarto Deluxe",
+     "price": 180000,
+     "capacity": 2,
+     "quantity": 20
+    },
+    {
+     "type": "Suíte Executiva",
+     "price": 320000,
+     "capacity": 2,
+     "quantity": 8
+    },
+    {
+     "type": "Suíte Presidencial",
+     "price": 650000,
+     "capacity": 4,
+     "quantity": 2
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "pool",
+    "parking",
+    "breakfast",
+    "gym",
+    "spa",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv",
+    "safe",
+    "laundry"
+   ],
+   "phone": "+244 222 330 037, +244 222 330 048, +244 222 334 134",
+   "website": "https://www.lemeridien.com"
+  },
+  {
+   "osmId": "node/5804464454",
+   "name": "Hotel Rouxinol",
+   "category": "BUSINESS",
+   "location": "Beco de Moçambique 16, Luanda",
+   "latitude": -8.8148866,
+   "longitude": 13.2430127,
+   "distance": "1.4 km",
+   "rating": 4.3,
+   "basePrice": 85000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Basseng_ved_comlex_Pelican_Palas_i_Mamaia%2C_Romania.jpg/960px-Basseng_ved_comlex_Pelican_Palas_i_Mamaia%2C_Romania.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Rouxinol em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Ithadidi (CC BY-SA 4.0, Wikimedia Commons); Kindrob (Public domain, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 85000,
+     "capacity": 2,
+     "quantity": 25
+    },
+    {
+     "type": "Quarto Executivo",
+     "price": 120000,
+     "capacity": 2,
+     "quantity": 10
+    },
+    {
+     "type": "Suíte",
+     "price": 190000,
+     "capacity": 3,
+     "quantity": 4
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "gym",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv",
+    "safe"
+   ],
+   "phone": "+244 923 745 078, +244 923 581 308",
+   "website": null
+  },
+  {
+   "osmId": "node/2555393066",
+   "name": "Hotel Samba",
+   "category": "HOTEL",
+   "location": "Luanda",
+   "latitude": -8.8540598,
+   "longitude": 13.2078412,
+   "distance": "5.0 km",
+   "rating": 3.8,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Samba em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: 104artsuites (CC BY-SA 4.0, Wikimedia Commons); IHG (CC BY-SA 4.0, Wikimedia Commons); PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/5694685350",
+   "name": "Hotel Sambangala",
+   "category": "HOTEL",
+   "location": "Via Expressa Golfe-Camama, Luanda",
+   "latitude": -8.9253594,
+   "longitude": 13.2633398,
+   "distance": "12.8 km",
+   "rating": 4.1,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Sambangala em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: 104artsuites (CC BY-SA 4.0, Wikimedia Commons); IHG (CC BY-SA 4.0, Wikimedia Commons); PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "way/217342710",
+   "name": "Hotel Tivoli",
+   "category": "BUSINESS",
+   "location": "Rua da Missão 85, Luanda",
+   "latitude": -8.8151472,
+   "longitude": 13.2360694,
+   "distance": "0.6 km",
+   "rating": 4.2,
+   "basePrice": 85000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Tivoli em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons); IHG (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 85000,
+     "capacity": 2,
+     "quantity": 25
+    },
+    {
+     "type": "Quarto Executivo",
+     "price": 120000,
+     "capacity": 2,
+     "quantity": 10
+    },
+    {
+     "type": "Suíte",
+     "price": 190000,
+     "capacity": 3,
+     "quantity": 4
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "gym",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv",
+    "safe"
+   ],
+   "phone": "+244 222 391 593, +244 222 338 745",
+   "website": null
+  },
+  {
+   "osmId": "way/432588852",
+   "name": "Hotel Tropico",
+   "category": "BUSINESS",
+   "location": "Rua da Missão 103, Luanda",
+   "latitude": -8.8153882,
+   "longitude": 13.236999,
+   "distance": "0.8 km",
+   "rating": 4.4,
+   "basePrice": 85000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Famous_Hotel_Tr%C3%B2pico_in_Luanda.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/8/8e/Famous_Hotel_Tr%C3%B2pico_in_Luanda.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Bissau_Palace_Pool_and_Restaurant.jpg/960px-Bissau_Palace_Pool_and_Restaurant.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg"
+   ],
+   "ownPhoto": true,
+   "description": "Hotel Tropico em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Hamilton24queta (CC BY-SA 4.0, Wikimedia Commons); Pis bus (Wikivoyage) (Public domain, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons).",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 85000,
+     "capacity": 2,
+     "quantity": 25
+    },
+    {
+     "type": "Quarto Executivo",
+     "price": 120000,
+     "capacity": 2,
+     "quantity": 10
+    },
+    {
+     "type": "Suíte",
+     "price": 190000,
+     "capacity": 3,
+     "quantity": 4
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "gym",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv",
+    "safe"
+   ],
+   "phone": "+244 222 370 070, +244 222 370 022, +244 222 391 448",
+   "website": null
+  },
+  {
+   "osmId": "node/4594011191",
+   "name": "Hotel Vila Alice",
+   "category": "HOTEL",
+   "location": "Luanda",
+   "latitude": -8.8236818,
+   "longitude": 13.2482308,
+   "distance": "2.2 km",
+   "rating": 4.2,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Vila Alice em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Ithadidi (CC BY-SA 4.0, Wikimedia Commons); Mattes (CC BY 2.0 de, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/4555896391",
+   "name": "Hotel Wassa",
+   "category": "HOTEL",
+   "location": "Luanda",
+   "latitude": -8.9360698,
+   "longitude": 13.1652764,
+   "distance": "15.3 km",
+   "rating": 3.8,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel Wassa em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "way/148712401",
+   "name": "Hotel de Convenções de Talatona (HCTA)",
+   "category": "LUXURY",
+   "location": "Luanda",
+   "latitude": -8.9159939,
+   "longitude": 13.1965942,
+   "distance": "11.9 km",
+   "rating": 4.7,
+   "basePrice": 180000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Basseng_ved_comlex_Pelican_Palas_i_Mamaia%2C_Romania.jpg/960px-Basseng_ved_comlex_Pelican_Palas_i_Mamaia%2C_Romania.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Basseng_ved_comlex_Pelican_Palas_i_Mamaia%2C_Romania.jpg/960px-Basseng_ved_comlex_Pelican_Palas_i_Mamaia%2C_Romania.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Hotel de Convenções de Talatona (HCTA) em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Kindrob (Public domain, Wikimedia Commons); Ithadidi (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Deluxe",
+     "price": 180000,
+     "capacity": 2,
+     "quantity": 20
+    },
+    {
+     "type": "Suíte Executiva",
+     "price": 320000,
+     "capacity": 2,
+     "quantity": 8
+    },
+    {
+     "type": "Suíte Presidencial",
+     "price": 650000,
+     "capacity": 4,
+     "quantity": 2
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "pool",
+    "parking",
+    "breakfast",
+    "gym",
+    "spa",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv",
+    "safe",
+    "laundry"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "way/385827853",
+   "name": "IKA Hotel Talatona",
+   "category": "LUXURY",
+   "location": "Avenida Talatona, Luanda",
+   "latitude": -8.9127268,
+   "longitude": 13.1921148,
+   "distance": "11.7 km",
+   "rating": 4.6,
+   "basePrice": 180000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "IKA Hotel Talatona em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons); IHG (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Deluxe",
+     "price": 180000,
+     "capacity": 2,
+     "quantity": 20
+    },
+    {
+     "type": "Suíte Executiva",
+     "price": 320000,
+     "capacity": 2,
+     "quantity": 8
+    },
+    {
+     "type": "Suíte Presidencial",
+     "price": 650000,
+     "capacity": 4,
+     "quantity": 2
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "pool",
+    "parking",
+    "breakfast",
+    "gym",
+    "spa",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv",
+    "safe",
+    "laundry"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "way/493231891",
+   "name": "Ilha Mar Hotel",
+   "category": "RESORT",
+   "location": "Avenida Murtala Mohamed (Ex Avenida Marchal Gomes da Costa), Luanda",
+   "latitude": -8.7881439,
+   "longitude": 13.230053,
+   "distance": "3.0 km",
+   "rating": 4.2,
+   "basePrice": 110000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Crown_Metropol_Perth_pool_and_recliners_OIC.jpg/960px-Crown_Metropol_Perth_pool_and_recliners_OIC.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Crown_Metropol_Perth_pool_and_recliners_OIC.jpg/960px-Crown_Metropol_Perth_pool_and_recliners_OIC.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Ilha Mar Hotel em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Orderinchaos (CC BY-SA 3.0, Wikimedia Commons); Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Vista Mar",
+     "price": 110000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Bungalow Familiar",
+     "price": 180000,
+     "capacity": 4,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "pool",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/4836778355",
+   "name": "Imaginarium Hotel Lar",
+   "category": "BOUTIQUE",
+   "location": "Avenida P Marien Ngouabi (ex António Barroso), Luanda",
+   "latitude": -8.8342548,
+   "longitude": 13.231315,
+   "distance": "2.2 km",
+   "rating": 4.5,
+   "basePrice": 70000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Imaginarium Hotel Lar em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Estúdio",
+     "price": 70000,
+     "capacity": 2,
+     "quantity": 8
+    },
+    {
+     "type": "Apartamento T1",
+     "price": 95000,
+     "capacity": 3,
+     "quantity": 6
+    },
+    {
+     "type": "Apartamento T2",
+     "price": 140000,
+     "capacity": 4,
+     "quantity": 3
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "ac",
+    "tv",
+    "laundry"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "way/584430182",
+   "name": "Inn Luanda Boutique Hotel Type",
+   "category": "BOUTIQUE",
+   "location": "Francisco Sá de Miranda 50, Luanda",
+   "latitude": -8.8216715,
+   "longitude": 13.2518304,
+   "distance": "2.5 km",
+   "rating": 4.3,
+   "basePrice": 70000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Inn Luanda Boutique Hotel Type em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Ithadidi (CC BY-SA 4.0, Wikimedia Commons); Mattes (CC BY 2.0 de, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Estúdio",
+     "price": 70000,
+     "capacity": 2,
+     "quantity": 8
+    },
+    {
+     "type": "Apartamento T1",
+     "price": 95000,
+     "capacity": 3,
+     "quantity": 6
+    },
+    {
+     "type": "Apartamento T2",
+     "price": 140000,
+     "capacity": 4,
+     "quantity": 3
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "ac",
+    "tv",
+    "laundry"
+   ],
+   "phone": "+244 922 687 350, +351 919 863 637",
+   "website": null
+  },
+  {
+   "osmId": "way/207147951",
+   "name": "InterContinental Luanda Miramar",
+   "category": "LUXURY",
+   "location": "Luanda",
+   "latitude": -8.8117661,
+   "longitude": 13.2425018,
+   "distance": "1.4 km",
+   "rating": 4.9,
+   "basePrice": 180000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "InterContinental Luanda Miramar em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Matti Blume (CC BY-SA 4.0, Wikimedia Commons); Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Deluxe",
+     "price": 180000,
+     "capacity": 2,
+     "quantity": 20
+    },
+    {
+     "type": "Suíte Executiva",
+     "price": 320000,
+     "capacity": 2,
+     "quantity": 8
+    },
+    {
+     "type": "Suíte Presidencial",
+     "price": 650000,
+     "capacity": 4,
+     "quantity": 2
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "pool",
+    "parking",
+    "breakfast",
+    "gym",
+    "spa",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv",
+    "safe",
+    "laundry"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/6259231828",
+   "name": "Jiayu Hotel",
+   "category": "HOTEL",
+   "location": "Luanda",
+   "latitude": -8.973777,
+   "longitude": 13.3487363,
+   "distance": "22.0 km",
+   "rating": 3.9,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Jiayu Hotel em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: IHG (CC BY-SA 4.0, Wikimedia Commons); PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons); Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/4460098590",
+   "name": "Laguna",
+   "category": "HOTEL",
+   "location": "Via S15, Luanda",
+   "latitude": -8.9093307,
+   "longitude": 13.1956139,
+   "distance": "11.2 km",
+   "rating": 4.1,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Laguna em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Mattes (CC BY 2.0 de, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); IHG (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/4787767335",
+   "name": "Loanda Hotel",
+   "category": "HOTEL",
+   "location": "Largo Sagrada Familia, Luanda",
+   "latitude": -8.8241885,
+   "longitude": 13.2390774,
+   "distance": "1.4 km",
+   "rating": 4.2,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Loanda Hotel em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Mattes (CC BY 2.0 de, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); IHG (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/12353735101",
+   "name": "Luanda city hostel",
+   "category": "HOTEL",
+   "location": "Luanda",
+   "latitude": -8.8378524,
+   "longitude": 13.2288114,
+   "distance": "2.6 km",
+   "rating": 3.8,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Luanda city hostel em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons); Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "way/234415955",
+   "name": "Luna Hotel Zombo",
+   "category": "HOTEL",
+   "location": "Soba Mandume, Luanda",
+   "latitude": -8.8284544,
+   "longitude": 13.2540929,
+   "distance": "3.0 km",
+   "rating": 4.2,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Luna Hotel Zombo em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/8548290117",
+   "name": "Netu’s Resort",
+   "category": "RESORT",
+   "location": "Luanda",
+   "latitude": -8.9532768,
+   "longitude": 13.0585195,
+   "distance": "24.4 km",
+   "rating": 4.3,
+   "basePrice": 110000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Bissau_Palace_Pool_and_Restaurant.jpg/960px-Bissau_Palace_Pool_and_Restaurant.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Bissau_Palace_Pool_and_Restaurant.jpg/960px-Bissau_Palace_Pool_and_Restaurant.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Netu’s Resort em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Pis bus (Wikivoyage) (Public domain, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Vista Mar",
+     "price": 110000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Bungalow Familiar",
+     "price": 180000,
+     "capacity": 4,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "pool",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/8874880514",
+   "name": "Novo Hotel Mundial",
+   "category": "HOTEL",
+   "location": "Rua Conselheiro Júlio de Vilhena 14, Luanda",
+   "latitude": -8.8181015,
+   "longitude": 13.2304171,
+   "distance": "0.4 km",
+   "rating": 3.9,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Novo Hotel Mundial em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons); Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": "+244 222 336 141, +244 222 336 145, +244 222 390 660, +244 222 390 555, +244 222 390 561",
+   "website": "https://www.hotelmundial.com"
+  },
+  {
+   "osmId": "node/2024649885",
+   "name": "Palm Beach",
+   "category": "RESORT",
+   "location": "Avenida Murtala Mohamed (Ex Avenida Marchal Gomes da Costa), Luanda",
+   "latitude": -8.7794407,
+   "longitude": 13.2412266,
+   "distance": "4.1 km",
+   "rating": 4.6,
+   "basePrice": 110000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/2013-01-15_Sangri-La_Cebu_Infinity_pool_pano.jpeg/960px-2013-01-15_Sangri-La_Cebu_Infinity_pool_pano.jpeg"
+   ],
+   "ownPhoto": false,
+   "description": "Palm Beach em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Nsaa (CC BY-SA 3.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Vista Mar",
+     "price": 110000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Bungalow Familiar",
+     "price": 180000,
+     "capacity": 4,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "pool",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/8879115933",
+   "name": "Pensão Alcobaça",
+   "category": "PENSAO",
+   "location": "98, Luanda",
+   "latitude": -8.8239897,
+   "longitude": 13.2281698,
+   "distance": "1.1 km",
+   "rating": 3.8,
+   "basePrice": 18000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Pensão Alcobaça em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Simples",
+     "price": 18000,
+     "capacity": 1,
+     "quantity": 6
+    },
+    {
+     "type": "Quarto Duplo",
+     "price": 25000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac",
+    "tv"
+   ],
+   "phone": "+244 222 333 362, +224 222 331 538, +244 222 333 414",
+   "website": null
+  },
+  {
+   "osmId": "node/4191268024",
+   "name": "Pensão Invicta",
+   "category": "PENSAO",
+   "location": "Luanda",
+   "latitude": -8.8172391,
+   "longitude": 13.2425064,
+   "distance": "1.4 km",
+   "rating": 4.0,
+   "basePrice": 18000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Pensão Invicta em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons); Matti Blume (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Simples",
+     "price": 18000,
+     "capacity": 1,
+     "quantity": 6
+    },
+    {
+     "type": "Quarto Duplo",
+     "price": 25000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/1719056188",
+   "name": "Pensão Sunset",
+   "category": "PENSAO",
+   "location": "Luanda",
+   "latitude": -8.8365264,
+   "longitude": 13.2151011,
+   "distance": "2.9 km",
+   "rating": 3.8,
+   "basePrice": 18000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Pensão Sunset em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Simples",
+     "price": 18000,
+     "capacity": 1,
+     "quantity": 6
+    },
+    {
+     "type": "Quarto Duplo",
+     "price": 25000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/4349590204",
+   "name": "Pousada das Conchas",
+   "category": "PENSAO",
+   "location": "Luanda",
+   "latitude": -8.9149552,
+   "longitude": 13.1592292,
+   "distance": "13.6 km",
+   "rating": 3.8,
+   "basePrice": 18000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Pousada das Conchas em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons); Matti Blume (CC BY-SA 4.0, Wikimedia Commons); Ithadidi (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Simples",
+     "price": 18000,
+     "capacity": 1,
+     "quantity": 6
+    },
+    {
+     "type": "Quarto Duplo",
+     "price": 25000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/5152737059",
+   "name": "Praiamar Hotel",
+   "category": "RESORT",
+   "location": "Avenida Murtala Mohamed (Ex Avenida Marchal Gomes da Costa), Luanda",
+   "latitude": -8.803382,
+   "longitude": 13.2216118,
+   "distance": "1.6 km",
+   "rating": 4.2,
+   "basePrice": 110000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/BHA_Nassau%2C_Paradise_Island%2C_Atlantis_Resort_001.jpg/960px-BHA_Nassau%2C_Paradise_Island%2C_Atlantis_Resort_001.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Praiamar Hotel em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Mattes (CC BY 2.0 de, Wikimedia Commons); Der-wuppertaler (CC BY-SA 3.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Vista Mar",
+     "price": 110000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Bungalow Familiar",
+     "price": 180000,
+     "capacity": 4,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "pool",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/6128262031",
+   "name": "RK Aparthotel",
+   "category": "BOUTIQUE",
+   "location": "Luanda",
+   "latitude": -8.8192273,
+   "longitude": 13.2447263,
+   "distance": "1.7 km",
+   "rating": 4.5,
+   "basePrice": 70000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "RK Aparthotel em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons); Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Estúdio",
+     "price": 70000,
+     "capacity": 2,
+     "quantity": 8
+    },
+    {
+     "type": "Apartamento T1",
+     "price": 95000,
+     "capacity": 3,
+     "quantity": 6
+    },
+    {
+     "type": "Apartamento T2",
+     "price": 140000,
+     "capacity": 4,
+     "quantity": 3
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "ac",
+    "tv",
+    "laundry"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/6045817594",
+   "name": "Residencial DB",
+   "category": "PENSAO",
+   "location": "Luanda",
+   "latitude": -8.823952,
+   "longitude": 13.2426418,
+   "distance": "1.7 km",
+   "rating": 4.0,
+   "basePrice": 18000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/CrownePlaza_Interior_Melbourne.jpg/960px-CrownePlaza_Interior_Melbourne.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Deluxe_Suite_bedroom.jpg/960px-Deluxe_Suite_bedroom.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Residencial DB em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: IHG (CC BY-SA 4.0, Wikimedia Commons); PaulPMoroney (CC BY-SA 4.0, Wikimedia Commons); Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Simples",
+     "price": 18000,
+     "capacity": 1,
+     "quantity": 6
+    },
+    {
+     "type": "Quarto Duplo",
+     "price": 25000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": "https://www.hotelresidencialdb.com/"
+  },
+  {
+   "osmId": "node/9676288117",
+   "name": "Residencial Kizomba",
+   "category": "PENSAO",
+   "location": "Rua Hoji Ya Henda, Luanda",
+   "latitude": -8.9052544,
+   "longitude": 13.3686375,
+   "distance": "18.2 km",
+   "rating": 3.7,
+   "basePrice": 18000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Residencial Kizomba em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Simples",
+     "price": 18000,
+     "capacity": 1,
+     "quantity": 6
+    },
+    {
+     "type": "Quarto Duplo",
+     "price": 25000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "way/425416397",
+   "name": "Rosa Valls Hotel",
+   "category": "HOTEL",
+   "location": "Luanda",
+   "latitude": -8.9044285,
+   "longitude": 13.1871363,
+   "distance": "11.0 km",
+   "rating": 4.2,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG"
+   ],
+   "ownPhoto": false,
+   "description": "Rosa Valls Hotel em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Matti Blume (CC BY-SA 4.0, Wikimedia Commons); Ithadidi (CC BY-SA 4.0, Wikimedia Commons); Mattes (CC BY 2.0 de, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "way/357291675",
+   "name": "Royal Plaza Hotel",
+   "category": "BUSINESS",
+   "location": "Rua do Centro de Convenções S8, Talatona, Luanda",
+   "latitude": -8.9209925,
+   "longitude": 13.1742929,
+   "distance": "13.3 km",
+   "rating": 4.2,
+   "basePrice": 85000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/2013-01-15_Sangri-La_Cebu_Infinity_pool_pano.jpeg/960px-2013-01-15_Sangri-La_Cebu_Infinity_pool_pano.jpeg"
+   ],
+   "ownPhoto": false,
+   "description": "Royal Plaza Hotel em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Nsaa (CC BY-SA 3.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 85000,
+     "capacity": 2,
+     "quantity": 25
+    },
+    {
+     "type": "Quarto Executivo",
+     "price": 120000,
+     "capacity": 2,
+     "quantity": 10
+    },
+    {
+     "type": "Suíte",
+     "price": 190000,
+     "capacity": 3,
+     "quantity": 4
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "gym",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv",
+    "safe"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/14246983301",
+   "name": "Salão Glória/ Hospedaria & Salão de Festas",
+   "category": "PENSAO",
+   "location": "Luanda",
+   "latitude": -8.8804789,
+   "longitude": 13.2091795,
+   "distance": "7.7 km",
+   "rating": 3.8,
+   "basePrice": 18000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Salão Glória/ Hospedaria & Salão de Festas em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Ithadidi (CC BY-SA 4.0, Wikimedia Commons); Mattes (CC BY 2.0 de, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Simples",
+     "price": 18000,
+     "capacity": 1,
+     "quantity": 6
+    },
+    {
+     "type": "Quarto Duplo",
+     "price": 25000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "way/196602076",
+   "name": "Skyna",
+   "category": "BUSINESS",
+   "location": "Avenida de Portugal 29, Luanda",
+   "latitude": -8.8160633,
+   "longitude": 13.2345619,
+   "distance": "0.5 km",
+   "rating": 4.2,
+   "basePrice": 85000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Crown_Metropol_Perth_pool_and_recliners_OIC.jpg/960px-Crown_Metropol_Perth_pool_and_recliners_OIC.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Skyna em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); Orderinchaos (CC BY-SA 3.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 85000,
+     "capacity": 2,
+     "quantity": 25
+    },
+    {
+     "type": "Quarto Executivo",
+     "price": 120000,
+     "capacity": 2,
+     "quantity": 10
+    },
+    {
+     "type": "Suíte",
+     "price": 190000,
+     "capacity": 3,
+     "quantity": 4
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "gym",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv",
+    "safe"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/6041862385",
+   "name": "Solar do Maculusso Residencial",
+   "category": "PENSAO",
+   "location": "Rua Rod. M. Henriques, Luanda",
+   "latitude": -8.8230121,
+   "longitude": 13.2426559,
+   "distance": "1.7 km",
+   "rating": 3.9,
+   "basePrice": 18000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Solar do Maculusso Residencial em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons); Matti Blume (CC BY-SA 4.0, Wikimedia Commons); Ithadidi (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Simples",
+     "price": 18000,
+     "capacity": 1,
+     "quantity": 6
+    },
+    {
+     "type": "Quarto Duplo",
+     "price": 25000,
+     "capacity": 2,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "ac",
+    "tv"
+   ],
+   "phone": "922201066",
+   "website": null
+  },
+  {
+   "osmId": "node/4802062596",
+   "name": "Suite Hotel Maianga",
+   "category": "BOUTIQUE",
+   "location": "Rua Doutor José Maria Antunes, Luanda",
+   "latitude": -8.8293511,
+   "longitude": 13.2302172,
+   "distance": "1.6 km",
+   "rating": 4.3,
+   "basePrice": 70000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Suite Hotel Maianga em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Estúdio",
+     "price": 70000,
+     "capacity": 2,
+     "quantity": 8
+    },
+    {
+     "type": "Apartamento T1",
+     "price": 95000,
+     "capacity": 3,
+     "quantity": 6
+    },
+    {
+     "type": "Apartamento T2",
+     "price": 140000,
+     "capacity": 4,
+     "quantity": 3
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "ac",
+    "tv",
+    "laundry"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/4245255473",
+   "name": "Sunshine Hotel",
+   "category": "HOTEL",
+   "location": "Patriota-Benfica, Luanda",
+   "latitude": -8.9313466,
+   "longitude": 13.1666911,
+   "distance": "14.7 km",
+   "rating": 3.9,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/2-osobowy_comfort_Hotel_Bartis.jpg/960px-2-osobowy_comfort_Hotel_Bartis.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Sunshine Hotel em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Maz3LT0v92 (CC BY-SA 4.0, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": "+244 922 714, +244 922 714 279, +244 222 025 794, +244 222 021 874, +244 222 025 793, +244 923 351 525",
+   "website": null
+  },
+  {
+   "osmId": "node/4555787089",
+   "name": "Sunsil Hotel",
+   "category": "HOTEL",
+   "location": "Luanda",
+   "latitude": -8.9422354,
+   "longitude": 13.1664725,
+   "distance": "15.8 km",
+   "rating": 4.1,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Sunsil Hotel em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Ithadidi (CC BY-SA 4.0, Wikimedia Commons); Mattes (CC BY 2.0 de, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "way/232619156",
+   "name": "The One",
+   "category": "BUSINESS",
+   "location": "Avenida Pedro de C. Vandunem-Loy, Luanda",
+   "latitude": -8.9014498,
+   "longitude": 13.2019037,
+   "distance": "10.1 km",
+   "rating": 4.4,
+   "basePrice": 85000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/BHA_Nassau%2C_Paradise_Island%2C_Atlantis_Resort_001.jpg/960px-BHA_Nassau%2C_Paradise_Island%2C_Atlantis_Resort_001.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/BHA_Nassau%2C_Paradise_Island%2C_Atlantis_Resort_001.jpg/960px-BHA_Nassau%2C_Paradise_Island%2C_Atlantis_Resort_001.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG"
+   ],
+   "ownPhoto": false,
+   "description": "The One em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Der-wuppertaler (CC BY-SA 3.0, Wikimedia Commons); Mattes (CC BY 2.0 de, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 85000,
+     "capacity": 2,
+     "quantity": 25
+    },
+    {
+     "type": "Quarto Executivo",
+     "price": 120000,
+     "capacity": 2,
+     "quantity": 10
+    },
+    {
+     "type": "Suíte",
+     "price": 190000,
+     "capacity": 3,
+     "quantity": 4
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "gym",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv",
+    "safe"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/5151070661",
+   "name": "Thomson House - Ilha de Luanda Hotel",
+   "category": "RESORT",
+   "location": "Avenida Murtala Mohamed (Ex Avenida Marchal Gomes da Costa), Luanda",
+   "latitude": -8.7718847,
+   "longitude": 13.2506926,
+   "distance": "5.3 km",
+   "rating": 4.6,
+   "basePrice": 110000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/BHA_Nassau%2C_Paradise_Island%2C_Atlantis_Resort_001.jpg/960px-BHA_Nassau%2C_Paradise_Island%2C_Atlantis_Resort_001.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/BHA_Nassau%2C_Paradise_Island%2C_Atlantis_Resort_001.jpg/960px-BHA_Nassau%2C_Paradise_Island%2C_Atlantis_Resort_001.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG"
+   ],
+   "ownPhoto": false,
+   "description": "Thomson House - Ilha de Luanda Hotel em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Der-wuppertaler (CC BY-SA 3.0, Wikimedia Commons); Mattes (CC BY 2.0 de, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Vista Mar",
+     "price": 110000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Bungalow Familiar",
+     "price": 180000,
+     "capacity": 4,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "pool",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "way/151235614",
+   "name": "Torres do Carmo",
+   "category": "HOTEL",
+   "location": "Luanda",
+   "latitude": -8.8163072,
+   "longitude": 13.233864,
+   "distance": "0.4 km",
+   "rating": 3.8,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/203-sala.jpg/960px-203-sala.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Torres do Carmo em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Ithadidi (CC BY-SA 4.0, Wikimedia Commons); Mattes (CC BY 2.0 de, Wikimedia Commons); 104artsuites (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/6216750459",
+   "name": "Victoria Garden Hotel",
+   "category": "HOTEL",
+   "location": "Luanda",
+   "latitude": -8.9725023,
+   "longitude": 13.2706024,
+   "distance": "18.1 km",
+   "rating": 4.0,
+   "basePrice": 55000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/402-sala.jpg/960px-402-sala.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Luanda_hotel_room_%286178349934%29.jpg/960px-Luanda_hotel_room_%286178349934%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg/960px-Dila_Hotel%2C_Kad%C4%B1k%C3%B6y_%2820191210-IMG_20191210_175617%29.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "Victoria Garden Hotel em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: 104artsuites (CC BY-SA 4.0, Wikimedia Commons); Bryn Pinzgauer (CC BY 2.0, Wikimedia Commons); Matti Blume (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 55000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Quarto Duplo Superior",
+     "price": 75000,
+     "capacity": 2,
+     "quantity": 8
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "node/6007132485",
+   "name": "Vila Turística  Kikuxi",
+   "category": "RESORT",
+   "location": "Luanda",
+   "latitude": -8.9547913,
+   "longitude": 13.3786673,
+   "distance": "22.6 km",
+   "rating": 4.4,
+   "basePrice": 110000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/BHA_Nassau%2C_Paradise_Island%2C_Atlantis_Resort_001.jpg/960px-BHA_Nassau%2C_Paradise_Island%2C_Atlantis_Resort_001.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/BHA_Nassau%2C_Paradise_Island%2C_Atlantis_Resort_001.jpg/960px-BHA_Nassau%2C_Paradise_Island%2C_Atlantis_Resort_001.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG/960px-Bavaro_%E2%80%94_Iberostar_%E2%80%94_bungalow_inside_%28main_room%29.JPG"
+   ],
+   "ownPhoto": false,
+   "description": "Vila Turística  Kikuxi em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Der-wuppertaler (CC BY-SA 3.0, Wikimedia Commons); Mattes (CC BY 2.0 de, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Vista Mar",
+     "price": 110000,
+     "capacity": 2,
+     "quantity": 15
+    },
+    {
+     "type": "Bungalow Familiar",
+     "price": 180000,
+     "capacity": 4,
+     "quantity": 6
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "pool",
+    "parking",
+    "breakfast",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv"
+   ],
+   "phone": null,
+   "website": null
+  },
+  {
+   "osmId": "way/434803533",
+   "name": "ibis Styles iu Luanda Cacuaco",
+   "category": "BUSINESS",
+   "location": "Luanda",
+   "latitude": -8.7669525,
+   "longitude": 13.3898186,
+   "distance": "18.3 km",
+   "rating": 4.4,
+   "basePrice": 85000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Basseng_ved_comlex_Pelican_Palas_i_Mamaia%2C_Romania.jpg/960px-Basseng_ved_comlex_Pelican_Palas_i_Mamaia%2C_Romania.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "ibis Styles iu Luanda Cacuaco em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Ithadidi (CC BY-SA 4.0, Wikimedia Commons); Kindrob (Public domain, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 85000,
+     "capacity": 2,
+     "quantity": 25
+    },
+    {
+     "type": "Quarto Executivo",
+     "price": 120000,
+     "capacity": 2,
+     "quantity": 10
+    },
+    {
+     "type": "Suíte",
+     "price": 190000,
+     "capacity": 3,
+     "quantity": 4
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "gym",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv",
+    "safe"
+   ],
+   "phone": "923167500",
+   "website": "ww.ibis.com"
+  },
+  {
+   "osmId": "node/3626123761",
+   "name": "iu Hotel Luanda Talatona",
+   "category": "BUSINESS",
+   "location": "Luanda",
+   "latitude": -8.9133547,
+   "longitude": 13.1925797,
+   "distance": "11.7 km",
+   "rating": 4.0,
+   "basePrice": 85000,
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Basseng_ved_comlex_Pelican_Palas_i_Mamaia%2C_Romania.jpg/960px-Basseng_ved_comlex_Pelican_Palas_i_Mamaia%2C_Romania.jpg",
+   "galleryImages": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Basseng_ved_comlex_Pelican_Palas_i_Mamaia%2C_Romania.jpg/960px-Basseng_ved_comlex_Pelican_Palas_i_Mamaia%2C_Romania.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Delmar_hotel_room_sea_side.jpg/960px-Delmar_hotel_room_sea_side.jpg"
+   ],
+   "ownPhoto": false,
+   "description": "iu Hotel Luanda Talatona em Luanda. Localização e contactos: © colaboradores do OpenStreetMap (ODbL). Preços, quartos e classificação são dados de demonstração. Fotos: Kindrob (Public domain, Wikimedia Commons); Ithadidi (CC BY-SA 4.0, Wikimedia Commons). As fotos são ilustrativas, não deste estabelecimento.",
+   "rooms": [
+    {
+     "type": "Quarto Standard",
+     "price": 85000,
+     "capacity": 2,
+     "quantity": 25
+    },
+    {
+     "type": "Quarto Executivo",
+     "price": 120000,
+     "capacity": 2,
+     "quantity": 10
+    },
+    {
+     "type": "Suíte",
+     "price": 190000,
+     "capacity": 3,
+     "quantity": 4
+    }
+   ],
+   "amenityNames": [
+    "wifi",
+    "parking",
+    "breakfast",
+    "gym",
+    "restaurant",
+    "bar",
+    "ac",
+    "tv",
+    "safe"
+   ],
+   "phone": "923167500",
+   "website": null
+  }
+ ]
+}

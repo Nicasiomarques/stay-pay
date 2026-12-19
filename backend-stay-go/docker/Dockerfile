@@ -3,6 +3,7 @@
 #
 # Targets:
 #   runtime (default, last stage) - the API: production deps + dist (with the generated Prisma client)
+#   tools                         - one-shot, opt-in data import (prisma/import-hotels.ts)
 #   migrate                       - one-shot `prisma migrate deploy` (has the Prisma CLI, which the
 #                                   runtime image deliberately does not ship)
 
@@ -36,6 +37,20 @@ COPY --chown=node:node prisma ./prisma
 USER node
 
 CMD ["node_modules/.bin/prisma", "migrate", "deploy"]
+
+# ---- Stage 3b: tools (one-shot data import, see prisma/import-hotels.ts; never deletes data) ----
+FROM deps AS tools
+
+ENV NODE_ENV=production
+
+COPY tsconfig.json prisma.config.ts ./
+COPY prisma ./prisma
+RUN npx prisma generate && chown -R node:node /app/src
+
+USER node
+
+# Runs only when IMPORT_HOTELS=true, so a normal deploy is a no-op.
+CMD ["sh", "-c", "if [ \"$IMPORT_HOTELS\" = true ]; then node_modules/.bin/ts-node prisma/import-hotels.ts; else echo 'IMPORT_HOTELS is not true: hotel import skipped'; fi"]
 
 # ---- Stage 4: runtime (production dependencies only) ----
 FROM node:26-alpine AS runtime
