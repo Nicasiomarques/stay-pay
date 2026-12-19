@@ -1,12 +1,14 @@
 import { Tabs } from 'expo-router';
-import { View, Dimensions, Pressable, Text } from 'react-native';
+import { View, Pressable, Text, useWindowDimensions } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { Compass, Heart, Calendar, User } from 'lucide-react-native';
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { shadows } from '@/utils/shadows';
+import { useBreakpoint } from '@/hooks/useBreakpoint';
+import { DesktopTopNav, type TabItemMeta } from '@/components/layout/DesktopTopNav';
 
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
-const TAB_BAR_WIDTH = SCREEN_WIDTH * 0.9;
+/** Floating bar: 90% of the window on phones, capped on tablets so it does not stretch */
+const TAB_BAR_MAX_WIDTH = 560;
 
 const icons = {
   index: Compass,
@@ -22,15 +24,23 @@ const labels = {
   profile: 'Perfil',
 };
 
+const navItems: Record<string, TabItemMeta> = Object.fromEntries(
+  (Object.keys(labels) as (keyof typeof labels)[]).map((name) => [name, { label: labels[name], icon: icons[name] }])
+);
+
 function CustomTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
+  // Live window width (re-renders on resize / rotation) instead of a module-level snapshot
+  const { width: windowWidth } = useWindowDimensions();
+  const tabBarWidth = Math.min(windowWidth * 0.9, TAB_BAR_MAX_WIDTH);
+
   return (
     <View
       className="absolute overflow-hidden"
       style={[
         {
           bottom: 24,
-          width: TAB_BAR_WIDTH,
-          left: (SCREEN_WIDTH - TAB_BAR_WIDTH) / 2,
+          width: tabBarWidth,
+          left: (windowWidth - tabBarWidth) / 2,
           height: 64,
           borderRadius: 40,
         },
@@ -100,11 +110,17 @@ function CustomTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
 }
 
 export default function TabsLayout() {
+  const { isDesktop } = useBreakpoint();
+
   return (
     <Tabs
-      tabBar={(props) => <CustomTabBar {...props} />}
+      tabBar={(props) =>
+        isDesktop ? <DesktopTopNav {...props} items={navItems} /> : <CustomTabBar {...props} />
+      }
       screenOptions={{
         headerShown: false,
+        // Desktop: navigation bar above the content (pushes it down, never overlaps it)
+        tabBarPosition: isDesktop ? 'top' : 'bottom',
       }}
     >
       <Tabs.Screen name="index" />

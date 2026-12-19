@@ -4,12 +4,13 @@
  * Allows public browsing but encourages login for full features
  */
 
-import { View, Text } from 'react-native';
+import { View, Text, ScrollView } from 'react-native';
 import * as Animatable from 'react-native-animatable';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, usePathname } from 'expo-router';
 import { Lock, LogIn, Heart, Calendar, User, BookmarkPlus, Smartphone, ClipboardList, Star, UserCircle, ShieldCheck, Zap, Search } from 'lucide-react-native';
 import { Button } from './button';
+import { TabPageHeader } from '@/components/layout/TabPageHeader';
 import { colors } from '@theme';
 
 interface AuthPromptProps {
@@ -108,34 +109,35 @@ export function AuthPrompt({
   return (
     <SafeAreaView className="flex-1 bg-gray-50">
       {/* Header */}
-      {showHeader && (
-        <View className="bg-white px-6 pt-4 pb-4 border-b border-gray-200">
-          <Text className="text-[28px] font-bold text-gray-900 mb-1" accessibilityRole="header">
-            {headerTitle || content.headerTitle}
-          </Text>
-        </View>
-      )}
+      {showHeader && <TabPageHeader title={headerTitle || content.headerTitle} />}
 
-      {/* Content */}
-      <Animatable.View animation="fadeIn" duration={250} useNativeDriver className="flex-1 justify-center items-center px-6">
+      {/* Scrolls when the window is short (e.g. 1024×640 with the top navigation) */}
+      <ScrollView className="flex-1" contentContainerStyle={{ flexGrow: 1, paddingBottom: 96 }}>
+      {/* Content — style (not className): NativeWind ignores className on Animatable.View */}
+      <Animatable.View
+        animation="fadeIn"
+        duration={250}
+        useNativeDriver
+        style={{ flex: 1, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 24, paddingVertical: 32 }}
+      >
         {/* Icon */}
-        <View className="w-24 h-24 rounded-full bg-blue-50 items-center justify-center mb-6">
+        <View
+          className="w-24 h-24 rounded-full bg-blue-50 items-center justify-center mb-6"
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+        >
           <IconComponent size={48} color={colors.primary} strokeWidth={1.5} />
         </View>
 
         {/* Title */}
-        <View>
-          <Text className="text-2xl font-bold text-gray-900 mb-3 text-center">
-            {title || content.title}
-          </Text>
-        </View>
+        <Text className="text-2xl font-bold text-gray-900 mb-3 text-center" accessibilityRole="header">
+          {title || content.title}
+        </Text>
 
         {/* Message */}
-        <View>
-          <Text className="text-base text-gray-500 text-center mb-8 max-w-[300px] leading-relaxed">
-            {message || content.message}
-          </Text>
-        </View>
+        <Text className="text-base text-gray-500 text-center mb-8 max-w-[340px] leading-relaxed">
+          {message || content.message}
+        </Text>
 
         {/* Features */}
         <View className="w-full max-w-[320px] mb-8">
@@ -164,7 +166,7 @@ export function AuthPrompt({
             size="lg"
             fullWidth
             onPress={handlePrimaryAction}
-            className="flex-row items-center justify-center gap-2"
+            accessibilityLabel={primaryActionText}
           >
             <LogIn size={20} color="#FFFFFF" />
             <Text className="text-white font-semibold text-base">
@@ -178,7 +180,7 @@ export function AuthPrompt({
             fullWidth
             onPress={handleSecondaryAction}
           >
-            <Text className="text-gray-500 font-medium text-base">
+            <Text className="text-gray-600 font-medium text-base">
               {secondaryActionText}
             </Text>
           </Button>
@@ -192,6 +194,7 @@ export function AuthPrompt({
           </Text>
         </View>
       </Animatable.View>
+      </ScrollView>
     </SafeAreaView>
   );
 }

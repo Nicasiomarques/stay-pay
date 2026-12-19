@@ -19,3 +19,4 @@ export { WorkFriendlyFilter } from './WorkFriendlyFilter';
 // Filtros específicos para Pensões (estadia por hora) - Mercado Angolano
 export { PensaoFilters, DEFAULT_PENSAO_FILTERS } from './PensaoFilters';
 export type { PensaoFilterState } from './PensaoFilters';
+export { FilterPanel } from './FilterPanel';

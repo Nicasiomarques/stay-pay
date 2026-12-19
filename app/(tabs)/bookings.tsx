@@ -3,13 +3,19 @@ import { keepPreviousData } from '@tanstack/react-query';
 import { View, Text, FlatList, ActivityIndicator, Pressable, RefreshControl } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { Button, AuthPrompt, useAuthCheck } from '@/components/ui';
+import { AuthPrompt, useAuthCheck } from '@/components/ui';
 import { BookingListCard } from '@/components/booking';
 import { SkeletonBookingCard } from '@/components/skeletons';
 import { useBookings } from '@/hooks/queries';
 import { getApiErrorMessage } from '@/utils';
 import { haptics } from '@/utils/haptics';
 import { colors } from '@theme';
+import { CalendarX, CloudOff } from 'lucide-react-native';
+import { PageContainer, StateMessage, TabPageHeader } from '@/components/layout';
+
+/** Bookings are full-width rows: keep them at a readable width on desktop */
+// (style instead of contentContainerClassName so the two never compete for the same prop)
+const LIST_STYLE = { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 24, paddingBottom: 112 } as const;
 
 type BookingFilter = 'upcoming' | 'completed' | 'cancelled';
 
@@ -54,24 +60,26 @@ export default function BookingsScreen() {
   const renderBody = () => {
     if (isLoading) {
       return (
-        <View className="p-6" accessibilityLabel="A carregar reservas" accessible>
-          <SkeletonBookingCard />
-          <SkeletonBookingCard />
-          <SkeletonBookingCard />
-        </View>
+        <PageContainer width="reading" gutter={24} style={{ paddingTop: 24 }}>
+          <View accessibilityLabel="A carregar reservas" accessible>
+            <SkeletonBookingCard />
+            <SkeletonBookingCard />
+            <SkeletonBookingCard />
+          </View>
+        </PageContainer>
       );
     }
     if (error) {
       return (
-        <CenteredMessage>
-          <Text className="text-lg font-semibold text-gray-900 mb-2">Erro ao carregar reservas</Text>
-          <Text className="text-sm text-gray-500 text-center mb-6">
-            {getApiErrorMessage(error, 'Tente novamente dentro de instantes.')}
-          </Text>
-          <Button onPress={() => refetch()} disabled={isRefetching}>
-            {isRefetching ? 'A tentar...' : 'Tentar novamente'}
-          </Button>
-        </CenteredMessage>
+        <StateMessage
+          fill
+          tone="error"
+          icon={CloudOff}
+          title="Não foi possível carregar as reservas"
+          message={getApiErrorMessage(error, 'Verifique a ligação e tente novamente dentro de instantes.')}
+          primaryAction={{ label: 'Tentar novamente', onPress: () => { void refetch(); }, loading: isRefetching }}
+          secondaryAction={{ label: 'Explorar alojamentos', onPress: () => router.push('/(tabs)') }}
+        />
       );
     }
     return (
@@ -94,13 +102,19 @@ export default function BookingsScreen() {
         }
         style={isPlaceholderData ? { opacity: 0.5 } : undefined}
         ListEmptyComponent={
-          <View className="items-center pt-20 px-6">
-            <Text className="text-lg font-semibold text-gray-900 mb-2">Nenhuma reserva</Text>
-            <Text className="text-sm text-gray-500 text-center mb-6">{currentFilter.empty}</Text>
-            <Button onPress={() => router.push('/(tabs)')}>Explorar hotéis</Button>
-          </View>
+          <StateMessage
+            icon={CalendarX}
+            title="Nenhuma reserva"
+            message={currentFilter.empty}
+            primaryAction={{ label: 'Explorar alojamentos', onPress: () => router.push('/(tabs)') }}
+            secondaryAction={
+              filter !== 'upcoming'
+                ? { label: 'Ver próximas reservas', onPress: () => setFilter('upcoming') }
+                : undefined
+            }
+          />
         }
-        contentContainerClassName="p-6 pb-28"
+        contentContainerStyle={LIST_STYLE}
         showsVerticalScrollIndicator={false}
       />
     );
@@ -108,14 +122,15 @@ export default function BookingsScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-gray-50" edges={['top']}>
-      <View className="bg-white px-6 pt-4 pb-3 border-b border-gray-200">
-        <View className="flex-row items-center justify-between mb-3">
-          <Text className="text-[28px] font-bold text-gray-900" accessibilityRole="header">
-            Minhas Reservas
-          </Text>
-          {isPlaceholderData && <ActivityIndicator size="small" color={colors.primary} />}
-        </View>
-        <View className="flex-row gap-2" accessibilityRole="tablist">
+      <TabPageHeader
+        title="Minhas Reservas"
+        right={
+          isPlaceholderData ? (
+            <ActivityIndicator size="small" color={colors.primary} accessibilityLabel="A atualizar" />
+          ) : undefined
+        }
+      >
+        <View className="flex-row flex-wrap gap-2 mt-3" accessibilityRole="tablist">
           {FILTERS.map((f) => {
             const isActive = f.id === filter;
             const count = meta?.[f.id];
@@ -138,7 +153,7 @@ export default function BookingsScreen() {
             );
           })}
         </View>
-      </View>
+      </TabPageHeader>
       {renderBody()}
     </SafeAreaView>
   );

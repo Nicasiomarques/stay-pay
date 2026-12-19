@@ -7,6 +7,7 @@
 import { View, Text, Pressable } from 'react-native';
 import { useRouter, type Href } from 'expo-router';
 import { ArrowLeft } from 'lucide-react-native';
+import { PageContainer } from '@/components/layout/PageContainer';
 
 interface ScreenHeaderProps {
   title: string;
@@ -26,7 +27,9 @@ export function ScreenHeader({ title, subtitle, onBack, fallbackHref = '/(tabs)'
   };
 
   return (
-    <View className="flex-row items-center bg-white px-2 py-2 border-b border-gray-200">
+    <View className="bg-white border-b border-gray-200">
+    {/* Content aligned with the page column on wide screens */}
+    <PageContainer style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, paddingVertical: 8 }}>
       <Pressable
         onPress={handleBack}
         className="w-11 h-11 items-center justify-center rounded-full active:bg-gray-100"
@@ -47,6 +50,7 @@ export function ScreenHeader({ title, subtitle, onBack, fallbackHref = '/(tabs)'
         ) : null}
       </View>
       {right ?? <View className="w-11" />}
+    </PageContainer>
     </View>
   );
 }

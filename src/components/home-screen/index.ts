@@ -5,3 +5,4 @@ export * from './RecentlyViewedCard';
 export * from './CategoryCard';
 export * from './SectionHeader';
 export * from './OfferCard';
+export * from './CardRail';

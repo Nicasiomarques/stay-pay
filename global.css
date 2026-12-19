@@ -1,3 +1,16 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*
+ * Web only: visible keyboard focus (react-native-web renders Pressable/Touchable as
+ * focusable divs and TextInput without an outline). Native platforms ignore these rules.
+ */
+:focus-visible {
+  outline: 3px solid #0E64D2 !important;
+  outline-offset: 2px;
+}
+input:focus-visible,
+textarea:focus-visible {
+  outline-offset: 0;
+}

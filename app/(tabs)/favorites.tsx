@@ -4,7 +4,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { HotelCardLarge } from '@/components/home';
 import { useFavorites, useToggleFavorite } from '@/hooks/queries';
-import { AuthPrompt, Button, useAuthCheck } from '@/components/ui';
+import { AuthPrompt, useAuthCheck } from '@/components/ui';
+import { PageContainer, StateMessage, TabPageHeader } from '@/components/layout';
+import { useBreakpoint, CONTENT_MAX_WIDTH } from '@/hooks/useBreakpoint';
+import { Heart, CloudOff } from 'lucide-react-native';
 import { SkeletonBookingCard } from '@/components/skeletons';
 import { colors } from '@theme';
 import { haptics } from '@/utils/haptics';
@@ -19,6 +22,9 @@ export default function FavoritesScreen() {
     enabled: isAuthenticated === true 
   });
   const toggleFavoriteMutation = useToggleFavorite();
+  const { isDesktop, isTablet } = useBreakpoint();
+  // Grid on wide screens so cards keep a sensible size instead of stretching edge to edge
+  const columns = isDesktop ? 3 : isTablet ? 2 : 1;
 
   const handleRemoveFavorite = (hotelId: number) => {
     haptics.medium();
@@ -53,17 +59,19 @@ export default function FavoritesScreen() {
     );
   }
 
+  const subtitle = favorites ? `${favorites.length} ${favorites.length === 1 ? 'alojamento' : 'alojamentos'}` : undefined;
+
   // Show loading state for favorites
   if (isLoading && !refreshing) {
     return (
-      <SafeAreaView className="flex-1 bg-gray-50">
-        <View className="bg-white px-6 pt-4 pb-4 border-b border-gray-200">
-          <Text className="text-[28px] font-bold text-gray-900">Favoritos</Text>
-        </View>
-        <View className="p-6" accessible accessibilityLabel="A carregar favoritos">
-          <SkeletonBookingCard />
-          <SkeletonBookingCard />
-        </View>
+      <SafeAreaView className="flex-1 bg-gray-50" edges={['top']}>
+        <TabPageHeader title="Favoritos" />
+        <PageContainer width="reading" gutter={24} style={{ paddingTop: 24 }}>
+          <View accessible accessibilityLabel="A carregar favoritos">
+            <SkeletonBookingCard />
+            <SkeletonBookingCard />
+          </View>
+        </PageContainer>
       </SafeAreaView>
     );
   }
@@ -71,16 +79,17 @@ export default function FavoritesScreen() {
   // Show error state
   if (error && !refreshing) {
     return (
-      <SafeAreaView className="flex-1 bg-gray-50">
-        <View className="flex-1 justify-center items-center bg-white">
-          <Text className="text-lg font-semibold text-gray-900 mb-2">
-            Erro ao carregar favoritos
-          </Text>
-          <Text className="text-sm text-gray-500 text-center mb-6 px-8">
-            {getApiErrorMessage(error, 'Tente novamente dentro de instantes.')}
-          </Text>
-          <Button onPress={() => refetch()}>Tentar novamente</Button>
-        </View>
+      <SafeAreaView className="flex-1 bg-gray-50" edges={['top']}>
+        <TabPageHeader title="Favoritos" />
+        <StateMessage
+          fill
+          tone="error"
+          icon={CloudOff}
+          title="Não foi possível carregar os favoritos"
+          message={getApiErrorMessage(error, 'Verifique a ligação e tente novamente dentro de instantes.')}
+          primaryAction={{ label: 'Tentar novamente', onPress: () => { void refetch(); } }}
+          secondaryAction={{ label: 'Explorar alojamentos', onPress: () => router.push('/(tabs)') }}
+        />
       </SafeAreaView>
     );
   }
@@ -89,31 +98,25 @@ export default function FavoritesScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-gray-50" edges={['top']}>
-      <View className="bg-white px-6 pt-4 pb-4 border-b border-gray-200">
-        <Text className="text-[28px] font-bold text-gray-900 mb-1" accessibilityRole="header">
-          Favoritos
-        </Text>
-        <Text className="text-sm text-gray-500">
-          {favoritesList.length} {favoritesList.length === 1 ? 'hotel' : 'hotéis'}
-        </Text>
-      </View>
+      <TabPageHeader title="Favoritos" subtitle={subtitle} />
 
       {favoritesList.length === 0 ? (
-        <View className="flex-1 justify-center items-center p-6">
-          <Text className="text-lg font-semibold text-gray-900 mb-2">
-            Ainda não tem favoritos
-          </Text>
-          <Text className="text-sm text-gray-500 text-center mb-6">
-            Toque no coração de um hotel para o guardar aqui.
-          </Text>
-          <Button onPress={() => router.push('/(tabs)')}>Explorar hotéis</Button>
-        </View>
+        <StateMessage
+          fill
+          icon={Heart}
+          title="Ainda não tem favoritos"
+          message="Toque no coração de um alojamento para o guardar aqui e comparar mais tarde."
+          primaryAction={{ label: 'Explorar alojamentos', onPress: () => router.push('/(tabs)') }}
+        />
       ) : (
         <FlatList
+          key={`cols-${columns}`}
+          numColumns={columns}
+          columnWrapperStyle={columns > 1 ? { gap: 16 } : undefined}
           data={favoritesList}
           keyExtractor={(item) => item.id.toString()}
           renderItem={({ item }) => (
-            <View>
+            <View style={{ flex: 1 / columns }}>
               <HotelCardLarge
                 id={item.hotel.id}
                 image={item.hotel.image}
@@ -128,7 +131,7 @@ export default function FavoritesScreen() {
               />
             </View>
           )}
-          contentContainerClassName="p-6 pb-28"
+          contentContainerStyle={{ width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center', padding: 24, paddingBottom: 112 }}
           showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl
